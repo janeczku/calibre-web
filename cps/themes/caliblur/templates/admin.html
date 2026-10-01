@@ -112,6 +112,7 @@
         {{ detail_row(_('Reverse Proxy Shared Secret Header Name'), config.config_reverse_proxy_login_secret_header_name) }}
         {{ detail_row(_('Reverse Proxy Shared Secret Header'), display_bool_setting(config.config_reverse_proxy_use_shared_secret)) }}
         {{ detail_row(_('Reverse Proxy Shared Secret Configured'), display_bool_setting(config.config_reverse_proxy_login_header_secret_e)) }}
+        {{ detail_row(_('Cloudflare Access Team Domain'), config.config_reverse_proxy_access_team_domain or '') }}
         {% endif %}
       </div>
       <a class="btn btn-outline-secondary" id="db_config" href="{{url_for('admin.db_configuration')}}">{{_('Edit Calibre Database Configuration')}}</a>
