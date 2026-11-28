@@ -22,12 +22,14 @@
 # attempt on Windows when ImageMagick is not installed.
 try:
     from wand.image import Image
-    from wand.exceptions import MissingDelegateError, BlobError
+    from wand.exceptions import MissingDelegateError, BlobError, WandException
     use_IM = True
     import_error = None
 except (ImportError, RuntimeError) as e:
     Image = None
     MissingDelegateError = BlobError = BaseException
+    class WandException(Exception):
+        pass
     use_IM = False
     import_error = e
 

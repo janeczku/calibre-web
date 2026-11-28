@@ -17,6 +17,7 @@
 #  along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 import os
+import posixpath
 import zipfile
 from urllib.parse import unquote, urlsplit
 from lxml import etree
@@ -26,6 +27,7 @@ from . import config, logger
 from .helper import split_authors
 from .epub_helper import get_content_opf, default_ns
 from .constants import BookMeta
+from .imagemagick import WandException
 from .string_helper import strip_whitespaces
 
 log = logger.create()
@@ -46,21 +48,80 @@ ONIX_IDENTIFIER_TYPES = {
 }
 
 
-def _extract_cover(zip_file, cover_file, cover_path, tmp_file_name):
-    if cover_file is None:
+def _resolve_epub_url(base_dir, href):
+    """Resolve a local EPUB URL against an archive directory."""
+    try:
+        url = urlsplit(href)
+    except ValueError:
+        log.warning('Invalid EPUB cover URL: %s', href)
         return None
+    if url.scheme or url.netloc or not url.path:
+        log.warning('Unsupported EPUB cover URL: %s', href)
+        return None
+    if '%2f' in url.path.lower() or '%5c' in url.path.lower():
+        log.warning('Invalid encoded separator in EPUB cover URL: %s', href)
+        return None
+    try:
+        path = unquote(url.path, errors='strict')
+    except UnicodeDecodeError:
+        log.warning('Invalid UTF-8 in EPUB cover URL: %s', href)
+        return None
+    if '\\' in path or '\x00' in path:
+        log.warning('Invalid EPUB cover path: %s', href)
+        return None
+    path = posixpath.normpath(posixpath.join('/' + base_dir, path)).lstrip('/')
+    return path
 
-    cf = extension = None
-    zip_cover_path = os.path.join(cover_path, cover_file).replace('\\', '/')
 
-    prefix = os.path.splitext(tmp_file_name)[0]
-    tmp_cover_name = prefix + '.' + os.path.basename(zip_cover_path)
-    ext = os.path.splitext(tmp_cover_name)
-    if len(ext) > 1:
-        extension = ext[1].lower()
-    if extension in cover.COVER_EXTENSIONS:
-        cf = zip_file.read(zip_cover_path)
-    return cover.cover_processing(tmp_file_name, cf, extension)
+def _extract_cover(zip_file, cover_file, cover_path, tmp_file_name, media_type=None, visited=None):
+    zip_cover_path = _resolve_epub_url(cover_path, cover_file)
+    if not zip_cover_path:
+        return None
+    if visited is None:
+        visited = set()
+    if zip_cover_path in visited or len(visited) >= 16:
+        log.warning('Circular or excessive EPUB cover references: %s', cover_file)
+        return None
+    visited.add(zip_cover_path)
+    extension = posixpath.splitext(zip_cover_path)[1].lower()
+    media_extensions = {'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp',
+                        'image/gif': '.gif', 'image/bmp': '.bmp', 'image/svg+xml': '.svg',
+                        'application/xhtml+xml': '.xhtml', 'text/html': '.html'}
+    extension = media_extensions.get(media_type, extension)
+    if extension not in cover.COVER_EXTENSIONS + ['.gif', '.svg', '.xhtml', '.html']:
+        log.warning('Unsupported EPUB cover format: %s', zip_cover_path)
+        return None
+    try:
+        data = zip_file.read(zip_cover_path)
+    except KeyError:
+        log.warning('EPUB cover resource not found: %s', zip_cover_path)
+        return None
+    if extension in ('.svg', '.xhtml', '.html'):
+        try:
+            markup = etree.fromstring(data, parser=etree.XMLParser(resolve_entities=False, no_network=True))
+        except etree.XMLSyntaxError as ex:
+            log.warning('Cannot parse EPUB cover document %s: %s', zip_cover_path, ex)
+            return None
+        references = markup.xpath("//*[local-name()='img']/@src | "
+                                  "//*[local-name()='image']/@href | "
+                                  "//*[local-name()='image']/@*[local-name()='href']")
+        if not references and extension != '.svg':
+            references = markup.xpath("//@*[contains(local-name(), 'href')]")
+        for reference in references:
+            result = _extract_cover(zip_file, reference, posixpath.dirname(zip_cover_path),
+                                    tmp_file_name, visited=visited)
+            if result:
+                return result
+        log.warning('No usable local image in EPUB cover document: %s', zip_cover_path)
+        return None
+    if extension in cover.NO_JPEG_EXTENSIONS and not cover.use_IM:
+        log.warning('ImageMagick is required for EPUB cover format %s', extension)
+        return None
+    try:
+        return cover.cover_processing(tmp_file_name, data, extension)
+    except (WandException, OSError) as ex:
+        log.warning('Cannot process EPUB cover %s: %s', zip_cover_path, ex)
+        return None
 
 
 def get_epub_layout(book, book_data):
@@ -241,48 +302,40 @@ def parse_epub_cover(ns, tree, epub_zip, cover_path, tmp_file_path):
     Manifest items marked with the EPUB 3 cover-image property or named
     cover-image are tried first. Legacy cover metadata and guide references
     are then used as fallbacks, including images referenced by HTML cover
-    documents. Return the processed cover path, or None if none is found.
+    documents or SVG covers. URLs are resolved relative to their containing
+    document; remote resources are not fetched. JPEG, PNG, WebP, BMP and GIF
+    images are supported; non-JPEG conversion requires ImageMagick. SVG is not
+    rendered: only locally referenced images are extracted. Return the
+    processed cover path, or None if none is found.
 
     EPUB 3.3: https://www.w3.org/TR/epub-33/#sec-item-resource-properties
+              https://www.w3.org/TR/epub-33/#sec-parse-package-urls
+              https://www.w3.org/TR/epub-33/#sec-core-media-types
               https://www.w3.org/TR/epub-33/#sec-opf2-meta
               https://www.w3.org/TR/epub-33/#sec-opf2-guide
     """
     cover_section = tree.xpath(
         "/pkg:package/pkg:manifest/pkg:item[@id='cover-image' or "
-        "contains(concat(' ', normalize-space(@properties), ' '), ' cover-image ')]/@href",
+        "contains(concat(' ', normalize-space(@properties), ' '), ' cover-image ')]",
         namespaces=ns)
-    for cs in cover_section:
-        cover_file = _extract_cover(epub_zip, cs, cover_path, tmp_file_path)
+    for item in cover_section:
+        cover_file = _extract_cover(epub_zip, item.get('href', ''), cover_path, tmp_file_path, item.get('media-type'))
         if cover_file:
             return cover_file
 
     meta_cover = tree.xpath("/pkg:package/pkg:metadata/pkg:meta[@name='cover']/@content", namespaces=ns)
     if len(meta_cover) > 0:
         cover_section = tree.xpath(
-            "/pkg:package/pkg:manifest/pkg:item[@id='"+meta_cover[0]+"']/@href", namespaces=ns)
+            "/pkg:package/pkg:manifest/pkg:item[@id=$cover]", namespaces=ns, cover=meta_cover[0])
         if not cover_section:
             cover_section = tree.xpath(
-                "/pkg:package/pkg:manifest/pkg:item[@properties='" + meta_cover[0] + "']/@href", namespaces=ns)
+                "/pkg:package/pkg:manifest/pkg:item[@properties=$cover]", namespaces=ns, cover=meta_cover[0])
     else:
-        cover_section = tree.xpath("/pkg:package/pkg:guide/pkg:reference/@href", namespaces=ns)
+        cover_section = tree.xpath("/pkg:package/pkg:guide/pkg:reference", namespaces=ns)
 
     cover_file = None
-    for cs in cover_section:
-        if cs.endswith('.xhtml') or cs.endswith('.html'):
-            markup = epub_zip.read(os.path.join(cover_path, cs))
-            markup_tree = etree.fromstring(markup, parser=etree.XMLParser(resolve_entities=False, no_network=True))
-            # no matter xhtml or html with no namespace
-            img_src = markup_tree.xpath("//*[local-name() = 'img']/@src")
-            # Alternative image source
-            if not len(img_src):
-                img_src = markup_tree.xpath("//attribute::*[contains(local-name(), 'href')]")
-            if len(img_src):
-                # img_src maybe start with "../"" so fullpath join then relpath to cwd
-                filename = os.path.relpath(os.path.join(os.path.dirname(os.path.join(cover_path, cover_section[0])),
-                                                        img_src[0]))
-                cover_file = _extract_cover(epub_zip, filename, "", tmp_file_path)
-        else:
-            cover_file = _extract_cover(epub_zip, cs, cover_path, tmp_file_path)
+    for item in cover_section:
+        cover_file = _extract_cover(epub_zip, item.get('href', ''), cover_path, tmp_file_path, item.get('media-type'))
         if cover_file:
             break
     return cover_file
