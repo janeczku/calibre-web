@@ -83,6 +83,27 @@ def get_epub_layout(book, book_data):
 
 
 def get_epub_info(tmp_file_path, original_file_name, original_file_extension, no_cover_processing):
+    """Read an EPUB package and return its import metadata as a BookMeta.
+
+    The package is located via container.xml. Dublin Core metadata, series,
+    identifiers and, unless disabled, a cover are extracted. EPUB 2 identifier
+    schemes and EPUB 3 identifier-type refinements using supported ONIX codes
+    are recognized, as are typed identifier values. UUID and Calibre
+    identifiers are excluded from the imported identifier list.
+
+    For EPUB 3 the first title and creator document order take precedence over
+    title-type and display-seq refinements. Creator names are imported in their
+    display form; EPUB 2 retains the legacy author parsing behavior.
+
+    EPUB 3.3: https://www.w3.org/TR/epub-33/#sec-container-container.xml
+              https://www.w3.org/TR/epub-33/#sec-pkg-metadata
+              https://www.w3.org/TR/epub-33/#sec-opf-dctitle
+              https://www.w3.org/TR/epub-33/#sec-opf-dccreator
+              https://www.w3.org/TR/epub-33/#sec-display-seq
+              https://www.w3.org/TR/epub-33/#sec-title-type
+              https://www.w3.org/TR/epub-33/#sec-opf-dcidentifier
+              https://www.w3.org/TR/epub-33/#sec-identifier-type
+    """
     ns = {
         'n': 'urn:oasis:names:tc:opendocument:xmlns:container',
         'pkg': 'http://www.idpf.org/2007/opf',
@@ -96,12 +117,18 @@ def get_epub_info(tmp_file_path, original_file_name, original_file_extension, no
     p = tree.xpath('/pkg:package/pkg:metadata', namespaces=ns)[0]
 
     epub_metadata = {}
+    epub3 = tree.get('version', '').split('.')[0] == '3'
 
     for s in ['title', 'description', 'creator', 'language', 'subject', 'publisher', 'date']:
+        if epub3 and s == 'title':
+            titles = p.xpath('dc:title', namespaces=ns)
+            epub_metadata[s] = strip_whitespaces(titles[0].text or '') if titles else 'Unknown'
+            continue
         tmp = p.xpath('dc:%s/text()' % s, namespaces=ns)
         if len(tmp) > 0:
             if s == 'creator':
-                epub_metadata[s] = ' & '.join(split_authors(tmp))
+                authors = [strip_whitespaces(author) for author in tmp] if epub3 else split_authors(tmp)
+                epub_metadata[s] = ' & '.join(authors)
             elif s == 'subject':
                 epub_metadata[s] = ', '.join(tmp)
             elif s == 'date':
@@ -209,6 +236,17 @@ def get_epub_info(tmp_file_path, original_file_name, original_file_extension, no
 
 
 def parse_epub_cover(ns, tree, epub_zip, cover_path, tmp_file_path):
+    """Extract and process a cover image from an open EPUB archive.
+
+    Manifest items marked with the EPUB 3 cover-image property or named
+    cover-image are tried first. Legacy cover metadata and guide references
+    are then used as fallbacks, including images referenced by HTML cover
+    documents. Return the processed cover path, or None if none is found.
+
+    EPUB 3.3: https://www.w3.org/TR/epub-33/#sec-item-resource-properties
+              https://www.w3.org/TR/epub-33/#sec-opf2-meta
+              https://www.w3.org/TR/epub-33/#sec-opf2-guide
+    """
     cover_section = tree.xpath(
         "/pkg:package/pkg:manifest/pkg:item[@id='cover-image' or "
         "contains(concat(' ', normalize-space(@properties), ' '), ' cover-image ')]/@href",
