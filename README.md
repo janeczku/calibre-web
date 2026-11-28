@@ -113,7 +113,7 @@ Calibre-Web is a web app that offers a clean and intuitive interface for browsin
 
 ## Requirements
 
-- **Python Version**: Ensure you have Python 3.7 or newer.
+- **Python Version**: Ensure you have Python 3.10 or newer.
 - **Imagemagick**: Required for cover extraction from EPUBs. Windows users may also need to install [Ghostscript](https://ghostscript.com/releases/gsdnld.html) for PDF cover extraction.
 - **Optional Tools**:
    - **Calibre desktop program**: Recommended for on-the-fly conversion and metadata editing. Set the path to Calibre’s converter tool on the setup page.
