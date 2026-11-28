@@ -37,20 +37,20 @@
       <div class="row">
         <div class="col-xs-6 col-md-6 col-sm-offset-3" style="margin-top:50px;">
             
-            <p class='text-justify attribute'><strong>Start Time: </strong>2026-10-04T15:05:17.000001</p>
+            <p class='text-justify attribute'><strong>Start Time: </strong>2026-11-28T17:53:19.000001</p>
             
         </div>
       </div>
       <div class="row">
         <div class="col-xs-6 col-md-6 col-sm-offset-3">
             
-            <p class='text-justify attribute'><strong>Stop Time: </strong>2026-10-04T20:47:46.000001</p>
+            <p class='text-justify attribute'><strong>Stop Time: </strong>2026-11-28T20:47:46.000001</p>
             
         </div>
       </div>
       <div class="row">
         <div class="col-xs-6 col-md-6 col-sm-offset-3">
-           <p class='text-justify attribute'><strong>Duration: </strong>5h 55 min</p>
+           <p class='text-justify attribute'><strong>Duration: </strong>6h 9 min</p>
         </div>
       </div>
       </div>
@@ -645,12 +645,12 @@
     
 
 
-    <tr id="su" class="errorClass">
+    <tr id="su" class="passClass">
         <td>TestCalibreWebListOrders</td>
         <td class="text-center">16</td>
-        <td class="text-center">14</td>
-        <td class="text-center">1</td>
-        <td class="text-center">1</td>
+        <td class="text-center">16</td>
+        <td class="text-center">0</td>
+        <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
             <a onclick="showClassDetail('c6', 16)">Detail</a>
@@ -767,87 +767,20 @@
     
     
     
-        <tr id="et6.13" class="hiddenRow bg-info">
+        <tr id='pt6.13' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestCalibreWebListOrders - test_series_click_none</div>
             </td>
-            <td colspan='6'>
-                <div class="text-center">
-                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_et6.13')">ERROR</a>
-                </div>
-                <!--css div popup start-->
-                <div id="div_et6.13" class="popup_window test_output" style="display:block;">
-                    <div class='close_button pull-right'>
-                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
-                                onclick="document.getElementById('div_et6.13').style.display='none'"><span
-                                aria-hidden="true">&times;</span></button>
-                    </div>
-                    <div class="text-left pull-left">
-                        <pre class="text-left">Traceback (most recent call last):
-  File &#34;/home/ozzie/Development/calibre-web-test/test/test_list_orders.py&#34;, line 491, in test_series_click_none
-    list_elements = self.get_list_books_displayed()
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &#34;/home/ozzie/Development/calibre-web-test/test/helper_ui.py&#34;, line 1490, in get_list_books_displayed
-    bk[&#39;title&#39;]= ele[index].text
-                 ^^^^^^^^^^^^^^^
-  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py&#34;, line 105, in text
-    return self._execute(Command.GET_ELEMENT_TEXT)[&#34;value&#34;]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py&#34;, line 508, in _execute
-    return self._parent.execute(command, params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py&#34;, line 468, in execute
-    self.error_handler.check_response(response)
-  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py&#34;, line 232, in check_response
-    raise exception_class(message, screen, stacktrace)
-selenium.common.exceptions.StaleElementReferenceException: Message: The element with the reference e62bfe20-c776-4f45-ac1a-de6766c62c6c is stale; either its node document is not the active document, or it is no longer connected to the DOM; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
-Stacktrace:
-RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:8:8
-WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:169:5
-StaleElementReferenceError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:830:5
-getKnownElement@chrome://remote/content/marionette/json.sys.mjs:412:11
-deserializeJSON@chrome://remote/content/marionette/json.sys.mjs:270:20
-cloneObject@chrome://remote/content/marionette/json.sys.mjs:59:24
-deserializeJSON@chrome://remote/content/marionette/json.sys.mjs:298:16
-json.deserialize@chrome://remote/content/marionette/json.sys.mjs:302:10
-receiveMessage@chrome://remote/content/marionette/actors/MarionetteCommandsChild.sys.mjs:179:30
-
-</pre>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <!--css div popup end-->
-            </td>
+            <td colspan='6' align='center'>PASS</td>
         </tr>
     
     
     
-        <tr id="ft6.14" class="hiddenRow bg-danger">
+        <tr id='pt6.14' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestCalibreWebListOrders - test_series_sort</div>
             </td>
-            <td colspan='6'>
-                <div class="text-center">
-                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft6.14')">FAIL</a>
-                </div>
-                <!--css div popup start-->
-                <div id="div_ft6.14" class="popup_window test_output" style="display:block;">
-                    <div class='close_button pull-right'>
-                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
-                                onclick="document.getElementById('div_ft6.14').style.display='none'"><span
-                                aria-hidden="true">&times;</span></button>
-                    </div>
-                    <div class="text-left pull-left">
-                        <pre class="text-left">Traceback (most recent call last):
-  File &#34;/home/ozzie/Development/calibre-web-test/test/test_list_orders.py&#34;, line 31, in test_series_sort
-    self.assertTrue(list)
-AssertionError: False is not true
-</pre>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <!--css div popup end-->
-            </td>
+            <td colspan='6' align='center'>PASS</td>
         </tr>
     
     
@@ -2079,12 +2012,12 @@ AssertionError: False is not true
     
 
 
-    <tr id="su" class="errorClass">
+    <tr id="su" class="passClass">
         <td>TestEditAuthorsGdrive</td>
         <td class="text-center">7</td>
-        <td class="text-center">6</td>
+        <td class="text-center">7</td>
         <td class="text-center">0</td>
-        <td class="text-center">1</td>
+        <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
             <a onclick="showClassDetail('c18', 7)">Detail</a>
@@ -2147,33 +2080,11 @@ AssertionError: False is not true
     
     
     
-        <tr id="et18.7" class="hiddenRow bg-info">
+        <tr id='pt18.7' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestEditAuthorsGdrive - test_rename_capital_on_upload</div>
             </td>
-            <td colspan='6'>
-                <div class="text-center">
-                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_et18.7')">ERROR</a>
-                </div>
-                <!--css div popup start-->
-                <div id="div_et18.7" class="popup_window test_output" style="display:block;">
-                    <div class='close_button pull-right'>
-                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
-                                onclick="document.getElementById('div_et18.7').style.display='none'"><span
-                                aria-hidden="true">&times;</span></button>
-                    </div>
-                    <div class="text-left pull-left">
-                        <pre class="text-left">Traceback (most recent call last):
-  File &#34;/home/ozzie/Development/calibre-web-test/test/test_edit_books_author_gdrive.py&#34;, line 527, in test_rename_capital_on_upload
-    self.assertEqual(&#39;Useless&#39;, details[&#39;title&#39;])
-                                ~~~~~~~^^^^^^^^^
-KeyError: &#39;title&#39;
-</pre>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <!--css div popup end-->
-            </td>
+            <td colspan='6' align='center'>PASS</td>
         </tr>
     
     
@@ -2181,13 +2092,13 @@ KeyError: &#39;title&#39;
 
     <tr id="su" class="passClass">
         <td>TestEditAuthorsSmb</td>
-        <td class="text-center">9</td>
-        <td class="text-center">9</td>
+        <td class="text-center">10</td>
+        <td class="text-center">10</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c19', 9)">Detail</a>
+            <a onclick="showClassDetail('c19', 10)">Detail</a>
         </td>
     </tr>
 
@@ -2195,7 +2106,7 @@ KeyError: &#39;title&#39;
     
         <tr id='pt19.1' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_co_author</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_book_to_new_author</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2204,7 +2115,7 @@ KeyError: &#39;title&#39;
     
         <tr id='pt19.2' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_one_author_one_book</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_co_author</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2213,7 +2124,7 @@ KeyError: &#39;title&#39;
     
         <tr id='pt19.3' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_one_author_two_books</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_one_author_one_book</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2222,7 +2133,7 @@ KeyError: &#39;title&#39;
     
         <tr id='pt19.4' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_one_author_two_books_coauthor</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_one_author_two_books</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2231,7 +2142,7 @@ KeyError: &#39;title&#39;
     
         <tr id='pt19.5' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_rename_co_author</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_one_author_two_books_coauthor</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2240,7 +2151,7 @@ KeyError: &#39;title&#39;
     
         <tr id='pt19.6' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_rename_two_co_authors</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_rename_co_author</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2249,7 +2160,7 @@ KeyError: &#39;title&#39;
     
         <tr id='pt19.7' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_rename_author_emphasis_mark_onupload</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_rename_two_co_authors</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2258,7 +2169,7 @@ KeyError: &#39;title&#39;
     
         <tr id='pt19.8' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_rename_capital_on_upload</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_rename_author_emphasis_mark_onupload</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2266,6 +2177,15 @@ KeyError: &#39;title&#39;
     
     
         <tr id='pt19.9' class='hiddenRow bg-success'>
+            <td>
+                <div class='testcase'>TestEditAuthorsSmb - test_rename_capital_on_upload</div>
+            </td>
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
+    
+        <tr id='pt19.10' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestEditAuthorsSmb - test_rename_tag_emphasis_mark_onupload</div>
             </td>
@@ -2853,12 +2773,12 @@ KeyError: &#39;title&#39;
     
 
 
-    <tr id="su" class="failClass">
+    <tr id="su" class="errorClass">
         <td>TestEditBooksOnGdrive</td>
         <td class="text-center">20</td>
-        <td class="text-center">19</td>
+        <td class="text-center">17</td>
+        <td class="text-center">2</td>
         <td class="text-center">1</td>
-        <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
             <a onclick="showClassDetail('c22', 20)">Detail</a>
@@ -2948,20 +2868,70 @@ KeyError: &#39;title&#39;
     
     
     
-        <tr id='pt22.10' class='hiddenRow bg-success'>
+        <tr id="et22.10" class="hiddenRow bg-info">
             <td>
                 <div class='testcase'>TestEditBooksOnGdrive - test_edit_custom_single_select</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_et22.10')">ERROR</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_et22.10" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_et22.10').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_edit_ebooks_gdrive.py&#34;, line 638, in test_edit_custom_single_select
+    self.edit_book(custom_content={u&#39;Custom 人物 Enum&#39;: &#39;人物&#39;})
+  File &#34;/home/ozzie/Development/calibre-web-test/test/helper_ui.py&#34;, line 2020, in edit_book
+    WebDriverWait(cls.driver, 15).until(EC.staleness_of(edit_form))
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py&#34;, line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
     
-        <tr id='pt22.11' class='hiddenRow bg-success'>
+        <tr id="ft22.11" class="hiddenRow bg-danger">
             <td>
                 <div class='testcase'>TestEditBooksOnGdrive - test_edit_custom_text</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft22.11')">FAIL</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_ft22.11" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_ft22.11').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_edit_ebooks_gdrive.py&#34;, line 656, in test_edit_custom_text
+    self.assertEqual(u&#39;Lulu 人 Ä&#39;, vals[&#39;cust_columns&#39;][0][&#39;value&#39;])
+AssertionError: &#39;Lulu 人 Ä&#39; != &#39;人物&#39;
+- Lulu 人 Ä
++ 人物
+
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
@@ -3517,13 +3487,13 @@ AssertionError: [] is not true : Uploaded database change was not returned by Go
 
     <tr id="su" class="passClass">
         <td>TestLdapLogin</td>
-        <td class="text-center">13</td>
-        <td class="text-center">13</td>
+        <td class="text-center">14</td>
+        <td class="text-center">14</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c30', 13)">Detail</a>
+            <a onclick="showClassDetail('c30', 14)">Detail</a>
         </td>
     </tr>
 
@@ -3645,6 +3615,15 @@ AssertionError: [] is not true : Uploaded database change was not returned by Go
         </tr>
     
     
+    
+        <tr id='pt30.14' class='hiddenRow bg-success'>
+            <td>
+                <div class='testcase'>TestLdapLogin - test_ldap_opds_rejects_empty_password_with_unauthenticated_bind</div>
+            </td>
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
 
 
     <tr id="su" class="failClass">
@@ -3678,9 +3657,9 @@ AssertionError: [] is not true : Uploaded database change was not returned by Go
                     </div>
                     <div class="text-left pull-left">
                         <pre class="text-left">Traceback (most recent call last):
-  File &#34;/home/ozzie/Development/calibre-web-test/test/test_edit_books_metadata.py&#34;, line 105, in test_load_metadata
-    self.assertGreater(len(results), 0, &#34;Error, No results for metadata query&#34;)
-AssertionError: 0 not greater than 0 : Error, No results for metadata query
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_edit_books_metadata.py&#34;, line 224, in test_load_metadata
+    self.assertEqual(0, len(results))
+AssertionError: 0 != 3
 </pre>
                     </div>
                     <div class="clearfix"></div>
@@ -4035,13 +4014,13 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
 
     <tr id="su" class="passClass">
         <td>TestMassEditBooksList</td>
-        <td class="text-center">11</td>
-        <td class="text-center">11</td>
+        <td class="text-center">12</td>
+        <td class="text-center">12</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c35', 11)">Detail</a>
+            <a onclick="showClassDetail('c35', 12)">Detail</a>
         </td>
     </tr>
 
@@ -4121,7 +4100,7 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
         <tr id='pt35.9' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestMassEditBooksList - test_protected_author_title</div>
+                <div class='testcase'>TestMassEditBooksList - test_mass_remove_metadata</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -4130,7 +4109,7 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
         <tr id='pt35.10' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestMassEditBooksList - test_wrong_parameter_multi</div>
+                <div class='testcase'>TestMassEditBooksList - test_protected_author_title</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -4138,6 +4117,15 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
         <tr id='pt35.11' class='hiddenRow bg-success'>
+            <td>
+                <div class='testcase'>TestMassEditBooksList - test_wrong_parameter_multi</div>
+            </td>
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
+    
+        <tr id='pt35.12' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestMassEditBooksList - test_wrong_parameter_single</div>
             </td>
@@ -4213,15 +4201,15 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
 
 
-    <tr id="su" class="passClass">
+    <tr id="su" class="errorClass">
         <td>TestOPDSFeed</td>
-        <td class="text-center">26</td>
-        <td class="text-center">26</td>
-        <td class="text-center">0</td>
-        <td class="text-center">0</td>
+        <td class="text-center">27</td>
+        <td class="text-center">17</td>
+        <td class="text-center">9</td>
+        <td class="text-center">1</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c38', 26)">Detail</a>
+            <a onclick="showClassDetail('c38', 27)">Detail</a>
         </td>
     </tr>
 
@@ -4281,7 +4269,38 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
     
-        <tr id='pt38.7' class='hiddenRow bg-success'>
+        <tr id="et38.7" class="hiddenRow bg-info">
+            <td>
+                <div class='testcase'>TestOPDSFeed - test_opds_calibre_companion_restricted</div>
+            </td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_et38.7')">ERROR</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_et38.7" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_et38.7').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_opds_feed.py&#34;, line 619, in test_opds_calibre_companion_restricted
+    restriction_id = next((restriction[&#39;id&#39;] for restriction in restrictions
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: &#39;bool&#39; object is not iterable
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
+        </tr>
+    
+    
+    
+        <tr id='pt38.8' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_colon_password</div>
             </td>
@@ -4290,7 +4309,7 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
     
-        <tr id='pt38.8' class='hiddenRow bg-success'>
+        <tr id='pt38.9' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_cover</div>
             </td>
@@ -4299,7 +4318,7 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
     
-        <tr id='pt38.9' class='hiddenRow bg-success'>
+        <tr id='pt38.10' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_download_book</div>
             </td>
@@ -4308,16 +4327,37 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
     
-        <tr id='pt38.10' class='hiddenRow bg-success'>
+        <tr id="ft38.11" class="hiddenRow bg-danger">
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_formats</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft38.11')">FAIL</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_ft38.11" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_ft38.11').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_opds_feed.py&#34;, line 355, in test_opds_formats
+    self.assertEqual(len(entries[&#39;elements&#39;]), 5)
+AssertionError: 4 != 5
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
     
-        <tr id='pt38.11' class='hiddenRow bg-success'>
+        <tr id='pt38.12' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_guest_user</div>
             </td>
@@ -4326,7 +4366,7 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
     
-        <tr id='pt38.12' class='hiddenRow bg-success'>
+        <tr id='pt38.13' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_hot</div>
             </td>
@@ -4335,16 +4375,37 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
     
-        <tr id='pt38.13' class='hiddenRow bg-success'>
+        <tr id="ft38.14" class="hiddenRow bg-danger">
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_language</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft38.14')">FAIL</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_ft38.14" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_ft38.14').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_opds_feed.py&#34;, line 248, in test_opds_language
+    self.assertEqual(len(entries[&#39;elements&#39;]), 4)
+AssertionError: 3 != 4
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
     
-        <tr id='pt38.14' class='hiddenRow bg-success'>
+        <tr id='pt38.15' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_non_admin</div>
             </td>
@@ -4353,7 +4414,7 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
     
-        <tr id='pt38.15' class='hiddenRow bg-success'>
+        <tr id='pt38.16' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_publisher</div>
             </td>
@@ -4362,43 +4423,127 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
     
-        <tr id='pt38.16' class='hiddenRow bg-success'>
+        <tr id="ft38.17" class="hiddenRow bg-danger">
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_random</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft38.17')">FAIL</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_ft38.17" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_ft38.17').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_opds_feed.py&#34;, line 219, in test_opds_random
+    self.assertEqual(len(entries[&#39;elements&#39;]), 10)
+AssertionError: 7 != 10
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
     
-        <tr id='pt38.17' class='hiddenRow bg-success'>
+        <tr id="ft38.18" class="hiddenRow bg-danger">
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_ratings</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft38.18')">FAIL</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_ft38.18" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_ft38.18').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_opds_feed.py&#34;, line 473, in test_opds_ratings
+    self.assertEqual(len(entries[&#39;elements&#39;]), 2)
+AssertionError: 0 != 2
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
     
-        <tr id='pt38.18' class='hiddenRow bg-success'>
+        <tr id="ft38.19" class="hiddenRow bg-danger">
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_read_unread</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft38.19')">FAIL</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_ft38.19" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_ft38.19').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_opds_feed.py&#34;, line 453, in test_opds_read_unread
+    self.assertEqual(len(entries[&#39;elements&#39;]), 11)
+AssertionError: 7 != 11
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
     
-        <tr id='pt38.19' class='hiddenRow bg-success'>
+        <tr id="ft38.20" class="hiddenRow bg-danger">
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_search</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft38.20')">FAIL</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_ft38.20" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_ft38.20').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_opds_feed.py&#34;, line 679, in test_opds_search
+    self.assertEqual(len(entries[&#39;elements&#39;]), 2)
+AssertionError: 1 != 2
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
     
-        <tr id='pt38.20' class='hiddenRow bg-success'>
+        <tr id='pt38.21' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_series</div>
             </td>
@@ -4407,7 +4552,7 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
     
-        <tr id='pt38.21' class='hiddenRow bg-success'>
+        <tr id='pt38.22' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_shelf_access</div>
             </td>
@@ -4416,7 +4561,7 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
     
-        <tr id='pt38.22' class='hiddenRow bg-success'>
+        <tr id='pt38.23' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_stats</div>
             </td>
@@ -4425,25 +4570,67 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
     
-        <tr id='pt38.23' class='hiddenRow bg-success'>
+        <tr id="ft38.24" class="hiddenRow bg-danger">
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_tags</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft38.24')">FAIL</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_ft38.24" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_ft38.24').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_opds_feed.py&#34;, line 333, in test_opds_tags
+    self.assertEqual(len(entries[&#39;elements&#39;]), 2)
+AssertionError: 0 != 2
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
     
-        <tr id='pt38.24' class='hiddenRow bg-success'>
+        <tr id="ft38.25" class="hiddenRow bg-danger">
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_top_rated</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft38.25')">FAIL</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_ft38.25" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_ft38.25').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_opds_feed.py&#34;, line 463, in test_opds_top_rated
+    self.assertEqual(len(entries[&#39;elements&#39;]), 1)
+AssertionError: 0 != 1
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
     
-        <tr id='pt38.25' class='hiddenRow bg-success'>
+        <tr id='pt38.26' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestOPDSFeed - test_opds_unicode_user</div>
             </td>
@@ -4452,11 +4639,32 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
     
-        <tr id='pt38.26' class='hiddenRow bg-success'>
+        <tr id="ft38.27" class="hiddenRow bg-danger">
             <td>
                 <div class='testcase'>TestOPDSFeed - test_recently_added</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft38.27')">FAIL</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_ft38.27" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_ft38.27').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_opds_feed.py&#34;, line 489, in test_recently_added
+    self.assertEqual(len(entries[&#39;elements&#39;]), 11)
+AssertionError: 7 != 11
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
@@ -4713,13 +4921,13 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
 
     <tr id="su" class="passClass">
         <td>TestReverseProxy</td>
-        <td class="text-center">12</td>
-        <td class="text-center">12</td>
+        <td class="text-center">13</td>
+        <td class="text-center">13</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c43', 12)">Detail</a>
+            <a onclick="showClassDetail('c43', 13)">Detail</a>
         </td>
     </tr>
 
@@ -4790,7 +4998,7 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
         <tr id='pt43.8' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestReverseProxy - test_proxy_auth_05_shared_secret_enabled_missing_secret_denied</div>
+                <div class='testcase'>TestReverseProxy - test_proxy_auth_04a_ipv6_trusted_proxy_without_shared_secret_allows_login</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -4799,7 +5007,7 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
         <tr id='pt43.9' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestReverseProxy - test_proxy_auth_06_shared_secret_enabled_wrong_secret_denied</div>
+                <div class='testcase'>TestReverseProxy - test_proxy_auth_05_shared_secret_enabled_missing_secret_denied</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -4808,7 +5016,7 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
         <tr id='pt43.10' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestReverseProxy - test_proxy_auth_07_shared_secret_enabled_correct_secret_allows_login</div>
+                <div class='testcase'>TestReverseProxy - test_proxy_auth_06_shared_secret_enabled_wrong_secret_denied</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -4817,7 +5025,7 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
         <tr id='pt43.11' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestReverseProxy - test_proxy_auth_08_direct_access_with_secret_still_denied</div>
+                <div class='testcase'>TestReverseProxy - test_proxy_auth_07_shared_secret_enabled_correct_secret_allows_login</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -4825,6 +5033,15 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
         <tr id='pt43.12' class='hiddenRow bg-success'>
+            <td>
+                <div class='testcase'>TestReverseProxy - test_proxy_auth_08_direct_access_with_secret_still_denied</div>
+            </td>
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
+    
+        <tr id='pt43.13' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestReverseProxy - test_reverse_about</div>
             </td>
@@ -5401,11 +5618,11 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
 
 
-    <tr id="su" class="failClass">
+    <tr id="su" class="passClass">
         <td>TestThumbnails</td>
         <td class="text-center">8</td>
-        <td class="text-center">6</td>
-        <td class="text-center">1</td>
+        <td class="text-center">7</td>
+        <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">1</td>
         <td class="text-center">
@@ -5478,32 +5695,11 @@ AssertionError: 0 not greater than 0 : Error, No results for metadata query
     
     
     
-        <tr id="ft52.8" class="hiddenRow bg-danger">
+        <tr id='pt52.8' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestThumbnails - test_sideloaded_book</div>
             </td>
-            <td colspan='6'>
-                <div class="text-center">
-                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft52.8')">FAIL</a>
-                </div>
-                <!--css div popup start-->
-                <div id="div_ft52.8" class="popup_window test_output" style="display:block;">
-                    <div class='close_button pull-right'>
-                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
-                                onclick="document.getElementById('div_ft52.8').style.display='none'"><span
-                                aria-hidden="true">&times;</span></button>
-                    </div>
-                    <div class="text-left pull-left">
-                        <pre class="text-left">Traceback (most recent call last):
-  File &#34;/home/ozzie/Development/calibre-web-test/test/test_thumbnails.py&#34;, line 322, in test_sideloaded_book
-    self.assertAlmostEqual(diff(BytesIO(list_cover), BytesIO(old_list_cover), delete_diff_file=True), 0.0,
-AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.005314142678347935 difference)
-</pre>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <!--css div popup end-->
-            </td>
+            <td colspan='6' align='center'>PASS</td>
         </tr>
     
     
@@ -5771,13 +5967,13 @@ AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.0053141426783
 
     <tr id="su" class="passClass">
         <td>TestUploadEPubs</td>
-        <td class="text-center">7</td>
-        <td class="text-center">7</td>
+        <td class="text-center">10</td>
+        <td class="text-center">10</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c56', 7)">Detail</a>
+            <a onclick="showClassDetail('c56', 10)">Detail</a>
         </td>
     </tr>
 
@@ -5821,7 +6017,7 @@ AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.0053141426783
     
         <tr id='pt56.5' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestUploadEPubs - test_upload_epub_duplicate</div>
+                <div class='testcase'>TestUploadEPubs - test_upload_epub_cover_urls_and_formats</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -5830,7 +6026,7 @@ AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.0053141426783
     
         <tr id='pt56.6' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestUploadEPubs - test_upload_epub_identifier</div>
+                <div class='testcase'>TestUploadEPubs - test_upload_epub_duplicate</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -5839,7 +6035,34 @@ AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.0053141426783
     
         <tr id='pt56.7' class='hiddenRow bg-success'>
             <td>
+                <div class='testcase'>TestUploadEPubs - test_upload_epub_identifier</div>
+            </td>
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
+    
+        <tr id='pt56.8' class='hiddenRow bg-success'>
+            <td>
                 <div class='testcase'>TestUploadEPubs - test_upload_epub_lang</div>
+            </td>
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
+    
+        <tr id='pt56.9' class='hiddenRow bg-success'>
+            <td>
+                <div class='testcase'>TestUploadEPubs - test_upload_epub_series</div>
+            </td>
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
+    
+        <tr id='pt56.10' class='hiddenRow bg-success'>
+            <td>
+                <div class='testcase'>TestUploadEPubs - test_upload_epub_title_and_creator_order</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -6334,9 +6557,9 @@ AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.0053141426783
 
     <tr id='total_row' class="text-center bg-grey">
         <td>Total</td>
-        <td>557</td>
+        <td>565</td>
         <td>540</td>
-        <td>4</td>
+        <td>12</td>
         <td>2</td>
         <td>11</td>
         <td>&nbsp;</td>
@@ -6377,8 +6600,26 @@ AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.0053141426783
             </tr>
           
             <tr>
+              <th>Wand</th>
+              <td>0.7.2</td>
+              <td>Basic</td>
+            </tr>
+          
+            <tr>
+              <th>pypdf</th>
+              <td>6.21.4</td>
+              <td>Basic</td>
+            </tr>
+          
+            <tr>
               <th>httplib2</th>
               <td>0.22.0</td>
+              <td>Basic</td>
+            </tr>
+          
+            <tr>
+              <th>Flask-HTTPAuth</th>
+              <td>4.8.1</td>
               <td>Basic</td>
             </tr>
           
@@ -6391,6 +6632,12 @@ AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.0053141426783
             <tr>
               <th>SQLAlchemy</th>
               <td>2.0.49</td>
+              <td>Basic</td>
+            </tr>
+          
+            <tr>
+              <th>APScheduler</th>
+              <td>3.11.3</td>
               <td>Basic</td>
             </tr>
           
@@ -6425,6 +6672,12 @@ AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.0053141426783
             </tr>
           
             <tr>
+              <th>Flask-Limiter</th>
+              <td>4.1.1</td>
+              <td>Basic</td>
+            </tr>
+          
+            <tr>
               <th>Flask-Themes2</th>
               <td>1.0.1</td>
               <td>Basic</td>
@@ -6455,6 +6708,12 @@ AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.0053141426783
             </tr>
           
             <tr>
+              <th>netifaces-plus</th>
+              <td>0.12.5</td>
+              <td>Basic</td>
+            </tr>
+          
+            <tr>
               <th>google-api-python-client</th>
               <td>2.175.0</td>
               <td>Basic</td>
@@ -6469,6 +6728,12 @@ AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.0053141426783
             <tr>
               <th>iso-639</th>
               <td>0.4.5</td>
+              <td>Basic</td>
+            </tr>
+          
+            <tr>
+              <th>pycountry</th>
+              <td>26.2.16</td>
               <td>Basic</td>
             </tr>
           
@@ -6509,6 +6774,18 @@ AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.0053141426783
             </tr>
           
             <tr>
+              <th>Flask-WTF</th>
+              <td>1.3.0</td>
+              <td>Basic</td>
+            </tr>
+          
+            <tr>
+              <th>python-magic</th>
+              <td>0.4.27</td>
+              <td>Basic</td>
+            </tr>
+          
+            <tr>
               <th>beautifulsoup4</th>
               <td>4.14.3</td>
               <td>Basic</td>
@@ -6544,6 +6821,12 @@ AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.0053141426783
               <td>Basic</td>
             </tr>
           
+            <tr>
+              <th>nh3</th>
+              <td>0.3.8</td>
+              <td>Basic</td>
+            </tr>
+          
           </tbody>
         </table>
       </div>
@@ -6552,7 +6835,7 @@ AssertionError: 0.005314142678347935 != 0.0 within 0.0001 delta (0.0053141426783
 </div>
 
 <script>
-    drawCircle(540, 4, 2, 11);
+    drawCircle(540, 12, 2, 11);
     showCase(5);
 </script>
 
