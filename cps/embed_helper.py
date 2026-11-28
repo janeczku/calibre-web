@@ -19,7 +19,7 @@ from uuid import uuid4
 import os
 
 from .file_helper import get_temp_dir
-from .subproc_wrapper import process_open
+from .subproc_wrapper import run_calibredb
 from . import logger, config
 from .constants import SUPPORTED_CALIBRE_BINARIES
 
@@ -40,9 +40,9 @@ def do_calibre_export(book_id, book_format):
                        '--with-library', library_path,
                        '--to-dir', tmp_dir, '--formats', book_format, "--template", "{}".format(temp_file_name),
                        str(book_id)]
-        p = process_open(opf_command, quotes, my_env)
-        _, err = p.communicate()
-        if p.returncode != 0:
+        result = run_calibredb(opf_command, quotes, my_env)
+        err = result.stderr
+        if result.returncode != 0:
             if isinstance(err, str):
                 error_message = err.strip()
             elif err is not None:
@@ -50,7 +50,7 @@ def do_calibre_export(book_id, book_format):
             else:
                 error_message = ''
             if not error_message:
-                error_message = 'calibredb export failed with return code %s' % p.returncode
+                error_message = 'calibredb export failed with return code %s' % result.returncode
             log.error('Metadata embedder encountered an error: %s', error_message)
             return None, error_message
         if err:

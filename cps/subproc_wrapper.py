@@ -20,6 +20,33 @@ import sys
 import os
 import subprocess
 import re
+import logging
+import random
+import time
+
+
+log = logging.getLogger(__name__)
+
+
+def run_calibredb(command, quotes=(), env=None, newlines=True):
+    for attempt in range(5):
+        # process_open adds quotes in place on Windows; every attempt needs a fresh list.
+        with process_open(list(command), quotes, env, newlines=newlines) as process:
+            stdout, stderr = process.communicate()
+            result = subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
+        error = stderr.decode('utf-8', errors='replace') if isinstance(stderr, bytes) else stderr
+        if result.returncode == 0 or not error or \
+                'Another calibre program such as' not in error or \
+                'is running' not in error:
+            return result
+        if attempt == 4:
+            log.error("calibredb %s still blocked by another Calibre process after 5 attempts", command[1])
+            return result
+        delay = 0.5 * (2 ** attempt) + random.uniform(0, 0.5)
+        log.warning("calibredb %s blocked by another Calibre process; retry %d/4 in %.2fs",
+                    command[1], attempt + 1, delay)
+        time.sleep(delay)
+
 
 def process_open(command, quotes=(), env=None, sout=subprocess.PIPE, serr=subprocess.PIPE, newlines=True):
     # linux py3.x no encode and as list without quotes no empty element for parameters

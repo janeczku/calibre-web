@@ -37,20 +37,20 @@
       <div class="row">
         <div class="col-xs-6 col-md-6 col-sm-offset-3" style="margin-top:50px;">
             
-            <p class='text-justify attribute'><strong>Start Time: </strong>2026-11-22T14:17:38.000001</p>
+            <p class='text-justify attribute'><strong>Start Time: </strong>2026-11-28T12:13:35.000001</p>
             
         </div>
       </div>
       <div class="row">
         <div class="col-xs-6 col-md-6 col-sm-offset-3">
             
-            <p class='text-justify attribute'><strong>Stop Time: </strong>2026-11-22T20:47:46.000001</p>
+            <p class='text-justify attribute'><strong>Stop Time: </strong>2026-11-28T20:47:46.000001</p>
             
         </div>
       </div>
       <div class="row">
         <div class="col-xs-6 col-md-6 col-sm-offset-3">
-           <p class='text-justify attribute'><strong>Duration: </strong>6h 16 min</p>
+           <p class='text-justify attribute'><strong>Duration: </strong>5h 38 min</p>
         </div>
       </div>
       </div>
@@ -1550,11 +1550,11 @@
     
 
 
-    <tr id="su" class="passClass">
+    <tr id="su" class="failClass">
         <td>TestEbookConvertCalibreGDrive</td>
         <td class="text-center">7</td>
-        <td class="text-center">7</td>
-        <td class="text-center">0</td>
+        <td class="text-center">6</td>
+        <td class="text-center">1</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
@@ -1582,11 +1582,35 @@
     
     
     
-        <tr id='pt13.3' class='hiddenRow bg-success'>
+        <tr id="ft13.3" class="hiddenRow bg-danger">
             <td>
                 <div class='testcase'>TestEbookConvertCalibreGDrive - test_convert_only</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft13.3')">FAIL</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_ft13.3" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_ft13.3').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_ebook_convert_gdrive.py&#34;, line 287, in test_convert_only
+    self.assertEqual(ret[-2][&#39;result&#39;], &#39;Finished&#39;, ret)
+AssertionError: &#39;Failed&#39; != &#39;Finished&#39;
+- Failed
++ Finished
+ : [{&#39;user&#39;: &#39;System&#39;, &#39;task&#39;: &#39;Cover Thumbnails: Generated 30 cover thumbnails&#39;, &#39;result&#39;: &#39;Finished&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39;44s&#39;, &#39;start&#39;: &#39;11/28/26, 12:30\u202fPM&#39;, &#39;message&#39;: &#39;-&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;E-mail: Test Email&#39;, &#39;result&#39;: &#39;Finished&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39; 0s&#39;, &#39;start&#39;: &#39;11/28/26, 12:34\u202fPM&#39;, &#39;message&#39;: &#39;-&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;Convert: TXT -&gt; AZW3: Der Buchtitel&#39;, &#39;result&#39;: &#39;Finished&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39;14s&#39;, &#39;start&#39;: &#39;11/28/26, 12:34\u202fPM&#39;, &#39;message&#39;: &#39;-&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;Convert: AZW3 -&gt; EPUB: Der Buchtitel&#39;, &#39;result&#39;: &#39;Finished&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39;11s&#39;, &#39;start&#39;: &#39;11/28/26, 12:34\u202fPM&#39;, &#39;message&#39;: &#39;-&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;E-mail: Der Buchtitel send to E-Reader&#39;, &#39;result&#39;: &#39;Finished&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39; 1s&#39;, &#39;start&#39;: &#39;11/28/26, 12:34\u202fPM&#39;, &#39;message&#39;: &#39;-&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;E-mail: Test Email&#39;, &#39;result&#39;: &#39;Failed&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39; 0s&#39;, &#39;start&#39;: &#39;11/28/26, 12:34\u202fPM&#39;, &#39;message&#39;: &#39;Smtplib Error sending e-mail: 5.7.8 Authentication credentials invalid&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;Convert: TXT -&gt; AZW3: Der Buchtitel&#39;, &#39;result&#39;: &#39;Finished&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39;12s&#39;, &#39;start&#39;: &#39;11/28/26, 12:35\u202fPM&#39;, &#39;message&#39;: &#39;-&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;E-mail: Test Email&#39;, &#39;result&#39;: &#39;Finished&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39; 0s&#39;, &#39;start&#39;: &#39;11/28/26, 12:35\u202fPM&#39;, &#39;message&#39;: &#39;-&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;Convert: AZW3 -&gt; EPUB: Der Buchtitel&#39;, &#39;result&#39;: &#39;Failed&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39; 2s&#39;, &#39;start&#39;: &#39;11/28/26, 12:35\u202fPM&#39;, &#39;message&#39;: &#39;Calibre failed with error: struct.error: unpack requires a buffer of 2 bytes&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;E-mail: Test Email&#39;, &#39;result&#39;: &#39;Failed&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39; 0s&#39;, &#39;start&#39;: &#39;11/28/26, 12:35\u202fPM&#39;, &#39;message&#39;: &#39;Smtplib Error sending e-mail: 5.7.8 Authentication credentials invalid&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;Convert: MOBI -&gt; AZW3: Buuko&#39;, &#39;result&#39;: &#39;Finished&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39;12s&#39;, &#39;start&#39;: &#39;11/28/26, 12:35\u202fPM&#39;, &#39;message&#39;: &#39;-&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;Convert: MOBI -&gt; EPUB: Buuko&#39;, &#39;result&#39;: &#39;Finished&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39;12s&#39;, &#39;start&#39;: &#39;11/28/26, 12:36\u202fPM&#39;, &#39;message&#39;: &#39;-&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;Convert: MOBI -&gt; TXT: Buuko&#39;, &#39;result&#39;: &#39;Finished&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39;11s&#39;, &#39;start&#39;: &#39;11/28/26, 12:36\u202fPM&#39;, &#39;message&#39;: &#39;-&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;Convert: MOBI -&gt; FB2: Buuko&#39;, &#39;result&#39;: &#39;Finished&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39;12s&#39;, &#39;start&#39;: &#39;11/28/26, 12:36\u202fPM&#39;, &#39;message&#39;: &#39;-&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;Convert: MOBI -&gt; LIT: Buuko&#39;, &#39;result&#39;: &#39;Failed&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39; 2s&#39;, &#39;start&#39;: &#39;11/28/26, 12:36\u202fPM&#39;, &#39;message&#39;: &#39;Calibre failed with error: Another calibre program such as calibre-server or the main calibre program is running. Having multiple programs that can make changes to a calibre library running at the same time is a bad idea. calibredb can connect directly to a running calibre Content server, to make changes through it, instead. See the documentation of the --with-library option for details.&#39;}, {&#39;user&#39;: &#39;admin&#39;, &#39;task&#39;: &#39;Convert: MOBI -&gt; HTMLZ: Buuko&#39;, &#39;result&#39;: &#39;Finished&#39;, &#39;progress&#39;: &#39;100 %&#39;, &#39;duration&#39;: &#39;11s&#39;, &#39;start&#39;: &#39;11/28/26, 12:36\u202fPM&#39;, &#39;message&#39;: &#39;-&#39;}]
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
@@ -1781,7 +1805,7 @@ Stacktrace:
 RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:14:8
 WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:169:5
 NoSuchElementError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:538:5
-dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
+findElement@chrome://remote/content/marionette/driver.sys.mjs:1109:13
 
 </pre>
                     </div>
@@ -2043,12 +2067,12 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
 
 
-    <tr id="su" class="passClass">
+    <tr id="su" class="errorClass">
         <td>TestEditAuthorsGdrive</td>
         <td class="text-center">7</td>
-        <td class="text-center">7</td>
+        <td class="text-center">6</td>
         <td class="text-center">0</td>
-        <td class="text-center">0</td>
+        <td class="text-center">1</td>
         <td class="text-center">0</td>
         <td class="text-center">
             <a onclick="showClassDetail('c18', 7)">Detail</a>
@@ -2111,11 +2135,33 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
     
     
-        <tr id='pt18.7' class='hiddenRow bg-success'>
+        <tr id="et18.7" class="hiddenRow bg-info">
             <td>
                 <div class='testcase'>TestEditAuthorsGdrive - test_rename_capital_on_upload</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_et18.7')">ERROR</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_et18.7" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_et18.7').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_edit_books_author_gdrive.py&#34;, line 526, in test_rename_capital_on_upload
+    self.check_element_on_page((By.ID, &#39;edit_cancel&#39;)).click()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: &#39;bool&#39; object has no attribute &#39;click&#39;
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
@@ -2123,13 +2169,13 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
 
     <tr id="su" class="passClass">
         <td>TestEditAuthorsSmb</td>
-        <td class="text-center">9</td>
-        <td class="text-center">9</td>
+        <td class="text-center">10</td>
+        <td class="text-center">10</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c19', 9)">Detail</a>
+            <a onclick="showClassDetail('c19', 10)">Detail</a>
         </td>
     </tr>
 
@@ -2137,7 +2183,7 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
         <tr id='pt19.1' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_co_author</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_book_to_new_author</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2146,7 +2192,7 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
         <tr id='pt19.2' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_one_author_one_book</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_co_author</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2155,7 +2201,7 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
         <tr id='pt19.3' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_one_author_two_books</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_one_author_one_book</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2164,7 +2210,7 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
         <tr id='pt19.4' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_one_author_two_books_coauthor</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_one_author_two_books</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2173,7 +2219,7 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
         <tr id='pt19.5' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_rename_co_author</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_one_author_two_books_coauthor</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2182,7 +2228,7 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
         <tr id='pt19.6' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_rename_two_co_authors</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_rename_co_author</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2191,7 +2237,7 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
         <tr id='pt19.7' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_rename_author_emphasis_mark_onupload</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_change_capital_rename_two_co_authors</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2200,7 +2246,7 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
         <tr id='pt19.8' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestEditAuthorsSmb - test_rename_capital_on_upload</div>
+                <div class='testcase'>TestEditAuthorsSmb - test_rename_author_emphasis_mark_onupload</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -2208,6 +2254,15 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
     
         <tr id='pt19.9' class='hiddenRow bg-success'>
+            <td>
+                <div class='testcase'>TestEditAuthorsSmb - test_rename_capital_on_upload</div>
+            </td>
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
+    
+        <tr id='pt19.10' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestEditAuthorsSmb - test_rename_tag_emphasis_mark_onupload</div>
             </td>
@@ -2795,211 +2850,105 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
 
 
-    <tr id="su" class="failClass">
+    <tr id="su" class="errorClass">
         <td>TestEditBooksOnGdrive</td>
-        <td class="text-center">20</td>
-        <td class="text-center">19</td>
+        <td class="text-center">0</td>
+        <td class="text-center">0</td>
+        <td class="text-center">0</td>
         <td class="text-center">1</td>
         <td class="text-center">0</td>
-        <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c22', 20)">Detail</a>
+            <a onclick="showClassDetail('c22', 0)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt22.1' class='hiddenRow bg-success'>
+        <tr id="et22.1" class="hiddenRow bg-info">
             <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_download_book</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.2' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_author</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.3' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_category</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.4' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_comments</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.5' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_custom_bool</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.6' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_custom_categories</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.7' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_custom_float</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.8' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_custom_int</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.9' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_custom_rating</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.10' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_custom_single_select</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.11' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_custom_text</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.12' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_language</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.13' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_publisher</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.14' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_rating</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.15' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_series</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.16' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_edit_title</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.17' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_upload_book_epub</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.18' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_upload_book_lit</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt22.19' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_upload_cover_hdd</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id="ft22.20" class="hiddenRow bg-danger">
-            <td>
-                <div class='testcase'>TestEditBooksOnGdrive - test_watch_metadata</div>
+                <div class='testcase'>TestEditBooksOnGdrive - _ErrorHolder</div>
             </td>
             <td colspan='6'>
                 <div class="text-center">
-                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft22.20')">FAIL</a>
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_et22.1')">ERROR</a>
                 </div>
                 <!--css div popup start-->
-                <div id="div_ft22.20" class="popup_window test_output" style="display:block;">
+                <div id="div_et22.1" class="popup_window test_output" style="display:block;">
                     <div class='close_button pull-right'>
                         <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
-                                onclick="document.getElementById('div_ft22.20').style.display='none'"><span
+                                onclick="document.getElementById('div_et22.1').style.display='none'"><span
                                 aria-hidden="true">&times;</span></button>
                     </div>
                     <div class="text-left pull-left">
                         <pre class="text-left">Traceback (most recent call last):
-  File &#34;/home/ozzie/Development/calibre-web-test/test/test_edit_ebooks_gdrive.py&#34;, line 911, in test_watch_metadata
-    self.assertNotIn(&#39;series&#39;, book)
-AssertionError: &#39;series&#39; unexpectedly found in {&#39;id&#39;: 5, &#39;reader&#39;: [], &#39;title&#39;: &#39;testbook&#39;, &#39;author&#39;: [&#39;John Döe&#39;], &#39;rating&#39;: 0, &#39;languages&#39;: [&#39;English&#39;], &#39;identifier&#39;: [], &#39;cover&#39;: &#39;/cover/5/og?c=1795355789&#39;, &#39;tag&#39;: [], &#39;publisher&#39;: [&#39;Randomhäus&#39;], &#39;pubdate&#39;: &#39;Jan 19, 2017&#39;, &#39;comment&#39;: &#39;Lorem ipsum dolor sit amet, consectetuer adipiscing elit.Aenean commodo ligula eget dolor.Aenean massa.Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem.Nulla consequat massa quis enim.Donec pede justo, fringilla vel, aliquet nec, vulputate&#39;, &#39;add_shelf&#39;: [], &#39;del_shelf&#39;: [], &#39;edit_enable&#39;: True, &#39;kindle&#39;: None, &#39;kindlebtn&#39;: None, &#39;download&#39;: [&#39;EPUB\n                                            (6.7 kB)&#39;], &#39;read&#39;: False, &#39;archived&#39;: False, &#39;series_all&#39;: &#39;Book 1 of test&#39;, &#39;series_index&#39;: &#39;1&#39;, &#39;series&#39;: &#39;test&#39;, &#39;cust_columns&#39;: []}
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_edit_ebooks_gdrive.py&#34;, line 30, in setUpClass
+    super().setUpClass()
+  File &#34;/home/ozzie/Development/calibre-web-test/test/base_test.py&#34;, line 301, in setUpClass
+    prepare_gdrive()
+  File &#34;/home/ozzie/Development/calibre-web-test/test/helper_gdrive.py&#34;, line 44, in prepare_gdrive
+    copy_fs(OSFS(os.path.join(base_path, &#39;Calibre_db&#39;)), test)
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/fs/copy.py&#34;, line 50, in copy_fs
+    return copy_fs_if(
+           ^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/fs/copy.py&#34;, line 110, in copy_fs_if
+    return copy_dir_if(
+           ^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/fs/copy.py&#34;, line 450, in copy_dir_if
+    copier.copy(_src_fs, dir_path, _dst_fs, copy_path)
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/fs/_bulk.py&#34;, line 144, in copy
+    copy_file_internal(
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/fs/copy.py&#34;, line 281, in copy_file_internal
+    _copy_locked()
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/fs/copy.py&#34;, line 272, in _copy_locked
+    dst_fs.upload(dst_path, read_file)
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/fs/wrapfs.py&#34;, line 510, in upload
+    _fs.upload(_path, file, chunk_size=chunk_size, **options)
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/fs/base.py&#34;, line 1416, in upload
+    with self.openbin(path, mode=&#34;wb&#34;, **options) as dst_file:
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/fs/googledrivefs/googledrivefs.py&#34;, line 141, in close
+    status, response = request.next_chunk()
+                       ^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/googleapiclient/_helpers.py&#34;, line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/googleapiclient/http.py&#34;, line 1007, in next_chunk
+    resp, content = _retry_request(
+                    ^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/googleapiclient/http.py&#34;, line 222, in _retry_request
+    raise exception
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/googleapiclient/http.py&#34;, line 191, in _retry_request
+    resp, content = http.request(uri, method, *args, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/google_auth_httplib2.py&#34;, line 218, in request
+    response, content = self.http.request(
+                        ^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/httplib2/__init__.py&#34;, line 1724, in request
+    (response, content) = self._request(
+                          ^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/httplib2/__init__.py&#34;, line 1444, in _request
+    (response, content) = self._conn_request(conn, request_uri, method, body, headers)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/httplib2/__init__.py&#34;, line 1396, in _conn_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File &#34;/usr/lib/python3.12/http/client.py&#34;, line 1457, in getresponse
+    response.begin()
+  File &#34;/usr/lib/python3.12/http/client.py&#34;, line 336, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File &#34;/usr/lib/python3.12/http/client.py&#34;, line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), &#34;iso-8859-1&#34;)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/usr/lib/python3.12/socket.py&#34;, line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/usr/lib/python3.12/ssl.py&#34;, line 1252, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/usr/lib/python3.12/ssl.py&#34;, line 1104, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
 </pre>
                     </div>
                     <div class="clearfix"></div>
@@ -4137,7 +4086,7 @@ Stacktrace:
 RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:14:8
 WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:169:5
 NoSuchElementError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:538:5
-dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
+findElement@chrome://remote/content/marionette/driver.sys.mjs:1109:13
 
 </pre>
                     </div>
@@ -4514,19 +4463,95 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
                     </div>
                     <div class="text-left pull-left">
                         <pre class="text-left">Traceback (most recent call last):
-  File &#34;/home/ozzie/Development/calibre-web-test/test/test_readonly_db.py&#34;, line 46, in test_readonly_path
-    self.get_book_details(9)
-  File &#34;/home/ozzie/Development/calibre-web-test/test/helper_ui.py&#34;, line 1530, in get_book_details
-    WebDriverWait(cls.driver, 30).until(
-  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py&#34;, line 121, in until
-    raise TimeoutException(message, screen, stacktrace)
-selenium.common.exceptions.TimeoutException: Message: 
-Stacktrace:
-RemoteError@chrome://remote/content/shared/RemoteError.sys.mjs:14:8
-WebDriverError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:169:5
-NoSuchElementError@chrome://remote/content/shared/webdriver/Errors.sys.mjs:538:5
-dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/connection.py&#34;, line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/util/connection.py&#34;, line 85, in create_connection
+    raise err
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/util/connection.py&#34;, line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
 
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/connectionpool.py&#34;, line 788, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/connectionpool.py&#34;, line 493, in _make_request
+    conn.request(
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/connection.py&#34;, line 500, in request
+    self.endheaders()
+  File &#34;/usr/lib/python3.12/http/client.py&#34;, line 1360, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File &#34;/usr/lib/python3.12/http/client.py&#34;, line 1120, in _send_output
+    self.send(msg)
+  File &#34;/usr/lib/python3.12/http/client.py&#34;, line 1064, in send
+    self.connect()
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/connection.py&#34;, line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/connection.py&#34;, line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host=&#39;localhost&#39;, port=59429): Failed to establish a new connection: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_readonly_db.py&#34;, line 29, in test_readonly_path
+    self.fill_basic_config({&#34;config_unicode_filename&#34;: 1})
+  File &#34;/home/ozzie/Development/calibre-web-test/test/helper_ui.py&#34;, line 390, in fill_basic_config
+    if not cls.check_user_logged_in(&#39;admin&#39;):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/test/helper_ui.py&#34;, line 112, in check_user_logged_in
+    user_element = cls.check_element_on_page((By.ID, &#34;top_user&#34;))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/test/helper_ui.py&#34;, line 778, in check_element_on_page
+    el = WebDriverWait(cls.driver, timeout).until(EC.presence_of_element_located(element))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py&#34;, line 112, in until
+    value = method(self._driver)
+            ^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/selenium/webdriver/support/expected_conditions.py&#34;, line 92, in _predicate
+    return driver.find_element(*locator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py&#34;, line 868, in find_element
+    return self.execute(Command.FIND_ELEMENT, {&#34;using&#34;: by, &#34;value&#34;: value})[&#34;value&#34;]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py&#34;, line 465, in execute
+    response = cast(RemoteConnection, self.command_executor).execute(driver_command, params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/selenium/webdriver/remote/remote_connection.py&#34;, line 407, in execute
+    return self._request(command_info[0], url, body=data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/selenium/webdriver/remote/remote_connection.py&#34;, line 431, in _request
+    response = self._conn.request(method, url, body=body, headers=headers, timeout=self._client_config.timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/_request_methods.py&#34;, line 143, in request
+    return self.request_encode_body(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/_request_methods.py&#34;, line 278, in request_encode_body
+    return self.urlopen(method, url, **extra_kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/poolmanager.py&#34;, line 457, in urlopen
+    response = conn.urlopen(method, u.request_uri, **kw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/connectionpool.py&#34;, line 872, in urlopen
+    return self.urlopen(
+           ^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/connectionpool.py&#34;, line 872, in urlopen
+    return self.urlopen(
+           ^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/connectionpool.py&#34;, line 872, in urlopen
+    return self.urlopen(
+           ^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/connectionpool.py&#34;, line 842, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File &#34;/home/ozzie/Development/calibre-web-test/venv/lib/python3.12/site-packages/urllib3/util/retry.py&#34;, line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host=&#39;localhost&#39;, port=59429): Max retries exceeded with url: /session/3f364f4c-b2d2-4e86-b3e6-a2a457d6c273/element (Caused by NewConnectionError(&#34;HTTPConnection(host=&#39;localhost&#39;, port=59429): Failed to establish a new connection: [Errno 111] Connection refused&#34;))
 </pre>
                     </div>
                     <div class="clearfix"></div>
@@ -4538,97 +4563,51 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
 
 
-    <tr id="su" class="passClass">
+    <tr id="su" class="errorClass">
         <td>TestReader</td>
-        <td class="text-center">9</td>
-        <td class="text-center">8</td>
+        <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">1</td>
+        <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c41', 9)">Detail</a>
+            <a onclick="showClassDetail('c41', 0)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='st41.1' class='hiddenRow bg-warning'>
+        <tr id="et41.1" class="hiddenRow bg-info">
             <td>
-                <div class='testcase'>TestReader - test_cb7_reader</div>
+                <div class='testcase'>TestReader - _ErrorHolder</div>
             </td>
-            <td colspan='6' align='center'>SKIP</td>
-        </tr>
-    
-    
-    
-        <tr id='pt41.2' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestReader - test_comic_MACOS_files</div>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_et41.1')">ERROR</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_et41.1" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_et41.1').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_reader.py&#34;, line 26, in setUpClass
+    super().setUpClass()
+  File &#34;/home/ozzie/Development/calibre-web-test/test/base_test.py&#34;, line 331, in setUpClass
+    add_dependency(cls.py_version, cls.dependency, cls.__name__, cls.worker_id)
+  File &#34;/home/ozzie/Development/calibre-web-test/test/helper_func.py&#34;, line 347, in add_dependency
+    with open(os.path.join(CALIBRE_WEB_PATH, &#39;optional-requirements.txt&#39;), &#39;r&#39;) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: &#39;/home/ozzie/Development/calibre-web/optional-requirements.txt&#39;
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
             </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt41.3' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestReader - test_comic_reader</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt41.4' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestReader - test_epub_reader</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt41.5' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestReader - test_kepub_reader</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt41.6' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestReader - test_pdf_reader</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt41.7' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestReader - test_single_file_comic</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt41.8' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestReader - test_sound_listener</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
-        </tr>
-    
-    
-    
-        <tr id='pt41.9' class='hiddenRow bg-success'>
-            <td>
-                <div class='testcase'>TestReader - test_txt_reader</div>
-            </td>
-            <td colspan='6' align='center'>PASS</td>
         </tr>
     
     
@@ -5769,13 +5748,13 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
 
     <tr id="su" class="passClass">
         <td>TestUploadEPubs</td>
-        <td class="text-center">7</td>
-        <td class="text-center">7</td>
+        <td class="text-center">10</td>
+        <td class="text-center">10</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c56', 7)">Detail</a>
+            <a onclick="showClassDetail('c56', 10)">Detail</a>
         </td>
     </tr>
 
@@ -5819,7 +5798,7 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
         <tr id='pt56.5' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestUploadEPubs - test_upload_epub_duplicate</div>
+                <div class='testcase'>TestUploadEPubs - test_upload_epub_cover_urls_and_formats</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -5828,7 +5807,7 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
         <tr id='pt56.6' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestUploadEPubs - test_upload_epub_identifier</div>
+                <div class='testcase'>TestUploadEPubs - test_upload_epub_duplicate</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -5837,7 +5816,34 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
     
         <tr id='pt56.7' class='hiddenRow bg-success'>
             <td>
+                <div class='testcase'>TestUploadEPubs - test_upload_epub_identifier</div>
+            </td>
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
+    
+        <tr id='pt56.8' class='hiddenRow bg-success'>
+            <td>
                 <div class='testcase'>TestUploadEPubs - test_upload_epub_lang</div>
+            </td>
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
+    
+        <tr id='pt56.9' class='hiddenRow bg-success'>
+            <td>
+                <div class='testcase'>TestUploadEPubs - test_upload_epub_series</div>
+            </td>
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
+    
+        <tr id='pt56.10' class='hiddenRow bg-success'>
+            <td>
+                <div class='testcase'>TestUploadEPubs - test_upload_epub_title_and_creator_order</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -6332,11 +6338,11 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
 
     <tr id='total_row' class="text-center bg-grey">
         <td>Total</td>
-        <td>561</td>
-        <td>546</td>
+        <td>536</td>
+        <td>521</td>
         <td>1</td>
-        <td>3</td>
-        <td>11</td>
+        <td>6</td>
+        <td>10</td>
         <td>&nbsp;</td>
     </tr>
 </table>
@@ -6610,7 +6616,7 @@ dom.find/&lt;/&lt;@chrome://remote/content/shared/DOM.sys.mjs:137:16
 </div>
 
 <script>
-    drawCircle(546, 1, 3, 11);
+    drawCircle(521, 1, 6, 10);
     showCase(5);
 </script>
 
