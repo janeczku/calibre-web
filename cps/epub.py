@@ -18,6 +18,7 @@
 
 import os
 import zipfile
+from urllib.parse import unquote, urlsplit
 from lxml import etree
 
 from . import isoLanguages, cover
@@ -28,6 +29,21 @@ from .constants import BookMeta
 from .string_helper import strip_whitespaces
 
 log = logger.create()
+
+ONIX_IDENTIFIER_TYPES = {
+    '02': 'isbn',
+    '03': 'gtin',
+    '04': 'upc',
+    '05': 'ismn',
+    '06': 'doi',
+    '13': 'lccn',
+    '14': 'gtin',
+    '15': 'isbn',
+    '23': 'oclc',
+    '24': 'isbn',
+    '25': 'ismn',
+    '26': 'doi',
+}
 
 
 def _extract_cover(zip_file, cover_file, cover_path, tmp_file_name):
@@ -122,14 +138,52 @@ def get_epub_info(tmp_file_path, original_file_name, original_file_extension, no
     else:
         cover_file = None
 
+    onix_vocabulary = 'http://www.editeur.org/ONIX/book/codelists/current.html#'
+    prefixes = {'onix': onix_vocabulary}
+    declarations = tree.get('prefix', '').split()
+    for prefix, vocabulary in zip(declarations[::2], declarations[1::2]):
+        if prefix.endswith(':'):
+            prefixes[prefix[:-1]] = vocabulary
+
+    identifier_types = {}
+    for refinement in p.xpath("pkg:meta[@property='identifier-type']", namespaces=ns):
+        prefix, separator, reference = refinement.get('scheme', '').partition(':')
+        if not separator or reference != 'codelist5' or prefixes.get(prefix) != onix_vocabulary:
+            continue
+        refines = refinement.get('refines', '')
+        identifier_type = ONIX_IDENTIFIER_TYPES.get((refinement.text or '').strip())
+        if refines.startswith('#') and identifier_type:
+            identifier_types[refines[1:]] = identifier_type
+
     identifiers = []
     for node in p.xpath('dc:identifier', namespaces=ns):
-        try:
-            identifier_name = node.attrib.values()[-1]
-        except IndexError:
-            continue
         identifier_value = node.text
-        if identifier_name in ('uuid', 'calibre') or identifier_value is None:
+        if identifier_value is None:
+            continue
+        # EPUB 2 uses opf:scheme; EPUB 3 can refine the identifier or use a typed URN.
+        identifier_name = node.get('{http://www.idpf.org/2007/opf}scheme')
+        if not identifier_name:
+            value = identifier_value.strip()
+            refined_type = identifier_types.get(node.get('id'))
+            is_doi_url = refined_type == 'doi' and value.lower().startswith(
+                ('http://doi.org/', 'https://doi.org/', 'http://dx.doi.org/', 'https://dx.doi.org/'))
+            doi_path = urlsplit(value).path.lstrip('/') if is_doi_url else ''
+            if doi_path:
+                identifier_name = refined_type
+                identifier_value = unquote(doi_path)
+            elif refined_type and (':' not in value or (refined_type == 'doi' and value.startswith('10.'))):
+                identifier_name = refined_type
+                identifier_value = value
+            else:
+                if value.lower().startswith('urn:'):
+                    value = value[4:]
+                identifier_name, __, identifier_value = value.partition(':')
+                if not identifier_value or identifier_name.lower() in ('http', 'https'):
+                    continue
+        if not identifier_value:
+            continue
+        identifier_name = identifier_name.lower()
+        if identifier_name in ('uuid', 'calibre'):
             continue
         identifiers.append([identifier_name, identifier_value])
 
@@ -197,6 +251,18 @@ def parse_epub_cover(ns, tree, epub_zip, cover_path, tmp_file_path):
 
 
 def parse_epub_series(ns, tree, epub_metadata):
+    """Extract Calibre or EPUB 3 series metadata.
+
+    Calibre's legacy series metadata takes precedence. Otherwise, use the first
+    publication-level collection explicitly identified as a series and its
+    group position. EPUB 3 also permits other collection types, nested
+    collections and hierarchical positions, which cannot all be represented
+    by Calibre's single numeric series index.
+
+    EPUB 3.3: https://www.w3.org/TR/epub-33/#sec-belongs-to-collection
+              https://www.w3.org/TR/epub-33/#sec-collection-type
+              https://www.w3.org/TR/epub-33/#sec-group-position
+    """
     series = tree.xpath("/pkg:package/pkg:metadata/pkg:meta[@name='calibre:series']/@content", namespaces=ns)
     if len(series) > 0:
         epub_metadata['series'] = series[0]
@@ -208,4 +274,23 @@ def parse_epub_series(ns, tree, epub_metadata):
         epub_metadata['series_id'] = series_id[0]
     else:
         epub_metadata['series_id'] = '1'
+
+    if not series:
+        metadata = tree.xpath('/pkg:package/pkg:metadata', namespaces=ns)[0]
+        collections = metadata.xpath("pkg:meta[@property='belongs-to-collection' and not(@refines)]",
+                                     namespaces=ns)
+        for collection in collections:
+            collection_id = collection.get('id')
+            name = (collection.text or '').strip()
+            if not collection_id or not name:
+                continue
+            refinements = metadata.xpath('pkg:meta[@refines=$ref]', namespaces=ns, ref='#' + collection_id)
+            if not any(item.get('property') == 'collection-type' and not item.get('scheme')
+                       and (item.text or '').strip() == 'series' for item in refinements):
+                continue
+            epub_metadata['series'] = name
+            positions = [item.text.strip() for item in refinements
+                         if item.get('property') == 'group-position' and item.text and item.text.strip()]
+            epub_metadata['series_id'] = positions[0] if positions else '1'
+            break
     return epub_metadata
