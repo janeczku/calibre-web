@@ -18,14 +18,10 @@
 
 import os
 
-try:
-    from wand.image import Image
-    use_IM = True
-except (ImportError, RuntimeError) as e:
-    use_IM = False
+from .imagemagick import Image, use_IM
 
 
-NO_JPEG_EXTENSIONS = ['.png', '.webp', '.bmp']
+NO_JPEG_EXTENSIONS = ['.png', '.webp', '.bmp', '.gif']
 COVER_EXTENSIONS = ['.png', '.webp', '.bmp', '.jpg', '.jpeg']
 
 
@@ -35,9 +31,15 @@ def cover_processing(tmp_file_path, img, extension):
     if extension in NO_JPEG_EXTENSIONS:
         if use_IM:
             with Image(blob=img) as imgc:
-                imgc.format = 'jpeg'
-                imgc.transform_colorspace('srgb')
-                imgc.save(filename=tmp_cover_name)
+                if extension == '.gif':
+                    with Image(image=imgc.sequence[0]) as frame:
+                        frame.format = 'jpeg'
+                        frame.transform_colorspace('srgb')
+                        frame.save(filename=tmp_cover_name)
+                else:
+                    imgc.format = 'jpeg'
+                    imgc.transform_colorspace('srgb')
+                    imgc.save(filename=tmp_cover_name)
                 return tmp_cover_name
         else:
             return None
