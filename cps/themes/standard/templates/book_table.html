@@ -262,7 +262,7 @@
             <div class="text-left" id="display-unread-selected-books"></div>
       <div class="modal-footer">
         <input id="unread_selected_confirm" type="button" class="btn btn-danger" value="{{_('Mark as unread')}}" name="unread_selected_confirm" data-bs-dismiss="modal">
-        <button id="read_selected_abort" type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{_('Cancel')}}</button>
+        <button id="unread_selected_abort" type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{_('Cancel')}}</button>
       </div>
       </div>
     </div>
@@ -279,43 +279,43 @@
         <div class="text-left">{{_('Edit the fields you want changed. Blank fields will be ignored:')}}</div>
         <div class="text-left">{{_('Remove clears all values from the selected books.')}}</div>
             <br>
-            Title:
+            {{_('Title')}}:
             <input class="form-control" id="title_input">
             <p></p>
 
-            Title Sort:
+            {{_('Title Sort')}}:
             <input class="form-control" id="title_sort_input">
             <p></p>
 
-            Author Sort:
+            {{_('Author Sort')}}:
             <input class="form-control" id="author_sort_input">
             <p></p>
 
-            Authors:
+            {{_('Authors')}}:
             <input class="form-control" id="authors_input">
             <p></p>
 
-            Categories:
+            {{_('Categories')}}:
             <input class="form-control" id="categories_input">
             <label><input type="checkbox" class="remove-metadata" id="categories_remove" data-field="categories"> {{_('Remove from selected books')}}</label>
             <p></p>
 
-            Series:
+            {{_('Series')}}:
             <input class="form-control" id="series_input">
             <label><input type="checkbox" class="remove-metadata" id="series_remove" data-field="series"> {{_('Remove from selected books')}}</label>
             <p></p>
 
-            Languages:
+            {{_('Languages')}}:
             <input class="form-control" id="languages_input">
             <label><input type="checkbox" class="remove-metadata" id="languages_remove" data-field="languages"> {{_('Remove from selected books')}}</label>
             <p></p>
 
-            Publishers:
+            {{_('Publishers')}}:
             <input class="form-control" id="publishers_input">
             <label><input type="checkbox" class="remove-metadata" id="publishers_remove" data-field="publishers"> {{_('Remove from selected books')}}</label>
             <p></p>
 
-            Comments:
+            {{_('Comments')}}:
             <input class="form-control" id="comments_input">
             <p></p>
       </div>

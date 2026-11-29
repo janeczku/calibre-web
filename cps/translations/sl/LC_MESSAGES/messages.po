@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Calibre-Web\n"
 "Report-Msgid-Bugs-To: https://github.com/janeczku/Calibre-Web\n"
-"POT-Creation-Date: 2026-11-28 08:18+0100\n"
+"POT-Creation-Date: 2026-11-29 11:08+0100\n"
 "PO-Revision-Date: 2024-09-18 19:45+0200\n"
 "Last-Translator: Andrej Kralj\n"
 "Language: sl\n"
@@ -42,13 +42,13 @@ msgstr "Neznan ukaz"
 msgid "Success! Books queued for Metadata Backup, please check Tasks for result"
 msgstr "Uspeh! Knjige so v čakalni vrsti za varnostno kopiranje metapodatkov, za rezultat preverite opravila"
 
-#: cps/admin.py:213 cps/editbooks.py:831 cps/editbooks.py:885
-#: cps/editbooks.py:1574
+#: cps/admin.py:213 cps/editbooks.py:832 cps/editbooks.py:886
+#: cps/editbooks.py:1575
 #: cps/themes/caliblur/templates/remote_login_verify.html:9
 #: cps/themes/caliblur/templates/remote_login_verify.html:11
 #: cps/themes/standard/templates/remote_login_verify.html:9
 #: cps/themes/standard/templates/remote_login_verify.html:11 cps/updater.py:615
-#: cps/uploader.py:117 cps/uploader.py:126
+#: cps/uploader.py:113 cps/uploader.py:122
 msgid "Unknown"
 msgstr "Neznano"
 
@@ -70,11 +70,13 @@ msgstr "Nastavitve uporabniškega vmesnika"
 msgid "Custom Column No.%(column)d does not exist in calibre database"
 msgstr "Stolpec po meri št. %(column)d ne obstaja v zbirki podatkov Calibre"
 
-#: cps/admin.py:338 cps/themes/standard/templates/admin.html:51
+#: cps/admin.py:338 cps/themes/caliblur/templates/admin.html:63
+#: cps/themes/standard/templates/admin.html:66
 msgid "Edit Users"
 msgstr "Urejanje uporabnikov"
 
-#: cps/admin.py:383 cps/opds.py:559 cps/themes/caliblur/templates/list.html:38
+#: cps/admin.py:383 cps/opds.py:571 cps/themes/caliblur/templates/grid.html:14
+#: cps/themes/caliblur/templates/list.html:38
 #: cps/themes/standard/templates/grid.html:15
 #: cps/themes/standard/templates/list.html:13
 msgid "All"
@@ -89,9 +91,11 @@ msgstr "Ne najdem uporabnika"
 msgid "{} users deleted successfully"
 msgstr "{} uporabnikov uspešno izbrisanih"
 
-#: cps/admin.py:443 cps/themes/caliblur/templates/user_edit.html:46
-#: cps/themes/standard/templates/config_view_edit.html:134
-#: cps/themes/standard/templates/user_edit.html:45
+#: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:130
+#: cps/themes/caliblur/templates/user_edit.html:46
+#: cps/themes/caliblur/templates/user_table.html:81
+#: cps/themes/standard/templates/config_view_edit.html:130
+#: cps/themes/standard/templates/user_edit.html:47
 #: cps/themes/standard/templates/user_table.html:81
 msgid "Show All"
 msgstr "Pokaži vse"
@@ -227,6 +231,8 @@ msgstr "Ali ste prepričani, da želite izbrisati sinhronizacijsko podatkovno ba
 
 #: cps/admin.py:900 cps/admin.py:906 cps/admin.py:916 cps/admin.py:926
 #: cps/themes/caliblur/templates/modal_dialogs.html:29
+#: cps/themes/caliblur/templates/user_table.html:41
+#: cps/themes/caliblur/templates/user_table.html:58
 #: cps/themes/standard/templates/modal_dialogs.html:29
 #: cps/themes/standard/templates/user_table.html:41
 #: cps/themes/standard/templates/user_table.html:58
@@ -235,6 +241,8 @@ msgstr "Onemogoči"
 
 #: cps/admin.py:902 cps/admin.py:908 cps/admin.py:918 cps/admin.py:928
 #: cps/themes/caliblur/templates/modal_dialogs.html:28
+#: cps/themes/caliblur/templates/user_table.html:44
+#: cps/themes/caliblur/templates/user_table.html:61
 #: cps/themes/standard/templates/modal_dialogs.html:28
 #: cps/themes/standard/templates/user_table.html:44
 #: cps/themes/standard/templates/user_table.html:61
@@ -319,11 +327,13 @@ msgstr "Filter uporabnika člana LDAP ima neusklajene oklepaje"
 msgid "LDAP CACertificate, Certificate or Key Location is not Valid, Please Enter Correct Path"
 msgstr "LDAP CACcertifikat, lokacija certifikata ali ključa ni veljavna, vnesite pravilno pot"
 
-#: cps/admin.py:1326 cps/themes/standard/templates/admin.html:53
+#: cps/admin.py:1326 cps/themes/caliblur/templates/admin.html:65
+#: cps/themes/standard/templates/admin.html:68
 msgid "Add New User"
 msgstr "Dodajanje novega uporabnika"
 
-#: cps/admin.py:1335 cps/themes/standard/templates/admin.html:100
+#: cps/admin.py:1335 cps/themes/caliblur/templates/admin.html:89
+#: cps/themes/standard/templates/admin.html:94
 msgid "Edit Email Server Settings"
 msgstr "Urejanje nastavitev e-poštnega strežnika"
 
@@ -333,9 +343,9 @@ msgstr "Uspeh! Račun Gmail je potrjen."
 
 #: cps/admin.py:1374 cps/admin.py:1377 cps/admin.py:1762 cps/admin.py:1970
 #: cps/admin.py:2068 cps/admin.py:2189 cps/editbooks.py:170
-#: cps/editbooks.py:778 cps/editbooks.py:1528 cps/shelf.py:90 cps/shelf.py:144
+#: cps/editbooks.py:779 cps/editbooks.py:1529 cps/shelf.py:90 cps/shelf.py:144
 #: cps/shelf.py:194 cps/shelf.py:237 cps/shelf.py:287 cps/shelf.py:327
-#: cps/shelf.py:401 cps/shelf.py:523 cps/tasks/convert.py:161 cps/web.py:1536
+#: cps/shelf.py:401 cps/shelf.py:523 cps/tasks/convert.py:162 cps/web.py:1535
 #, python-format
 msgid "Oops! Database Error: %(error)s."
 msgstr "Ups! Napaka podatkovne baze: %(error)s."
@@ -358,7 +368,8 @@ msgstr "Najprej nastavite vaš e-poštni naslov..."
 msgid "Email Server Settings updated"
 msgstr "Posodobljene nastavitve e-poštnega strežnika"
 
-#: cps/admin.py:1414 cps/themes/standard/templates/admin.html:211
+#: cps/admin.py:1414 cps/themes/caliblur/templates/admin.html:134
+#: cps/themes/standard/templates/admin.html:151
 msgid "Edit Scheduled Tasks Settings"
 msgstr "Urejanje nastavitev načrtovanih opravil"
 
@@ -374,7 +385,7 @@ msgstr "Nepravilno trajanje za določeno nalogo"
 msgid "Scheduled tasks settings updated"
 msgstr "Posodobljene nastavitve načrtovanih opravil"
 
-#: cps/admin.py:1451 cps/admin.py:1500 cps/admin.py:2185 cps/web.py:1335
+#: cps/admin.py:1451 cps/admin.py:1500 cps/admin.py:2185 cps/web.py:1334
 msgid "Oops! An unknown error occurred. Please try again later."
 msgstr "Ups! Zgodila se je neznana napaka. Prosimo, poskusite znova pozneje."
 
@@ -531,7 +542,7 @@ msgstr ""
 msgid "Password length has to be between 1 and 40"
 msgstr "Dolžina gesla mora biti med 1 in 40"
 
-#: cps/admin.py:1962 cps/helper.py:1037
+#: cps/admin.py:1962 cps/helper.py:1034
 msgid "Please specify a valid UnRar directory"
 msgstr ""
 
@@ -543,7 +554,7 @@ msgstr "Posodobljene nastavitve zbirke podatkov"
 msgid "Database Configuration"
 msgstr "Nastavitev zbirke podatkov"
 
-#: cps/admin.py:2032 cps/web.py:1305
+#: cps/admin.py:2032 cps/web.py:1304
 msgid "Oops! Please complete all fields."
 msgstr "Ups! Izpolnite vsa polja."
 
@@ -577,7 +588,7 @@ msgstr "Ne morem izbrisati uporabnika gosta"
 msgid "No admin user remaining, can't delete user"
 msgstr "Ni preostalega uporabnika administratorja, uporabnika ni mogoče izbrisati"
 
-#: cps/admin.py:2155 cps/web.py:1485
+#: cps/admin.py:2155 cps/web.py:1484
 msgid "Email can't be empty and has to be a valid Email"
 msgstr "E-pošta ne sme biti prazna in mora biti veljavna."
 
@@ -587,13 +598,14 @@ msgid "User '%(nick)s' updated"
 msgstr "Uporabnik '%(nick)s' je posodobljen"
 
 #: cps/basic.py:66 cps/search.py:50 cps/search.py:440 cps/templates/feed.xml:34
-#: cps/templates/index.xml:12 cps/themes/caliblur/templates/book_edit.html:244
-#: cps/themes/caliblur/templates/layout.html:42
+#: cps/templates/index.xml:12 cps/themes/caliblur/templates/book_edit.html:245
+#: cps/themes/caliblur/templates/layout.html:46
+#: cps/themes/caliblur/templates/layout.html:50
 #: cps/themes/simple/templates/basic_layout.html:23
 #: cps/themes/standard/templates/basic_layout.html:23
-#: cps/themes/standard/templates/book_edit.html:242
-#: cps/themes/standard/templates/layout.html:38
-#: cps/themes/standard/templates/layout.html:41
+#: cps/themes/standard/templates/book_edit.html:245
+#: cps/themes/standard/templates/layout.html:42
+#: cps/themes/standard/templates/layout.html:44
 #: cps/themes/standard/templates/search_form.html:247
 msgid "Search"
 msgstr "Iskanje"
@@ -606,12 +618,14 @@ msgstr "ni nameščen"
 msgid "Execution permissions missing"
 msgstr "Manjkajo dovoljenja za izvajanje"
 
-#: cps/db.py:1131 cps/themes/caliblur/templates/email_edit.html:43
-#: cps/themes/standard/templates/config_edit.html:229
-#: cps/themes/standard/templates/config_view_edit.html:63
-#: cps/themes/standard/templates/email_edit.html:41 cps/web.py:567
-#: cps/web.py:601 cps/web.py:646 cps/web.py:686 cps/web.py:713 cps/web.py:1000
-#: cps/web.py:1030 cps/web.py:1075 cps/web.py:1103 cps/web.py:1142
+#: cps/db.py:1131 cps/themes/caliblur/templates/config_edit.html:219
+#: cps/themes/caliblur/templates/config_view_edit.html:61
+#: cps/themes/caliblur/templates/email_edit.html:43
+#: cps/themes/standard/templates/config_edit.html:219
+#: cps/themes/standard/templates/config_view_edit.html:61
+#: cps/themes/standard/templates/email_edit.html:49 cps/web.py:567
+#: cps/web.py:601 cps/web.py:646 cps/web.py:686 cps/web.py:713 cps/web.py:999
+#: cps/web.py:1029 cps/web.py:1074 cps/web.py:1102 cps/web.py:1141
 msgid "None"
 msgstr "Nobeno"
 
@@ -655,101 +669,101 @@ msgid "Value is missing on request"
 msgstr ""
 
 #: cps/editbooks.py:342 cps/editbooks.py:349 cps/editbooks.py:650
-#: cps/editbooks.py:1180 cps/web.py:534 cps/web.py:1577 cps/web.py:1623
-#: cps/web.py:1673
+#: cps/editbooks.py:1181 cps/web.py:534 cps/web.py:1576 cps/web.py:1622
+#: cps/web.py:1672
 msgid "Oops! Selected book is unavailable. File does not exist or is not accessible"
 msgstr "Ups! Izbrana knjiga ni na voljo. Datoteka ne obstaja ali ni dostopna"
 
-#: cps/editbooks.py:696 cps/editbooks.py:1557
+#: cps/editbooks.py:697 cps/editbooks.py:1558
 msgid "User has no rights to upload cover"
 msgstr "Uporabnik nima pravice do nalaganja naslovnice"
 
-#: cps/editbooks.py:717 cps/editbooks.py:971
+#: cps/editbooks.py:718 cps/editbooks.py:972
 msgid "Identifiers are not Case Sensitive, Overwriting Old Identifier"
 msgstr "Identifikatorji niso občutljivi na velikost črk, prepisovanje starega identifikatorja"
 
-#: cps/editbooks.py:732 cps/editbooks.py:945 cps/editbooks.py:1316
+#: cps/editbooks.py:733 cps/editbooks.py:946 cps/editbooks.py:1317
 #, python-format
 msgid "'%(langname)s' is not a valid language"
 msgstr "'%(langname)s' ni veljaven jezik"
 
-#: cps/editbooks.py:760
+#: cps/editbooks.py:761
 msgid "Metadata successfully updated"
 msgstr "Metapodatki so bili uspešno posodobljeni"
 
-#: cps/editbooks.py:783
+#: cps/editbooks.py:784
 #, python-brace-format
 msgid "Error editing book: {}"
 msgstr "Napaka pri urejanju knjige: {}"
 
-#: cps/editbooks.py:889
+#: cps/editbooks.py:890
 msgid "Uploaded book probably exists in the library, consider to change before upload new: "
 msgstr "Naložena knjiga verjetno obstaja v knjižnici, preden naložite novo, razmislite o spremembi:"
 
-#: cps/editbooks.py:983 cps/editbooks.py:1474
+#: cps/editbooks.py:984 cps/editbooks.py:1475
 msgid "File type isn't allowed to be uploaded to this server"
 msgstr "Vrsta datoteke ni dovoljena za nalaganje v ta strežnik"
 
-#: cps/editbooks.py:989 cps/editbooks.py:1485
+#: cps/editbooks.py:990 cps/editbooks.py:1486
 #, python-format
 msgid "File extension '%(ext)s' is not allowed to be uploaded to this server"
 msgstr "Datoteke s končnico '%(ext)s' ni dovoljeno naložiti na ta strežnik"
 
-#: cps/editbooks.py:993 cps/editbooks.py:1490
+#: cps/editbooks.py:994 cps/editbooks.py:1491
 msgid "File to be uploaded must have an extension"
 msgstr "Datoteka, ki jo želite naložiti, mora imeti končnico"
 
-#: cps/editbooks.py:1002
+#: cps/editbooks.py:1003
 #, python-format
 msgid "File %(filename)s could not saved to temp dir"
 msgstr "Datoteke %(filename)s ni bilo mogoče shraniti v začasno mapo"
 
-#: cps/editbooks.py:1022
+#: cps/editbooks.py:1023
 #, python-format
 msgid "Failed to Move Cover File %(file)s: %(error)s"
 msgstr "Nisem uspel premakniti naslovne datoteke %(file)s: %(error)s"
 
-#: cps/editbooks.py:1075
+#: cps/editbooks.py:1076
 msgid "Book Format Successfully Deleted"
 msgstr "Uspešno izbrisana vrsta knjige"
 
-#: cps/editbooks.py:1078 cps/editbooks.py:1095
+#: cps/editbooks.py:1079 cps/editbooks.py:1096
 msgid "Book Successfully Deleted"
 msgstr "Knjiga je bila uspešno izbrisana"
 
-#: cps/editbooks.py:1099
+#: cps/editbooks.py:1100
 msgid "You are missing permissions to delete books"
 msgstr "Manjkajo vam dovoljenja za brisanje knjig"
 
-#: cps/editbooks.py:1173
+#: cps/editbooks.py:1174
 #, python-brace-format
 msgid "Book with id \"{}\" could not be deleted: not found"
 msgstr ""
 
-#: cps/editbooks.py:1215
+#: cps/editbooks.py:1216
 msgid "edit metadata"
 msgstr "urejanje metapodatkov"
 
-#: cps/editbooks.py:1277
+#: cps/editbooks.py:1278
 #, python-format
 msgid "Seriesindex: %(seriesindex)s is not a valid number, skipping"
 msgstr "Številka serije: %(seriesindex)s ni veljavno število, preskočim"
 
-#: cps/editbooks.py:1479
+#: cps/editbooks.py:1480
 msgid "User has no rights to upload additional file formats"
 msgstr "Uporabnik nima pravic za nalaganje dodatnih formatov datotek"
 
-#: cps/editbooks.py:1503
+#: cps/editbooks.py:1504
 #, python-format
 msgid "Failed to create path %(path)s (Permission denied)."
 msgstr "Nisem uspel ustvariti poti %(path)s (zavrnjeno dovoljenje)."
 
-#: cps/editbooks.py:1510
+#: cps/editbooks.py:1511
 #, python-format
 msgid "Failed to store file %(file)s."
 msgstr "Nisem uspel shraniti datoteke %(file)s."
 
-#: cps/editbooks.py:1535
+#: cps/editbooks.py:1536
 #, python-format
 msgid "File format %(ext)s added to %(book)s"
 msgstr "Oblina datotek %(ext)s je dodan v %(book)s"
@@ -758,12 +772,12 @@ msgstr "Oblina datotek %(ext)s je dodan v %(book)s"
 msgid "Please wait one minute to register next user"
 msgstr "Počakajte eno minuto za registracijo naslednjega uporabnika"
 
-#: cps/error_handler.py:108 cps/themes/caliblur/templates/layout.html:67
-#: cps/themes/caliblur/templates/login.html:33
-#: cps/themes/standard/templates/layout.html:80
-#: cps/themes/standard/templates/register.html:17 cps/web.py:1302
-#: cps/web.py:1306 cps/web.py:1312 cps/web.py:1336 cps/web.py:1340
-#: cps/web.py:1353 cps/web.py:1356
+#: cps/error_handler.py:108 cps/themes/caliblur/templates/layout.html:71
+#: cps/themes/caliblur/templates/login.html:31
+#: cps/themes/standard/templates/layout.html:82
+#: cps/themes/standard/templates/register.html:17 cps/web.py:1301
+#: cps/web.py:1305 cps/web.py:1311 cps/web.py:1335 cps/web.py:1339
+#: cps/web.py:1352 cps/web.py:1355
 msgid "Register"
 msgstr "Registriraj"
 
@@ -779,231 +793,232 @@ msgstr "Nastavitev Google Drive ni dokončana, poskusite deaktivirati in znova a
 msgid "Callback domain is not verified, please follow steps to verify domain in google developer console"
 msgstr "Povratna domena ni preverjena, sledite korakom za preverjanje domene v konzoli za razvijalce Google"
 
-#: cps/helper.py:88
+#: cps/helper.py:83
 #, python-format
 msgid "%(format)s format not found for book id: %(book)d"
 msgstr "Vrsta %(format)s ni najdena za id knjige: %(book)d"
 
-#: cps/helper.py:94 cps/tasks/convert.py:92
+#: cps/helper.py:89 cps/tasks/convert.py:93
 #, python-format
 msgid "%(format)s not found on Google Drive: %(fn)s"
 msgstr "%(format)s ni bil najden v storitvi Google Drive: %(fn)s"
 
-#: cps/helper.py:99
+#: cps/helper.py:94
 #, python-format
 msgid "%(format)s not found: %(fn)s"
 msgstr "%(format)s ni najden: %(fn)s"
 
-#: cps/helper.py:105 cps/helper.py:236
-#: cps/themes/caliblur/templates/detail.html:127
-#: cps/themes/caliblur/templates/detail.html:128
+#: cps/helper.py:100 cps/helper.py:231
+#: cps/themes/caliblur/templates/detail.html:125
+#: cps/themes/caliblur/templates/detail.html:126
 #: cps/themes/standard/templates/detail.html:66
 msgid "Send to eReader"
 msgstr "Pošlji v e-bralnik"
 
-#: cps/helper.py:106 cps/helper.py:126 cps/helper.py:238
+#: cps/helper.py:101 cps/helper.py:121 cps/helper.py:233
 msgid "This Email has been sent via Calibre-Web."
 msgstr "To e-poštno sporočilo je bilo poslano prek programa Calibre-Web."
 
-#: cps/helper.py:124
+#: cps/helper.py:119
 msgid "Calibre-Web Test Email"
 msgstr "Testna e-pošta Calibre-Web"
 
-#: cps/helper.py:125
+#: cps/helper.py:120
 msgid "Test Email"
 msgstr "Testna e-pošta"
 
-#: cps/helper.py:133
+#: cps/helper.py:128
 #, python-format
 msgid "Hi %(name)s!"
 msgstr ""
 
-#: cps/helper.py:135
+#: cps/helper.py:130
 msgid "Your account at Calibre-Web has been created."
 msgstr ""
 
-#: cps/helper.py:136
+#: cps/helper.py:131
 msgid "Please log in using the following information:"
 msgstr ""
 
-#: cps/helper.py:137
+#: cps/helper.py:132
 #, python-format
 msgid "Username: %(name)s"
 msgstr ""
 
-#: cps/helper.py:138
+#: cps/helper.py:133
 #, python-format
 msgid "Password: %(password)s"
 msgstr ""
 
-#: cps/helper.py:139
+#: cps/helper.py:134
 msgid "Don't forget to change your password after your first login."
 msgstr ""
 
-#: cps/helper.py:140
+#: cps/helper.py:135
 msgid "Regards,"
 msgstr ""
 
-#: cps/helper.py:142
+#: cps/helper.py:137
 msgid "Get Started with Calibre-Web"
 msgstr "Začnite s programom Calibre-Web"
 
-#: cps/helper.py:149
+#: cps/helper.py:144
 #, python-format
 msgid "Registration Email for user: %(name)s"
 msgstr "Registracijski e-poštni naslov za uporabnika: %(name)s"
 
-#: cps/helper.py:160 cps/helper.py:166
+#: cps/helper.py:155 cps/helper.py:161
 #, python-format
 msgid "Convert %(orig)s to %(format)s and send to eReader"
 msgstr "Pretvarjanje %(orig)s v %(format)s in pošiljanje v e-bralnik"
 
-#: cps/helper.py:185 cps/helper.py:189 cps/helper.py:193
+#: cps/helper.py:180 cps/helper.py:184 cps/helper.py:188
 #, python-format
 msgid "Send %(format)s to eReader"
 msgstr "Pošlji %(format)s v e-bralnik"
 
-#: cps/helper.py:233
+#: cps/helper.py:228
 #, python-format
 msgid "%(book)s send to eReader"
 msgstr "%(book)s pošljite v e-bralnik"
 
-#: cps/helper.py:240
+#: cps/helper.py:235
 msgid "The requested file could not be read. Maybe wrong permissions?"
 msgstr "Zahtevane datoteke ni bilo mogoče prebrati. Morda napačna dovoljenja?"
 
-#: cps/helper.py:353
+#: cps/helper.py:348
 #, python-brace-format
 msgid "Read status could not set: {}"
 msgstr "Stanja branja ni bilo mogoče nastaviti: {}"
 
-#: cps/helper.py:376
+#: cps/helper.py:371
 #, python-format
 msgid "Deleting bookfolder for book %(id)s failed, path has subfolders: %(path)s"
 msgstr "Brisanje knjižne mape za knjigo %(id)s ni bilo uspešno, pot ima podmape: %(path)s"
 
-#: cps/helper.py:382
+#: cps/helper.py:377
 #, python-format
 msgid "Deleting book %(id)s failed: %(message)s"
 msgstr "Brisanje knjige %(id)s ni bilo uspešno: %(message)s"
 
-#: cps/helper.py:393
+#: cps/helper.py:388
 #, python-format
 msgid "Deleting book %(id)s from database only, book path in database not valid: %(path)s"
 msgstr "Brisanje knjige %(id)s samo iz zbirke podatkov, pot do knjige v zbirki podatkov ni veljavna: %(path)s"
 
-#: cps/helper.py:407
+#: cps/helper.py:402
 #, python-format
 msgid "Moving book path of Book %(book_id)s to: '%(src)s' failed with error: %(error)s"
 msgstr ""
 
-#: cps/helper.py:466
+#: cps/helper.py:461
 #, python-format
 msgid "Rename author from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
 msgstr "Preimenovanje avtorja iz: '%(src)s' v '%(dest)s' ni bilo uspešno z napako: %(error)s"
 
-#: cps/helper.py:536 cps/helper.py:545
+#: cps/helper.py:531 cps/helper.py:540
 #, python-format
 msgid "File %(file)s not found on Google Drive"
 msgstr "Datoteke %(file)s ni mogoče najti v storitvi Google Drive"
 
-#: cps/helper.py:587
+#: cps/helper.py:584
 #, python-format
 msgid "Rename title from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
 msgstr "Preimenovanje naslova iz: '%(src)s' v '%(dest)s' ni bilo uspešno z napako: %(error)s"
 
-#: cps/helper.py:606
+#: cps/helper.py:603
 #, python-format
 msgid "Book path %(path)s not found on Google Drive"
 msgstr "Pot do knjige %(path)s ni bila najdena v storitvi Google Drive"
 
-#: cps/helper.py:666
+#: cps/helper.py:663
 msgid "Found an existing account for this Email address"
 msgstr "Najden obstoječi račun za ta e-poštni naslov"
 
-#: cps/helper.py:674
+#: cps/helper.py:671
 msgid "This username is already taken"
 msgstr "To uporabniško ime je že zasedeno"
 
-#: cps/helper.py:688
+#: cps/helper.py:685
 msgid "Invalid Email address format"
 msgstr "Nepravilna oblike e-poštnega naslova"
 
-#: cps/helper.py:710
+#: cps/helper.py:707
 msgid "Password doesn't comply with password validation rules"
 msgstr "Geslo ni v skladu s pravili za preverjanje gesla"
 
-#: cps/helper.py:856
+#: cps/helper.py:853
 msgid "Python module 'advocate' is not installed but is needed for cover uploads"
 msgstr "Modul Python 'advocate' ni nameščen, vendar je potreben za nalaganje naslovnic"
 
-#: cps/helper.py:866
+#: cps/helper.py:863
 msgid "Error Downloading Cover"
 msgstr "Napaka pri nalaganju naslovnice"
 
-#: cps/helper.py:869
+#: cps/helper.py:866
 msgid "Cover Format Error"
 msgstr "Napaka vrste naslovnice"
 
-#: cps/helper.py:872
+#: cps/helper.py:869
 msgid "You are not allowed to access localhost or the local network for cover uploads"
 msgstr "Dostop do lokalnega gostitelja ali lokalnega omrežja za prenos naslovnice ni dovoljen."
 
-#: cps/helper.py:882
+#: cps/helper.py:879
 msgid "Failed to create path for cover"
 msgstr "Nisem uspel ustvariti poti za naslovnice"
 
-#: cps/helper.py:898
+#: cps/helper.py:895
 msgid "Cover-file is not a valid image file, or could not be stored"
 msgstr "Datoteka naslovnice ni veljavna slikovna datoteka ali je ni bilo mogoče shraniti"
 
-#: cps/helper.py:909
+#: cps/helper.py:906
 msgid "Only jpg/jpeg/png/webp/bmp files are supported as coverfile"
 msgstr "Za datoteke naslovnic so podprte samo datoteke jpg/jpeg/png/webp/bmp"
 
-#: cps/helper.py:921
+#: cps/helper.py:918
 msgid "Invalid cover file content"
 msgstr "Nepravilna vsebina datoteke z naslovnico"
 
-#: cps/helper.py:925
+#: cps/helper.py:922
 msgid "Only jpg/jpeg files are supported as coverfile"
 msgstr "Samo datoteke jpg/jpeg so podprte kot datoteke naslovnic"
 
-#: cps/helper.py:1019 cps/helper.py:1182
+#: cps/helper.py:1016 cps/helper.py:1179
 msgid "Cover"
 msgstr "Naslovnica"
 
-#: cps/helper.py:1047
+#: cps/helper.py:1044
 msgid "Error executing UnRar"
 msgstr "Napaka pri izvajanju UnRar"
 
-#: cps/helper.py:1055
+#: cps/helper.py:1052
 msgid "Could not find the specified directory"
 msgstr "Ni bilo mogoče najti določenega imenika"
 
-#: cps/helper.py:1058
+#: cps/helper.py:1055
 msgid "Please specify a directory, not a file"
 msgstr "Navedite imenik in ne datoteke"
 
-#: cps/helper.py:1072
+#: cps/helper.py:1069
 msgid "Calibre binaries not viable"
 msgstr "Binarne datoteke Calibre niso izvedljive"
 
-#: cps/helper.py:1081
+#: cps/helper.py:1078
 #, python-format
 msgid "Missing calibre binaries: %(missing)s"
 msgstr "Manjkajoče binarne datoteke Calibre: %(missing)s"
 
-#: cps/helper.py:1083
+#: cps/helper.py:1080
 #, python-format
 msgid "Missing executable permissions: %(missing)s"
 msgstr "Manjkajoča dovoljenja za izvršilni program: %(missing)s"
 
-#: cps/helper.py:1088
+#: cps/helper.py:1085
 msgid "Error executing Calibre"
 msgstr "Napaka pri izvajanju programa Calibre"
 
-#: cps/helper.py:1184 cps/themes/standard/templates/admin.html:232
+#: cps/helper.py:1181 cps/themes/caliblur/templates/admin.html:158
+#: cps/themes/standard/templates/admin.html:170
 msgid "Queue all books for metadata backup"
 msgstr "Vse knjige v vrsti za varnostno kopiranje metapodatkov"
 
@@ -1088,7 +1103,7 @@ msgstr "Napaka Google Oauth, poskusite pozneje."
 msgid "Google Oauth error: {}"
 msgstr "Napaka Google Oauth: {}"
 
-#: cps/opds.py:307
+#: cps/opds.py:309
 #, python-brace-format
 msgid "{} Stars"
 msgstr "{} zvezdic"
@@ -1102,12 +1117,12 @@ msgid "Token has expired"
 msgstr "Veljavnost žetona je potekla"
 
 #: cps/remotelogin.py:86 cps/remotelogin.py:112
-#: cps/themes/caliblur/templates/layout.html:66
+#: cps/themes/caliblur/templates/layout.html:70
 #: cps/themes/caliblur/templates/login.html:4
-#: cps/themes/caliblur/templates/login.html:28
-#: cps/themes/standard/templates/layout.html:79
-#: cps/themes/standard/templates/login.html:4
-#: cps/themes/standard/templates/login.html:28 cps/web.py:1371
+#: cps/themes/caliblur/templates/login.html:26
+#: cps/themes/standard/templates/layout.html:81
+#: cps/themes/standard/templates/login.html:7
+#: cps/themes/standard/templates/login.html:31 cps/web.py:1370
 msgid "Login"
 msgstr "Prijava"
 
@@ -1140,7 +1155,8 @@ msgid "Downloaded Books"
 msgstr "Prenesene knjige"
 
 #: cps/render_template.py:69 cps/render_template.py:74
-#: cps/themes/standard/templates/user_table.html:168
+#: cps/themes/caliblur/templates/user_table.html:169
+#: cps/themes/standard/templates/user_table.html:169
 msgid "Show Downloaded Books"
 msgstr "Prikaži prenesene knjige"
 
@@ -1148,7 +1164,8 @@ msgstr "Prikaži prenesene knjige"
 msgid "Top Rated Books"
 msgstr "Najbolje ocenjene knjige"
 
-#: cps/render_template.py:79 cps/themes/standard/templates/user_table.html:162
+#: cps/render_template.py:79 cps/themes/caliblur/templates/user_table.html:163
+#: cps/themes/standard/templates/user_table.html:163
 msgid "Show Top Rated Books"
 msgstr "Prikaži najbolje ocenjene knjige"
 
@@ -1175,58 +1192,70 @@ msgid "Discover"
 msgstr "Odkrivanje"
 
 #: cps/render_template.py:89 cps/templates/index.xml:58
-#: cps/themes/standard/templates/user_table.html:160
-#: cps/themes/standard/templates/user_table.html:163
+#: cps/themes/caliblur/templates/user_table.html:161
+#: cps/themes/caliblur/templates/user_table.html:164
+#: cps/themes/standard/templates/user_table.html:161
+#: cps/themes/standard/templates/user_table.html:164
 msgid "Show Random Books"
 msgstr "Prikaži naključne knjige"
 
 #: cps/render_template.py:90 cps/templates/index.xml:97
-#: cps/themes/standard/templates/book_table.html:94 cps/web.py:1146
+#: cps/themes/standard/templates/book_table.html:96
+#: cps/themes/standard/templates/book_table.html:298 cps/web.py:1145
 msgid "Categories"
 msgstr "Kategorije"
 
-#: cps/render_template.py:92 cps/themes/standard/templates/user_table.html:159
+#: cps/render_template.py:92 cps/themes/caliblur/templates/user_table.html:160
+#: cps/themes/standard/templates/user_table.html:160
 msgid "Show Category Section"
 msgstr "Prikaži oddelek kategorije"
 
 #: cps/render_template.py:93 cps/templates/index.xml:106
 #: cps/themes/caliblur/templates/book_edit.html:88
-#: cps/themes/standard/templates/book_edit.html:86
-#: cps/themes/standard/templates/book_table.html:95
-#: cps/themes/standard/templates/search_form.html:70 cps/web.py:1036
-#: cps/web.py:1048
+#: cps/themes/standard/templates/book_edit.html:87
+#: cps/themes/standard/templates/book_table.html:97
+#: cps/themes/standard/templates/book_table.html:303
+#: cps/themes/standard/templates/search_form.html:70 cps/web.py:1035
+#: cps/web.py:1047
 msgid "Series"
 msgstr "Serije"
 
-#: cps/render_template.py:95 cps/themes/standard/templates/user_table.html:158
+#: cps/render_template.py:95 cps/themes/caliblur/templates/user_table.html:159
+#: cps/themes/standard/templates/user_table.html:159
 msgid "Show Series Section"
 msgstr "Prikaži razdelek serij"
 
 #: cps/render_template.py:96 cps/templates/index.xml:79
-#: cps/themes/standard/templates/book_table.html:93
+#: cps/themes/standard/templates/book_table.html:95
+#: cps/themes/standard/templates/book_table.html:294
 msgid "Authors"
 msgstr "Avtorji"
 
-#: cps/render_template.py:98 cps/themes/standard/templates/user_table.html:161
+#: cps/render_template.py:98 cps/themes/caliblur/templates/user_table.html:162
+#: cps/themes/standard/templates/user_table.html:162
 msgid "Show Author Section"
 msgstr "Prikaži razdelek avtorjev"
 
 #: cps/render_template.py:100 cps/templates/index.xml:88
-#: cps/themes/standard/templates/book_table.html:99 cps/web.py:1004
+#: cps/themes/standard/templates/book_table.html:101
+#: cps/themes/standard/templates/book_table.html:313 cps/web.py:1003
 msgid "Publishers"
 msgstr "Založniki"
 
-#: cps/render_template.py:102 cps/themes/standard/templates/user_table.html:164
+#: cps/render_template.py:102 cps/themes/caliblur/templates/user_table.html:165
+#: cps/themes/standard/templates/user_table.html:165
 msgid "Show Publisher Section"
 msgstr "Prikaži razdelek založnikov"
 
 #: cps/render_template.py:103 cps/templates/index.xml:115
-#: cps/themes/standard/templates/book_table.html:97
-#: cps/themes/standard/templates/search_form.html:108 cps/web.py:1118
+#: cps/themes/standard/templates/book_table.html:99
+#: cps/themes/standard/templates/book_table.html:308
+#: cps/themes/standard/templates/search_form.html:108 cps/web.py:1117
 msgid "Languages"
 msgstr "Jeziki"
 
-#: cps/render_template.py:106 cps/themes/standard/templates/user_table.html:156
+#: cps/render_template.py:106 cps/themes/caliblur/templates/user_table.html:157
+#: cps/themes/standard/templates/user_table.html:157
 msgid "Show Language Section"
 msgstr "Prikaži razdelek jezikov"
 
@@ -1234,7 +1263,8 @@ msgstr "Prikaži razdelek jezikov"
 msgid "Ratings"
 msgstr "Ocene"
 
-#: cps/render_template.py:109 cps/themes/standard/templates/user_table.html:165
+#: cps/render_template.py:109 cps/themes/caliblur/templates/user_table.html:166
+#: cps/themes/standard/templates/user_table.html:166
 msgid "Show Ratings Section"
 msgstr "Prikaži razdelek ocen"
 
@@ -1242,7 +1272,8 @@ msgstr "Prikaži razdelek ocen"
 msgid "File formats"
 msgstr "Vrste datotek"
 
-#: cps/render_template.py:112 cps/themes/standard/templates/user_table.html:166
+#: cps/render_template.py:112 cps/themes/caliblur/templates/user_table.html:167
+#: cps/themes/standard/templates/user_table.html:167
 msgid "Show File Formats Section"
 msgstr "Prikaži razdelek vrste datotek"
 
@@ -1250,7 +1281,8 @@ msgstr "Prikaži razdelek vrste datotek"
 msgid "Archived Books"
 msgstr "Arhivirane knjige"
 
-#: cps/render_template.py:116 cps/themes/standard/templates/user_table.html:167
+#: cps/render_template.py:116 cps/themes/caliblur/templates/user_table.html:168
+#: cps/themes/standard/templates/user_table.html:168
 msgid "Show Archived Books"
 msgstr "Prikaži arhivirane knjige"
 
@@ -1258,7 +1290,8 @@ msgstr "Prikaži arhivirane knjige"
 msgid "Books List"
 msgstr "Seznam knjig"
 
-#: cps/render_template.py:121 cps/themes/standard/templates/user_table.html:169
+#: cps/render_template.py:121 cps/themes/caliblur/templates/user_table.html:170
+#: cps/themes/standard/templates/user_table.html:170
 msgid "Show Books List"
 msgstr "Prikaži seznam knjig"
 
@@ -1290,8 +1323,8 @@ msgid "Error on search for custom columns, please restart Calibre-Web"
 msgstr "Napaka pri iskanju stolpcev po meri, ponovno zaženite Calibre-Web"
 
 #: cps/search.py:384 cps/search.py:416
-#: cps/themes/caliblur/templates/layout.html:134
-#: cps/themes/standard/templates/layout.html:49
+#: cps/themes/caliblur/templates/layout.html:138
+#: cps/themes/standard/templates/layout.html:51
 msgid "Advanced Search"
 msgstr "Napredno iskanje"
 
@@ -1365,8 +1398,8 @@ msgstr "Knjiga je bila odstranjena s police: %(sname)s"
 msgid "Sorry you are not allowed to remove a book from this shelf"
 msgstr "Žal vam ni dovoljeno odstraniti knjige s te police"
 
-#: cps/shelf.py:262 cps/themes/caliblur/templates/layout.html:146
-#: cps/themes/standard/templates/layout.html:127
+#: cps/shelf.py:262 cps/themes/caliblur/templates/layout.html:150
+#: cps/themes/standard/templates/layout.html:129
 msgid "Create a Shelf"
 msgstr "Ustvari polico"
 
@@ -1428,8 +1461,8 @@ msgstr "Polica: '%(name)s'"
 msgid "Error opening shelf. Shelf does not exist or is not accessible"
 msgstr "Napaka pri odpiranju police. Polica ne obstaja ali ni dostopna"
 
-#: cps/tasks_status.py:47 cps/themes/caliblur/templates/layout.html:89
-#: cps/themes/standard/templates/layout.html:68
+#: cps/tasks_status.py:47 cps/themes/caliblur/templates/layout.html:93
+#: cps/themes/standard/templates/layout.html:70
 #: cps/themes/standard/templates/tasks.html:7
 msgid "Tasks"
 msgstr "Opravila"
@@ -1544,102 +1577,103 @@ msgstr "Kategorija: %(name)s"
 msgid "Language: %(name)s"
 msgstr "Jezik: %(name)s"
 
-#: cps/themes/standard/templates/admin.html:16 cps/web.py:976
+#: cps/themes/caliblur/templates/admin.html:24
+#: cps/themes/standard/templates/admin.html:26 cps/web.py:975
 msgid "Downloads"
 msgstr "Prenosi"
 
-#: cps/web.py:1078
+#: cps/web.py:1077
 msgid "Ratings list"
 msgstr "Seznam ocen"
 
-#: cps/web.py:1105
+#: cps/web.py:1104
 msgid "File formats list"
 msgstr "Seznam vrste datotek"
 
-#: cps/web.py:1272
+#: cps/web.py:1271
 msgid "Book format not supported"
 msgstr ""
 
-#: cps/web.py:1274
+#: cps/web.py:1273
 msgid "Please configure the SMTP mail settings first..."
 msgstr "Najprej nastavite nastavitve pošte SMTP..."
 
-#: cps/web.py:1280
+#: cps/web.py:1279
 #, python-format
 msgid "Success! Book queued for sending to %(eReadermail)s"
 msgstr "Uspeh! Knjiga je v vrsti za pošiljanje v %(eReadermail)s"
 
-#: cps/web.py:1283
+#: cps/web.py:1282
 #, python-format
 msgid "Oops! There was an error sending book: %(res)s"
 msgstr "Ups! Pri pošiljanju knjige je prišlo do napake: %(res)s"
 
-#: cps/web.py:1285
+#: cps/web.py:1284
 msgid "Oops! Please update your profile with a valid eReader Email."
 msgstr "Ups! Posodobite svoj profil z veljavnim e-poštnim naslovom eReaderja."
 
-#: cps/web.py:1301 cps/web.py:1352
+#: cps/web.py:1300 cps/web.py:1351
 msgid "Oops! Email server is not configured, please contact your administrator."
 msgstr "Ups! E-poštni strežnik ni nastavljen, obrnite se na skrbnika."
 
-#: cps/web.py:1338
+#: cps/web.py:1337
 msgid "Oops! Your Email is not allowed."
 msgstr "Ups! Vaša e-pošta ni dovoljena."
 
-#: cps/web.py:1341
+#: cps/web.py:1340
 msgid "Success! Confirmation Email has been sent."
 msgstr "Uspeh! Potrditveno e-poštno sporočilo je bilo poslano."
 
-#: cps/web.py:1386 cps/web.py:1400
+#: cps/web.py:1385 cps/web.py:1399
 msgid "Cannot activate LDAP authentication"
 msgstr "Ni mogoče aktivirati avtentikacije LDAP"
 
-#: cps/web.py:1409
+#: cps/web.py:1408
 #, python-format
 msgid "you are now logged in as: '%(nickname)s'"
 msgstr "prijavljeni ste kot: '%(nickname)s'"
 
-#: cps/web.py:1416
+#: cps/web.py:1415
 #, python-format
 msgid "Fallback Login as: '%(nickname)s', LDAP Server not reachable, or user not known"
 msgstr "Rezervna prijava kot: %(nickname)s, strežnik LDAP ni dosegljiv ali uporabnik ni znan"
 
-#: cps/web.py:1421
+#: cps/web.py:1420
 #, python-format
 msgid "Could not login: %(message)s"
 msgstr "Ni se mogel prijaviti: %(message)s"
 
-#: cps/web.py:1425 cps/web.py:1450
+#: cps/web.py:1424 cps/web.py:1449
 msgid "Wrong Username or Password"
 msgstr "Napačno uporabniško ime ali geslo"
 
-#: cps/web.py:1432
+#: cps/web.py:1431
 msgid "New Password was sent to your email address"
 msgstr "Novo geslo je bilo poslano na vaš e-poštni naslov"
 
-#: cps/web.py:1436
+#: cps/web.py:1435
 msgid "An unknown error occurred. Please try again later."
 msgstr "Zgodila se je neznana napaka. Prosimo, poskusite znova pozneje."
 
-#: cps/web.py:1438
+#: cps/web.py:1437
 msgid "Please enter valid username to reset password"
 msgstr "Za ponastavitev gesla vnesite veljavno uporabniško ime"
 
-#: cps/web.py:1446
+#: cps/web.py:1445
 #, python-format
 msgid "You are now logged in as: '%(nickname)s'"
 msgstr "Prijavljeni ste kot: '%(nickname)s'"
 
-#: cps/web.py:1511 cps/web.py:1561
+#: cps/web.py:1510 cps/web.py:1560
 #, python-format
 msgid "%(name)s's Profile"
 msgstr "%(name)s profil"
 
-#: cps/web.py:1527
+#: cps/web.py:1526
 msgid "Success! Profile Updated"
 msgstr "Uspeh! Profil posodobljen"
 
-#: cps/web.py:1531
+#: cps/web.py:1530
 msgid "Oops! An account already exists for this Email."
 msgstr "Ups! Račun za to e-pošto že obstaja."
 
@@ -1651,51 +1685,51 @@ msgstr "Nisem našel veljavne datoteke gmail.json z informacijami OAuth"
 msgid "Delete temp folder contents"
 msgstr "Izbriši vsebino začasne mape"
 
-#: cps/tasks/convert.py:113
+#: cps/tasks/convert.py:114
 #, python-format
 msgid "%(book)s send to E-Reader"
 msgstr "%(book)s pošlji v e-bralnik"
 
-#: cps/tasks/convert.py:180
+#: cps/tasks/convert.py:181
 #, python-format
 msgid "Calibre ebook-convert %(tool)s not found"
 msgstr "Calibre ebook-convert %(tool)s ni najden"
 
-#: cps/tasks/convert.py:214
+#: cps/tasks/convert.py:215
 #, python-format
 msgid "%(format)s format not found on disk"
 msgstr "%(format)s vrsta ni najdena na disku"
 
-#: cps/tasks/convert.py:218
+#: cps/tasks/convert.py:219
 msgid "Ebook converter failed with unknown error"
 msgstr "Pretvornik e-knjig ni uspel z neznano napako"
 
-#: cps/tasks/convert.py:229
+#: cps/tasks/convert.py:230
 #, python-format
 msgid "Metadata export failed: %(error)s"
 msgstr ""
 
-#: cps/tasks/convert.py:240
+#: cps/tasks/convert.py:241
 #, python-format
 msgid "Kepubify-converter failed: %(error)s"
 msgstr "Kepubify-converter ni uspel: %(error)s"
 
-#: cps/tasks/convert.py:260
+#: cps/tasks/convert.py:261
 #, python-format
 msgid "Converted file not found or more than one file in folder %(folder)s"
 msgstr "Pretvorjena datoteka ni bila najdena ali je v mapi %(folder)s več kot ena datoteka"
 
-#: cps/tasks/convert.py:297 cps/tasks/convert.py:348
+#: cps/tasks/convert.py:293 cps/tasks/convert.py:344
 #, python-format
 msgid "Calibre failed with error: %(error)s"
 msgstr "Calibre ni uspel z napako: %(error)s"
 
-#: cps/tasks/convert.py:325
+#: cps/tasks/convert.py:321
 #, python-format
 msgid "Ebook-converter failed: %(error)s"
 msgstr "Ebook-converter ni uspel: %(error)s"
 
-#: cps/tasks/convert.py:353
+#: cps/tasks/convert.py:349
 msgid "Convert"
 msgstr "Pretvori"
 
@@ -1711,49 +1745,51 @@ msgstr "E-naslov"
 msgid "Backing up Metadata"
 msgstr "Varnostno kopiranje metapodatkov"
 
-#: cps/tasks/thumbnail.py:97
+#: cps/tasks/thumbnail.py:93
 #, python-format
 msgid "Generated %(count)s cover thumbnails"
 msgstr "Ustvarjene sličice naslovnic %(count)s"
 
-#: cps/tasks/thumbnail.py:233 cps/tasks/thumbnail.py:448
-#: cps/tasks/thumbnail.py:518
+#: cps/tasks/thumbnail.py:229 cps/tasks/thumbnail.py:444
+#: cps/tasks/thumbnail.py:514
 msgid "Cover Thumbnails"
 msgstr "Sličicah naslovnice"
 
-#: cps/tasks/thumbnail.py:294
+#: cps/tasks/thumbnail.py:290
 #, python-brace-format
 msgid "Generated {0} series thumbnails"
 msgstr "Ustvarjene sličice serije {0}"
 
-#: cps/tasks/thumbnail.py:459
+#: cps/tasks/thumbnail.py:455
 msgid "Clearing cover thumbnail cache"
 msgstr "Čiščenje predpomnilnika sličic naslovnice"
 
-#: cps/tasks/upload.py:39 cps/themes/caliblur/templates/layout.html:80
-#: cps/themes/caliblur/templates/layout.html:81
-#: cps/themes/standard/templates/admin.html:20
-#: cps/themes/standard/templates/layout.html:60
-#: cps/themes/standard/templates/user_table.html:146
+#: cps/tasks/upload.py:39 cps/themes/caliblur/templates/admin.html:28
+#: cps/themes/caliblur/templates/layout.html:84
+#: cps/themes/caliblur/templates/layout.html:85
+#: cps/themes/caliblur/templates/user_table.html:147
+#: cps/themes/standard/templates/admin.html:30
+#: cps/themes/standard/templates/layout.html:62
+#: cps/themes/standard/templates/user_table.html:147
 msgid "Upload"
 msgstr "Naloži"
 
-#: cps/templates/feed.xml:22 cps/themes/caliblur/templates/layout.html:173
+#: cps/templates/feed.xml:22 cps/themes/caliblur/templates/layout.html:177
 #: cps/themes/standard/templates/basic_index.html:12
-#: cps/themes/standard/templates/layout.html:155
+#: cps/themes/standard/templates/layout.html:157
 msgid "Next"
 msgstr "Naslednji"
 
-#: cps/templates/feed.xml:131 cps/themes/caliblur/templates/detail.html:44
-#: cps/themes/caliblur/templates/detail.html:63
-#: cps/themes/caliblur/templates/layout.html:143
-#: cps/themes/caliblur/templates/listenmp3.html:206
-#: cps/themes/caliblur/templates/listenmp3.html:223
-#: cps/themes/caliblur/templates/search.html:25
-#: cps/themes/caliblur/templates/search.html:38
-#: cps/themes/standard/templates/detail.html:316
-#: cps/themes/standard/templates/detail.html:335
-#: cps/themes/standard/templates/layout.html:124
+#: cps/templates/feed.xml:131 cps/themes/caliblur/templates/detail.html:43
+#: cps/themes/caliblur/templates/detail.html:62
+#: cps/themes/caliblur/templates/layout.html:147
+#: cps/themes/caliblur/templates/listenmp3.html:207
+#: cps/themes/caliblur/templates/listenmp3.html:224
+#: cps/themes/caliblur/templates/search.html:24
+#: cps/themes/caliblur/templates/search.html:36
+#: cps/themes/standard/templates/detail.html:310
+#: cps/themes/standard/templates/detail.html:329
+#: cps/themes/standard/templates/layout.html:126
 #: cps/themes/standard/templates/listenmp3.html:206
 #: cps/themes/standard/templates/listenmp3.html:223
 #: cps/themes/standard/templates/search.html:22
@@ -1821,8 +1857,8 @@ msgstr "Knjige, razvrščene po oceni"
 msgid "Books ordered by file formats"
 msgstr "Knjige, razvrščene po vrstah datotek"
 
-#: cps/templates/index.xml:142 cps/themes/caliblur/templates/layout.html:141
-#: cps/themes/standard/templates/layout.html:122
+#: cps/templates/index.xml:142 cps/themes/caliblur/templates/layout.html:145
+#: cps/themes/standard/templates/layout.html:124
 #: cps/themes/standard/templates/search_form.html:88
 msgid "Shelves"
 msgstr "Police"
@@ -1835,9 +1871,479 @@ msgstr "Knjige, urejene po policah"
 msgid "Calibre-Web eBook Catalog"
 msgstr "Katalog e-knjig Calibre-Web"
 
+#: cps/themes/caliblur/templates/admin.html:15
+#: cps/themes/standard/templates/admin.html:17
+msgid "Users"
+msgstr "Uporabniki"
+
+#: cps/themes/caliblur/templates/admin.html:21
+#: cps/themes/caliblur/templates/login.html:9
+#: cps/themes/caliblur/templates/login.html:10
+#: cps/themes/caliblur/templates/user_edit.html:11
+#: cps/themes/caliblur/templates/user_table.html:136
+#: cps/themes/standard/templates/admin.html:23
+#: cps/themes/standard/templates/login.html:12
+#: cps/themes/standard/templates/login.html:13
+#: cps/themes/standard/templates/register.html:9
+#: cps/themes/standard/templates/user_edit.html:11
+#: cps/themes/standard/templates/user_table.html:136
+msgid "Username"
+msgstr "Uporabniško ime"
+
+#: cps/themes/caliblur/templates/admin.html:22
+#: cps/themes/caliblur/templates/user_edit.html:16
+#: cps/themes/caliblur/templates/user_table.html:137
+#: cps/themes/standard/templates/admin.html:24
+#: cps/themes/standard/templates/register.html:14
+#: cps/themes/standard/templates/user_edit.html:16
+#: cps/themes/standard/templates/user_table.html:137
+msgid "Email"
+msgstr "E-pošta"
+
+#: cps/themes/caliblur/templates/admin.html:23
+#: cps/themes/standard/templates/admin.html:25
+msgid "Send to eReader Email"
+msgstr "Pošlji v e-pošto e-bralnika"
+
+#: cps/themes/caliblur/templates/admin.html:25
+#: cps/themes/caliblur/templates/layout.html:96
+#: cps/themes/caliblur/templates/user_table.html:145
+#: cps/themes/standard/templates/admin.html:27
+#: cps/themes/standard/templates/layout.html:73
+#: cps/themes/standard/templates/user_table.html:145
+msgid "Admin"
+msgstr "Administator"
+
+#: cps/themes/caliblur/templates/admin.html:26
+#: cps/themes/caliblur/templates/login.html:13
+#: cps/themes/caliblur/templates/login.html:15
+#: cps/themes/caliblur/templates/user_edit.html:24
+#: cps/themes/standard/templates/admin.html:28
+#: cps/themes/standard/templates/login.html:16
+#: cps/themes/standard/templates/login.html:18
+#: cps/themes/standard/templates/user_edit.html:26
+msgid "Password"
+msgstr "Geslo"
+
+#: cps/themes/caliblur/templates/admin.html:30
+#: cps/themes/caliblur/templates/detail.html:102
+#: cps/themes/caliblur/templates/shelf.html:14
+#: cps/themes/caliblur/templates/user_table.html:148
+#: cps/themes/standard/templates/admin.html:32
+#: cps/themes/standard/templates/detail.html:28
+#: cps/themes/standard/templates/detail.html:41
+#: cps/themes/standard/templates/shelf.html:8
+#: cps/themes/standard/templates/user_table.html:148
+msgid "Download"
+msgstr "Prenesi"
+
+#: cps/themes/caliblur/templates/admin.html:31
+#: cps/themes/standard/templates/admin.html:33
+msgid "View Books"
+msgstr "Oglejte si knjige"
+
+#: cps/themes/caliblur/templates/admin.html:32
+#: cps/themes/caliblur/templates/user_table.html:133
+#: cps/themes/caliblur/templates/user_table.html:150
+#: cps/themes/standard/templates/admin.html:34
+#: cps/themes/standard/templates/book_table.html:324
+#: cps/themes/standard/templates/user_table.html:133
+#: cps/themes/standard/templates/user_table.html:150
+msgid "Edit"
+msgstr "Uredi"
+
+#: cps/themes/caliblur/templates/admin.html:33
+#: cps/themes/caliblur/templates/book_edit.html:18
+#: cps/themes/caliblur/templates/modal_dialogs.html:63
+#: cps/themes/caliblur/templates/modal_dialogs.html:118
+#: cps/themes/caliblur/templates/user_edit.html:68
+#: cps/themes/caliblur/templates/user_table.html:151
+#: cps/themes/standard/templates/admin.html:35
+#: cps/themes/standard/templates/book_edit.html:18
+#: cps/themes/standard/templates/book_table.html:134
+#: cps/themes/standard/templates/book_table.html:184
+#: cps/themes/standard/templates/modal_dialogs.html:62
+#: cps/themes/standard/templates/modal_dialogs.html:117
+#: cps/themes/standard/templates/user_edit.html:70
+#: cps/themes/standard/templates/user_table.html:151
+msgid "Delete"
+msgstr "Izbriši"
+
+#: cps/themes/caliblur/templates/admin.html:34
+#: cps/themes/standard/templates/admin.html:36
+msgid "Public Shelf"
+msgstr "Javna polica"
+
+#: cps/themes/caliblur/templates/admin.html:67
+#: cps/themes/standard/templates/admin.html:70
+msgid "Import LDAP Users"
+msgstr "Uvoz uporabnikov LDAP"
+
+#: cps/themes/caliblur/templates/admin.html:74
+#: cps/themes/standard/templates/admin.html:78
+msgid "Email Server Settings"
+msgstr "Nastavitve e-poštnega strežnika"
+
+#: cps/themes/caliblur/templates/admin.html:78
+#: cps/themes/caliblur/templates/email_edit.html:33
+#: cps/themes/standard/templates/admin.html:82
+#: cps/themes/standard/templates/email_edit.html:35
+msgid "SMTP Hostname"
+msgstr "Ime gostitelja SMTP"
+
+#: cps/themes/caliblur/templates/admin.html:79
+#: cps/themes/caliblur/templates/email_edit.html:37
+#: cps/themes/standard/templates/admin.html:83
+#: cps/themes/standard/templates/email_edit.html:41
+msgid "SMTP Port"
+msgstr "Vrata SMTP"
+
+#: cps/themes/caliblur/templates/admin.html:80
+#: cps/themes/caliblur/templates/email_edit.html:41
+#: cps/themes/standard/templates/admin.html:84
+#: cps/themes/standard/templates/email_edit.html:47
+msgid "Encryption"
+msgstr "Šifriranje"
+
+#: cps/themes/caliblur/templates/admin.html:81
+#: cps/themes/caliblur/templates/email_edit.html:49
+#: cps/themes/standard/templates/admin.html:85
+#: cps/themes/standard/templates/email_edit.html:57
+msgid "SMTP Login"
+msgstr "Prijava v SMTP"
+
+#: cps/themes/caliblur/templates/admin.html:82
+#: cps/themes/caliblur/templates/admin.html:85
+#: cps/themes/caliblur/templates/email_edit.html:57
+#: cps/themes/standard/templates/admin.html:86
+#: cps/themes/standard/templates/admin.html:89
+#: cps/themes/standard/templates/email_edit.html:69
+msgid "From Email"
+msgstr "Iz e-poštnega naslova"
+
+#: cps/themes/caliblur/templates/admin.html:84
+#: cps/themes/standard/templates/admin.html:88
+msgid "Email Service"
+msgstr "Storitev e-pošte"
+
+#: cps/themes/caliblur/templates/admin.html:84
+#: cps/themes/standard/templates/admin.html:88
+msgid "Gmail via Oauth2"
+msgstr "Gmail prek Oauth2"
+
+#: cps/themes/caliblur/templates/admin.html:95
+#: cps/themes/standard/templates/admin.html:101
+msgid "Configuration"
+msgstr "Nastavitev"
+
+#: cps/themes/caliblur/templates/admin.html:97
+#: cps/themes/standard/templates/admin.html:105
+msgid "Calibre Database Directory"
+msgstr "Imenik zbirk podatkov Calibre"
+
+#: cps/themes/caliblur/templates/admin.html:98
+#: cps/themes/caliblur/templates/config_edit.html:60
+#: cps/themes/standard/templates/admin.html:106
+#: cps/themes/standard/templates/config_edit.html:60
+msgid "Log Level"
+msgstr "Raven dnevnika"
+
+#: cps/themes/caliblur/templates/admin.html:99
+#: cps/themes/standard/templates/admin.html:107
+msgid "Port"
+msgstr "Vrata"
+
+#: cps/themes/caliblur/templates/admin.html:101
+#: cps/themes/standard/templates/admin.html:109
+msgid "External Port"
+msgstr "Zunanja vrata"
+
+#: cps/themes/caliblur/templates/admin.html:103
+#: cps/themes/caliblur/templates/config_view_edit.html:26
+#: cps/themes/standard/templates/admin.html:115
+#: cps/themes/standard/templates/config_view_edit.html:26
+msgid "Books per Page"
+msgstr "Število knjig na stran"
+
+#: cps/themes/caliblur/templates/admin.html:104
+#: cps/themes/standard/templates/admin.html:116
+msgid "Uploads"
+msgstr "Nalaganje"
+
+#: cps/themes/caliblur/templates/admin.html:105
+#: cps/themes/caliblur/templates/login.html:37
+#: cps/themes/standard/templates/admin.html:117
+msgid "Anonymous Browsing"
+msgstr "Anonimno brskanje"
+
+#: cps/themes/caliblur/templates/admin.html:106
+#: cps/themes/standard/templates/admin.html:118
+msgid "Public Registration"
+msgstr "Javna registracija"
+
+#: cps/themes/caliblur/templates/admin.html:107
+#: cps/themes/standard/templates/admin.html:119
+msgid "Magic Link Remote Login"
+msgstr "Prijava v oddaljeno prijavo Magic Link"
+
+#: cps/themes/caliblur/templates/admin.html:108
+#: cps/themes/standard/templates/admin.html:120
+msgid "Reverse Proxy Login"
+msgstr "Prijava za povratni posredniški strežnik"
+
+#: cps/themes/caliblur/templates/admin.html:110
+#: cps/themes/caliblur/templates/config_edit.html:170
+#: cps/themes/standard/templates/admin.html:122
+#: cps/themes/standard/templates/config_edit.html:170
+msgid "Reverse Proxy Header Name"
+msgstr "Ime glave povratnega posredniškega strežnika"
+
+#: cps/themes/caliblur/templates/admin.html:111
+#: cps/themes/standard/templates/admin.html:123
+msgid "Reverse Proxy Trusted IPs/CIDRs"
+msgstr ""
+
+#: cps/themes/caliblur/templates/admin.html:112
+#: cps/themes/caliblur/templates/config_edit.html:183
+#: cps/themes/standard/templates/admin.html:124
+#: cps/themes/standard/templates/config_edit.html:183
+msgid "Reverse Proxy Shared Secret Header Name"
+msgstr ""
+
+#: cps/themes/caliblur/templates/admin.html:113
+#: cps/themes/standard/templates/admin.html:125
+msgid "Reverse Proxy Shared Secret Header"
+msgstr ""
+
+#: cps/themes/caliblur/templates/admin.html:114
+#: cps/themes/standard/templates/admin.html:126
+msgid "Reverse Proxy Shared Secret Configured"
+msgstr ""
+
+#: cps/themes/caliblur/templates/admin.html:117
+#: cps/themes/standard/templates/admin.html:132
+msgid "Edit Calibre Database Configuration"
+msgstr "Urejanje nastavitev podatkovne zbirke Calibre"
+
+#: cps/themes/caliblur/templates/admin.html:118
+#: cps/themes/standard/templates/admin.html:133
+msgid "Edit Basic Configuration"
+msgstr "Urejanje osnovnih nastavitev"
+
+#: cps/themes/caliblur/templates/admin.html:119
+#: cps/themes/standard/templates/admin.html:134
+msgid "Edit UI Configuration"
+msgstr "Urejanje nastavitev uporabniškega vmesnika"
+
+#: cps/themes/caliblur/templates/admin.html:126
+#: cps/themes/standard/templates/admin.html:142
+msgid "Scheduled Tasks"
+msgstr "Načrtovana opravila"
+
+#: cps/themes/caliblur/templates/admin.html:128
+#: cps/themes/caliblur/templates/schedule_edit.html:12
+#: cps/themes/standard/templates/admin.html:144
+#: cps/themes/standard/templates/schedule_edit.html:12
+#: cps/themes/standard/templates/tasks.html:19
+msgid "Start Time"
+msgstr "Čas začetka"
+
+#: cps/themes/caliblur/templates/admin.html:129
+#: cps/themes/caliblur/templates/schedule_edit.html:20
+#: cps/themes/standard/templates/admin.html:145
+#: cps/themes/standard/templates/schedule_edit.html:20
+msgid "Maximum Duration"
+msgstr "Najdaljše trajanje"
+
+#: cps/themes/caliblur/templates/admin.html:130
+#: cps/themes/caliblur/templates/schedule_edit.html:29
+#: cps/themes/standard/templates/admin.html:146
+#: cps/themes/standard/templates/schedule_edit.html:29
+msgid "Generate Thumbnails"
+msgstr "Ustvarjanje sličic"
+
+#: cps/themes/caliblur/templates/admin.html:131
+#: cps/themes/caliblur/templates/admin.html:150
+#: cps/themes/caliblur/templates/schedule_edit.html:37
+#: cps/themes/standard/templates/admin.html:147
+#: cps/themes/standard/templates/admin.html:166
+#: cps/themes/standard/templates/schedule_edit.html:37
+msgid "Reconnect Calibre Database"
+msgstr "Ponovna povezava podatkovne zbirke Calibre"
+
+#: cps/themes/caliblur/templates/admin.html:132
+#: cps/themes/caliblur/templates/schedule_edit.html:41
+#: cps/themes/standard/templates/admin.html:148
+#: cps/themes/standard/templates/schedule_edit.html:41
+msgid "Generate Metadata Backup Files"
+msgstr "Ustvarjanje varnostnih datotek metapodatkov"
+
+#: cps/themes/caliblur/templates/admin.html:136
+#: cps/themes/standard/templates/admin.html:153
+msgid "Refresh Thumbnail Cache"
+msgstr "Osvežitev predpomnilnika sličic"
+
+#: cps/themes/caliblur/templates/admin.html:144
+#: cps/themes/standard/templates/admin.html:162
+msgid "Administration"
+msgstr "Administracija"
+
+#: cps/themes/caliblur/templates/admin.html:146
+#: cps/themes/standard/templates/admin.html:164
+msgid "Download Debug Package"
+msgstr "Prenos paketa za odpravljanje napak"
+
+#: cps/themes/caliblur/templates/admin.html:147
+#: cps/themes/standard/templates/admin.html:165
+msgid "View Logs"
+msgstr "Prikaži dnevnike"
+
+#: cps/themes/caliblur/templates/admin.html:153
+#: cps/themes/standard/templates/admin.html:167
+msgid "Restart"
+msgstr "Ponovni zagon"
+
+#: cps/themes/caliblur/templates/admin.html:154
+#: cps/themes/standard/templates/admin.html:168
+msgid "Shutdown"
+msgstr "Izklop"
+
+#: cps/themes/caliblur/templates/admin.html:166
+#: cps/themes/standard/templates/admin.html:178
+msgid "Version Information"
+msgstr "Informacije o različici"
+
+#: cps/themes/caliblur/templates/admin.html:171
+#: cps/themes/standard/templates/admin.html:183
+msgid "Version"
+msgstr "Različica"
+
+#: cps/themes/caliblur/templates/admin.html:172
+#: cps/themes/standard/templates/admin.html:184
+msgid "Details"
+msgstr "Podrobnosti"
+
+#: cps/themes/caliblur/templates/admin.html:178
+#: cps/themes/standard/templates/admin.html:190
+msgid "Current Version"
+msgstr "Trenutna različica"
+
+#: cps/themes/caliblur/templates/admin.html:187
+#: cps/themes/standard/templates/admin.html:200
+msgid "Check for Update"
+msgstr "Preveri za posodobitev"
+
+#: cps/themes/caliblur/templates/admin.html:188
+#: cps/themes/standard/templates/admin.html:201
+msgid "Perform Update"
+msgstr "Izvedite posodobitev"
+
+#: cps/themes/caliblur/templates/admin.html:201
+#: cps/themes/standard/templates/admin.html:216
+msgid "Restart Calibre-Web"
+msgstr ""
+
+#: cps/themes/caliblur/templates/admin.html:202
+#: cps/themes/caliblur/templates/admin.html:221
+#: cps/themes/caliblur/templates/book_edit.html:54
+#: cps/themes/caliblur/templates/book_edit.html:238
+#: cps/themes/caliblur/templates/book_edit.html:257
+#: cps/themes/caliblur/templates/layout.html:80
+#: cps/themes/caliblur/templates/layout.html:189
+#: cps/themes/caliblur/templates/layout.html:193
+#: cps/themes/caliblur/templates/modal_dialogs.html:34
+#: cps/themes/caliblur/templates/user_edit.html:167
+#: cps/themes/caliblur/templates/user_edit.html:171
+#: cps/themes/standard/templates/admin.html:217
+#: cps/themes/standard/templates/admin.html:238
+#: cps/themes/standard/templates/book_edit.html:54
+#: cps/themes/standard/templates/book_edit.html:238
+#: cps/themes/standard/templates/book_edit.html:257
+#: cps/themes/standard/templates/layout.html:59
+#: cps/themes/standard/templates/layout.html:169
+#: cps/themes/standard/templates/layout.html:173
+#: cps/themes/standard/templates/modal_dialogs.html:34
+#: cps/themes/standard/templates/tasks.html:40
+#: cps/themes/standard/templates/user_edit.html:174
+#: cps/themes/standard/templates/user_edit.html:178
+msgid "Close"
+msgstr "Zapri"
+
+#: cps/themes/caliblur/templates/admin.html:205
+#: cps/themes/standard/templates/admin.html:220
+msgid "Are you sure you want to restart?"
+msgstr "Ali ste prepričani, da želite znova zagnati računalnik?"
+
+#: cps/themes/caliblur/templates/admin.html:210
+#: cps/themes/caliblur/templates/admin.html:225
+#: cps/themes/caliblur/templates/admin.html:244
+#: cps/themes/caliblur/templates/config_db.html:82
+#: cps/themes/standard/templates/admin.html:226
+#: cps/themes/standard/templates/admin.html:243
+#: cps/themes/standard/templates/admin.html:263
+#: cps/themes/standard/templates/config_db.html:83
+msgid "OK"
+msgstr "V redu"
+
+#: cps/themes/caliblur/templates/admin.html:211
+#: cps/themes/caliblur/templates/admin.html:226
+#: cps/themes/caliblur/templates/book_edit.html:222
+#: cps/themes/caliblur/templates/config_db.html:64
+#: cps/themes/caliblur/templates/config_edit.html:424
+#: cps/themes/caliblur/templates/config_view_edit.html:170
+#: cps/themes/caliblur/templates/detail.html:329
+#: cps/themes/caliblur/templates/email_edit.html:70
+#: cps/themes/caliblur/templates/modal_dialogs.html:62
+#: cps/themes/caliblur/templates/modal_dialogs.html:99
+#: cps/themes/caliblur/templates/modal_dialogs.html:117
+#: cps/themes/caliblur/templates/modal_dialogs.html:135
+#: cps/themes/caliblur/templates/remote_login_verify.html:16
+#: cps/themes/caliblur/templates/schedule_edit.html:45
+#: cps/themes/caliblur/templates/user_edit.html:154
+#: cps/themes/standard/templates/admin.html:227
+#: cps/themes/standard/templates/admin.html:244
+#: cps/themes/standard/templates/book_edit.html:221
+#: cps/themes/standard/templates/book_table.html:166
+#: cps/themes/standard/templates/book_table.html:185
+#: cps/themes/standard/templates/book_table.html:205
+#: cps/themes/standard/templates/book_table.html:225
+#: cps/themes/standard/templates/book_table.html:245
+#: cps/themes/standard/templates/book_table.html:265
+#: cps/themes/standard/templates/book_table.html:325
+#: cps/themes/standard/templates/config_db.html:67
+#: cps/themes/standard/templates/config_edit.html:423
+#: cps/themes/standard/templates/config_view_edit.html:170
+#: cps/themes/standard/templates/detail.html:347
+#: cps/themes/standard/templates/modal_dialogs.html:63
+#: cps/themes/standard/templates/modal_dialogs.html:99
+#: cps/themes/standard/templates/modal_dialogs.html:118
+#: cps/themes/standard/templates/modal_dialogs.html:136
+#: cps/themes/standard/templates/remote_login_verify.html:16
+#: cps/themes/standard/templates/schedule_edit.html:45
+#: cps/themes/standard/templates/shelf_edit.html:27
+#: cps/themes/standard/templates/tasks.html:50
+#: cps/themes/standard/templates/user_edit.html:159
+msgid "Cancel"
+msgstr "Prekliči"
+
+#: cps/themes/caliblur/templates/admin.html:220
+#: cps/themes/standard/templates/admin.html:237
+msgid "Stop Calibre-Web"
+msgstr ""
+
+#: cps/themes/caliblur/templates/admin.html:224
+#: cps/themes/standard/templates/admin.html:241
+msgid "Are you sure you want to shutdown?"
+msgstr "Ste prepričani, da želite izklopiti?"
+
+#: cps/themes/caliblur/templates/admin.html:235
+#: cps/themes/standard/templates/admin.html:254
+msgid "Update Calibre-Web"
+msgstr ""
+
 #: cps/themes/caliblur/templates/book_edit.html:11
 #: cps/themes/caliblur/templates/modal_dialogs.html:46
-#: cps/themes/standard/templates/book_edit.html:11
+#: cps/themes/standard/templates/book_edit.html:12
 #: cps/themes/standard/templates/modal_dialogs.html:46
 msgid "Delete Book"
 msgstr "Izbriši knjigo"
@@ -1846,110 +2352,80 @@ msgstr "Izbriši knjigo"
 msgid "Delete Format"
 msgstr ""
 
-#: cps/themes/caliblur/templates/book_edit.html:18
-#: cps/themes/caliblur/templates/modal_dialogs.html:63
-#: cps/themes/caliblur/templates/modal_dialogs.html:118
-#: cps/themes/caliblur/templates/user_edit.html:68
-#: cps/themes/standard/templates/admin.html:25
-#: cps/themes/standard/templates/book_edit.html:17
-#: cps/themes/standard/templates/book_table.html:132
-#: cps/themes/standard/templates/book_table.html:182
-#: cps/themes/standard/templates/modal_dialogs.html:62
-#: cps/themes/standard/templates/modal_dialogs.html:117
-#: cps/themes/standard/templates/user_edit.html:67
-#: cps/themes/standard/templates/user_table.html:150
-msgid "Delete"
-msgstr "Izbriši"
-
 #: cps/themes/caliblur/templates/book_edit.html:26
-#: cps/themes/standard/templates/book_edit.html:25
+#: cps/themes/standard/templates/book_edit.html:26
 msgid "Convert book format:"
 msgstr "Pretvori vrsto knjige:"
 
 #: cps/themes/caliblur/templates/book_edit.html:31
-#: cps/themes/standard/templates/book_edit.html:30
+#: cps/themes/standard/templates/book_edit.html:31
 msgid "Convert from:"
 msgstr "Pretvori iz:"
 
 #: cps/themes/caliblur/templates/book_edit.html:33
 #: cps/themes/caliblur/templates/book_edit.html:40
-#: cps/themes/standard/templates/book_edit.html:32
-#: cps/themes/standard/templates/book_edit.html:39
+#: cps/themes/standard/templates/book_edit.html:33
+#: cps/themes/standard/templates/book_edit.html:40
 msgid "select an option"
 msgstr "izberi možnost"
 
 #: cps/themes/caliblur/templates/book_edit.html:38
-#: cps/themes/standard/templates/book_edit.html:37
+#: cps/themes/standard/templates/book_edit.html:38
 msgid "Convert to:"
 msgstr "Pretvori v:"
 
 #: cps/themes/caliblur/templates/book_edit.html:47
-#: cps/themes/standard/templates/book_edit.html:46
+#: cps/themes/standard/templates/book_edit.html:47
 msgid "Convert book"
 msgstr "Pretvori knjigo"
 
 #: cps/themes/caliblur/templates/book_edit.html:54
-#: cps/themes/caliblur/templates/layout.html:76
-#: cps/themes/caliblur/templates/layout.html:124
-#: cps/themes/standard/templates/book_edit.html:53
-#: cps/themes/standard/templates/layout.html:57
+#: cps/themes/caliblur/templates/layout.html:80
+#: cps/themes/caliblur/templates/layout.html:128
+#: cps/themes/standard/templates/book_edit.html:54
+#: cps/themes/standard/templates/layout.html:59
 msgid "Uploading..."
 msgstr "Nalaganje..."
 
 #: cps/themes/caliblur/templates/book_edit.html:54
-#: cps/themes/caliblur/templates/book_edit.html:259
-#: cps/themes/caliblur/templates/layout.html:76
-#: cps/themes/caliblur/templates/layout.html:189
-#: cps/themes/caliblur/templates/modal_dialogs.html:34
-#: cps/themes/caliblur/templates/user_edit.html:171
-#: cps/themes/standard/templates/book_edit.html:53
-#: cps/themes/standard/templates/book_edit.html:257
-#: cps/themes/standard/templates/layout.html:57
-#: cps/themes/standard/templates/layout.html:171
-#: cps/themes/standard/templates/modal_dialogs.html:34
-#: cps/themes/standard/templates/user_edit.html:163
-msgid "Close"
-msgstr "Zapri"
-
-#: cps/themes/caliblur/templates/book_edit.html:54
-#: cps/themes/caliblur/templates/layout.html:76
-#: cps/themes/standard/templates/book_edit.html:53
-#: cps/themes/standard/templates/layout.html:57
+#: cps/themes/caliblur/templates/layout.html:80
+#: cps/themes/standard/templates/book_edit.html:54
+#: cps/themes/standard/templates/layout.html:59
 msgid "Error"
 msgstr "Napaka"
 
 #: cps/themes/caliblur/templates/book_edit.html:54
-#: cps/themes/caliblur/templates/layout.html:76
-#: cps/themes/standard/templates/book_edit.html:53
-#: cps/themes/standard/templates/layout.html:57
+#: cps/themes/caliblur/templates/layout.html:80
+#: cps/themes/standard/templates/book_edit.html:54
+#: cps/themes/standard/templates/layout.html:59
 msgid "Upload done, processing, please wait..."
 msgstr "Prenos opravljen, obdelujem, prosim počakajte..."
 
 #: cps/themes/caliblur/templates/book_edit.html:59
-#: cps/themes/standard/templates/book_edit.html:58
+#: cps/themes/standard/templates/book_edit.html:59
 msgid "Upload Format"
 msgstr "Nalaganje vrsta"
 
 #: cps/themes/caliblur/templates/book_edit.html:71
+#: cps/themes/caliblur/templates/detail.html:90
 #: cps/themes/caliblur/templates/detail.html:91
 #: cps/themes/caliblur/templates/detail.html:92
-#: cps/themes/caliblur/templates/detail.html:93
-#: cps/themes/standard/templates/book_table.html:274
-#: cps/themes/standard/templates/detail.html:351
+#: cps/themes/standard/templates/book_table.html:276
+#: cps/themes/standard/templates/detail.html:345
 msgid "Edit Metadata"
 msgstr "Urejanje metapodatkov"
 
 #: cps/themes/caliblur/templates/book_edit.html:73
-#: cps/themes/standard/templates/book_edit.html:71
+#: cps/themes/standard/templates/book_edit.html:72
 #: cps/themes/standard/templates/search_form.html:8
 msgid "Book Title"
 msgstr "Naslov knjige"
 
 #: cps/themes/caliblur/templates/book_edit.html:80
-#: cps/themes/caliblur/templates/book_edit.html:279
-#: cps/themes/caliblur/templates/book_edit.html:297
-#: cps/themes/caliblur/templates/detail.html:200
-#: cps/themes/standard/templates/book_edit.html:78
+#: cps/themes/caliblur/templates/book_edit.html:277
+#: cps/themes/caliblur/templates/book_edit.html:295
+#: cps/themes/caliblur/templates/detail.html:183
+#: cps/themes/standard/templates/book_edit.html:79
 #: cps/themes/standard/templates/book_edit.html:277
 #: cps/themes/standard/templates/book_edit.html:295
 #: cps/themes/standard/templates/search_form.html:12
@@ -1957,57 +2433,57 @@ msgid "Author"
 msgstr "Avtor"
 
 #: cps/themes/caliblur/templates/book_edit.html:84
-#: cps/themes/standard/templates/book_edit.html:82
+#: cps/themes/standard/templates/book_edit.html:83
 #: cps/themes/standard/templates/search_form.html:52
 msgid "Tags"
 msgstr "Oznake"
 
 #: cps/themes/caliblur/templates/book_edit.html:92
-#: cps/themes/standard/templates/book_edit.html:90
+#: cps/themes/standard/templates/book_edit.html:91
 msgid "Series ID"
 msgstr "Številka serije"
 
 #: cps/themes/caliblur/templates/book_edit.html:95
-#: cps/themes/standard/templates/book_edit.html:93
+#: cps/themes/standard/templates/book_edit.html:94
 msgid "Published Date"
 msgstr "Datum objave"
 
 #: cps/themes/caliblur/templates/book_edit.html:104
-#: cps/themes/caliblur/templates/book_edit.html:281
-#: cps/themes/caliblur/templates/book_edit.html:298
-#: cps/themes/caliblur/templates/detail.html:270
-#: cps/themes/caliblur/templates/listenmp3.html:107
+#: cps/themes/caliblur/templates/book_edit.html:279
+#: cps/themes/caliblur/templates/book_edit.html:296
+#: cps/themes/caliblur/templates/detail.html:253
+#: cps/themes/caliblur/templates/listenmp3.html:109
 #: cps/themes/standard/templates/basic_detail.html:61
-#: cps/themes/standard/templates/book_edit.html:102
+#: cps/themes/standard/templates/book_edit.html:103
 #: cps/themes/standard/templates/book_edit.html:279
 #: cps/themes/standard/templates/book_edit.html:296
-#: cps/themes/standard/templates/detail.html:205
+#: cps/themes/standard/templates/detail.html:199
 #: cps/themes/standard/templates/listenmp3.html:107
 #: cps/themes/standard/templates/search_form.html:16
 msgid "Publisher"
 msgstr "Založnik"
 
 #: cps/themes/caliblur/templates/book_edit.html:108
-#: cps/themes/caliblur/templates/detail.html:230
-#: cps/themes/caliblur/templates/listenmp3.html:69
+#: cps/themes/caliblur/templates/detail.html:213
+#: cps/themes/caliblur/templates/listenmp3.html:71
 #: cps/themes/caliblur/templates/user_edit.html:34
 #: cps/themes/standard/templates/basic_detail.html:41
-#: cps/themes/standard/templates/book_edit.html:106
-#: cps/themes/standard/templates/detail.html:165
+#: cps/themes/standard/templates/book_edit.html:107
+#: cps/themes/standard/templates/detail.html:159
 #: cps/themes/standard/templates/listenmp3.html:69
-#: cps/themes/standard/templates/user_edit.html:33
+#: cps/themes/standard/templates/user_edit.html:36
 msgid "Language"
 msgstr "Jezik"
 
 #: cps/themes/caliblur/templates/book_edit.html:112
-#: cps/themes/standard/templates/book_edit.html:110
+#: cps/themes/standard/templates/book_edit.html:111
 msgid "Rating"
 msgstr "Ocena"
 
 #: cps/themes/caliblur/templates/book_edit.html:116
-#: cps/themes/caliblur/templates/book_edit.html:284
-#: cps/themes/caliblur/templates/book_edit.html:299
-#: cps/themes/standard/templates/book_edit.html:114
+#: cps/themes/caliblur/templates/book_edit.html:282
+#: cps/themes/caliblur/templates/book_edit.html:297
+#: cps/themes/standard/templates/book_edit.html:115
 #: cps/themes/standard/templates/book_edit.html:282
 #: cps/themes/standard/templates/book_edit.html:297
 #: cps/themes/standard/templates/search_form.html:154
@@ -2015,430 +2491,943 @@ msgid "Description"
 msgstr "Opis"
 
 #: cps/themes/caliblur/templates/book_edit.html:120
-#: cps/themes/standard/templates/book_edit.html:118
+#: cps/themes/standard/templates/book_edit.html:119
 msgid "Identifiers"
 msgstr "Identifikatorji"
 
 #: cps/themes/caliblur/templates/book_edit.html:124
-#: cps/themes/caliblur/templates/book_edit.html:308
-#: cps/themes/standard/templates/book_edit.html:122
+#: cps/themes/caliblur/templates/book_edit.html:306
+#: cps/themes/standard/templates/book_edit.html:123
 #: cps/themes/standard/templates/book_edit.html:306
 msgid "Identifier Type"
 msgstr "Vrsta identifikatorja"
 
 #: cps/themes/caliblur/templates/book_edit.html:125
-#: cps/themes/caliblur/templates/book_edit.html:309
-#: cps/themes/standard/templates/book_edit.html:123
+#: cps/themes/caliblur/templates/book_edit.html:307
+#: cps/themes/standard/templates/book_edit.html:124
 #: cps/themes/standard/templates/book_edit.html:307
 msgid "Identifier Value"
 msgstr "Vrednost identifikatorja"
 
 #: cps/themes/caliblur/templates/book_edit.html:126
-#: cps/themes/caliblur/templates/book_edit.html:310
-#: cps/themes/standard/templates/book_edit.html:124
+#: cps/themes/caliblur/templates/book_edit.html:308
+#: cps/themes/caliblur/templates/user_table.html:24
+#: cps/themes/standard/templates/book_edit.html:125
 #: cps/themes/standard/templates/book_edit.html:308
 #: cps/themes/standard/templates/user_table.html:24
 msgid "Remove"
 msgstr "Odstrani"
 
 #: cps/themes/caliblur/templates/book_edit.html:131
-#: cps/themes/standard/templates/book_edit.html:129
+#: cps/themes/standard/templates/book_edit.html:130
 msgid "Add Identifier"
 msgstr "Dodaj identifikator"
 
 #: cps/themes/caliblur/templates/book_edit.html:135
-#: cps/themes/standard/templates/book_edit.html:133
+#: cps/themes/standard/templates/book_edit.html:134
 msgid "Fetch Cover from URL (JPEG - Image will be downloaded and stored in database)"
 msgstr "Prenesi naslovnico iz naslova URL (JPEG - slika se prenese in shrani v zbirko podatkov)"
 
 #: cps/themes/caliblur/templates/book_edit.html:139
-#: cps/themes/standard/templates/book_edit.html:137
+#: cps/themes/standard/templates/book_edit.html:138
 msgid "Upload Cover from Local Disk"
 msgstr "Prenesi naslovnico iz lokalnega diska"
 
 #: cps/themes/caliblur/templates/book_edit.html:151
-#: cps/themes/standard/templates/book_edit.html:149
+#: cps/themes/standard/templates/book_edit.html:150
 #: cps/themes/standard/templates/search_form.html:46
 #: cps/themes/standard/templates/search_form.html:167
 msgid "Yes"
 msgstr "Da"
 
 #: cps/themes/caliblur/templates/book_edit.html:152
-#: cps/themes/standard/templates/book_edit.html:150
+#: cps/themes/standard/templates/book_edit.html:151
 #: cps/themes/standard/templates/search_form.html:47
 #: cps/themes/standard/templates/search_form.html:168
 msgid "No"
 msgstr "Ne"
 
 #: cps/themes/caliblur/templates/book_edit.html:217
-#: cps/themes/standard/templates/book_edit.html:215
+#: cps/themes/standard/templates/book_edit.html:216
 msgid "View Book on Save"
 msgstr "Oglej si knjigo po shranjevanju"
 
 #: cps/themes/caliblur/templates/book_edit.html:220
-#: cps/themes/caliblur/templates/book_edit.html:238
-#: cps/themes/standard/templates/book_edit.html:218
-#: cps/themes/standard/templates/book_edit.html:236
+#: cps/themes/caliblur/templates/book_edit.html:237
+#: cps/themes/standard/templates/book_edit.html:219
+#: cps/themes/standard/templates/book_edit.html:237
 msgid "Fetch Metadata"
 msgstr "Pridobivanje metapodatkov"
 
 #: cps/themes/caliblur/templates/book_edit.html:221
-#: cps/themes/caliblur/templates/config_db.html:69
-#: cps/themes/caliblur/templates/email_edit.html:73
+#: cps/themes/caliblur/templates/config_db.html:65
+#: cps/themes/caliblur/templates/config_edit.html:423
+#: cps/themes/caliblur/templates/config_view_edit.html:169
+#: cps/themes/caliblur/templates/email_edit.html:71
+#: cps/themes/caliblur/templates/schedule_edit.html:44
 #: cps/themes/caliblur/templates/shelf_order.html:45
 #: cps/themes/caliblur/templates/user_edit.html:156
-#: cps/themes/standard/templates/book_edit.html:219
-#: cps/themes/standard/templates/config_db.html:65
-#: cps/themes/standard/templates/config_edit.html:452
-#: cps/themes/standard/templates/config_view_edit.html:175
-#: cps/themes/standard/templates/email_edit.html:66
+#: cps/themes/standard/templates/book_edit.html:220
+#: cps/themes/standard/templates/config_db.html:66
+#: cps/themes/standard/templates/config_edit.html:422
+#: cps/themes/standard/templates/config_view_edit.html:169
+#: cps/themes/standard/templates/email_edit.html:82
 #: cps/themes/standard/templates/schedule_edit.html:44
 #: cps/themes/standard/templates/shelf_edit.html:25
 #: cps/themes/standard/templates/shelf_order.html:41
-#: cps/themes/standard/templates/user_edit.html:142
+#: cps/themes/standard/templates/user_edit.html:157
 msgid "Save"
 msgstr "Shrani"
 
-#: cps/themes/caliblur/templates/book_edit.html:222
-#: cps/themes/caliblur/templates/config_db.html:68
-#: cps/themes/caliblur/templates/detail.html:346
-#: cps/themes/caliblur/templates/email_edit.html:72
-#: cps/themes/caliblur/templates/modal_dialogs.html:62
-#: cps/themes/caliblur/templates/modal_dialogs.html:99
-#: cps/themes/caliblur/templates/modal_dialogs.html:117
-#: cps/themes/caliblur/templates/modal_dialogs.html:135
-#: cps/themes/caliblur/templates/remote_login_verify.html:16
-#: cps/themes/caliblur/templates/user_edit.html:154
-#: cps/themes/standard/templates/admin.html:277
-#: cps/themes/standard/templates/admin.html:292
-#: cps/themes/standard/templates/book_edit.html:220
-#: cps/themes/standard/templates/book_table.html:164
-#: cps/themes/standard/templates/book_table.html:183
-#: cps/themes/standard/templates/book_table.html:203
-#: cps/themes/standard/templates/book_table.html:223
-#: cps/themes/standard/templates/book_table.html:243
-#: cps/themes/standard/templates/book_table.html:263
-#: cps/themes/standard/templates/book_table.html:323
-#: cps/themes/standard/templates/config_db.html:66
-#: cps/themes/standard/templates/config_edit.html:453
-#: cps/themes/standard/templates/config_view_edit.html:176
-#: cps/themes/standard/templates/detail.html:353
-#: cps/themes/standard/templates/modal_dialogs.html:63
-#: cps/themes/standard/templates/modal_dialogs.html:99
-#: cps/themes/standard/templates/modal_dialogs.html:118
-#: cps/themes/standard/templates/modal_dialogs.html:136
-#: cps/themes/standard/templates/remote_login_verify.html:16
-#: cps/themes/standard/templates/schedule_edit.html:45
-#: cps/themes/standard/templates/shelf_edit.html:27
-#: cps/themes/standard/templates/tasks.html:47
-#: cps/themes/standard/templates/user_edit.html:144
-msgid "Cancel"
-msgstr "Prekliči"
-
-#: cps/themes/caliblur/templates/book_edit.html:241
-#: cps/themes/standard/templates/book_edit.html:239
+#: cps/themes/caliblur/templates/book_edit.html:243
+#: cps/themes/standard/templates/book_edit.html:243
 msgid "Keyword"
 msgstr "Ključna beseda"
 
-#: cps/themes/caliblur/templates/book_edit.html:242
-#: cps/themes/standard/templates/book_edit.html:240
+#: cps/themes/caliblur/templates/book_edit.html:244
+#: cps/themes/standard/templates/book_edit.html:244
 msgid "Search keyword"
 msgstr "Ključna beseda za iskanje"
 
 #: cps/themes/caliblur/templates/book_edit.html:248
-#: cps/themes/standard/templates/book_edit.html:246
+#: cps/themes/standard/templates/book_edit.html:248
 msgid "Click the cover to load metadata to the form"
 msgstr "Klikni na naslovnico, da se v obrazec naložijo metapodatki."
 
-#: cps/themes/caliblur/templates/book_edit.html:255
-#: cps/themes/caliblur/templates/book_edit.html:294
+#: cps/themes/caliblur/templates/book_edit.html:253
+#: cps/themes/caliblur/templates/book_edit.html:292
 #: cps/themes/standard/templates/book_edit.html:253
 #: cps/themes/standard/templates/book_edit.html:292
 msgid "Loading..."
 msgstr "Nalaganje..."
 
-#: cps/themes/caliblur/templates/book_edit.html:286
-#: cps/themes/caliblur/templates/book_edit.html:300
+#: cps/themes/caliblur/templates/book_edit.html:284
+#: cps/themes/caliblur/templates/book_edit.html:298
 #: cps/themes/standard/templates/book_edit.html:284
 #: cps/themes/standard/templates/book_edit.html:298
 msgid "Source"
 msgstr "Vir:"
 
-#: cps/themes/caliblur/templates/book_edit.html:295
+#: cps/themes/caliblur/templates/book_edit.html:293
 #: cps/themes/standard/templates/book_edit.html:293
 msgid "Search error!"
 msgstr "Napaka pri iskanju!"
 
-#: cps/themes/caliblur/templates/book_edit.html:296
+#: cps/themes/caliblur/templates/book_edit.html:294
 #: cps/themes/standard/templates/book_edit.html:294
 msgid "No Result(s) found! Please try another keyword."
 msgstr "Ni najden noben rezultat! Poskusite z drugo ključno besedo."
 
 #: cps/themes/caliblur/templates/config_db.html:13
-#: cps/themes/standard/templates/config_db.html:12
+#: cps/themes/standard/templates/config_db.html:13
 msgid "Location of Calibre Database"
 msgstr "Lokacija podatkovne zbirke Calibre"
 
-#: cps/themes/caliblur/templates/config_db.html:22
-#: cps/themes/standard/templates/config_db.html:21
+#: cps/themes/caliblur/templates/config_db.html:20
+#: cps/themes/standard/templates/config_db.html:22
 msgid "Separate Book Files from Library"
 msgstr "Loči knjižne datoteke od knjižnice"
 
-#: cps/themes/caliblur/templates/config_db.html:35
-#: cps/themes/standard/templates/config_db.html:34
+#: cps/themes/caliblur/templates/config_db.html:31
+#: cps/themes/standard/templates/config_db.html:35
 msgid "Use Google Drive?"
 msgstr "Uporabljaš Google Drive?"
 
-#: cps/themes/caliblur/templates/config_db.html:40
-#: cps/themes/standard/templates/config_db.html:39
+#: cps/themes/caliblur/templates/config_db.html:36
+#: cps/themes/standard/templates/config_db.html:40
 msgid "Authenticate Google Drive"
 msgstr "Preverjanje pristnosti storitve Google Drive"
 
-#: cps/themes/caliblur/templates/config_db.html:45
-#: cps/themes/standard/templates/config_db.html:44
+#: cps/themes/caliblur/templates/config_db.html:41
+#: cps/themes/standard/templates/config_db.html:45
 msgid "Google Drive Calibre folder"
 msgstr "Mapa Calibre v Google Drive"
 
-#: cps/themes/caliblur/templates/config_db.html:53
-#: cps/themes/standard/templates/config_db.html:52
+#: cps/themes/caliblur/templates/config_db.html:49
+#: cps/themes/standard/templates/config_db.html:53
 msgid "Metadata Watch Channel ID"
 msgstr "Metapodatki Watch ID kanala"
 
-#: cps/themes/caliblur/templates/config_db.html:56
-#: cps/themes/standard/templates/config_db.html:55
+#: cps/themes/caliblur/templates/config_db.html:52
+#: cps/themes/standard/templates/config_db.html:56
 msgid "Revoke"
 msgstr "Preklic"
 
-#: cps/themes/caliblur/templates/config_db.html:84
-#: cps/themes/standard/templates/config_db.html:80
+#: cps/themes/caliblur/templates/config_db.html:80
+#: cps/themes/standard/templates/config_db.html:81
 msgid "New db location is invalid, please enter valid path"
 msgstr "Nova lokacija db je neveljavna, vnesite veljavno pot"
 
-#: cps/themes/caliblur/templates/config_db.html:86
-#: cps/themes/standard/templates/admin.html:276
-#: cps/themes/standard/templates/admin.html:291
-#: cps/themes/standard/templates/admin.html:311
-#: cps/themes/standard/templates/config_db.html:82
-msgid "OK"
-msgstr "V redu"
+#: cps/themes/caliblur/templates/config_edit.html:17
+#: cps/themes/standard/templates/config_edit.html:17
+msgid "Server Configuration"
+msgstr "Nastavitve strežnika"
+
+#: cps/themes/caliblur/templates/config_edit.html:23
+#: cps/themes/standard/templates/config_edit.html:23
+msgid "Server Port"
+msgstr "Vrata strežnika"
+
+#: cps/themes/caliblur/templates/config_edit.html:26
+#: cps/themes/standard/templates/config_edit.html:26
+msgid "SSL certfile location (leave it empty for non-SSL Servers)"
+msgstr "Lokacija datoteke SSL potrdila (za strežnike, ki ne uporabljajo SSL pustite prazno)"
+
+#: cps/themes/caliblur/templates/config_edit.html:31
+#: cps/themes/standard/templates/config_edit.html:31
+msgid "SSL Keyfile location (leave it empty for non-SSL Servers)"
+msgstr "Lokacija datoteke s ključi SSL (za strežnike, ki ne uporabljajo SSL pustite prazno)"
+
+#: cps/themes/caliblur/templates/config_edit.html:37
+#: cps/themes/standard/templates/config_edit.html:37
+msgid "Update Channel"
+msgstr "Kanal za posodobitve"
+
+#: cps/themes/caliblur/templates/config_edit.html:39
+#: cps/themes/standard/templates/config_edit.html:39
+msgid "Stable"
+msgstr "Stabilen"
+
+#: cps/themes/caliblur/templates/config_edit.html:40
+#: cps/themes/standard/templates/config_edit.html:40
+msgid "Nightly"
+msgstr "Nočen"
+
+#: cps/themes/caliblur/templates/config_edit.html:44
+#: cps/themes/standard/templates/config_edit.html:44
+msgid "Trusted Hosts (Comma Separated)"
+msgstr "Zaupanja vredni gostitelji (ločeni z vejico)"
+
+#: cps/themes/caliblur/templates/config_edit.html:54
+#: cps/themes/standard/templates/config_edit.html:54
+msgid "Logfile Configuration"
+msgstr "Nastavitev dnevniške datoteke"
+
+#: cps/themes/caliblur/templates/config_edit.html:69
+#: cps/themes/standard/templates/config_edit.html:69
+msgid "Location and name of logfile (calibre-web.log for no entry)"
+msgstr "Lokacija in ime dnevniške datoteke (calibre-web.log, če ni vneseno)"
+
+#: cps/themes/caliblur/templates/config_edit.html:74
+#: cps/themes/standard/templates/config_edit.html:74
+msgid "Enable Access Log"
+msgstr "Omogoči dnevnik dostopa"
+
+#: cps/themes/caliblur/templates/config_edit.html:77
+#: cps/themes/standard/templates/config_edit.html:77
+msgid "Location and name of access logfile (access.log for no entry)"
+msgstr "Lokacija in ime dnevniške datoteke dostopa (access.log, če ni vneseno)"
+
+#: cps/themes/caliblur/templates/config_edit.html:87
+#: cps/themes/standard/templates/config_edit.html:87
+msgid "Feature Configuration"
+msgstr "Nastavitve funkcij"
+
+#: cps/themes/caliblur/templates/config_edit.html:94
+#: cps/themes/standard/templates/config_edit.html:94
+msgid "Convert non-English characters in title and author while saving to disk"
+msgstr "Pretvarjanje neangleških znakov v naslovu in avtorju med shranjevanjem na disk"
+
+#: cps/themes/caliblur/templates/config_edit.html:98
+#: cps/themes/standard/templates/config_edit.html:98
+msgid "Embed Metadata to Ebook File on Download/Conversion/e-mail (needs Calibre/Kepubify binaries)"
+msgstr "Vstavljanje metapodatkov v datoteko e-knjige ob prenosu/pretvorbi/elektronski pošti (potrebujete binarne datoteke Calibre/Kepubify)"
+
+#: cps/themes/caliblur/templates/config_edit.html:102
+#: cps/themes/standard/templates/config_edit.html:102
+msgid "Enable Uploads"
+msgstr "Omogoči nalaganje"
+
+#: cps/themes/caliblur/templates/config_edit.html:102
+#: cps/themes/standard/templates/config_edit.html:102
+msgid "(Please ensure that users also have upload permissions)"
+msgstr "(prepričaj se, da imajo uporabniki tudi dovoljenja za nalaganje)"
+
+#: cps/themes/caliblur/templates/config_edit.html:106
+#: cps/themes/standard/templates/config_edit.html:106
+msgid "Allowed Upload Fileformats"
+msgstr "Dovoljene vrste datotek za nalaganje"
+
+#: cps/themes/caliblur/templates/config_edit.html:112
+#: cps/themes/standard/templates/config_edit.html:112
+msgid "Enable Anonymous Browsing"
+msgstr "Omogočanje anonimnega brskanja"
+
+#: cps/themes/caliblur/templates/config_edit.html:116
+#: cps/themes/standard/templates/config_edit.html:116
+msgid "Enable Public Registration"
+msgstr "Omogočanje javne registracije"
+
+#: cps/themes/caliblur/templates/config_edit.html:121
+#: cps/themes/standard/templates/config_edit.html:121
+msgid "Use Email as Username"
+msgstr "Uporabi e-pošto kot uporabniško ime"
+
+#: cps/themes/caliblur/templates/config_edit.html:126
+#: cps/themes/standard/templates/config_edit.html:126
+msgid "Enable Magic Link Remote Login"
+msgstr "Omogoči oddaljeno prijavo prek povezave Magic Link"
+
+#: cps/themes/caliblur/templates/config_edit.html:131
+#: cps/themes/standard/templates/config_edit.html:131
+msgid "Enable Kobo sync"
+msgstr "Omogoči sinhronizacijo s Kobo"
+
+#: cps/themes/caliblur/templates/config_edit.html:136
+#: cps/themes/standard/templates/config_edit.html:136
+msgid "Proxy unknown requests to Kobo Store"
+msgstr "Posredovanje neznanih zahtev do trgovine Kobo"
+
+#: cps/themes/caliblur/templates/config_edit.html:139
+#: cps/themes/standard/templates/config_edit.html:139
+msgid "Server External Port (for port forwarded API calls)"
+msgstr "Zunanja vrata strežnika (za posredovane klice API)"
+
+#: cps/themes/caliblur/templates/config_edit.html:147
+#: cps/themes/standard/templates/config_edit.html:147
+msgid "Use Goodreads"
+msgstr "Uporabi Goodreads"
+
+#: cps/themes/caliblur/templates/config_edit.html:151
+#: cps/themes/standard/templates/config_edit.html:151
+msgid "Goodreads API Key"
+msgstr "Ključ API Goodreads"
+
+#: cps/themes/caliblur/templates/config_edit.html:157
+#: cps/themes/standard/templates/config_edit.html:157
+msgid "Google Books API Key"
+msgstr ""
+
+#: cps/themes/caliblur/templates/config_edit.html:162
+#: cps/themes/standard/templates/config_edit.html:162
+msgid "Allow Reverse Proxy Authentication"
+msgstr "Omogočanje avtentikacije povratnega posrednika"
+
+#: cps/themes/caliblur/templates/config_edit.html:166
+#: cps/themes/standard/templates/config_edit.html:166
+msgid "Security Warning"
+msgstr ""
+
+#: cps/themes/caliblur/templates/config_edit.html:167
+#: cps/themes/standard/templates/config_edit.html:167
+msgid "Only enable this when Calibre-Web is reachable exclusively through a trusted reverse proxy. Never expose Calibre-Web directly to untrusted networks while reverse proxy authentication is enabled."
+msgstr ""
+
+#: cps/themes/caliblur/templates/config_edit.html:174
+#: cps/themes/standard/templates/config_edit.html:174
+msgid "Reverse Proxy Trusted IPs/CIDRs (Comma Separated)"
+msgstr ""
+
+#: cps/themes/caliblur/templates/config_edit.html:179
+#: cps/themes/standard/templates/config_edit.html:179
+msgid "Enable Reverse Proxy Shared Secret Header"
+msgstr ""
+
+#: cps/themes/caliblur/templates/config_edit.html:187
+#: cps/themes/standard/templates/config_edit.html:187
+msgid "Reverse Proxy Shared Secret"
+msgstr ""
+
+#: cps/themes/caliblur/templates/config_edit.html:195
+#: cps/themes/standard/templates/config_edit.html:195
+msgid "Login type"
+msgstr "Vrsta prijave"
+
+#: cps/themes/caliblur/templates/config_edit.html:197
+#: cps/themes/standard/templates/config_edit.html:197
+msgid "Use Standard Authentication"
+msgstr "Uporaba standardnega preverjanja pristnosti"
+
+#: cps/themes/caliblur/templates/config_edit.html:199
+#: cps/themes/standard/templates/config_edit.html:199
+msgid "Use LDAP Authentication"
+msgstr "Uporaba overjanja LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:202
+#: cps/themes/standard/templates/config_edit.html:202
+msgid "Use OAuth"
+msgstr "Uporaba protokola OAuth"
+
+#: cps/themes/caliblur/templates/config_edit.html:209
+#: cps/themes/standard/templates/config_edit.html:209
+msgid "LDAP Server Host Name or IP Address"
+msgstr "Gostiteljsko ime ali naslov IP strežnika LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:213
+#: cps/themes/standard/templates/config_edit.html:213
+msgid "LDAP Server Port"
+msgstr "Vrata strežnika LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:217
+#: cps/themes/standard/templates/config_edit.html:217
+msgid "LDAP Encryption"
+msgstr "Šifriranje LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:220
+#: cps/themes/standard/templates/config_edit.html:220
+msgid "TLS"
+msgstr "TLS"
+
+#: cps/themes/caliblur/templates/config_edit.html:221
+#: cps/themes/standard/templates/config_edit.html:221
+msgid "SSL"
+msgstr "SSL"
+
+#: cps/themes/caliblur/templates/config_edit.html:225
+#: cps/themes/standard/templates/config_edit.html:225
+msgid "LDAP CACertificate Path (Only needed for Client Certificate Authentication)"
+msgstr "Pot do CACcertifikata LDAP (potrebna samo za preverjanje pristnosti odjemalčevega certifikata)"
+
+#: cps/themes/caliblur/templates/config_edit.html:232
+#: cps/themes/standard/templates/config_edit.html:232
+msgid "LDAP Certificate Path (Only needed for Client Certificate Authentication)"
+msgstr "Pot potrdila LDAP (potrebna samo za preverjanje pristnosti potrdila odjemalca)"
+
+#: cps/themes/caliblur/templates/config_edit.html:239
+#: cps/themes/standard/templates/config_edit.html:239
+msgid "LDAP Keyfile Path (Only needed for Client Certificate Authentication)"
+msgstr "Pot do datoteke ključa LDAP (potrebna samo za preverjanje pristnosti odjemalčevega potrdila)"
+
+#: cps/themes/caliblur/templates/config_edit.html:248
+#: cps/themes/standard/templates/config_edit.html:248
+msgid "LDAP Authentication"
+msgstr "Preverjanje pristnosti LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:250
+#: cps/themes/standard/templates/config_edit.html:250
+msgid "Anonymous"
+msgstr "Anonimno"
+
+#: cps/themes/caliblur/templates/config_edit.html:251
+#: cps/themes/standard/templates/config_edit.html:251
+msgid "Unauthenticated"
+msgstr "Neavtentificirano"
+
+#: cps/themes/caliblur/templates/config_edit.html:252
+#: cps/themes/standard/templates/config_edit.html:252
+msgid "Simple"
+msgstr "Enostavno"
+
+#: cps/themes/caliblur/templates/config_edit.html:257
+#: cps/themes/standard/templates/config_edit.html:257
+msgid "LDAP Administrator Username"
+msgstr "Uporabniško ime skrbnika LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:263
+#: cps/themes/standard/templates/config_edit.html:263
+msgid "LDAP Administrator Password"
+msgstr "Geslo skrbnika LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:268
+#: cps/themes/standard/templates/config_edit.html:268
+msgid "LDAP Distinguished Name (DN)"
+msgstr "Razpoznavno ime (DN) LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:272
+#: cps/themes/standard/templates/config_edit.html:272
+msgid "LDAP User Object Filter"
+msgstr "Filtriranje predmeta uporabnika LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:277
+#: cps/themes/standard/templates/config_edit.html:277
+msgid "LDAP Server is OpenLDAP?"
+msgstr "Strežnik LDAP je OpenLDAP?"
+
+#: cps/themes/caliblur/templates/config_edit.html:279
+#: cps/themes/standard/templates/config_edit.html:279
+msgid "Following Settings are Needed For User Import"
+msgstr "Za uvoz uporabnika so potrebne naslednje nastavitve"
+
+#: cps/themes/caliblur/templates/config_edit.html:281
+#: cps/themes/standard/templates/config_edit.html:281
+msgid "LDAP Group Object Filter"
+msgstr "Filter objektov skupine LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:285
+#: cps/themes/standard/templates/config_edit.html:285
+msgid "LDAP Group Name"
+msgstr "Ime skupine LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:289
+#: cps/themes/standard/templates/config_edit.html:289
+msgid "LDAP Group Members Field"
+msgstr "Polje člani skupine LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:293
+#: cps/themes/standard/templates/config_edit.html:293
+msgid "LDAP Member User Filter Detection"
+msgstr "Zaznavanje filtrov za uporabnike članov LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:295
+#: cps/themes/standard/templates/config_edit.html:295
+msgid "Autodetect"
+msgstr "Samodejno zaznavanje"
+
+#: cps/themes/caliblur/templates/config_edit.html:296
+#: cps/themes/standard/templates/config_edit.html:296
+msgid "Custom Filter"
+msgstr "Filter po meri"
+
+#: cps/themes/caliblur/templates/config_edit.html:301
+#: cps/themes/standard/templates/config_edit.html:301
+msgid "LDAP Member User Filter"
+msgstr "Filtriranje uporabnikov članov LDAP"
+
+#: cps/themes/caliblur/templates/config_edit.html:311
+#: cps/themes/standard/templates/config_edit.html:311
+#, python-format
+msgid "Obtain %(provider)s OAuth Credential"
+msgstr "Pridobitev %(provider)s poverilnice OAuth"
+
+#: cps/themes/caliblur/templates/config_edit.html:314
+#: cps/themes/standard/templates/config_edit.html:314
+#, python-format
+msgid "%(provider)s OAuth Client Id"
+msgstr "%(provider)s Id odjemalca OAuth"
+
+#: cps/themes/caliblur/templates/config_edit.html:318
+#: cps/themes/standard/templates/config_edit.html:318
+#, python-format
+msgid "%(provider)s OAuth Client Secret"
+msgstr "%(provider)s skrivnost odjemalca OAuth"
+
+#: cps/themes/caliblur/templates/config_edit.html:332
+#: cps/themes/standard/templates/config_edit.html:332
+msgid "External binaries"
+msgstr "Zunanje binarne datoteke"
+
+#: cps/themes/caliblur/templates/config_edit.html:337
+#: cps/themes/standard/templates/config_edit.html:337
+msgid "Path to Calibre Binaries"
+msgstr "Pot do binarnih datotek Calibre"
+
+#: cps/themes/caliblur/templates/config_edit.html:343
+#: cps/themes/standard/templates/config_edit.html:343
+msgid "Calibre E-Book Converter Settings"
+msgstr "Nastavitve pretvornika e-knjig Calibre"
+
+#: cps/themes/caliblur/templates/config_edit.html:346
+#: cps/themes/standard/templates/config_edit.html:346
+msgid "Path to Kepubify E-Book Converter"
+msgstr "Pot do Kepubify pretvornika e-knjig"
+
+#: cps/themes/caliblur/templates/config_edit.html:352
+#: cps/themes/standard/templates/config_edit.html:352
+msgid "Location of Unrar binary"
+msgstr "Lokacija binarnega programa Unrar"
+
+#: cps/themes/caliblur/templates/config_edit.html:365
+#: cps/themes/standard/templates/config_edit.html:365
+msgid "Security Settings"
+msgstr "Varnostne nastavitve"
+
+#: cps/themes/caliblur/templates/config_edit.html:372
+#: cps/themes/standard/templates/config_edit.html:372
+msgid "Limit failed login attempts"
+msgstr "Omejitev neuspelih poskusov prijave"
+
+#: cps/themes/caliblur/templates/config_edit.html:376
+#: cps/themes/standard/templates/config_edit.html:376
+msgid "Configure Backend for Limiter"
+msgstr "Nastavitev zalednega sistema za omejitve"
+
+#: cps/themes/caliblur/templates/config_edit.html:380
+#: cps/themes/standard/templates/config_edit.html:380
+msgid "Options for Limiter Backend"
+msgstr "Možnosti za omejitev zalednega sistema"
+
+#: cps/themes/caliblur/templates/config_edit.html:386
+#: cps/themes/standard/templates/config_edit.html:386
+msgid "Check if file extensions matches file content on upload"
+msgstr "Preveri ali se končnice datotek ujemajo z vsebino datoteke pri nalaganju"
+
+#: cps/themes/caliblur/templates/config_edit.html:389
+#: cps/themes/standard/templates/config_edit.html:389
+msgid "Session protection"
+msgstr "Zaščita seje"
+
+#: cps/themes/caliblur/templates/config_edit.html:391
+#: cps/themes/standard/templates/config_edit.html:391
+msgid "Basic"
+msgstr "Osnovna"
+
+#: cps/themes/caliblur/templates/config_edit.html:392
+#: cps/themes/standard/templates/config_edit.html:392
+msgid "Strong"
+msgstr "Močna"
+
+#: cps/themes/caliblur/templates/config_edit.html:397
+#: cps/themes/standard/templates/config_edit.html:397
+msgid "User Password policy"
+msgstr "Pravilnik o geslih uporabnikov"
+
+#: cps/themes/caliblur/templates/config_edit.html:401
+#: cps/themes/standard/templates/config_edit.html:401
+msgid "Minimum password length"
+msgstr "Najmanjša dolžina gesla"
+
+#: cps/themes/caliblur/templates/config_edit.html:405
+#: cps/themes/standard/templates/config_edit.html:405
+msgid "Enforce number"
+msgstr "Obvezna uporaba številk"
+
+#: cps/themes/caliblur/templates/config_edit.html:406
+#: cps/themes/standard/templates/config_edit.html:406
+msgid "Enforce lowercase characters"
+msgstr "Obvezna uporaba malih črk"
+
+#: cps/themes/caliblur/templates/config_edit.html:407
+#: cps/themes/standard/templates/config_edit.html:407
+msgid "Enforce uppercase characters"
+msgstr "Obvezna uporaba velikih črk"
+
+#: cps/themes/caliblur/templates/config_edit.html:408
+#: cps/themes/standard/templates/config_edit.html:408
+msgid "Enforce characters (needed For Chinese/Japanese/Korean Characters)"
+msgstr "Obvezna uporaba znakov (potrebno za kitajske/japonske/korejske znake)"
+
+#: cps/themes/caliblur/templates/config_edit.html:409
+#: cps/themes/standard/templates/config_edit.html:409
+msgid "Enforce special characters"
+msgstr "Obvezna uporaba posebnih znakov"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:16
+#: cps/themes/standard/templates/config_view_edit.html:16
+msgid "View Configuration"
+msgstr "Prikaži nastavitve"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:22
+#: cps/themes/standard/templates/book_table.html:92
+#: cps/themes/standard/templates/book_table.html:282
+#: cps/themes/standard/templates/config_view_edit.html:22
+#: cps/themes/standard/templates/shelf_edit.html:8
+msgid "Title"
+msgstr "Naslov"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:30
+#: cps/themes/standard/templates/config_view_edit.html:30
+msgid "No. of Random Books to Display"
+msgstr "Število naključnih knjig za prikaz"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:34
+#: cps/themes/standard/templates/config_view_edit.html:34
+msgid "No. of Authors to Display Before Hiding (0=Disable Hiding)"
+msgstr "Število avtorjev, ki se prikažejo pred skrivanjem (0 = onemogoči skrivanje)"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:38
+#: cps/themes/standard/templates/config_view_edit.html:38
+#: cps/themes/standard/templates/readcbr.html:101
+msgid "Theme"
+msgstr "Tema"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:46
+#: cps/themes/standard/templates/config_view_edit.html:46
+msgid "Regular Expression for Ignoring Columns"
+msgstr "Regularni izraz za ignoriranje stolpcev"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:50
+#: cps/themes/standard/templates/config_view_edit.html:50
+msgid "Link Read/Unread Status to Calibre Column"
+msgstr "Poveži stanje prebrano/neprebrano s stolpcem Calibre"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:59
+#: cps/themes/standard/templates/config_view_edit.html:59
+msgid "View Restrictions based on Calibre column"
+msgstr "Prikaz omejitev na podlagi stolpca Calibre"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:68
+#: cps/themes/standard/templates/config_view_edit.html:68
+msgid "Regular Expression for Title Sorting"
+msgstr "Regularni izraz za razvrščanje naslovov"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:78
+#: cps/themes/standard/templates/config_view_edit.html:78
+msgid "Default Settings for New Users"
+msgstr "Privzete nastavitve za nove uporabnike"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:85
+#: cps/themes/caliblur/templates/user_edit.html:93
+#: cps/themes/standard/templates/config_view_edit.html:85
+#: cps/themes/standard/templates/user_edit.html:107
+msgid "Admin User"
+msgstr "Administratorski uporabnik"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:89
+#: cps/themes/caliblur/templates/user_edit.html:98
+#: cps/themes/standard/templates/config_view_edit.html:89
+#: cps/themes/standard/templates/user_edit.html:112
+msgid "Allow Downloads"
+msgstr "Dovoli prenose"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:93
+#: cps/themes/caliblur/templates/user_edit.html:102
+#: cps/themes/standard/templates/config_view_edit.html:93
+#: cps/themes/standard/templates/user_edit.html:116
+msgid "Allow eBook Viewer"
+msgstr "Dovoli pregledovalnik e-knjig"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:98
+#: cps/themes/caliblur/templates/user_edit.html:107
+#: cps/themes/standard/templates/config_view_edit.html:98
+#: cps/themes/standard/templates/user_edit.html:121
+msgid "Allow Uploads"
+msgstr "Dovoli nalaganje"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:103
+#: cps/themes/caliblur/templates/user_edit.html:112
+#: cps/themes/standard/templates/config_view_edit.html:103
+#: cps/themes/standard/templates/user_edit.html:126
+msgid "Allow Edit"
+msgstr "Omogoči urejanje"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:108
+#: cps/themes/caliblur/templates/user_edit.html:117
+#: cps/themes/standard/templates/config_view_edit.html:108
+#: cps/themes/standard/templates/user_edit.html:131
+msgid "Allow Delete Books"
+msgstr "Dovoli izbris knjig"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:113
+#: cps/themes/caliblur/templates/user_edit.html:123
+#: cps/themes/standard/templates/config_view_edit.html:113
+#: cps/themes/standard/templates/user_edit.html:137
+msgid "Allow Changing Password"
+msgstr "Dovoli spreminjanje gesla"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:117
+#: cps/themes/caliblur/templates/user_edit.html:127
+#: cps/themes/standard/templates/config_view_edit.html:117
+#: cps/themes/standard/templates/user_edit.html:141
+msgid "Allow Editing Public Shelves"
+msgstr "Omogoči urejanje javnih polic"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:120
+#: cps/themes/standard/templates/config_view_edit.html:120
+msgid "Default Language"
+msgstr "Privzeti jezik"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:128
+#: cps/themes/standard/templates/config_view_edit.html:128
+msgid "Default Visible Language of Books"
+msgstr "Privzet vidni jezik knjig"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:143
+#: cps/themes/standard/templates/config_view_edit.html:143
+msgid "Default Visibilities for New Users"
+msgstr "Privzete vidnosti za nove uporabnike"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:158
+#: cps/themes/caliblur/templates/user_edit.html:85
+#: cps/themes/caliblur/templates/user_table.html:156
+#: cps/themes/standard/templates/config_view_edit.html:158
+#: cps/themes/standard/templates/user_edit.html:93
+#: cps/themes/standard/templates/user_table.html:156
+msgid "Show Random Books in Detail View"
+msgstr "Prikaži naključne knjige v podrobnem pogledu"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:161
+#: cps/themes/caliblur/templates/user_edit.html:142
+#: cps/themes/standard/templates/config_view_edit.html:161
+#: cps/themes/standard/templates/user_edit.html:97
+msgid "Add Allowed/Denied Tags"
+msgstr "Dodajanje oznak dovoljeno/zavrnjeno"
+
+#: cps/themes/caliblur/templates/config_view_edit.html:162
+#: cps/themes/standard/templates/config_view_edit.html:162
+msgid "Add Allowed/Denied custom column values"
+msgstr "Dodajanje vrednosti stolpca dovoljeno/zavrnjeno po meri"
 
 #: cps/themes/caliblur/templates/detail.html:29
 #: cps/themes/caliblur/templates/detail.html:32
-#: cps/themes/caliblur/templates/listenmp3.html:195
+#: cps/themes/caliblur/templates/listenmp3.html:197
 #: cps/themes/caliblur/templates/search.html:18
 #: cps/themes/caliblur/templates/search.html:19
-#: cps/themes/standard/templates/detail.html:304
+#: cps/themes/standard/templates/detail.html:298
 #: cps/themes/standard/templates/listenmp3.html:195
 #: cps/themes/standard/templates/search.html:16
 msgid "Add to shelf"
 msgstr "Dodaj na polico"
 
-#: cps/themes/caliblur/templates/detail.html:79
-#: cps/themes/caliblur/templates/listenmp3.html:163
+#: cps/themes/caliblur/templates/detail.html:78
+#: cps/themes/caliblur/templates/listenmp3.html:165
 msgid "Mark As Unread"
 msgstr "Označi kot neprebrano"
 
-#: cps/themes/caliblur/templates/detail.html:79
-#: cps/themes/caliblur/templates/listenmp3.html:163
+#: cps/themes/caliblur/templates/detail.html:78
+#: cps/themes/caliblur/templates/listenmp3.html:165
 msgid "Mark As Read"
 msgstr "Označi kot prebrano"
 
-#: cps/themes/caliblur/templates/detail.html:82
-#: cps/themes/standard/templates/detail.html:266
+#: cps/themes/caliblur/templates/detail.html:81
+#: cps/themes/standard/templates/detail.html:260
 msgid "Mark Book as Read or Unread"
 msgstr "Označite knjigo kot prebrano ali neprebrano"
 
-#: cps/themes/caliblur/templates/detail.html:82
-#: cps/themes/caliblur/templates/listenmp3.html:164
-#: cps/themes/standard/templates/detail.html:266
+#: cps/themes/caliblur/templates/detail.html:81
+#: cps/themes/caliblur/templates/listenmp3.html:166
+#: cps/themes/standard/templates/detail.html:260
 #: cps/themes/standard/templates/listenmp3.html:164
 msgid "Read"
 msgstr "Preberi"
 
-#: cps/themes/caliblur/templates/detail.html:146
-#: cps/themes/caliblur/templates/detail.html:147
-#: cps/themes/caliblur/templates/detail.html:162
-#: cps/themes/caliblur/templates/detail.html:163
+#: cps/themes/caliblur/templates/detail.html:143
+#: cps/themes/caliblur/templates/detail.html:144
+#: cps/themes/caliblur/templates/detail.html:158
 #: cps/themes/standard/templates/detail.html:85
 #: cps/themes/standard/templates/detail.html:99
 msgid "Read in Browser"
 msgstr "Preberi v brskalniku"
 
-#: cps/themes/caliblur/templates/detail.html:171
-#: cps/themes/caliblur/templates/detail.html:172
-#: cps/themes/caliblur/templates/detail.html:192
+#: cps/themes/caliblur/templates/detail.html:166
+#: cps/themes/caliblur/templates/detail.html:167
+#: cps/themes/caliblur/templates/detail.html:175
 #: cps/themes/standard/templates/detail.html:108
-#: cps/themes/standard/templates/detail.html:128
+#: cps/themes/standard/templates/detail.html:122
 msgid "Listen in Browser"
 msgstr "Poslušaj v brskalniku"
 
-#: cps/themes/caliblur/templates/detail.html:223
-#: cps/themes/caliblur/templates/listenmp3.html:62
+#: cps/themes/caliblur/templates/detail.html:206
+#: cps/themes/caliblur/templates/listenmp3.html:64
 #: cps/themes/standard/templates/basic_detail.html:34
-#: cps/themes/standard/templates/detail.html:158
+#: cps/themes/standard/templates/detail.html:152
 #: cps/themes/standard/templates/listenmp3.html:62
 #, python-format
 msgid "Book %(index)s of %(range)s"
 msgstr "Knjiga %(index)s v %(range)s"
 
-#: cps/themes/caliblur/templates/detail.html:279
-#: cps/themes/caliblur/templates/listenmp3.html:116
+#: cps/themes/caliblur/templates/detail.html:262
+#: cps/themes/caliblur/templates/listenmp3.html:118
 #: cps/themes/standard/templates/basic_detail.html:70
-#: cps/themes/standard/templates/detail.html:214
+#: cps/themes/standard/templates/detail.html:208
 #: cps/themes/standard/templates/listenmp3.html:116
 msgid "Published"
 msgstr "Objavljeno"
 
-#: cps/themes/caliblur/templates/detail.html:336
-#: cps/themes/caliblur/templates/listenmp3.html:182
+#: cps/themes/caliblur/templates/detail.html:319
+#: cps/themes/caliblur/templates/listenmp3.html:184
 #: cps/themes/standard/templates/basic_detail.html:76
-#: cps/themes/standard/templates/detail.html:289
+#: cps/themes/standard/templates/detail.html:283
 #: cps/themes/standard/templates/listenmp3.html:182
 msgid "Description:"
 msgstr "Opis:"
 
 #: cps/themes/caliblur/templates/email_edit.html:14
-#: cps/themes/standard/templates/email_edit.html:13
+#: cps/themes/standard/templates/email_edit.html:15
 msgid "Email Account Type"
 msgstr "Vrsta e-poštnega računa"
 
 #: cps/themes/caliblur/templates/email_edit.html:16
-#: cps/themes/standard/templates/email_edit.html:15
+#: cps/themes/standard/templates/email_edit.html:17
 msgid "Standard Email Account"
 msgstr "Standardni e-poštni račun"
 
 #: cps/themes/caliblur/templates/email_edit.html:17
-#: cps/themes/standard/templates/email_edit.html:16
+#: cps/themes/standard/templates/email_edit.html:18
 msgid "Gmail Account"
 msgstr "Račun Gmail"
 
 #: cps/themes/caliblur/templates/email_edit.html:24
-#: cps/themes/standard/templates/email_edit.html:22
+#: cps/themes/standard/templates/email_edit.html:25
 msgid "Setup Gmail Account"
 msgstr "Nastavitev računa Gmail"
 
 #: cps/themes/caliblur/templates/email_edit.html:26
-#: cps/themes/standard/templates/email_edit.html:24
+#: cps/themes/standard/templates/email_edit.html:27
 msgid "Revoke Gmail Access"
 msgstr "Preklic dostopov do Gmail"
 
-#: cps/themes/caliblur/templates/email_edit.html:33
-#: cps/themes/standard/templates/admin.html:67
-#: cps/themes/standard/templates/email_edit.html:31
-msgid "SMTP Hostname"
-msgstr "Ime gostitelja SMTP"
-
-#: cps/themes/caliblur/templates/email_edit.html:37
-#: cps/themes/standard/templates/admin.html:71
-#: cps/themes/standard/templates/email_edit.html:35
-msgid "SMTP Port"
-msgstr "Vrata SMTP"
-
-#: cps/themes/caliblur/templates/email_edit.html:41
-#: cps/themes/standard/templates/admin.html:75
-#: cps/themes/standard/templates/email_edit.html:39
-msgid "Encryption"
-msgstr "Šifriranje"
-
 #: cps/themes/caliblur/templates/email_edit.html:44
-#: cps/themes/standard/templates/email_edit.html:42
+#: cps/themes/standard/templates/email_edit.html:50
 msgid "STARTTLS"
 msgstr "STARTTLS"
 
 #: cps/themes/caliblur/templates/email_edit.html:45
-#: cps/themes/standard/templates/email_edit.html:43
+#: cps/themes/standard/templates/email_edit.html:51
 msgid "SSL/TLS"
 msgstr "SSL/TLS"
 
-#: cps/themes/caliblur/templates/email_edit.html:49
-#: cps/themes/standard/templates/admin.html:79
-#: cps/themes/standard/templates/email_edit.html:47
-msgid "SMTP Login"
-msgstr "Prijava v SMTP"
-
 #: cps/themes/caliblur/templates/email_edit.html:53
-#: cps/themes/standard/templates/email_edit.html:51
+#: cps/themes/standard/templates/email_edit.html:63
 msgid "SMTP Password"
 msgstr "Geslo za SMTP"
 
-#: cps/themes/caliblur/templates/email_edit.html:57
-#: cps/themes/standard/templates/admin.html:83
-#: cps/themes/standard/templates/admin.html:94
-#: cps/themes/standard/templates/email_edit.html:55
-msgid "From Email"
-msgstr "Iz e-poštnega naslova"
-
 #: cps/themes/caliblur/templates/email_edit.html:60
-#: cps/themes/standard/templates/email_edit.html:58
+#: cps/themes/standard/templates/email_edit.html:74
 msgid "Attachment Size Limit"
 msgstr "Omejitev velikosti priloge"
 
-#: cps/themes/caliblur/templates/email_edit.html:74
-#: cps/themes/standard/templates/email_edit.html:67
+#: cps/themes/caliblur/templates/email_edit.html:72
+#: cps/themes/standard/templates/email_edit.html:83
 msgid "Save and Send Test Email"
 msgstr "Shrani in pošlji testno e-pošto"
 
-#: cps/themes/caliblur/templates/email_edit.html:80
-#: cps/themes/standard/templates/email_edit.html:74
+#: cps/themes/caliblur/templates/email_edit.html:78
+#: cps/themes/standard/templates/email_edit.html:91
 msgid "Allowed Domains (Whitelist)"
 msgstr "Dovoljene domene (bel seznam)"
 
-#: cps/themes/caliblur/templates/email_edit.html:84
-#: cps/themes/caliblur/templates/email_edit.html:111
-#: cps/themes/standard/templates/email_edit.html:78
-#: cps/themes/standard/templates/email_edit.html:105
+#: cps/themes/caliblur/templates/email_edit.html:82
+#: cps/themes/caliblur/templates/email_edit.html:109
+#: cps/themes/standard/templates/email_edit.html:95
+#: cps/themes/standard/templates/email_edit.html:126
 msgid "Add Domain"
 msgstr "Dodajanje domene"
 
-#: cps/themes/caliblur/templates/email_edit.html:87
-#: cps/themes/caliblur/templates/email_edit.html:114
-#: cps/themes/standard/templates/email_edit.html:81
-#: cps/themes/standard/templates/email_edit.html:108
+#: cps/themes/caliblur/templates/email_edit.html:85
+#: cps/themes/caliblur/templates/email_edit.html:112
+#: cps/themes/caliblur/templates/user_table.html:27
+#: cps/themes/standard/templates/email_edit.html:98
+#: cps/themes/standard/templates/email_edit.html:129
 #: cps/themes/standard/templates/user_table.html:27
 msgid "Add"
 msgstr "Dodaj"
 
-#: cps/themes/caliblur/templates/email_edit.html:92
-#: cps/themes/caliblur/templates/email_edit.html:102
-#: cps/themes/standard/templates/email_edit.html:86
-#: cps/themes/standard/templates/email_edit.html:96
+#: cps/themes/caliblur/templates/email_edit.html:90
+#: cps/themes/caliblur/templates/email_edit.html:100
+#: cps/themes/standard/templates/email_edit.html:104
+#: cps/themes/standard/templates/email_edit.html:116
 msgid "Enter domainname"
 msgstr "Vnesi ime domene"
 
-#: cps/themes/caliblur/templates/email_edit.html:98
-#: cps/themes/standard/templates/email_edit.html:92
+#: cps/themes/caliblur/templates/email_edit.html:96
+#: cps/themes/standard/templates/email_edit.html:111
 msgid "Denied Domains (Blacklist)"
 msgstr "Zavrnjene domene (črni seznam)"
 
-#: cps/themes/caliblur/templates/http_error.html:33
-#: cps/themes/standard/templates/http_error.html:31
+#: cps/themes/caliblur/templates/grid.html:21
+#: cps/themes/standard/templates/grid.html:22
+msgid "List"
+msgstr "Seznam"
+
+#: cps/themes/caliblur/templates/http_error.html:37
+#: cps/themes/standard/templates/http_error.html:36
 msgid "Calibre-Web Instance is unconfigured, please contact your administrator"
 msgstr "Instanca Calibre-Web ni nastavljena, obrni se na skrbnika"
 
-#: cps/themes/caliblur/templates/http_error.html:43
-#: cps/themes/standard/templates/http_error.html:41
+#: cps/themes/caliblur/templates/http_error.html:47
+#: cps/themes/standard/templates/http_error.html:46
 msgid "Create Issue"
 msgstr "Ustvarjanje poročila o težavi"
 
-#: cps/themes/caliblur/templates/http_error.html:51
-#: cps/themes/standard/templates/http_error.html:49
+#: cps/themes/caliblur/templates/http_error.html:55
+#: cps/themes/standard/templates/http_error.html:54
 msgid "Return to Database config"
 msgstr ""
 
-#: cps/themes/caliblur/templates/http_error.html:53
-#: cps/themes/standard/templates/http_error.html:51
+#: cps/themes/caliblur/templates/http_error.html:57
+#: cps/themes/standard/templates/http_error.html:56
 msgid "Return to Home"
 msgstr "Vrnitev domov"
 
-#: cps/themes/caliblur/templates/http_error.html:56
-#: cps/themes/standard/templates/http_error.html:54
+#: cps/themes/caliblur/templates/http_error.html:60
+#: cps/themes/standard/templates/http_error.html:59
 msgid "Logout User"
 msgstr "Odjava uporabnika"
 
 #: cps/themes/caliblur/templates/index.html:30
 #: cps/themes/caliblur/templates/index.html:113
-#: cps/themes/caliblur/templates/search.html:84
-#: cps/themes/caliblur/templates/shelf.html:69
+#: cps/themes/caliblur/templates/search.html:82
+#: cps/themes/caliblur/templates/shelf.html:68
 #: cps/themes/standard/templates/author.html:56
 #: cps/themes/standard/templates/author.html:113
 #: cps/themes/standard/templates/index.html:30
@@ -2459,7 +3448,7 @@ msgid "Sort descending according to download count"
 msgstr "Razvrsti padajoče glede na število prenosov"
 
 #: cps/themes/caliblur/templates/index.html:74
-#: cps/themes/caliblur/templates/search.html:48
+#: cps/themes/caliblur/templates/search.html:46
 #: cps/themes/caliblur/templates/shelf.html:30
 #: cps/themes/standard/templates/author.html:26
 #: cps/themes/standard/templates/index.html:74
@@ -2469,7 +3458,7 @@ msgid "Sort according to book date, newest first"
 msgstr "Razvrstite glede na datum knjige, najprej najnovejši"
 
 #: cps/themes/caliblur/templates/index.html:75
-#: cps/themes/caliblur/templates/search.html:49
+#: cps/themes/caliblur/templates/search.html:47
 #: cps/themes/caliblur/templates/shelf.html:31
 #: cps/themes/standard/templates/author.html:27
 #: cps/themes/standard/templates/index.html:75
@@ -2479,7 +3468,7 @@ msgid "Sort according to book date, oldest first"
 msgstr "Razvrsti po datumu knjige, najprej najstarejši"
 
 #: cps/themes/caliblur/templates/index.html:76
-#: cps/themes/caliblur/templates/search.html:50
+#: cps/themes/caliblur/templates/search.html:48
 #: cps/themes/caliblur/templates/shelf.html:32
 #: cps/themes/standard/templates/author.html:28
 #: cps/themes/standard/templates/index.html:76
@@ -2489,7 +3478,7 @@ msgid "Sort title in alphabetical order"
 msgstr "Razvrsti naslov po abecednem vrstnem redu"
 
 #: cps/themes/caliblur/templates/index.html:77
-#: cps/themes/caliblur/templates/search.html:51
+#: cps/themes/caliblur/templates/search.html:49
 #: cps/themes/caliblur/templates/shelf.html:33
 #: cps/themes/standard/templates/author.html:29
 #: cps/themes/standard/templates/index.html:77
@@ -2499,7 +3488,7 @@ msgid "Sort title in reverse alphabetical order"
 msgstr "Razvrsti naslov v obratnem abecednem vrstnem redu"
 
 #: cps/themes/caliblur/templates/index.html:78
-#: cps/themes/caliblur/templates/search.html:52
+#: cps/themes/caliblur/templates/search.html:50
 #: cps/themes/caliblur/templates/shelf.html:34
 #: cps/themes/standard/templates/index.html:78
 #: cps/themes/standard/templates/search.html:49
@@ -2508,7 +3497,7 @@ msgid "Sort authors in alphabetical order"
 msgstr "Razvrsti avtorje po abecednem vrstnem redu"
 
 #: cps/themes/caliblur/templates/index.html:79
-#: cps/themes/caliblur/templates/search.html:53
+#: cps/themes/caliblur/templates/search.html:51
 #: cps/themes/caliblur/templates/shelf.html:35
 #: cps/themes/standard/templates/index.html:79
 #: cps/themes/standard/templates/search.html:50
@@ -2517,7 +3506,7 @@ msgid "Sort authors in reverse alphabetical order"
 msgstr "Razvrsti avtorje v obratnem abecednem vrstnem redu"
 
 #: cps/themes/caliblur/templates/index.html:80
-#: cps/themes/caliblur/templates/search.html:54
+#: cps/themes/caliblur/templates/search.html:52
 #: cps/themes/caliblur/templates/shelf.html:36
 #: cps/themes/standard/templates/author.html:30
 #: cps/themes/standard/templates/index.html:80
@@ -2527,7 +3516,7 @@ msgid "Sort according to publishing date, newest first"
 msgstr "Razvrsti glede na datum objave, najprej najnovejše"
 
 #: cps/themes/caliblur/templates/index.html:81
-#: cps/themes/caliblur/templates/search.html:55
+#: cps/themes/caliblur/templates/search.html:53
 #: cps/themes/caliblur/templates/shelf.html:37
 #: cps/themes/standard/templates/author.html:31
 #: cps/themes/standard/templates/index.html:81
@@ -2546,102 +3535,98 @@ msgstr "Razvrsti naraščajoče glede na indeks serije"
 msgid "Sort descending according to series index"
 msgstr "Razvrsti padajoče glede na indeks serije"
 
-#: cps/themes/caliblur/templates/layout.html:24
+#: cps/themes/caliblur/templates/layout.html:30
 msgid "Read more"
 msgstr ""
 
-#: cps/themes/caliblur/templates/layout.html:24
+#: cps/themes/caliblur/templates/layout.html:30
 msgid "Read less"
 msgstr ""
 
-#: cps/themes/caliblur/templates/layout.html:30
-#: cps/themes/standard/templates/layout.html:28
+#: cps/themes/caliblur/templates/layout.html:35
+#: cps/themes/caliblur/templates/layout.html:36
+#: cps/themes/standard/templates/layout.html:34
+#: cps/themes/standard/templates/layout.html:35
 msgid "Toggle Navigation"
 msgstr "Preklopi navigacijo"
 
-#: cps/themes/caliblur/templates/layout.html:37
+#: cps/themes/caliblur/templates/layout.html:41
 #: cps/themes/simple/templates/basic_layout.html:17
 #: cps/themes/standard/templates/basic_layout.html:17
 msgid "Home"
 msgstr "Domov"
 
-#: cps/themes/caliblur/templates/layout.html:38
+#: cps/themes/caliblur/templates/layout.html:42
 #: cps/themes/caliblur/templates/shelf_order.html:44
-#: cps/themes/standard/templates/email_edit.html:65
+#: cps/themes/caliblur/templates/user_table.html:177
+#: cps/themes/standard/templates/email_edit.html:81
 #: cps/themes/standard/templates/shelf_order.html:42
-#: cps/themes/standard/templates/user_table.html:175
+#: cps/themes/standard/templates/user_table.html:177
 msgid "Back"
 msgstr "Nazaj"
 
-#: cps/themes/caliblur/templates/layout.html:44
+#: cps/themes/caliblur/templates/layout.html:47
 #: cps/themes/simple/templates/basic_layout.html:21
 #: cps/themes/standard/templates/basic_layout.html:21
-#: cps/themes/standard/templates/layout.html:39
+#: cps/themes/standard/templates/layout.html:43
 msgid "Search Library"
 msgstr "Iskanje po knjižnici"
 
-#: cps/themes/caliblur/templates/layout.html:54
-#: cps/themes/standard/templates/layout.html:50
+#: cps/themes/caliblur/templates/layout.html:58
+#: cps/themes/standard/templates/layout.html:52
 msgid "Simple Theme"
 msgstr ""
 
-#: cps/themes/caliblur/templates/layout.html:59
+#: cps/themes/caliblur/templates/layout.html:63
 msgid "Account"
 msgstr "Račun"
 
-#: cps/themes/caliblur/templates/layout.html:63
+#: cps/themes/caliblur/templates/layout.html:67
 #: cps/themes/caliblur/templates/stats.html:3
-#: cps/themes/standard/templates/layout.html:128
-#: cps/themes/standard/templates/stats.html:3
+#: cps/themes/standard/templates/layout.html:130
+#: cps/themes/standard/templates/stats.html:4
 msgid "About"
 msgstr "O programu"
 
-#: cps/themes/caliblur/templates/layout.html:70
+#: cps/themes/caliblur/templates/layout.html:74
 #: cps/themes/simple/templates/basic_layout.html:29
 #: cps/themes/standard/templates/basic_layout.html:29
-#: cps/themes/standard/templates/layout.html:75
+#: cps/themes/standard/templates/layout.html:77
 msgid "Logout"
 msgstr "Odjava"
 
-#: cps/themes/caliblur/templates/layout.html:79
+#: cps/themes/caliblur/templates/layout.html:83
 msgid "Upload Book"
 msgstr ""
 
-#: cps/themes/caliblur/templates/layout.html:89
+#: cps/themes/caliblur/templates/layout.html:93
 msgid "Manage"
 msgstr ""
 
-#: cps/themes/caliblur/templates/layout.html:92
-#: cps/themes/standard/templates/read.html:83
+#: cps/themes/caliblur/templates/layout.html:96
+#: cps/themes/standard/templates/read.html:87
 #: cps/themes/standard/templates/readcbr.html:70
 #: cps/themes/standard/templates/readcbr.html:96
 msgid "Settings"
 msgstr "Nastavitve"
 
-#: cps/themes/caliblur/templates/layout.html:92
-#: cps/themes/standard/templates/admin.html:17
-#: cps/themes/standard/templates/layout.html:71
-#: cps/themes/standard/templates/user_table.html:144
-msgid "Admin"
-msgstr "Administator"
-
-#: cps/themes/caliblur/templates/layout.html:125
+#: cps/themes/caliblur/templates/layout.html:129
 msgid "Please do not refresh the page"
 msgstr "Ne osvežuj strani"
 
-#: cps/themes/caliblur/templates/layout.html:133
-#: cps/themes/standard/templates/layout.html:115
+#: cps/themes/caliblur/templates/layout.html:137
+#: cps/themes/standard/templates/layout.html:117
 msgid "Browse"
 msgstr "Brskaj"
 
-#: cps/themes/caliblur/templates/layout.html:159
+#: cps/themes/caliblur/templates/layout.html:163
 #: cps/themes/standard/templates/basic_index.html:7
-#: cps/themes/standard/templates/layout.html:141
+#: cps/themes/standard/templates/layout.html:143
 msgid "Previous"
 msgstr "Prejšnji"
 
-#: cps/themes/caliblur/templates/layout.html:185
-#: cps/themes/standard/templates/layout.html:167
+#: cps/themes/caliblur/templates/layout.html:188
+#: cps/themes/standard/templates/layout.html:168
 msgid "Book Details"
 msgstr "Podrobnosti o knjigi"
 
@@ -2650,70 +3635,74 @@ msgstr "Podrobnosti o knjigi"
 msgid "Grid"
 msgstr "Mreža"
 
-#: cps/themes/caliblur/templates/listenmp3.html:171
+#: cps/themes/caliblur/templates/listenmp3.html:173
 msgid "Restore from archive"
 msgstr "Obnovi iz arhiva"
 
-#: cps/themes/caliblur/templates/listenmp3.html:171
+#: cps/themes/caliblur/templates/listenmp3.html:173
 msgid "Add to archive"
 msgstr "Dodaj v arhiv"
 
-#: cps/themes/caliblur/templates/listenmp3.html:172
+#: cps/themes/caliblur/templates/listenmp3.html:174
 #: cps/themes/standard/templates/listenmp3.html:172
 msgid "Archived"
 msgstr "Arhivirano"
 
-#: cps/themes/caliblur/templates/login.html:9
-#: cps/themes/caliblur/templates/login.html:10
-#: cps/themes/caliblur/templates/user_edit.html:11
-#: cps/themes/standard/templates/admin.html:13
-#: cps/themes/standard/templates/login.html:9
-#: cps/themes/standard/templates/login.html:10
-#: cps/themes/standard/templates/register.html:9
-#: cps/themes/standard/templates/user_edit.html:10
-#: cps/themes/standard/templates/user_table.html:135
-msgid "Username"
-msgstr "Uporabniško ime"
-
-#: cps/themes/caliblur/templates/login.html:13
-#: cps/themes/caliblur/templates/login.html:15
-#: cps/themes/caliblur/templates/user_edit.html:24
-#: cps/themes/standard/templates/admin.html:18
-#: cps/themes/standard/templates/login.html:13
-#: cps/themes/standard/templates/login.html:15
-#: cps/themes/standard/templates/user_edit.html:23
-msgid "Password"
-msgstr "Geslo"
-
-#: cps/themes/caliblur/templates/login.html:17
-#: cps/themes/standard/templates/login.html:17
+#: cps/themes/caliblur/templates/login.html:16
+#: cps/themes/standard/templates/login.html:19
+#: cps/themes/standard/templates/login.html:20
 msgid "Show password"
 msgstr ""
 
-#: cps/themes/caliblur/templates/login.html:17
-#: cps/themes/standard/templates/login.html:17
+#: cps/themes/caliblur/templates/login.html:16
+#: cps/themes/standard/templates/login.html:19
 msgid "Hide password"
 msgstr ""
 
-#: cps/themes/caliblur/templates/login.html:25
-#: cps/themes/standard/templates/login.html:25
+#: cps/themes/caliblur/templates/login.html:23
+#: cps/themes/standard/templates/login.html:28
 msgid "Remember Me"
 msgstr "Zapomni si me"
 
-#: cps/themes/caliblur/templates/login.html:30
-#: cps/themes/standard/templates/login.html:30
+#: cps/themes/caliblur/templates/login.html:28
+#: cps/themes/standard/templates/login.html:33
 msgid "Forgot Password?"
 msgstr "Ste pozabili geslo?"
 
-#: cps/themes/caliblur/templates/login.html:36
-#: cps/themes/standard/templates/login.html:33
+#: cps/themes/caliblur/templates/login.html:34
+#: cps/themes/standard/templates/login.html:39
 msgid "Log in with Magic Link"
 msgstr "Prijavi se s povezavo Magic Link"
 
-#: cps/themes/caliblur/templates/login.html:39
-#: cps/themes/standard/templates/admin.html:137
-msgid "Anonymous Browsing"
-msgstr "Anonimno brskanje"
+#: cps/themes/caliblur/templates/logviewer.html:7
+#: cps/themes/standard/templates/logviewer.html:8
+msgid "Show Calibre-Web Log: "
+msgstr "Prikaži dnevnik Calibre-Web:"
+
+#: cps/themes/caliblur/templates/logviewer.html:12
+#: cps/themes/standard/templates/logviewer.html:13
+msgid "Calibre-Web Log: "
+msgstr "Dnevnik Calibre-Web:"
+
+#: cps/themes/caliblur/templates/logviewer.html:12
+#: cps/themes/standard/templates/logviewer.html:13
+msgid "Stream output, can't be displayed"
+msgstr "Izhodni tok, ki ga ni mogoče prikazati"
+
+#: cps/themes/caliblur/templates/logviewer.html:18
+#: cps/themes/standard/templates/logviewer.html:19
+msgid "Show Access Log: "
+msgstr "Prikaži dnevnik dostopa: "
+
+#: cps/themes/caliblur/templates/logviewer.html:26
+#: cps/themes/standard/templates/logviewer.html:27
+msgid "Download Calibre-Web Log"
+msgstr "Prenos Calibre-Web Log"
+
+#: cps/themes/caliblur/templates/logviewer.html:29
+#: cps/themes/standard/templates/logviewer.html:30
+msgid "Download Access Log"
+msgstr "Prenos dnevnika dostopa"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:6
 #: cps/themes/standard/templates/modal_dialogs.html:6
@@ -2797,7 +3786,7 @@ msgstr "Izberi"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:136
 #: cps/themes/standard/templates/modal_dialogs.html:135
-#: cps/themes/standard/templates/tasks.html:46
+#: cps/themes/standard/templates/tasks.html:49
 msgid "Ok"
 msgstr "V redu"
 
@@ -2852,6 +3841,11 @@ msgstr ""
 msgid "Approve Login"
 msgstr ""
 
+#: cps/themes/caliblur/templates/schedule_edit.html:33
+#: cps/themes/standard/templates/schedule_edit.html:33
+msgid "Generate Series Cover Thumbnails"
+msgstr "Ustvarjanje sličic naslovnic serij"
+
 #: cps/themes/caliblur/templates/search.html:9
 #: cps/themes/standard/templates/basic_index.html:18
 #: cps/themes/standard/templates/search.html:6
@@ -2868,19 +3862,10 @@ msgstr "Iskalni izraz:"
 msgid "Results for:"
 msgstr "Rezultati za:"
 
-#: cps/themes/caliblur/templates/search.html:32
+#: cps/themes/caliblur/templates/search.html:31
 #: cps/themes/standard/templates/search.html:29
 msgid "Remove from shelf"
 msgstr ""
-
-#: cps/themes/caliblur/templates/shelf.html:14
-#: cps/themes/standard/templates/admin.html:22
-#: cps/themes/standard/templates/detail.html:28
-#: cps/themes/standard/templates/detail.html:41
-#: cps/themes/standard/templates/shelf.html:8
-#: cps/themes/standard/templates/user_table.html:147
-msgid "Download"
-msgstr "Prenesi"
 
 #: cps/themes/caliblur/templates/shelf.html:16
 #: cps/themes/standard/templates/shelf.html:13
@@ -2928,401 +3913,239 @@ msgid "Hidden Book"
 msgstr "Skrita knjiga"
 
 #: cps/themes/caliblur/templates/stats.html:9
-#: cps/themes/standard/templates/stats.html:7
+#: cps/themes/standard/templates/stats.html:8
 msgid "Library Statistics"
 msgstr "Statistika knjižnice"
 
 #: cps/themes/caliblur/templates/stats.html:14
-#: cps/themes/standard/templates/stats.html:12
+#: cps/themes/standard/templates/stats.html:14
 msgid "Books in this Library"
 msgstr "Knjig v tej knjižnici"
 
 #: cps/themes/caliblur/templates/stats.html:18
-#: cps/themes/standard/templates/stats.html:16
+#: cps/themes/standard/templates/stats.html:18
 msgid "Authors in this Library"
 msgstr "Avtorjev v tej knjižnici"
 
 #: cps/themes/caliblur/templates/stats.html:22
-#: cps/themes/standard/templates/stats.html:20
+#: cps/themes/standard/templates/stats.html:22
 msgid "Categories in this Library"
 msgstr "Kategorij v tej knjižnici"
 
 #: cps/themes/caliblur/templates/stats.html:26
-#: cps/themes/standard/templates/stats.html:24
+#: cps/themes/standard/templates/stats.html:26
 msgid "Series in this Library"
 msgstr "Serij v tej knjižnici"
 
 #: cps/themes/caliblur/templates/stats.html:31
-#: cps/themes/standard/templates/stats.html:29
+#: cps/themes/standard/templates/stats.html:32
 msgid "System Statistics"
 msgstr "Sistemske statistike"
 
 #: cps/themes/caliblur/templates/stats.html:35
-#: cps/themes/standard/templates/stats.html:33
+#: cps/themes/standard/templates/stats.html:37
 msgid "Program"
 msgstr "Program"
 
 #: cps/themes/caliblur/templates/stats.html:36
-#: cps/themes/standard/templates/stats.html:34
+#: cps/themes/standard/templates/stats.html:38
 msgid "Installed Version"
 msgstr "Nameščena različica"
 
-#: cps/themes/caliblur/templates/user_edit.html:16
-#: cps/themes/standard/templates/admin.html:14
-#: cps/themes/standard/templates/register.html:14
-#: cps/themes/standard/templates/user_edit.html:15
-#: cps/themes/standard/templates/user_table.html:136
-msgid "Email"
-msgstr "E-pošta"
-
 #: cps/themes/caliblur/templates/user_edit.html:21
-#: cps/themes/standard/templates/user_edit.html:20
+#: cps/themes/standard/templates/user_edit.html:22
 msgid "Reset user Password"
 msgstr "Ponastavitev uporabniškega gesla"
 
 #: cps/themes/caliblur/templates/user_edit.html:29
-#: cps/themes/standard/templates/user_edit.html:28
+#: cps/themes/standard/templates/user_edit.html:31
 msgid "Send to eReader Email Address. Use comma to separate emails for multiple eReaders"
 msgstr "Pošlji v e-bralnikov e-naslov. Uporabi vejico za ločitev e-poštnih sporočil za več e-bralnikov"
 
 #: cps/themes/caliblur/templates/user_edit.html:44
-#: cps/themes/standard/templates/user_edit.html:43
+#: cps/themes/standard/templates/user_edit.html:45
 msgid "Language of Books"
 msgstr "Jezik knjig"
 
 #: cps/themes/caliblur/templates/user_edit.html:55
-#: cps/themes/standard/templates/user_edit.html:54
+#: cps/themes/standard/templates/user_edit.html:56
 msgid "OAuth Settings"
 msgstr "Nastavitve OAuth"
 
 #: cps/themes/caliblur/templates/user_edit.html:57
-#: cps/themes/standard/templates/user_edit.html:56
+#: cps/themes/standard/templates/user_edit.html:58
 msgid "Link"
 msgstr "Povezava"
 
 #: cps/themes/caliblur/templates/user_edit.html:59
-#: cps/themes/standard/templates/user_edit.html:58
+#: cps/themes/standard/templates/user_edit.html:60
 msgid "Unlink"
 msgstr "Odklop povezave"
 
 #: cps/themes/caliblur/templates/user_edit.html:65
-#: cps/themes/standard/templates/user_edit.html:64
+#: cps/themes/standard/templates/user_edit.html:67
 msgid "Kobo Sync Token"
 msgstr "Žeton za sinhronizacijo Kobo"
 
 #: cps/themes/caliblur/templates/user_edit.html:67
-#: cps/themes/standard/templates/user_edit.html:66
+#: cps/themes/standard/templates/user_edit.html:69
 msgid "Create/View"
 msgstr "Ustvari/pogled"
 
 #: cps/themes/caliblur/templates/user_edit.html:71
-#: cps/themes/standard/templates/user_edit.html:70
+#: cps/themes/standard/templates/user_edit.html:74
 msgid "Force full kobo sync"
 msgstr "Vsili popolno sinhronizacijo s Kobo"
 
-#: cps/themes/caliblur/templates/user_edit.html:85
-#: cps/themes/standard/templates/config_view_edit.html:164
-#: cps/themes/standard/templates/user_edit.html:84
-#: cps/themes/standard/templates/user_table.html:155
-msgid "Show Random Books in Detail View"
-msgstr "Prikaži naključne knjige v podrobnem pogledu"
-
-#: cps/themes/caliblur/templates/user_edit.html:93
-#: cps/themes/standard/templates/config_view_edit.html:89
-#: cps/themes/standard/templates/user_edit.html:96
-msgid "Admin User"
-msgstr "Administratorski uporabnik"
-
-#: cps/themes/caliblur/templates/user_edit.html:98
-#: cps/themes/standard/templates/config_view_edit.html:93
-#: cps/themes/standard/templates/user_edit.html:101
-msgid "Allow Downloads"
-msgstr "Dovoli prenose"
-
-#: cps/themes/caliblur/templates/user_edit.html:102
-#: cps/themes/standard/templates/config_view_edit.html:97
-#: cps/themes/standard/templates/user_edit.html:105
-msgid "Allow eBook Viewer"
-msgstr "Dovoli pregledovalnik e-knjig"
-
-#: cps/themes/caliblur/templates/user_edit.html:107
-#: cps/themes/standard/templates/config_view_edit.html:102
-#: cps/themes/standard/templates/user_edit.html:110
-msgid "Allow Uploads"
-msgstr "Dovoli nalaganje"
-
-#: cps/themes/caliblur/templates/user_edit.html:112
-#: cps/themes/standard/templates/config_view_edit.html:107
-#: cps/themes/standard/templates/user_edit.html:115
-msgid "Allow Edit"
-msgstr "Omogoči urejanje"
-
-#: cps/themes/caliblur/templates/user_edit.html:117
-#: cps/themes/standard/templates/config_view_edit.html:112
-#: cps/themes/standard/templates/user_edit.html:120
-msgid "Allow Delete Books"
-msgstr "Dovoli izbris knjig"
-
-#: cps/themes/caliblur/templates/user_edit.html:123
-#: cps/themes/standard/templates/config_view_edit.html:117
-#: cps/themes/standard/templates/user_edit.html:126
-msgid "Allow Changing Password"
-msgstr "Dovoli spreminjanje gesla"
-
-#: cps/themes/caliblur/templates/user_edit.html:127
-#: cps/themes/standard/templates/config_view_edit.html:121
-#: cps/themes/standard/templates/user_edit.html:130
-msgid "Allow Editing Public Shelves"
-msgstr "Omogoči urejanje javnih polic"
-
 #: cps/themes/caliblur/templates/user_edit.html:134
-#: cps/themes/standard/templates/user_edit.html:137
+#: cps/themes/standard/templates/user_edit.html:148
 msgid "Sync only books in selected shelves with Kobo"
 msgstr "Sinhroniziranje samo knjig na izbranih policah s Kobo"
 
-#: cps/themes/caliblur/templates/user_edit.html:142
-#: cps/themes/standard/templates/config_view_edit.html:167
-#: cps/themes/standard/templates/user_edit.html:87
-msgid "Add Allowed/Denied Tags"
-msgstr "Dodajanje oznak dovoljeno/zavrnjeno"
-
 #: cps/themes/caliblur/templates/user_edit.html:143
-#: cps/themes/standard/templates/user_edit.html:88
+#: cps/themes/standard/templates/user_edit.html:98
 msgid "Add allowed/Denied Custom Column Values"
 msgstr "Dodajanje dovoljenih/zavrnjenih vrednosti stolpcev po meri"
 
 #: cps/themes/caliblur/templates/user_edit.html:150
-#: cps/themes/standard/templates/user_edit.html:147
-#: cps/themes/standard/templates/user_table.html:170
+#: cps/themes/caliblur/templates/user_table.html:171
+#: cps/themes/standard/templates/user_edit.html:162
+#: cps/themes/standard/templates/user_table.html:171
 msgid "Delete User"
 msgstr "Izbriši uporabnika"
 
-#: cps/themes/caliblur/templates/user_edit.html:167
-#: cps/themes/standard/templates/user_edit.html:159
+#: cps/themes/caliblur/templates/user_edit.html:166
+#: cps/themes/standard/templates/user_edit.html:173
 msgid "Generate Kobo Auth URL"
 msgstr "Ustvarite URL avtentikacije Kobo"
+
+#: cps/themes/caliblur/templates/user_table.html:14
+#: cps/themes/caliblur/templates/user_table.html:77
+#: cps/themes/caliblur/templates/user_table.html:100
+#: cps/themes/standard/templates/book_table.html:12
+#: cps/themes/standard/templates/book_table.html:98
+#: cps/themes/standard/templates/user_table.html:14
+#: cps/themes/standard/templates/user_table.html:77
+#: cps/themes/standard/templates/user_table.html:100
+msgid "This Field is Required"
+msgstr "To polje je obvezno"
+
+#: cps/themes/caliblur/templates/user_table.html:80
+#: cps/themes/caliblur/templates/user_table.html:103
+#: cps/themes/standard/templates/user_table.html:80
+#: cps/themes/standard/templates/user_table.html:103
+msgid "Select..."
+msgstr "Izberi..."
+
+#: cps/themes/caliblur/templates/user_table.html:125
+#: cps/themes/standard/templates/book_table.html:62
+#: cps/themes/standard/templates/user_table.html:125
+msgid "Clear selections"
+msgstr ""
+
+#: cps/themes/caliblur/templates/user_table.html:133
+#: cps/themes/standard/templates/user_table.html:133
+msgid "Edit User"
+msgstr "Uredi uporabnika"
+
+#: cps/themes/caliblur/templates/user_table.html:136
+#: cps/themes/standard/templates/user_table.html:136
+msgid "Enter Username"
+msgstr "Vnesi uporabniško ime"
+
+#: cps/themes/caliblur/templates/user_table.html:137
+#: cps/themes/standard/templates/user_table.html:137
+msgid "Enter Email"
+msgstr "Vnesi e-pošto"
+
+#: cps/themes/caliblur/templates/user_table.html:138
+#: cps/themes/standard/templates/user_table.html:138
+msgid "Enter eReader Email"
+msgstr "Vnesi e-pošto e-bralnika"
+
+#: cps/themes/caliblur/templates/user_table.html:138
+#: cps/themes/standard/templates/user_table.html:138
+msgid "eReader Email"
+msgstr "E-pošta za e-bralnik"
+
+#: cps/themes/caliblur/templates/user_table.html:139
+#: cps/themes/standard/templates/user_table.html:139
+msgid "Locale"
+msgstr "Lokacija"
+
+#: cps/themes/caliblur/templates/user_table.html:140
+#: cps/themes/standard/templates/user_table.html:140
+msgid "Visible Book Languages"
+msgstr "Jeziki vidnih knjig"
+
+#: cps/themes/caliblur/templates/user_table.html:141
+#: cps/themes/standard/templates/user_table.html:141
+msgid "Edit Allowed Tags"
+msgstr "Uredi dovoljene oznake"
+
+#: cps/themes/caliblur/templates/user_table.html:141
+#: cps/themes/standard/templates/user_table.html:141
+msgid "Allowed Tags"
+msgstr "Dovoljene oznake"
+
+#: cps/themes/caliblur/templates/user_table.html:142
+#: cps/themes/standard/templates/user_table.html:142
+msgid "Edit Denied Tags"
+msgstr "Uredi zavrnjene oznake"
+
+#: cps/themes/caliblur/templates/user_table.html:142
+#: cps/themes/standard/templates/user_table.html:142
+msgid "Denied Tags"
+msgstr "Zavrnjene oznake"
+
+#: cps/themes/caliblur/templates/user_table.html:143
+#: cps/themes/standard/templates/user_table.html:143
+msgid "Edit Allowed Column Values"
+msgstr "Urejanje dovoljenih vrednosti stolpcev"
+
+#: cps/themes/caliblur/templates/user_table.html:143
+#: cps/themes/standard/templates/user_table.html:143
+msgid "Allowed Column Values"
+msgstr "Dovoljene vrednosti stolpcev"
+
+#: cps/themes/caliblur/templates/user_table.html:144
+#: cps/themes/standard/templates/user_table.html:144
+msgid "Edit Denied Column Values"
+msgstr "Urejanje vrednosti zavrnjenega stolpca"
+
+#: cps/themes/caliblur/templates/user_table.html:144
+#: cps/themes/standard/templates/user_table.html:144
+msgid "Denied Column Values"
+msgstr "Zavrnjene vrednosti stolpcev"
+
+#: cps/themes/caliblur/templates/user_table.html:146
+#: cps/themes/standard/templates/user_table.html:146
+msgid "Change Password"
+msgstr "Sprememba gesla"
+
+#: cps/themes/caliblur/templates/user_table.html:149
+#: cps/themes/standard/templates/user_table.html:149
+msgid "View"
+msgstr "Oglejte si"
+
+#: cps/themes/caliblur/templates/user_table.html:152
+#: cps/themes/standard/templates/user_table.html:152
+msgid "Edit Public Shelves"
+msgstr "Urejanje javnih polic"
+
+#: cps/themes/caliblur/templates/user_table.html:154
+#: cps/themes/standard/templates/user_table.html:154
+msgid "Sync selected Shelves with Kobo"
+msgstr "Usklajevanje izbrane police s Kobo"
+
+#: cps/themes/caliblur/templates/user_table.html:158
+#: cps/themes/standard/templates/user_table.html:158
+msgid "Show Read/Unread Section"
+msgstr "Prikaži razdelek Prebrano/neprebrano"
 
 #: cps/themes/simple/templates/basic_layout.html:35
 #: cps/themes/standard/templates/basic_layout.html:35
 msgid "Normal Theme"
-msgstr ""
-
-#: cps/themes/standard/templates/admin.html:9
-msgid "Users"
-msgstr "Uporabniki"
-
-#: cps/themes/standard/templates/admin.html:15
-msgid "Send to eReader Email"
-msgstr "Pošlji v e-pošto e-bralnika"
-
-#: cps/themes/standard/templates/admin.html:23
-msgid "View Books"
-msgstr "Oglejte si knjige"
-
-#: cps/themes/standard/templates/admin.html:24
-#: cps/themes/standard/templates/book_table.html:322
-#: cps/themes/standard/templates/user_table.html:132
-#: cps/themes/standard/templates/user_table.html:149
-msgid "Edit"
-msgstr "Uredi"
-
-#: cps/themes/standard/templates/admin.html:26
-msgid "Public Shelf"
-msgstr "Javna polica"
-
-#: cps/themes/standard/templates/admin.html:55
-msgid "Import LDAP Users"
-msgstr "Uvoz uporabnikov LDAP"
-
-#: cps/themes/standard/templates/admin.html:62
-msgid "Email Server Settings"
-msgstr "Nastavitve e-poštnega strežnika"
-
-#: cps/themes/standard/templates/admin.html:90
-msgid "Email Service"
-msgstr "Storitev e-pošte"
-
-#: cps/themes/standard/templates/admin.html:91
-msgid "Gmail via Oauth2"
-msgstr "Gmail prek Oauth2"
-
-#: cps/themes/standard/templates/admin.html:106
-msgid "Configuration"
-msgstr "Nastavitev"
-
-#: cps/themes/standard/templates/admin.html:109
-msgid "Calibre Database Directory"
-msgstr "Imenik zbirk podatkov Calibre"
-
-#: cps/themes/standard/templates/admin.html:113
-#: cps/themes/standard/templates/config_edit.html:68
-msgid "Log Level"
-msgstr "Raven dnevnika"
-
-#: cps/themes/standard/templates/admin.html:117
-msgid "Port"
-msgstr "Vrata"
-
-#: cps/themes/standard/templates/admin.html:122
-msgid "External Port"
-msgstr "Zunanja vrata"
-
-#: cps/themes/standard/templates/admin.html:129
-#: cps/themes/standard/templates/config_view_edit.html:28
-msgid "Books per Page"
-msgstr "Število knjig na stran"
-
-#: cps/themes/standard/templates/admin.html:133
-msgid "Uploads"
-msgstr "Nalaganje"
-
-#: cps/themes/standard/templates/admin.html:141
-msgid "Public Registration"
-msgstr "Javna registracija"
-
-#: cps/themes/standard/templates/admin.html:145
-msgid "Magic Link Remote Login"
-msgstr "Prijava v oddaljeno prijavo Magic Link"
-
-#: cps/themes/standard/templates/admin.html:149
-msgid "Reverse Proxy Login"
-msgstr "Prijava za povratni posredniški strežnik"
-
-#: cps/themes/standard/templates/admin.html:154
-#: cps/themes/standard/templates/config_edit.html:180
-msgid "Reverse Proxy Header Name"
-msgstr "Ime glave povratnega posredniškega strežnika"
-
-#: cps/themes/standard/templates/admin.html:158
-msgid "Reverse Proxy Trusted IPs/CIDRs"
-msgstr ""
-
-#: cps/themes/standard/templates/admin.html:162
-#: cps/themes/standard/templates/config_edit.html:193
-msgid "Reverse Proxy Shared Secret Header Name"
-msgstr ""
-
-#: cps/themes/standard/templates/admin.html:166
-msgid "Reverse Proxy Shared Secret Header"
-msgstr ""
-
-#: cps/themes/standard/templates/admin.html:170
-msgid "Reverse Proxy Shared Secret Configured"
-msgstr ""
-
-#: cps/themes/standard/templates/admin.html:175
-msgid "Edit Calibre Database Configuration"
-msgstr "Urejanje nastavitev podatkovne zbirke Calibre"
-
-#: cps/themes/standard/templates/admin.html:176
-msgid "Edit Basic Configuration"
-msgstr "Urejanje osnovnih nastavitev"
-
-#: cps/themes/standard/templates/admin.html:177
-msgid "Edit UI Configuration"
-msgstr "Urejanje nastavitev uporabniškega vmesnika"
-
-#: cps/themes/standard/templates/admin.html:183
-msgid "Scheduled Tasks"
-msgstr "Načrtovana opravila"
-
-#: cps/themes/standard/templates/admin.html:186
-#: cps/themes/standard/templates/schedule_edit.html:12
-#: cps/themes/standard/templates/tasks.html:18
-msgid "Start Time"
-msgstr "Čas začetka"
-
-#: cps/themes/standard/templates/admin.html:190
-#: cps/themes/standard/templates/schedule_edit.html:20
-msgid "Maximum Duration"
-msgstr "Najdaljše trajanje"
-
-#: cps/themes/standard/templates/admin.html:194
-#: cps/themes/standard/templates/schedule_edit.html:29
-msgid "Generate Thumbnails"
-msgstr "Ustvarjanje sličic"
-
-#: cps/themes/standard/templates/admin.html:198
-msgid "Generate series cover thumbnails"
-msgstr "Ustvarjanje sličic naslovnic serij"
-
-#: cps/themes/standard/templates/admin.html:202
-#: cps/themes/standard/templates/admin.html:224
-#: cps/themes/standard/templates/schedule_edit.html:37
-msgid "Reconnect Calibre Database"
-msgstr "Ponovna povezava podatkovne zbirke Calibre"
-
-#: cps/themes/standard/templates/admin.html:206
-#: cps/themes/standard/templates/schedule_edit.html:41
-msgid "Generate Metadata Backup Files"
-msgstr "Ustvarjanje varnostnih datotek metapodatkov"
-
-#: cps/themes/standard/templates/admin.html:213
-msgid "Refresh Thumbnail Cache"
-msgstr "Osvežitev predpomnilnika sličic"
-
-#: cps/themes/standard/templates/admin.html:219
-msgid "Administration"
-msgstr "Administracija"
-
-#: cps/themes/standard/templates/admin.html:220
-msgid "Download Debug Package"
-msgstr "Prenos paketa za odpravljanje napak"
-
-#: cps/themes/standard/templates/admin.html:221
-msgid "View Logs"
-msgstr "Prikaži dnevnike"
-
-#: cps/themes/standard/templates/admin.html:227
-msgid "Restart"
-msgstr "Ponovni zagon"
-
-#: cps/themes/standard/templates/admin.html:228
-msgid "Shutdown"
-msgstr "Izklop"
-
-#: cps/themes/standard/templates/admin.html:237
-msgid "Version Information"
-msgstr "Informacije o različici"
-
-#: cps/themes/standard/templates/admin.html:241
-msgid "Version"
-msgstr "Različica"
-
-#: cps/themes/standard/templates/admin.html:242
-msgid "Details"
-msgstr "Podrobnosti"
-
-#: cps/themes/standard/templates/admin.html:248
-msgid "Current Version"
-msgstr "Trenutna različica"
-
-#: cps/themes/standard/templates/admin.html:255
-msgid "Check for Update"
-msgstr "Preveri za posodobitev"
-
-#: cps/themes/standard/templates/admin.html:256
-msgid "Perform Update"
-msgstr "Izvedite posodobitev"
-
-#: cps/themes/standard/templates/admin.html:268
-msgid "Restart Calibre-Web"
-msgstr ""
-
-#: cps/themes/standard/templates/admin.html:271
-msgid "Are you sure you want to restart?"
-msgstr "Ali ste prepričani, da želite znova zagnati računalnik?"
-
-#: cps/themes/standard/templates/admin.html:287
-msgid "Stop Calibre-Web"
-msgstr ""
-
-#: cps/themes/standard/templates/admin.html:290
-msgid "Are you sure you want to shutdown?"
-msgstr "Ste prepričani, da želite izklopiti?"
-
-#: cps/themes/standard/templates/admin.html:302
-msgid "Update Calibre-Web"
 msgstr ""
 
 #: cps/themes/standard/templates/author.html:15
@@ -3337,17 +4160,9 @@ msgstr "V knjižnici"
 msgid "More by"
 msgstr "Več po"
 
-#: cps/themes/standard/templates/book_edit.html:14
+#: cps/themes/standard/templates/book_edit.html:15
 msgid "Delete formats:"
 msgstr "Brisanje vrste:"
-
-#: cps/themes/standard/templates/book_table.html:12
-#: cps/themes/standard/templates/book_table.html:96
-#: cps/themes/standard/templates/user_table.html:14
-#: cps/themes/standard/templates/user_table.html:77
-#: cps/themes/standard/templates/user_table.html:100
-msgid "This Field is Required"
-msgstr "To polje je obvezno"
 
 #: cps/themes/standard/templates/book_table.html:25
 msgid "Archive selected books"
@@ -3365,592 +4180,184 @@ msgstr ""
 msgid "Mark selected books as unread"
 msgstr ""
 
-#: cps/themes/standard/templates/book_table.html:58
+#: cps/themes/standard/templates/book_table.html:59
 msgid "Merge selected books"
 msgstr "Združevanje izbranih knjig"
 
-#: cps/themes/standard/templates/book_table.html:61
-#: cps/themes/standard/templates/user_table.html:125
-msgid "Clear selections"
-msgstr ""
-
-#: cps/themes/standard/templates/book_table.html:64
+#: cps/themes/standard/templates/book_table.html:65
 msgid "Edit selected books"
 msgstr ""
 
-#: cps/themes/standard/templates/book_table.html:68
+#: cps/themes/standard/templates/book_table.html:69
 msgid "Exchange author and title"
 msgstr "Zamenjava avtorja in naslova"
 
-#: cps/themes/standard/templates/book_table.html:74
+#: cps/themes/standard/templates/book_table.html:75
 msgid "Update Title Sort automatically"
 msgstr "Samodejna posodobitev razvrščanja po naslovu"
 
-#: cps/themes/standard/templates/book_table.html:78
+#: cps/themes/standard/templates/book_table.html:79
 msgid "Update Author Sort automatically"
 msgstr "Samodejna posodobitev razvrščanja po avtorju"
 
-#: cps/themes/standard/templates/book_table.html:90
-#: cps/themes/standard/templates/book_table.html:96
+#: cps/themes/standard/templates/book_table.html:92
+#: cps/themes/standard/templates/book_table.html:98
 msgid "Enter Title"
 msgstr "Vnesi naslov"
 
-#: cps/themes/standard/templates/book_table.html:90
-#: cps/themes/standard/templates/config_view_edit.html:24
-#: cps/themes/standard/templates/shelf_edit.html:8
-msgid "Title"
-msgstr "Naslov"
-
-#: cps/themes/standard/templates/book_table.html:91
+#: cps/themes/standard/templates/book_table.html:93
 msgid "Enter Title Sort"
 msgstr "Vnesi razvrščanje naslovov"
 
-#: cps/themes/standard/templates/book_table.html:91
+#: cps/themes/standard/templates/book_table.html:93
+#: cps/themes/standard/templates/book_table.html:286
 msgid "Title Sort"
 msgstr "Razvrščanje naslovov"
 
-#: cps/themes/standard/templates/book_table.html:92
+#: cps/themes/standard/templates/book_table.html:94
 msgid "Enter Author Sort"
 msgstr "Vnesi razvrščanje avtorjev"
 
-#: cps/themes/standard/templates/book_table.html:92
+#: cps/themes/standard/templates/book_table.html:94
+#: cps/themes/standard/templates/book_table.html:290
 msgid "Author Sort"
 msgstr "Razvrščanje avtorjev"
 
-#: cps/themes/standard/templates/book_table.html:93
+#: cps/themes/standard/templates/book_table.html:95
 msgid "Enter Authors"
 msgstr "Vnesi avtorja"
 
-#: cps/themes/standard/templates/book_table.html:94
+#: cps/themes/standard/templates/book_table.html:96
 msgid "Enter Categories"
 msgstr "Vnesi kategorijo"
 
-#: cps/themes/standard/templates/book_table.html:95
+#: cps/themes/standard/templates/book_table.html:97
 msgid "Enter Series"
 msgstr "Vnesi serijo"
 
-#: cps/themes/standard/templates/book_table.html:96
+#: cps/themes/standard/templates/book_table.html:98
 msgid "Series Index"
 msgstr "Številka serije"
 
-#: cps/themes/standard/templates/book_table.html:97
+#: cps/themes/standard/templates/book_table.html:99
 msgid "Enter Languages"
 msgstr "Vnesi jezike"
 
-#: cps/themes/standard/templates/book_table.html:98
+#: cps/themes/standard/templates/book_table.html:100
 msgid "Publishing Date"
 msgstr "Datum objave"
 
-#: cps/themes/standard/templates/book_table.html:99
+#: cps/themes/standard/templates/book_table.html:101
 msgid "Enter Publishers"
 msgstr "Vnesi založnike"
 
-#: cps/themes/standard/templates/book_table.html:100
+#: cps/themes/standard/templates/book_table.html:102
 msgid "Enter comments"
 msgstr "Vnesi komentarje"
 
-#: cps/themes/standard/templates/book_table.html:100
+#: cps/themes/standard/templates/book_table.html:102
+#: cps/themes/standard/templates/book_table.html:318
 msgid "Comments"
 msgstr "Komentarji"
 
-#: cps/themes/standard/templates/book_table.html:102
+#: cps/themes/standard/templates/book_table.html:104
 msgid "Archive Status"
 msgstr "Stanje arhiva"
 
-#: cps/themes/standard/templates/book_table.html:104
+#: cps/themes/standard/templates/book_table.html:106
 #: cps/themes/standard/templates/search_form.html:42
 msgid "Read Status"
 msgstr "Preberi stanje"
 
-#: cps/themes/standard/templates/book_table.html:107
 #: cps/themes/standard/templates/book_table.html:109
 #: cps/themes/standard/templates/book_table.html:111
 #: cps/themes/standard/templates/book_table.html:113
-#: cps/themes/standard/templates/book_table.html:117
+#: cps/themes/standard/templates/book_table.html:115
 #: cps/themes/standard/templates/book_table.html:119
-#: cps/themes/standard/templates/book_table.html:123
+#: cps/themes/standard/templates/book_table.html:121
+#: cps/themes/standard/templates/book_table.html:125
 msgid "Enter "
 msgstr "Vnesi "
 
-#: cps/themes/standard/templates/book_table.html:129
+#: cps/themes/standard/templates/book_table.html:131
 msgid "Delete selected books"
 msgstr ""
 
-#: cps/themes/standard/templates/book_table.html:150
-#: cps/themes/standard/templates/book_table.html:174
-#: cps/themes/standard/templates/book_table.html:194
-#: cps/themes/standard/templates/book_table.html:214
-#: cps/themes/standard/templates/book_table.html:234
-#: cps/themes/standard/templates/book_table.html:254
-#: cps/themes/standard/templates/tasks.html:37
+#: cps/themes/standard/templates/book_table.html:152
+#: cps/themes/standard/templates/book_table.html:176
+#: cps/themes/standard/templates/book_table.html:196
+#: cps/themes/standard/templates/book_table.html:216
+#: cps/themes/standard/templates/book_table.html:236
+#: cps/themes/standard/templates/book_table.html:256
+#: cps/themes/standard/templates/tasks.html:39
 msgid "Are you really sure?"
 msgstr "Ste res prepričani?"
 
-#: cps/themes/standard/templates/book_table.html:154
+#: cps/themes/standard/templates/book_table.html:156
 msgid "Books with Title will be merged from:"
 msgstr "Knjige z naslovom bodo združene iz:"
 
-#: cps/themes/standard/templates/book_table.html:158
+#: cps/themes/standard/templates/book_table.html:160
 msgid "Into Book with Title:"
 msgstr "V knjigo z naslovom:"
 
-#: cps/themes/standard/templates/book_table.html:163
+#: cps/themes/standard/templates/book_table.html:165
 msgid "Merge"
 msgstr "Združitev"
 
-#: cps/themes/standard/templates/book_table.html:178
+#: cps/themes/standard/templates/book_table.html:180
 msgid "The following books will be deleted:"
 msgstr ""
 
-#: cps/themes/standard/templates/book_table.html:198
+#: cps/themes/standard/templates/book_table.html:200
 msgid "The following books will be archived:"
 msgstr ""
 
-#: cps/themes/standard/templates/book_table.html:202
-#: cps/themes/standard/templates/detail.html:278
+#: cps/themes/standard/templates/book_table.html:204
+#: cps/themes/standard/templates/detail.html:272
 msgid "Archive"
 msgstr "Arhiv"
 
-#: cps/themes/standard/templates/book_table.html:218
+#: cps/themes/standard/templates/book_table.html:220
 msgid "The following books will be unarchived:"
 msgstr ""
 
-#: cps/themes/standard/templates/book_table.html:222
+#: cps/themes/standard/templates/book_table.html:224
 msgid "Unarchive"
 msgstr ""
 
-#: cps/themes/standard/templates/book_table.html:238
+#: cps/themes/standard/templates/book_table.html:240
 msgid "The following books will be marked read:"
 msgstr ""
 
-#: cps/themes/standard/templates/book_table.html:242
+#: cps/themes/standard/templates/book_table.html:244
 msgid "Mark as read"
 msgstr ""
 
-#: cps/themes/standard/templates/book_table.html:258
+#: cps/themes/standard/templates/book_table.html:260
 msgid "The following books will be marked unread:"
 msgstr ""
 
-#: cps/themes/standard/templates/book_table.html:262
+#: cps/themes/standard/templates/book_table.html:264
 msgid "Mark as unread"
 msgstr ""
 
-#: cps/themes/standard/templates/book_table.html:277
+#: cps/themes/standard/templates/book_table.html:279
 msgid "Edit the fields you want changed. Blank fields will be ignored:"
 msgstr ""
 
-#: cps/themes/standard/templates/book_table.html:278
+#: cps/themes/standard/templates/book_table.html:280
 msgid "Remove clears all values from the selected books."
 msgstr ""
 
-#: cps/themes/standard/templates/book_table.html:298
-#: cps/themes/standard/templates/book_table.html:303
-#: cps/themes/standard/templates/book_table.html:308
-#: cps/themes/standard/templates/book_table.html:313
+#: cps/themes/standard/templates/book_table.html:300
+#: cps/themes/standard/templates/book_table.html:305
+#: cps/themes/standard/templates/book_table.html:310
+#: cps/themes/standard/templates/book_table.html:315
 msgid "Remove from selected books"
 msgstr ""
 
-#: cps/themes/standard/templates/config_edit.html:18
-msgid "Server Configuration"
-msgstr "Nastavitve strežnika"
-
-#: cps/themes/standard/templates/config_edit.html:25
-msgid "Server Port"
-msgstr "Vrata strežnika"
-
-#: cps/themes/standard/templates/config_edit.html:28
-msgid "SSL certfile location (leave it empty for non-SSL Servers)"
-msgstr "Lokacija datoteke SSL potrdila (za strežnike, ki ne uporabljajo SSL pustite prazno)"
-
-#: cps/themes/standard/templates/config_edit.html:35
-msgid "SSL Keyfile location (leave it empty for non-SSL Servers)"
-msgstr "Lokacija datoteke s ključi SSL (za strežnike, ki ne uporabljajo SSL pustite prazno)"
-
-#: cps/themes/standard/templates/config_edit.html:43
-msgid "Update Channel"
-msgstr "Kanal za posodobitve"
-
-#: cps/themes/standard/templates/config_edit.html:45
-msgid "Stable"
-msgstr "Stabilen"
-
-#: cps/themes/standard/templates/config_edit.html:46
-msgid "Nightly"
-msgstr "Nočen"
-
-#: cps/themes/standard/templates/config_edit.html:50
-msgid "Trusted Hosts (Comma Separated)"
-msgstr "Zaupanja vredni gostitelji (ločeni z vejico)"
-
-#: cps/themes/standard/templates/config_edit.html:61
-msgid "Logfile Configuration"
-msgstr "Nastavitev dnevniške datoteke"
-
-#: cps/themes/standard/templates/config_edit.html:77
-msgid "Location and name of logfile (calibre-web.log for no entry)"
-msgstr "Lokacija in ime dnevniške datoteke (calibre-web.log, če ni vneseno)"
-
-#: cps/themes/standard/templates/config_edit.html:82
-msgid "Enable Access Log"
-msgstr "Omogoči dnevnik dostopa"
-
-#: cps/themes/standard/templates/config_edit.html:85
-msgid "Location and name of access logfile (access.log for no entry)"
-msgstr "Lokacija in ime dnevniške datoteke dostopa (access.log, če ni vneseno)"
-
-#: cps/themes/standard/templates/config_edit.html:96
-msgid "Feature Configuration"
-msgstr "Nastavitve funkcij"
-
-#: cps/themes/standard/templates/config_edit.html:104
-msgid "Convert non-English characters in title and author while saving to disk"
-msgstr "Pretvarjanje neangleških znakov v naslovu in avtorju med shranjevanjem na disk"
-
-#: cps/themes/standard/templates/config_edit.html:108
-msgid "Embed Metadata to Ebook File on Download/Conversion/e-mail (needs Calibre/Kepubify binaries)"
-msgstr "Vstavljanje metapodatkov v datoteko e-knjige ob prenosu/pretvorbi/elektronski pošti (potrebujete binarne datoteke Calibre/Kepubify)"
-
-#: cps/themes/standard/templates/config_edit.html:112
-msgid "Enable Uploads"
-msgstr "Omogoči nalaganje"
-
-#: cps/themes/standard/templates/config_edit.html:112
-msgid "(Please ensure that users also have upload permissions)"
-msgstr "(prepričaj se, da imajo uporabniki tudi dovoljenja za nalaganje)"
-
-#: cps/themes/standard/templates/config_edit.html:116
-msgid "Allowed Upload Fileformats"
-msgstr "Dovoljene vrste datotek za nalaganje"
-
-#: cps/themes/standard/templates/config_edit.html:122
-msgid "Enable Anonymous Browsing"
-msgstr "Omogočanje anonimnega brskanja"
-
-#: cps/themes/standard/templates/config_edit.html:126
-msgid "Enable Public Registration"
-msgstr "Omogočanje javne registracije"
-
-#: cps/themes/standard/templates/config_edit.html:131
-msgid "Use Email as Username"
-msgstr "Uporabi e-pošto kot uporabniško ime"
-
-#: cps/themes/standard/templates/config_edit.html:136
-msgid "Enable Magic Link Remote Login"
-msgstr "Omogoči oddaljeno prijavo prek povezave Magic Link"
-
-#: cps/themes/standard/templates/config_edit.html:141
-msgid "Enable Kobo sync"
-msgstr "Omogoči sinhronizacijo s Kobo"
-
-#: cps/themes/standard/templates/config_edit.html:146
-msgid "Proxy unknown requests to Kobo Store"
-msgstr "Posredovanje neznanih zahtev do trgovine Kobo"
-
-#: cps/themes/standard/templates/config_edit.html:149
-msgid "Server External Port (for port forwarded API calls)"
-msgstr "Zunanja vrata strežnika (za posredovane klice API)"
-
-#: cps/themes/standard/templates/config_edit.html:157
-msgid "Use Goodreads"
-msgstr "Uporabi Goodreads"
-
-#: cps/themes/standard/templates/config_edit.html:161
-msgid "Goodreads API Key"
-msgstr "Ključ API Goodreads"
-
-#: cps/themes/standard/templates/config_edit.html:167
-msgid "Google Books API Key"
-msgstr ""
-
-#: cps/themes/standard/templates/config_edit.html:172
-msgid "Allow Reverse Proxy Authentication"
-msgstr "Omogočanje avtentikacije povratnega posrednika"
-
-#: cps/themes/standard/templates/config_edit.html:176
-msgid "Security Warning"
-msgstr ""
-
-#: cps/themes/standard/templates/config_edit.html:177
-msgid "Only enable this when Calibre-Web is reachable exclusively through a trusted reverse proxy. Never expose Calibre-Web directly to untrusted networks while reverse proxy authentication is enabled."
-msgstr ""
-
-#: cps/themes/standard/templates/config_edit.html:184
-msgid "Reverse Proxy Trusted IPs/CIDRs (Comma Separated)"
-msgstr ""
-
-#: cps/themes/standard/templates/config_edit.html:189
-msgid "Enable Reverse Proxy Shared Secret Header"
-msgstr ""
-
-#: cps/themes/standard/templates/config_edit.html:197
-msgid "Reverse Proxy Shared Secret"
-msgstr ""
-
-#: cps/themes/standard/templates/config_edit.html:205
-msgid "Login type"
-msgstr "Vrsta prijave"
-
-#: cps/themes/standard/templates/config_edit.html:207
-msgid "Use Standard Authentication"
-msgstr "Uporaba standardnega preverjanja pristnosti"
-
-#: cps/themes/standard/templates/config_edit.html:209
-msgid "Use LDAP Authentication"
-msgstr "Uporaba overjanja LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:212
-msgid "Use OAuth"
-msgstr "Uporaba protokola OAuth"
-
-#: cps/themes/standard/templates/config_edit.html:219
-msgid "LDAP Server Host Name or IP Address"
-msgstr "Gostiteljsko ime ali naslov IP strežnika LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:223
-msgid "LDAP Server Port"
-msgstr "Vrata strežnika LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:227
-msgid "LDAP Encryption"
-msgstr "Šifriranje LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:230
-msgid "TLS"
-msgstr "TLS"
-
-#: cps/themes/standard/templates/config_edit.html:231
-msgid "SSL"
-msgstr "SSL"
-
-#: cps/themes/standard/templates/config_edit.html:235
-msgid "LDAP CACertificate Path (Only needed for Client Certificate Authentication)"
-msgstr "Pot do CACcertifikata LDAP (potrebna samo za preverjanje pristnosti odjemalčevega certifikata)"
-
-#: cps/themes/standard/templates/config_edit.html:242
-msgid "LDAP Certificate Path (Only needed for Client Certificate Authentication)"
-msgstr "Pot potrdila LDAP (potrebna samo za preverjanje pristnosti potrdila odjemalca)"
-
-#: cps/themes/standard/templates/config_edit.html:249
-msgid "LDAP Keyfile Path (Only needed for Client Certificate Authentication)"
-msgstr "Pot do datoteke ključa LDAP (potrebna samo za preverjanje pristnosti odjemalčevega potrdila)"
-
-#: cps/themes/standard/templates/config_edit.html:258
-msgid "LDAP Authentication"
-msgstr "Preverjanje pristnosti LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:260
-msgid "Anonymous"
-msgstr "Anonimno"
-
-#: cps/themes/standard/templates/config_edit.html:261
-msgid "Unauthenticated"
-msgstr "Neavtentificirano"
-
-#: cps/themes/standard/templates/config_edit.html:262
-msgid "Simple"
-msgstr "Enostavno"
-
-#: cps/themes/standard/templates/config_edit.html:267
-msgid "LDAP Administrator Username"
-msgstr "Uporabniško ime skrbnika LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:273
-msgid "LDAP Administrator Password"
-msgstr "Geslo skrbnika LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:278
-msgid "LDAP Distinguished Name (DN)"
-msgstr "Razpoznavno ime (DN) LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:282
-msgid "LDAP User Object Filter"
-msgstr "Filtriranje predmeta uporabnika LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:287
-msgid "LDAP Server is OpenLDAP?"
-msgstr "Strežnik LDAP je OpenLDAP?"
-
-#: cps/themes/standard/templates/config_edit.html:289
-msgid "Following Settings are Needed For User Import"
-msgstr "Za uvoz uporabnika so potrebne naslednje nastavitve"
-
-#: cps/themes/standard/templates/config_edit.html:291
-msgid "LDAP Group Object Filter"
-msgstr "Filter objektov skupine LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:295
-msgid "LDAP Group Name"
-msgstr "Ime skupine LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:299
-msgid "LDAP Group Members Field"
-msgstr "Polje člani skupine LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:303
-msgid "LDAP Member User Filter Detection"
-msgstr "Zaznavanje filtrov za uporabnike članov LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:305
-msgid "Autodetect"
-msgstr "Samodejno zaznavanje"
-
-#: cps/themes/standard/templates/config_edit.html:306
-msgid "Custom Filter"
-msgstr "Filter po meri"
-
-#: cps/themes/standard/templates/config_edit.html:311
-msgid "LDAP Member User Filter"
-msgstr "Filtriranje uporabnikov članov LDAP"
-
-#: cps/themes/standard/templates/config_edit.html:322
-#, python-format
-msgid "Obtain %(provider)s OAuth Credential"
-msgstr "Pridobitev %(provider)s poverilnice OAuth"
-
-#: cps/themes/standard/templates/config_edit.html:325
-#, python-format
-msgid "%(provider)s OAuth Client Id"
-msgstr "%(provider)s Id odjemalca OAuth"
-
-#: cps/themes/standard/templates/config_edit.html:329
-#, python-format
-msgid "%(provider)s OAuth Client Secret"
-msgstr "%(provider)s skrivnost odjemalca OAuth"
-
-#: cps/themes/standard/templates/config_edit.html:345
-msgid "External binaries"
-msgstr "Zunanje binarne datoteke"
-
-#: cps/themes/standard/templates/config_edit.html:351
-msgid "Path to Calibre Binaries"
-msgstr "Pot do binarnih datotek Calibre"
-
-#: cps/themes/standard/templates/config_edit.html:359
-msgid "Calibre E-Book Converter Settings"
-msgstr "Nastavitve pretvornika e-knjig Calibre"
-
-#: cps/themes/standard/templates/config_edit.html:362
-msgid "Path to Kepubify E-Book Converter"
-msgstr "Pot do Kepubify pretvornika e-knjig"
-
-#: cps/themes/standard/templates/config_edit.html:370
-msgid "Location of Unrar binary"
-msgstr "Lokacija binarnega programa Unrar"
-
-#: cps/themes/standard/templates/config_edit.html:386
-msgid "Security Settings"
-msgstr "Varnostne nastavitve"
-
-#: cps/themes/standard/templates/config_edit.html:394
-msgid "Limit failed login attempts"
-msgstr "Omejitev neuspelih poskusov prijave"
-
-#: cps/themes/standard/templates/config_edit.html:398
-msgid "Configure Backend for Limiter"
-msgstr "Nastavitev zalednega sistema za omejitve"
-
-#: cps/themes/standard/templates/config_edit.html:402
-msgid "Options for Limiter Backend"
-msgstr "Možnosti za omejitev zalednega sistema"
-
-#: cps/themes/standard/templates/config_edit.html:408
-msgid "Check if file extensions matches file content on upload"
-msgstr "Preveri ali se končnice datotek ujemajo z vsebino datoteke pri nalaganju"
-
-#: cps/themes/standard/templates/config_edit.html:411
-msgid "Session protection"
-msgstr "Zaščita seje"
-
-#: cps/themes/standard/templates/config_edit.html:413
-msgid "Basic"
-msgstr "Osnovna"
-
-#: cps/themes/standard/templates/config_edit.html:414
-msgid "Strong"
-msgstr "Močna"
-
-#: cps/themes/standard/templates/config_edit.html:419
-msgid "User Password policy"
-msgstr "Pravilnik o geslih uporabnikov"
-
-#: cps/themes/standard/templates/config_edit.html:423
-msgid "Minimum password length"
-msgstr "Najmanjša dolžina gesla"
-
-#: cps/themes/standard/templates/config_edit.html:428
-msgid "Enforce number"
-msgstr "Obvezna uporaba številk"
-
-#: cps/themes/standard/templates/config_edit.html:432
-msgid "Enforce lowercase characters"
-msgstr "Obvezna uporaba malih črk"
-
-#: cps/themes/standard/templates/config_edit.html:436
-msgid "Enforce uppercase characters"
-msgstr "Obvezna uporaba velikih črk"
-
-#: cps/themes/standard/templates/config_edit.html:440
-msgid "Enforce characters (needed For Chinese/Japanese/Korean Characters)"
-msgstr "Obvezna uporaba znakov (potrebno za kitajske/japonske/korejske znake)"
-
-#: cps/themes/standard/templates/config_edit.html:444
-msgid "Enforce special characters"
-msgstr "Obvezna uporaba posebnih znakov"
-
-#: cps/themes/standard/templates/config_view_edit.html:17
-msgid "View Configuration"
-msgstr "Prikaži nastavitve"
-
-#: cps/themes/standard/templates/config_view_edit.html:32
-msgid "No. of Random Books to Display"
-msgstr "Število naključnih knjig za prikaz"
-
-#: cps/themes/standard/templates/config_view_edit.html:36
-msgid "No. of Authors to Display Before Hiding (0=Disable Hiding)"
-msgstr "Število avtorjev, ki se prikažejo pred skrivanjem (0 = onemogoči skrivanje)"
-
-#: cps/themes/standard/templates/config_view_edit.html:40
-#: cps/themes/standard/templates/readcbr.html:101
-msgid "Theme"
-msgstr "Tema"
-
-#: cps/themes/standard/templates/config_view_edit.html:48
-msgid "Regular Expression for Ignoring Columns"
-msgstr "Regularni izraz za ignoriranje stolpcev"
-
-#: cps/themes/standard/templates/config_view_edit.html:52
-msgid "Link Read/Unread Status to Calibre Column"
-msgstr "Poveži stanje prebrano/neprebrano s stolpcem Calibre"
-
-#: cps/themes/standard/templates/config_view_edit.html:61
-msgid "View Restrictions based on Calibre column"
-msgstr "Prikaz omejitev na podlagi stolpca Calibre"
-
-#: cps/themes/standard/templates/config_view_edit.html:70
-msgid "Regular Expression for Title Sorting"
-msgstr "Regularni izraz za razvrščanje naslovov"
-
-#: cps/themes/standard/templates/config_view_edit.html:81
-msgid "Default Settings for New Users"
-msgstr "Privzete nastavitve za nove uporabnike"
-
-#: cps/themes/standard/templates/config_view_edit.html:124
-msgid "Default Language"
-msgstr "Privzeti jezik"
-
-#: cps/themes/standard/templates/config_view_edit.html:132
-msgid "Default Visible Language of Books"
-msgstr "Privzet vidni jezik knjig"
-
-#: cps/themes/standard/templates/config_view_edit.html:148
-msgid "Default Visibilities for New Users"
-msgstr "Privzete vidnosti za nove uporabnike"
-
-#: cps/themes/standard/templates/config_view_edit.html:168
-msgid "Add Allowed/Denied custom column values"
-msgstr "Dodajanje vrednosti stolpca dovoljeno/zavrnjeno po meri"
-
-#: cps/themes/standard/templates/detail.html:278
+#: cps/themes/standard/templates/detail.html:272
 msgid "Mark Book as archived or not, to hide it in Calibre-Web and delete it from Kobo Reader"
 msgstr "Označi knjigo kot arhivirano ali ne, da se skrije v Calibre-Web in izbriše iz Kobo bralnika"
 
@@ -3962,109 +4369,89 @@ msgstr "V urejevalniku besedila odprite datoteko .kobo/Kobo/Kobo eReader.conf in
 msgid "Kobo Token:"
 msgstr "Kobo žeton:"
 
-#: cps/themes/standard/templates/grid.html:22
-msgid "List"
-msgstr "Seznam"
+#: cps/themes/standard/templates/login.html:44
+msgid "Log in with GitHub"
+msgstr ""
 
-#: cps/themes/standard/templates/logviewer.html:6
-msgid "Show Calibre-Web Log: "
-msgstr "Prikaži dnevnik Calibre-Web:"
-
-#: cps/themes/standard/templates/logviewer.html:8
-msgid "Calibre-Web Log: "
-msgstr "Dnevnik Calibre-Web:"
-
-#: cps/themes/standard/templates/logviewer.html:8
-msgid "Stream output, can't be displayed"
-msgstr "Izhodni tok, ki ga ni mogoče prikazati"
-
-#: cps/themes/standard/templates/logviewer.html:12
-msgid "Show Access Log: "
-msgstr "Prikaži dnevnik dostopa: "
-
-#: cps/themes/standard/templates/logviewer.html:18
-msgid "Download Calibre-Web Log"
-msgstr "Prenos Calibre-Web Log"
-
-#: cps/themes/standard/templates/logviewer.html:21
-msgid "Download Access Log"
-msgstr "Prenos dnevnika dostopa"
+#: cps/themes/standard/templates/login.html:51
+msgid "Log in with Google"
+msgstr ""
 
 #: cps/themes/standard/templates/read.html:7
 msgid "epub Reader"
 msgstr "epub bralnik"
 
-#: cps/themes/standard/templates/read.html:85
+#: cps/themes/standard/templates/read.html:89
 msgid "Choose a theme below:"
 msgstr ""
 
-#: cps/themes/standard/templates/read.html:89
+#: cps/themes/standard/templates/read.html:93
 #: cps/themes/standard/templates/readcbr.html:104
 msgid "Light"
 msgstr "Svetlo"
 
-#: cps/themes/standard/templates/read.html:91
+#: cps/themes/standard/templates/read.html:95
 #: cps/themes/standard/templates/readcbr.html:105
 msgid "Dark"
 msgstr "Temno"
 
-#: cps/themes/standard/templates/read.html:93
+#: cps/themes/standard/templates/read.html:97
 msgid "Sepia"
 msgstr "Sepia"
 
-#: cps/themes/standard/templates/read.html:95
+#: cps/themes/standard/templates/read.html:99
 msgid "Amber"
 msgstr ""
 
-#: cps/themes/standard/templates/read.html:97
+#: cps/themes/standard/templates/read.html:101
 msgid "Black"
 msgstr "Črno"
 
-#: cps/themes/standard/templates/read.html:109
+#: cps/themes/standard/templates/read.html:113
 msgid "Reflow text when sidebars are open."
 msgstr "Preusmerjanje besedila, ko so odprte stranske vrstice."
 
-#: cps/themes/standard/templates/read.html:114
+#: cps/themes/standard/templates/read.html:118
 msgid "Show pages count"
 msgstr ""
 
-#: cps/themes/standard/templates/read.html:118
+#: cps/themes/standard/templates/read.html:122
 msgid "Font Size"
 msgstr ""
 
-#: cps/themes/standard/templates/read.html:126
+#: cps/themes/standard/templates/read.html:130
 msgid "Font"
 msgstr "Pisava"
 
-#: cps/themes/standard/templates/read.html:127
+#: cps/themes/standard/templates/read.html:131
 msgid "Default"
 msgstr "Privzeto"
 
-#: cps/themes/standard/templates/read.html:128
+#: cps/themes/standard/templates/read.html:132
 msgid "Yahei"
 msgstr "Yahei"
 
-#: cps/themes/standard/templates/read.html:129
+#: cps/themes/standard/templates/read.html:133
 msgid "SimSun"
 msgstr "SimSun"
 
-#: cps/themes/standard/templates/read.html:130
+#: cps/themes/standard/templates/read.html:134
 msgid "KaiTi"
 msgstr "KaiTi"
 
-#: cps/themes/standard/templates/read.html:131
+#: cps/themes/standard/templates/read.html:135
 msgid "Arial"
 msgstr "Arial"
 
-#: cps/themes/standard/templates/read.html:134
+#: cps/themes/standard/templates/read.html:138
 msgid "Spread"
 msgstr "Razprši"
 
-#: cps/themes/standard/templates/read.html:135
+#: cps/themes/standard/templates/read.html:139
 msgid "Two columns"
 msgstr "Dva stolpca"
 
-#: cps/themes/standard/templates/read.html:136
+#: cps/themes/standard/templates/read.html:140
 msgid "One column"
 msgstr "En stolpec"
 
@@ -4225,10 +4612,6 @@ msgstr "Izberite uporabniško ime"
 msgid "Your Email"
 msgstr "Vaš e-poštni naslov"
 
-#: cps/themes/standard/templates/schedule_edit.html:33
-msgid "Generate Series Cover Thumbnails"
-msgstr "Ustvarjanje sličic naslovnic serij"
-
 #: cps/themes/standard/templates/search_form.html:21
 msgid "Published Date From"
 msgstr "Datum objave od"
@@ -4299,128 +4682,43 @@ msgstr "Deli z vsemi"
 msgid "Sync this shelf with Kobo device"
 msgstr "Sinhronizacija te police z napravo Kobo"
 
-#: cps/themes/standard/templates/tasks.html:8
+#: cps/themes/standard/templates/tasks.html:9
 msgid "No Records Found"
 msgstr ""
 
-#: cps/themes/standard/templates/tasks.html:12
+#: cps/themes/standard/templates/tasks.html:13
 msgid "User"
 msgstr "Uporabnik"
 
-#: cps/themes/standard/templates/tasks.html:14
+#: cps/themes/standard/templates/tasks.html:15
 msgid "Task"
 msgstr "Opravilo"
 
-#: cps/themes/standard/templates/tasks.html:15
+#: cps/themes/standard/templates/tasks.html:16
 msgid "Status"
 msgstr "Status"
 
-#: cps/themes/standard/templates/tasks.html:16
+#: cps/themes/standard/templates/tasks.html:17
 msgid "Progress"
 msgstr "Napredek"
 
-#: cps/themes/standard/templates/tasks.html:17
+#: cps/themes/standard/templates/tasks.html:18
 msgid "Run Time"
 msgstr "Čas delovanja"
 
-#: cps/themes/standard/templates/tasks.html:19
+#: cps/themes/standard/templates/tasks.html:20
 msgid "Message"
 msgstr "Sporočilo"
 
-#: cps/themes/standard/templates/tasks.html:21
+#: cps/themes/standard/templates/tasks.html:22
 msgid "Actions"
 msgstr "Dejanja"
 
-#: cps/themes/standard/templates/tasks.html:41
+#: cps/themes/standard/templates/tasks.html:44
 msgid "This task will be cancelled. Any progress made by this task will be saved."
 msgstr "To opravilo bo preklicano. Vsak napredek, dosežen pri tem opravilu, bo shranjen."
 
-#: cps/themes/standard/templates/tasks.html:42
+#: cps/themes/standard/templates/tasks.html:45
 msgid "If this is a scheduled task, it will be re-ran during the next scheduled time."
 msgstr "Če je to načrtovano opravilo, se bo ponovno izvedlo ob naslednjem načrtovanem času."
-
-#: cps/themes/standard/templates/user_table.html:80
-#: cps/themes/standard/templates/user_table.html:103
-msgid "Select..."
-msgstr "Izberi..."
-
-#: cps/themes/standard/templates/user_table.html:132
-msgid "Edit User"
-msgstr "Uredi uporabnika"
-
-#: cps/themes/standard/templates/user_table.html:135
-msgid "Enter Username"
-msgstr "Vnesi uporabniško ime"
-
-#: cps/themes/standard/templates/user_table.html:136
-msgid "Enter Email"
-msgstr "Vnesi e-pošto"
-
-#: cps/themes/standard/templates/user_table.html:137
-msgid "Enter eReader Email"
-msgstr "Vnesi e-pošto e-bralnika"
-
-#: cps/themes/standard/templates/user_table.html:137
-msgid "eReader Email"
-msgstr "E-pošta za e-bralnik"
-
-#: cps/themes/standard/templates/user_table.html:138
-msgid "Locale"
-msgstr "Lokacija"
-
-#: cps/themes/standard/templates/user_table.html:139
-msgid "Visible Book Languages"
-msgstr "Jeziki vidnih knjig"
-
-#: cps/themes/standard/templates/user_table.html:140
-msgid "Edit Allowed Tags"
-msgstr "Uredi dovoljene oznake"
-
-#: cps/themes/standard/templates/user_table.html:140
-msgid "Allowed Tags"
-msgstr "Dovoljene oznake"
-
-#: cps/themes/standard/templates/user_table.html:141
-msgid "Edit Denied Tags"
-msgstr "Uredi zavrnjene oznake"
-
-#: cps/themes/standard/templates/user_table.html:141
-msgid "Denied Tags"
-msgstr "Zavrnjene oznake"
-
-#: cps/themes/standard/templates/user_table.html:142
-msgid "Edit Allowed Column Values"
-msgstr "Urejanje dovoljenih vrednosti stolpcev"
-
-#: cps/themes/standard/templates/user_table.html:142
-msgid "Allowed Column Values"
-msgstr "Dovoljene vrednosti stolpcev"
-
-#: cps/themes/standard/templates/user_table.html:143
-msgid "Edit Denied Column Values"
-msgstr "Urejanje vrednosti zavrnjenega stolpca"
-
-#: cps/themes/standard/templates/user_table.html:143
-msgid "Denied Column Values"
-msgstr "Zavrnjene vrednosti stolpcev"
-
-#: cps/themes/standard/templates/user_table.html:145
-msgid "Change Password"
-msgstr "Sprememba gesla"
-
-#: cps/themes/standard/templates/user_table.html:148
-msgid "View"
-msgstr "Oglejte si"
-
-#: cps/themes/standard/templates/user_table.html:151
-msgid "Edit Public Shelves"
-msgstr "Urejanje javnih polic"
-
-#: cps/themes/standard/templates/user_table.html:153
-msgid "Sync selected Shelves with Kobo"
-msgstr "Usklajevanje izbrane police s Kobo"
-
-#: cps/themes/standard/templates/user_table.html:157
-msgid "Show Read/Unread Section"
-msgstr "Prikaži razdelek Prebrano/neprebrano"
 
