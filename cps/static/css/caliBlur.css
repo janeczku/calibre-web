@@ -2972,8 +2972,7 @@ a:focus {
 
 body > div.container-fluid > div > div.col-sm-10 > div > div > div.col-sm-3.col-lg-3.col-5 {
     padding: 15px;
-    height: 300px;
-    pointer-events: none
+    height: 300px
 }
 
 #bookDetailsModal > .modal-dialog.modal-lg > .modal-content > .modal-body > div > div > div > div.col-sm-3.col-lg-3.col-5 > div.cover, body > div.container-fluid > div > div.col-sm-10 > div > div > div.col-sm-3.col-lg-3.col-5 > div.cover {
