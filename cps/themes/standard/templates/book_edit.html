@@ -91,8 +91,10 @@
       <label for="series_index">{{_('Series ID')}}</label>
       <input type="number" step="0.01" min="0" placeholder="1" class="form-control" name="series_index" id="series_index" value="{{book.series_index|formatfloat(2)}}">
     </div>
-    <label for="pubdate">{{_('Published Date')}}</label>
-    <div class="form-group input-group">
+
+    <div class="form-group">
+      <label for="pubdate">{{_('Published Date')}}</label>
+       <div class="input-group">
        <input type="text" class="datepicker form-control" name="pubdate" id="pubdate" value="{% if book.pubdate %}{{book.pubdate|formatdateinput}}{% endif %}">
        <input type="text" class="form-control fake-input d-none" id="fake_pubdate" value="{% if book.pubdate %}{{book.pubdate|formatdate}}{% endif %}">
       <span class="input-group-btn">
