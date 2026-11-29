@@ -175,6 +175,13 @@ body .btn-primary:is(:active, .active) {
   --bs-btn-border-radius: 4px;
 }
 
+.admin-dashboard .btn,
+.admin-modal .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .layout-icon {
   color: inherit;
 }
