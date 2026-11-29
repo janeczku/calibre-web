@@ -14,17 +14,17 @@
     {% if validate %}data-edit-validate="{{ _('This Field is Required') }}"{% endif %}>
     {% if elements %}
         <div class="multi_select">
-            <select class="multi_selector" id="{{ parameter }}" data-live-search="true" data-style="btn-default" data-dropup-auto="false" aria-disabled="true" multiple disabled>
+          <select class="multi_selector" id="{{ parameter }}" data-live-search="true" data-style="btn-outline-secondary" data-dropup-auto="false" aria-disabled="true" multiple disabled>
               {% for tag in elements %}
               <option class="tags_click" value="{{tag.id}}">{% if tag.name %}{{tag.name}}{% else %}{{tag.value}}{% endif %}</option>
               {% endfor %}
             </select>
             <div class="btn-group btn-group-justified" role="group">
               <div class="btn-group" role="group">
-                  <div class="multi_head btn btn-default hidden" data-set="remove" data-name="{{parameter}}" aria-disabled="true">{{_('Remove')}}</div>
+                <div class="multi_head btn btn-outline-secondary hidden" data-set="remove" data-name="{{parameter}}" aria-disabled="true">{{_('Remove')}}</div>
               </div>
               <div class="btn-group" role="group">
-                  <div class="multi_head btn btn-default hidden" data-set="add" data-name="{{parameter}}" aria-disabled="true">{{_('Add')}}</div>
+                <div class="multi_head btn btn-outline-secondary hidden" data-set="add" data-name="{{parameter}}" aria-disabled="true">{{_('Add')}}</div>
               </div>
             </div>
         </div>
@@ -114,22 +114,23 @@
 {% block header %}
 <link href="{{ url_for('static', filename='css/libs/bootstrap-table.min.css') }}" rel="stylesheet">
 <link href="{{ url_for('static', filename='css/libs/bootstrap-editable.css') }}" rel="stylesheet">
-<link href="{{ url_for('static', filename='css/libs/bootstrap-select.min.css') }}" rel="stylesheet" >
+<link href="{{ url_for('static', filename='css/libs/tom-select.default.min.css') }}" rel="stylesheet" media="screen">
 {% endblock %}
 {% block body %}
-<div class="discover">
-  <h2 class="{{page}}">{{_(title)}}</h2>
+<div class="container-fluid user-edit-page px-0 px-lg-2">
+  <h2 class="h3 mb-3 {{page}}">{{_(title)}}</h2>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <div class="col-xs-12 col-sm-12">
-    <div class="row">
-      <div class="btn btn-default disabled mass_selection" id="user_delete_selection" aria-disabled="true">{{_('Clear selections')}}</div>
+  <div class="col-12">
+    <div class="row mb-3">
+    <button type="button" class="btn btn-outline-secondary disabled mass_selection w-auto" id="user_delete_selection" aria-disabled="true">{{_('Clear selections')}}</button>
     </div>
   </div>
-  <table id="user-table" class="table table-no-bordered table-striped"
+  <div class="table-responsive">
+    <table id="user-table" class="table table-striped align-middle"
          data-url="{{url_for('admin.list_users')}}"  data-locale="{{ current_user.locale }}">
     <thead>
       <tr>
-        <th data-name="edit" data-buttontext="{{_('Edit User')}}" data-visible="{{visiblility.get('edit')}}" data-formatter="singleUserFormatter">{{_('Edit')}}</th>
+        <th data-name="edit" data-buttontext="{{_('Edit User')}}" data-visible="{{visiblility.get('edit')}}" data-formatter="singleUserFormatter" data-width="1" data-width-unit="%">{{_('Edit')}}</th>
         <th data-name="state" data-field="state" data-checkbox="true" data-visible="{{visiblility.get('state')}}" data-sortable="true"></th>
         <th data-name="id" data-field="id" id="id" data-visible="false" data-switchable="false"></th>
         {{ user_table_row('name', _('Enter Username'), _('Username'), true) }}
@@ -167,12 +168,13 @@
         {{ user_checkbox_row("sidebar_view", "sidebar_archived", _('Show Archived Books'), visiblility, sidebar_settings)}}
         {{ user_checkbox_row("sidebar_view", "sidebar_download", _('Show Downloaded Books'), visiblility, sidebar_settings)}}
         {{ user_checkbox_row("sidebar_view", "sidebar_list", _('Show Books List'), visiblility, sidebar_settings)}}
-        <th data-align="right" data-formatter="UserActions" data-switchable="false"><div><div class="btn btn-default button_head disabled" aria-disabled="true">{{_('Delete User')}}</div></div><br>{{_('Delete User')}}</th>
+        <th data-align="right" data-formatter="UserActions" data-switchable="false"><div><div class="btn btn-outline-secondary button_head disabled" aria-disabled="true">{{_('Delete User')}}</div></div><br>{{_('Delete User')}}</th>
       </tr>
     </thead>
-  </table>
-  <div class="errorlink">
-    <div class="btn btn-default" data-back="{{ url_for('admin.admin') }}" id="back">{{_('Back')}}</div>
+    </table>
+  </div>
+  <div class="errorlink mt-3">
+    <button type="button" class="btn btn-outline-secondary" data-back="{{ url_for('admin.admin') }}" id="back">{{_('Back')}}</button>
   </div>
 </div>
 {% endblock %}
@@ -184,11 +186,8 @@
 {% block js %}
 <script src="{{ url_for('static', filename='js/libs/bootstrap-table/bootstrap-table.min.js') }}"></script>
 <script src="{{ url_for('static', filename='js/libs/bootstrap-table/bootstrap-table-locale-all.min.js') }}"></script>
-<script src="{{ url_for('static', filename='js/libs/bootstrap-table/bootstrap-table-editable.min.js') }}"></script>
 <script src="{{ url_for('static', filename='js/libs/bootstrap-table/bootstrap-editable.min.js') }}"></script>
-<script src="{{ url_for('static', filename='js/libs/bootstrap-select.min.js')}}"></script>
-{% if not current_user.locale == 'en' %}
-<script src="{{ url_for('static', filename='js/libs/bootstrap-select/defaults-' + current_user.locale + '.min.js') }}" charset="UTF-8"></script>
-{% endif %}
+<script src="{{ url_for('static', filename='js/libs/bootstrap-table/bootstrap-table-editable.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/libs/tom-select.complete.min.js') }}"></script>
 <script src="{{ url_for('static', filename='js/table.js') }}"></script>
 {% endblock %}

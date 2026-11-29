@@ -30,12 +30,13 @@ from flask_babel import lazy_gettext as N_
 from cps.services.worker import CalibreTask
 from cps import db, app
 from cps import logger, config
-from cps.subproc_wrapper import process_open, run_calibredb
+from cps.subproc_wrapper import process_open
 from flask_babel import gettext as _
 from cps.kobo_sync_status import remove_synced_book
 from cps.ub import init_db_thread
 from cps.file_helper import get_temp_dir
 from cps.binary_helper import resolve_binary_path, SUPPORTED_KEPUBIFY_BINARIES
+from cps.embed_helper import run_calibredb
 
 from cps.tasks.mail import TaskEmail
 from cps import gdriveutils, helper
@@ -278,16 +279,14 @@ class TaskConvert(CalibreTask):
 
                 opf_command = [calibredb_binarypath, 'show_metadata', '--as-opf', str(self.book_id),
                                '--with-library', library_path]
-                result = run_calibredb(opf_command, quotes, my_env, newlines=False)
-                check = result.returncode
-                calibre_traceback = result.stderr.splitlines()
+                check, opf_content, calibre_traceback = run_calibredb(opf_command, quotes, my_env, newlines=False)
                 if check == 0:
                     path_tmp_opf = os.path.join(tmp_dir, "metadata_" + str(uuid4()) + ".opf")
                     with open(path_tmp_opf, 'wb') as fd:
-                        fd.write(result.stdout)
+                        fd.write(opf_content)
                 else:
                     error_message = ""
-                    for ele in calibre_traceback:
+                    for ele in calibre_traceback.splitlines():
                         ele = ele.decode('utf-8', errors="ignore").strip('\n')
                         log.debug(ele)
                         if not ele.startswith('Traceback') and not ele.startswith('  File'):
