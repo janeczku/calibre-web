@@ -22,6 +22,61 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/popup.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/reader.css') }}">
+    <style>
+        #seriesNavigationModal {
+            width: min(28rem, calc(100vw - 2rem));
+            padding: 0;
+            border: 0;
+            border-radius: 0.5rem;
+            color: #212529;
+            box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.3);
+        }
+        #seriesNavigationModal::backdrop {
+            background: rgba(0, 0, 0, 0.6);
+        }
+        .series-navigation-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem 0.5rem;
+        }
+        .series-navigation-header h2 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+        .series-navigation-close {
+            border: 0;
+            background: transparent;
+            font-size: 1.75rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .series-navigation-body {
+            display: grid;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem 1.25rem;
+        }
+        .series-navigation-link {
+            display: block;
+            padding: 0.65rem 1rem;
+            border-radius: 0.25rem;
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+        }
+        #seriesNavigationNext {
+            background: #0d6efd;
+        }
+        #seriesNavigationReturn {
+            background: #6c757d;
+        }
+        .series-navigation-link:hover,
+        .series-navigation-link:focus {
+            color: #fff;
+            filter: brightness(0.9);
+            text-decoration: none;
+        }
+    </style>
 </head>
 
 <body>
@@ -143,6 +198,21 @@
         </div>
     </div>
     <div class="overlay"></div>
+    <dialog id="seriesNavigationModal" aria-labelledby="seriesNavigationModalLabel">
+        <div class="series-navigation-header">
+            <h2 id="seriesNavigationModalLabel">{{ _('Continue reading') }}</h2>
+            <button type="button" class="series-navigation-close" id="seriesNavigationClose"
+                    aria-label="{{ _('Close') }}">&times;</button>
+        </div>
+        <div class="series-navigation-body">
+            <a id="seriesNavigationNext" class="series-navigation-link" href="#">
+                {{ _('Go to next book in series') }}
+            </a>
+            <a id="seriesNavigationReturn" class="series-navigation-link" href="#">
+                {{ _('Return to series') }}
+            </a>
+        </div>
+    </dialog>
     <script src="{{ url_for('static', filename='js/libs/jquery.min.js') }}"></script>
     <script src="{{ url_for('static', filename='js/compress/jszip_epub.min.js') }}"></script>
     <script src="{{ url_for('static', filename='js/libs/epub.min.js') }}"></script>
@@ -151,9 +221,12 @@
             filePath: "{{ url_for('static', filename='js/libs/') }}",
             cssPath: "{{ url_for('static', filename='css/') }}",
             bookmarkUrl: "{{ url_for('web.set_bookmark', book_id=bookid, book_format=book_format) }}",
+            setReadStatusUrl: "{{ url_for('web.set_read_status', book_id=bookid) }}",
             bookUrl: "{{ url_for('web.serve_book', book_id=bookid, book_format=book_format, anyname='file.epub') }}",
             bookmark: "{{ bookmark.bookmark_key if bookmark != None }}",
-            useBookmarks: "{{ current_user.is_authenticated | tojson }}"
+            readStatus: {{ read_status | tojson }},
+            useBookmarks: "{{ current_user.is_authenticated | tojson }}",
+            seriesNavigationUrl: "{{ series_navigation_url }}"
         };
 
       // load custom theme color from localStorage (if any)

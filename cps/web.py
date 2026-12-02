@@ -21,6 +21,8 @@
 import os
 import json
 import mimetypes
+import math
+import re
 import chardet  # dependency of requests
 from importlib.metadata import metadata
 from types import SimpleNamespace
@@ -181,6 +183,94 @@ def toggle_read(book_id):
         return message, 400
     else:
         return message
+
+
+@web.route("/ajax/setreadstatus/<int:book_id>", methods=['POST'])
+@user_login_required
+def set_read_status(book_id):
+    value = request.form.get("read_status")
+    if value is None:
+        return jsonify(success=False, message=_("Read status is required")), 400
+    value = value.strip().lower()
+    if value not in ("true", "false"):
+        return jsonify(success=False, message=_("Invalid read status")), 400
+
+    read_status = value == "true"
+    message = edit_book_read_status(book_id, read_status)
+    if message:
+        log.error("Read status could not be set for book %d: %s", book_id, message)
+        return jsonify(success=False, message=message), 400
+    return jsonify(success=True, read_status=read_status)
+
+
+@web.route("/ajax/series-navigation/<int:book_id>", methods=['GET'])
+@login_required_if_no_ano
+def series_navigation(book_id):
+    book = calibre_db.get_filtered_book(book_id)
+    if not book or not book.series:
+        return jsonify(next_book=None, series_url=None)
+
+    current_series = book.series[0]
+    first_series_name = re.split(r"[,;/]", current_series.name)[0].strip()
+    if first_series_name:
+        named_series = calibre_db.session.query(db.Series).filter(
+            db.Series.name == first_series_name
+        ).first()
+        if named_series:
+            current_series = named_series
+
+    try:
+        current_index = float(book.series_index)
+    except (TypeError, ValueError):
+        return jsonify(next_book=None,
+                       series_url=url_for("web.books_list", data="series", sort_param="asc",
+                                          book_id=current_series.id, page=1))
+    if not math.isfinite(current_index):
+        return jsonify(next_book=None,
+                       series_url=url_for("web.books_list", data="series", sort_param="asc",
+                                          book_id=current_series.id, page=1))
+
+    candidates = calibre_db.session.query(db.Books).join(db.books_series_link).filter(
+        db.books_series_link.c.series == current_series.id
+    ).filter(calibre_db.common_filters()).all()
+
+    next_candidates = []
+    for candidate in candidates:
+        if candidate.id == book.id:
+            continue
+        try:
+            candidate_index = float(candidate.series_index)
+        except (TypeError, ValueError):
+            continue
+        if math.isfinite(candidate_index) and candidate_index > current_index:
+            next_candidates.append((candidate_index, candidate.id, candidate))
+
+    series_url = url_for("web.books_list", data="series", sort_param="asc",
+                         book_id=current_series.id, page=1)
+    if not next_candidates:
+        return jsonify(next_book=None, series_url=series_url)
+
+    _, _, next_book = min(next_candidates, key=lambda item: (item[0], item[1]))
+    formats = [data.format.lower() for data in next_book.data]
+
+    preferred = (
+        ["epub", "kepub", "pdf", "txt", "djvu", "djv"]
+        + sorted(constants.EXTENSIONS_AUDIO)
+        + ["cbz", "cbr", "cbt", "cb7"]
+    )
+    preferred_format = next((name for name in preferred if name in formats), None)
+    if not preferred_format:
+        return jsonify(next_book=None, series_url=series_url)
+
+    return jsonify(
+        next_book={
+            "id": next_book.id,
+            "format": preferred_format,
+            "url": url_for("web.read_book", book_id=next_book.id,
+                           book_format=preferred_format),
+        },
+        series_url=series_url,
+    )
 
 
 @web.route("/ajax/togglearchived/<int:book_id>", methods=['POST'])
@@ -1603,8 +1693,24 @@ def read_book(book_id, book_format):
                                                              ub.Bookmark.format == book_format.upper())).first()
     if book_format.lower() == "epub" or book_format.lower() == "kepub":
         log.debug("Start [k]epub reader for %d", book_id)
-        return render_title_template('read.html', bookid=book_id, title=book.title, bookmark=bookmark,
-                                     book_format=book_format)
+        read_status = False
+        if current_user.is_authenticated:
+            entries = calibre_db.get_book_read_archived(book_id, config.config_read_column,
+                                                        allow_show_archived=True)
+            if entries:
+                if config.config_read_column:
+                    read_status = bool(entries[1])
+                else:
+                    read_status = entries[1] == ub.ReadBook.STATUS_FINISHED
+        return render_title_template(
+            'read.html',
+            bookid=book_id,
+            title=book.title,
+            bookmark=bookmark,
+            book_format=book_format,
+            read_status=read_status,
+            series_navigation_url=url_for("web.series_navigation", book_id=book_id),
+        )
     elif book_format.lower() == "pdf":
         log.debug("Start pdf reader for %d", book_id)
         return render_title_template('readpdf.html', pdffile=book_id, title=book.title)
