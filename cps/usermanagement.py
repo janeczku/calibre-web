@@ -115,7 +115,7 @@ def user_login_required(func):
 
 
 def _is_request_from_trusted_reverse_proxy(req):
-    remote_addr = req.remote_addr
+    remote_addr = req.environ.get("CW_INTERNAL_ORIG_REMOTE_ADDR", req.remote_addr)
     trusted_proxy_config = config.config_reverse_proxy_trusted_ips or ""
     return is_trusted_proxy_source(remote_addr, trusted_proxy_config)
 
