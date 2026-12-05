@@ -208,7 +208,10 @@ body .btn-primary:is(:active, .active) {
 }
 
 #GeneralDeleteModal .modal-actions,
-#GeneralChangeModal .modal-actions {
+#GeneralChangeModal .modal-actions,
+.admin-modal .modal-actions,
+#fileModal .modal-actions,
+#edit_selected_modal .modal-actions {
   --bs-gutter-x: 0.5rem;
 }
 
@@ -237,6 +240,24 @@ body .btn-primary:is(:active, .active) {
 .filterheader .btn {
   padding: 6px 12px;
   font-size: 14px;
+}
+
+.book-edit-layout .identifier-table > :not(caption) > * > td {
+  padding: 0.25rem;
+  vertical-align: middle;
+}
+
+.book-edit-layout .identifier-table > :not(caption) > * > td:first-child {
+  padding-left: 0;
+}
+
+.book-edit-layout .identifier-table > :not(caption) > * > td:last-child {
+  padding-right: 0;
+}
+
+.book-edit-layout .identifier-table .identifier-action-cell {
+  width: 9rem;
+  white-space: nowrap;
 }
 
 @media (min-width: 768px) {

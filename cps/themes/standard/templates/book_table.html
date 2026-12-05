@@ -321,8 +321,14 @@
       </div>
 
       <div class="modal-footer">
-        <input id="edit_selected_confirm" type="button" class="btn btn-danger" value="{{_('Edit')}}" name="edit_selected_confirm" id="edit_selected_confirm" data-bs-dismiss="modal">
-        <button id="edit_selected_abort" type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{_('Cancel')}}</button>
+        <div class="modal-actions row row-cols-2 gx-1 gy-2 w-100">
+          <div class="col">
+            <input id="edit_selected_confirm" type="button" class="btn btn-danger w-100" value="{{_('Edit')}}" name="edit_selected_confirm" id="edit_selected_confirm" data-bs-dismiss="modal">
+          </div>
+          <div class="col">
+            <button id="edit_selected_abort" type="button" class="btn btn-outline-secondary w-100" data-bs-dismiss="modal">{{_('Cancel')}}</button>
+          </div>
+        </div>
       </div>
       </div>
     </div>

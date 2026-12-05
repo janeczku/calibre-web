@@ -9,15 +9,17 @@
     </div>
 {% if current_user.role_delete_books() %}
     <div class="text-center">
-      <button type="button" class="btn btn-danger" id="delete" data-bs-toggle="modal" data-delete-id="{{ book.id }}" data-bs-target="#deleteModal">{{_("Delete Book")}}</button>
+      <button type="button" class="btn btn-danger w-100" id="delete" data-bs-toggle="modal" data-delete-id="{{ book.id }}" data-bs-target="#deleteModal">{{_("Delete Book")}}</button>
     </div>
     {% if book.data|length > 1 %}
       <div class="text-center more-stuff"><h4>{{_('Delete formats:')}}</h4>
+      <div class="config-actions row gy-2">
       {% for file in book.data %}
-        <div class="form-group">
-          <button type="button" class="btn btn-danger" id="delete_format" data-bs-toggle="modal" data-delete-id="{{ book.id }}" data-delete-format="{{ file.format }}" data-bs-target="#deleteModal">{{_('Delete')}} - {{file.format}}</button>
+        <div class="col-12 col-lg-6">
+          <button type="button" class="btn btn-danger w-100" id="delete_format" data-bs-toggle="modal" data-delete-id="{{ book.id }}" data-delete-format="{{ file.format }}" data-bs-target="#deleteModal">{{_('Delete')}} - {{file.format}}</button>
         </div>
       {% endfor %}
+      </div>
       </div>
     {% endif %}
 {% endif %}
@@ -44,7 +46,7 @@
                   </select>
               </div>
           </div>
-          <button type="submit" class="btn btn-primary" id="btn-book-convert" name="btn-book-convert"><span class="bi bi-files"></span> {{_('Convert book')}}</button>
+          <button type="submit" class="btn btn-primary w-100" id="btn-book-convert" name="btn-book-convert"><span class="bi bi-files"></span> {{_('Convert book')}}</button>
       </form>
   </div>
 {% endif %}
@@ -119,17 +121,17 @@
     </div>
     <div class="form-group">
       <label>{{_('Identifiers')}}</label>
-      <table class="table" id="identifier-table"><tbody>
+      <table class="table identifier-table" id="identifier-table"><tbody>
 	{% for identifier in book.identifiers %}
 	<tr>
-      <td><input type="text" class="form-control" name="identifier-type-{{identifier.type}}" value="{{identifier.type}}" required="required" placeholder="{{_('Identifier Type')}}"></td>
+      <td class="identifier-type-cell"><input type="text" class="form-control" name="identifier-type-{{identifier.type}}" value="{{identifier.type}}" required="required" placeholder="{{_('Identifier Type')}}"></td>
 	  <td><input type="text" class="form-control" name="identifier-val-{{identifier.type}}" value="{{identifier.val}}" required="required" placeholder="{{_('Identifier Value')}}"></td>
-	  <td><a class="btn btn-outline-secondary" onclick="removeIdentifierLine(this)">{{_('Remove')}}</a></td>
+	  <td class="identifier-action-cell"><a class="btn btn-outline-secondary identifier-remove-btn w-100" onclick="removeIdentifierLine(this)">{{_('Remove')}}</a></td>
 	</tr>
 	{% endfor %}
       </tbody>
       </table>
-      <a id="add-identifier-line" class="btn btn-outline-secondary">{{_('Add Identifier')}}</a>
+      <a id="add-identifier-line" class="btn btn-outline-secondary w-50">{{_('Add Identifier')}}</a>
     </div>
     {% if current_user.role_upload() and g.allow_upload %}
     <div class="form-group">
@@ -218,9 +220,17 @@
         <input name="detail_view" type="checkbox" checked> {{_('View Book on Save')}}
       </label>
     </div>
-    <a href="#" id="get_meta" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#metaModal">{{_('Fetch Metadata')}}</a>
-    <button type="submit" id="submit" class="btn btn-primary">{{_('Save')}}</button>
-    <a href="{{ url_for('web.show_book', book_id=book.id) }}" id="edit_cancel" class="btn btn-outline-secondary">{{_('Cancel')}}</a>
+    <div class="config-actions row row-cols-1 row-cols-md-2 row-cols-lg-3 gy-2 mt-3">
+      <div class="col">
+        <a href="#" id="get_meta" class="btn btn-outline-secondary w-100" data-bs-toggle="modal" data-bs-target="#metaModal">{{_('Fetch Metadata')}}</a>
+      </div>
+      <div class="col">
+        <button type="submit" id="submit" class="btn btn-primary w-100">{{_('Save')}}</button>
+      </div>
+      <div class="col">
+        <a href="{{ url_for('web.show_book', book_id=book.id) }}" id="edit_cancel" class="btn btn-outline-secondary w-100">{{_('Cancel')}}</a>
+      </div>
+    </div>
   </div>
 </form>
 </div>
@@ -305,9 +315,9 @@
     // create a random identifier type to have a valid name in form. This will not be used when dealing with the form
     var rand_id = Math.floor(Math.random() * 1000000).toString();
     var line = '<tr>';
-    line += '<td><input type="text" class="form-control" name="identifier-type-'+ rand_id +'" required="required" placeholder={{_('Identifier Type')|safe|tojson}}></td>';
+    line += '<td class="identifier-type-cell"><input type="text" class="form-control" name="identifier-type-'+ rand_id +'" required="required" placeholder={{_('Identifier Type')|safe|tojson}}></td>';
     line += '<td><input type="text" class="form-control" name="identifier-val-'+ rand_id +'" required="required" placeholder={{_('Identifier Value')|safe|tojson}}></td>';
-    line += '<td><a class="btn btn-outline-secondary" onclick="removeIdentifierLine(this)">{{_('Remove')}}</a></td>';
+    line += '<td class="identifier-action-cell"><a class="btn btn-outline-secondary identifier-remove-btn w-100" onclick="removeIdentifierLine(this)">{{_('Remove')}}</a></td>';
     line += '</tr>';
     $("#identifier-table").append(line);
   });

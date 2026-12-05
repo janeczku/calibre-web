@@ -256,9 +256,13 @@
           <img id="img-spinner" src="{{ url_for('static', filename='css/libs/images/loading-icon.gif') }}" alt="">
         </div>
         <p></p>
-        <div class="d-flex justify-content-center gap-2">
-          <button type="button" class="btn btn-primary" id="restart">{{_('OK')}}</button>
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{_('Cancel')}}</button>
+        <div class="modal-actions row row-cols-2 gx-1 gy-2">
+          <div class="col">
+            <button type="button" class="btn btn-primary w-100" id="restart">{{_('OK')}}</button>
+          </div>
+          <div class="col">
+            <button type="button" class="btn btn-outline-secondary w-100" data-bs-dismiss="modal">{{_('Cancel')}}</button>
+          </div>
         </div>
       </div>
     </div>
@@ -273,9 +277,13 @@
       </div>
       <div class="modal-body text-center">
         <p>{{_('Are you sure you want to shutdown?')}}</p>
-        <div class="d-flex justify-content-center gap-2">
-          <button type="button" class="btn btn-primary" id="shutdown" data-bs-dismiss="modal">{{_('OK')}}</button>
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{_('Cancel')}}</button>
+        <div class="modal-actions row row-cols-2 gx-1 gy-2">
+          <div class="col">
+            <button type="button" class="btn btn-primary w-100" id="shutdown" data-bs-dismiss="modal">{{_('OK')}}</button>
+          </div>
+          <div class="col">
+            <button type="button" class="btn btn-outline-secondary w-100" data-bs-dismiss="modal">{{_('Cancel')}}</button>
+          </div>
         </div>
       </div>
     </div>
@@ -294,7 +302,7 @@
         <p></p>
         <div id="DialogContent"></div>
         <p></p>
-        <button type="button" class="btn btn-primary d-none" id="DialogFinished" data-bs-dismiss="modal">{{_('OK')}}</button>
+        <button type="button" class="btn btn-primary d-none w-100" id="DialogFinished" data-bs-dismiss="modal">{{_('OK')}}</button>
       </div>
     </div>
   </div>
