@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Calibre-Web\n"
 "Report-Msgid-Bugs-To: https://github.com/janeczku/Calibre-Web\n"
-"POT-Creation-Date: 2026-11-29 11:08+0100\n"
+"POT-Creation-Date: 2026-12-05 11:15+0100\n"
 "PO-Revision-Date: 2024-10-29 15:26+0100\n"
 "Last-Translator: adruki <adruki@gmail.com>\n"
 "Language: es\n"
@@ -45,8 +45,8 @@ msgstr "Comando desconocido"
 msgid "Success! Books queued for Metadata Backup, please check Tasks for result"
 msgstr "Libros en cola para la copia de seguridad de metadatos, por favor verifica las tareas para ver el resultado"
 
-#: cps/admin.py:213 cps/editbooks.py:832 cps/editbooks.py:886
-#: cps/editbooks.py:1575
+#: cps/admin.py:213 cps/editbooks.py:838 cps/editbooks.py:892
+#: cps/editbooks.py:1583
 #: cps/themes/caliblur/templates/remote_login_verify.html:9
 #: cps/themes/caliblur/templates/remote_login_verify.html:11
 #: cps/themes/standard/templates/remote_login_verify.html:9
@@ -68,13 +68,13 @@ msgid "UI Configuration"
 msgstr "Configuración de la interfaz de usuario"
 
 #: cps/admin.py:320 cps/admin.py:1011 cps/db.py:809 cps/search.py:150
-#: cps/web.py:752
+#: cps/web.py:453 cps/web.py:767
 #, python-format
 msgid "Custom Column No.%(column)d does not exist in calibre database"
 msgstr "La columna personalizada n.º %(column)d no existe en la base de datos calibre"
 
 #: cps/admin.py:338 cps/themes/caliblur/templates/admin.html:63
-#: cps/themes/standard/templates/admin.html:66
+#: cps/themes/standard/templates/admin.html:67
 msgid "Edit Users"
 msgstr "Editar usuarios"
 
@@ -95,10 +95,10 @@ msgid "{} users deleted successfully"
 msgstr "{} usuarios eliminados con éxito"
 
 #: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:130
-#: cps/themes/caliblur/templates/user_edit.html:46
+#: cps/themes/caliblur/templates/user_edit.html:47
 #: cps/themes/caliblur/templates/user_table.html:81
 #: cps/themes/standard/templates/config_view_edit.html:130
-#: cps/themes/standard/templates/user_edit.html:47
+#: cps/themes/standard/templates/user_edit.html:48
 #: cps/themes/standard/templates/user_table.html:81
 msgid "Show All"
 msgstr "Mostrar todo"
@@ -236,7 +236,7 @@ msgstr "¿Estas seguro de que deseas eliminar la base de datos de sincronizació
 #: cps/themes/caliblur/templates/modal_dialogs.html:29
 #: cps/themes/caliblur/templates/user_table.html:41
 #: cps/themes/caliblur/templates/user_table.html:58
-#: cps/themes/standard/templates/modal_dialogs.html:29
+#: cps/themes/standard/templates/modal_dialogs.html:32
 #: cps/themes/standard/templates/user_table.html:41
 #: cps/themes/standard/templates/user_table.html:58
 msgid "Deny"
@@ -246,7 +246,7 @@ msgstr "Prohibir"
 #: cps/themes/caliblur/templates/modal_dialogs.html:28
 #: cps/themes/caliblur/templates/user_table.html:44
 #: cps/themes/caliblur/templates/user_table.html:61
-#: cps/themes/standard/templates/modal_dialogs.html:28
+#: cps/themes/standard/templates/modal_dialogs.html:29
 #: cps/themes/standard/templates/user_table.html:44
 #: cps/themes/standard/templates/user_table.html:61
 msgid "Allow"
@@ -331,12 +331,12 @@ msgid "LDAP CACertificate, Certificate or Key Location is not Valid, Please Ente
 msgstr "Ubicaciones del certificado de la CA del LDAP, del certificado o de la clave no válidos. Por favor introduce la ruta correcta"
 
 #: cps/admin.py:1326 cps/themes/caliblur/templates/admin.html:65
-#: cps/themes/standard/templates/admin.html:68
+#: cps/themes/standard/templates/admin.html:71
 msgid "Add New User"
 msgstr "Añadir nuevo usuario"
 
 #: cps/admin.py:1335 cps/themes/caliblur/templates/admin.html:89
-#: cps/themes/standard/templates/admin.html:94
+#: cps/themes/standard/templates/admin.html:101
 msgid "Edit Email Server Settings"
 msgstr "Cambiar parámetros de correo"
 
@@ -346,9 +346,9 @@ msgstr "Cuenta de Gmail verificada."
 
 #: cps/admin.py:1374 cps/admin.py:1377 cps/admin.py:1762 cps/admin.py:1970
 #: cps/admin.py:2068 cps/admin.py:2189 cps/editbooks.py:170
-#: cps/editbooks.py:779 cps/editbooks.py:1529 cps/shelf.py:90 cps/shelf.py:144
+#: cps/editbooks.py:785 cps/editbooks.py:1537 cps/shelf.py:90 cps/shelf.py:144
 #: cps/shelf.py:194 cps/shelf.py:237 cps/shelf.py:287 cps/shelf.py:327
-#: cps/shelf.py:401 cps/shelf.py:523 cps/tasks/convert.py:162 cps/web.py:1535
+#: cps/shelf.py:401 cps/shelf.py:519 cps/tasks/convert.py:162 cps/web.py:1550
 #, python-format
 msgid "Oops! Database Error: %(error)s."
 msgstr "Error en la base de datos: %(error)s."
@@ -372,7 +372,7 @@ msgid "Email Server Settings updated"
 msgstr "Actualizados los ajustes del servidor de correo electrónico"
 
 #: cps/admin.py:1414 cps/themes/caliblur/templates/admin.html:134
-#: cps/themes/standard/templates/admin.html:151
+#: cps/themes/standard/templates/admin.html:166
 msgid "Edit Scheduled Tasks Settings"
 msgstr "Editar la configuración de tareas programadas"
 
@@ -388,7 +388,7 @@ msgstr "Duración no válida para la tarea especificada"
 msgid "Scheduled tasks settings updated"
 msgstr "Configuración de tareas programadas actualizada"
 
-#: cps/admin.py:1451 cps/admin.py:1500 cps/admin.py:2185 cps/web.py:1334
+#: cps/admin.py:1451 cps/admin.py:1500 cps/admin.py:2185 cps/web.py:1349
 msgid "Oops! An unknown error occurred. Please try again later."
 msgstr "Ha ocurrido un error desconocido. Por favor vuelva a intentarlo más tarde."
 
@@ -557,7 +557,7 @@ msgstr "Actualizados los ajustes de la base de datos"
 msgid "Database Configuration"
 msgstr "Configuración de la base de datos"
 
-#: cps/admin.py:2032 cps/web.py:1304
+#: cps/admin.py:2032 cps/web.py:1319
 msgid "Oops! Please complete all fields."
 msgstr "Por favor, rellena todos los campos."
 
@@ -591,7 +591,7 @@ msgstr "No puedes borrar al Usuario Invitado"
 msgid "No admin user remaining, can't delete user"
 msgstr "No queda ningún usuario administrador, no se puede borrar al usuario"
 
-#: cps/admin.py:2155 cps/web.py:1484
+#: cps/admin.py:2155 cps/web.py:1499
 msgid "Email can't be empty and has to be a valid Email"
 msgstr "El correo electrónico no puede estar vacío y debe ser un correo electrónico válido"
 
@@ -606,7 +606,7 @@ msgstr "Usuario '%(nick)s' actualizado"
 #: cps/themes/caliblur/templates/layout.html:50
 #: cps/themes/simple/templates/basic_layout.html:23
 #: cps/themes/standard/templates/basic_layout.html:23
-#: cps/themes/standard/templates/book_edit.html:245
+#: cps/themes/standard/templates/book_edit.html:257
 #: cps/themes/standard/templates/layout.html:42
 #: cps/themes/standard/templates/layout.html:44
 #: cps/themes/standard/templates/search_form.html:247
@@ -621,14 +621,14 @@ msgstr "no instalado"
 msgid "Execution permissions missing"
 msgstr "Faltan permisos de ejecución"
 
-#: cps/db.py:1131 cps/themes/caliblur/templates/config_edit.html:219
+#: cps/db.py:1136 cps/themes/caliblur/templates/config_edit.html:220
 #: cps/themes/caliblur/templates/config_view_edit.html:61
 #: cps/themes/caliblur/templates/email_edit.html:43
-#: cps/themes/standard/templates/config_edit.html:219
+#: cps/themes/standard/templates/config_edit.html:220
 #: cps/themes/standard/templates/config_view_edit.html:61
-#: cps/themes/standard/templates/email_edit.html:49 cps/web.py:567
-#: cps/web.py:601 cps/web.py:646 cps/web.py:686 cps/web.py:713 cps/web.py:999
-#: cps/web.py:1029 cps/web.py:1074 cps/web.py:1102 cps/web.py:1141
+#: cps/themes/standard/templates/email_edit.html:49 cps/web.py:582
+#: cps/web.py:616 cps/web.py:661 cps/web.py:701 cps/web.py:728 cps/web.py:1014
+#: cps/web.py:1044 cps/web.py:1089 cps/web.py:1117 cps/web.py:1156
 msgid "None"
 msgstr "Ninguna"
 
@@ -671,102 +671,102 @@ msgstr "Cambios aplicados con éxito"
 msgid "Value is missing on request"
 msgstr "Falta el valor en la solicitud"
 
-#: cps/editbooks.py:342 cps/editbooks.py:349 cps/editbooks.py:650
-#: cps/editbooks.py:1181 cps/web.py:534 cps/web.py:1576 cps/web.py:1622
-#: cps/web.py:1672
+#: cps/editbooks.py:342 cps/editbooks.py:349 cps/editbooks.py:656
+#: cps/editbooks.py:1189 cps/web.py:549 cps/web.py:1591 cps/web.py:1637
+#: cps/web.py:1687
 msgid "Oops! Selected book is unavailable. File does not exist or is not accessible"
 msgstr "El libro seleccionado no está disponible. El archivo no existe o no es accesible"
 
-#: cps/editbooks.py:697 cps/editbooks.py:1558
+#: cps/editbooks.py:703 cps/editbooks.py:1566
 msgid "User has no rights to upload cover"
 msgstr "El usuario no tiene derechos para subir la portada"
 
-#: cps/editbooks.py:718 cps/editbooks.py:972
+#: cps/editbooks.py:724 cps/editbooks.py:978
 msgid "Identifiers are not Case Sensitive, Overwriting Old Identifier"
 msgstr "Los identificadores no distinguen entre mayúsculas y minúsculas, sobrescribiendo el identificador antiguo"
 
-#: cps/editbooks.py:733 cps/editbooks.py:946 cps/editbooks.py:1317
+#: cps/editbooks.py:739 cps/editbooks.py:952 cps/editbooks.py:1325
 #, python-format
 msgid "'%(langname)s' is not a valid language"
 msgstr "'%(langname)s' no es un idioma válido"
 
-#: cps/editbooks.py:761
+#: cps/editbooks.py:767
 msgid "Metadata successfully updated"
 msgstr "Metadatos actualizados con éxito"
 
-#: cps/editbooks.py:784
+#: cps/editbooks.py:790
 #, python-brace-format
 msgid "Error editing book: {}"
 msgstr "Error al editar el libro: {}"
 
-#: cps/editbooks.py:890
+#: cps/editbooks.py:896
 msgid "Uploaded book probably exists in the library, consider to change before upload new: "
 msgstr "El libro subido probablemente ya existe en la biblioteca, considera cambiarlo antes de subir uno nuevo: "
 
-#: cps/editbooks.py:984 cps/editbooks.py:1475
+#: cps/editbooks.py:990 cps/editbooks.py:1483
 msgid "File type isn't allowed to be uploaded to this server"
 msgstr "No se permite subir este tipo de archivo a este servidor"
 
-#: cps/editbooks.py:990 cps/editbooks.py:1486
+#: cps/editbooks.py:996 cps/editbooks.py:1494
 #, python-format
 msgid "File extension '%(ext)s' is not allowed to be uploaded to this server"
 msgstr "No se permite subir archivos con la extensión '%(ext)s' a este servidor"
 
-#: cps/editbooks.py:994 cps/editbooks.py:1491
+#: cps/editbooks.py:1000 cps/editbooks.py:1499
 msgid "File to be uploaded must have an extension"
 msgstr "El archivo a subir debe tener una extensión"
 
-#: cps/editbooks.py:1003
+#: cps/editbooks.py:1009
 #, python-format
 msgid "File %(filename)s could not saved to temp dir"
 msgstr "El archivo %(filename)s no pudo salvarse en el directorio temporal (Temp Dir)"
 
-#: cps/editbooks.py:1023
+#: cps/editbooks.py:1029
 #, python-format
 msgid "Failed to Move Cover File %(file)s: %(error)s"
 msgstr "Fallo al mover el archivo de portada %(file)s: %(error)s"
 
-#: cps/editbooks.py:1076
+#: cps/editbooks.py:1084
 msgid "Book Format Successfully Deleted"
 msgstr "Formato de libro eliminado con éxito"
 
-#: cps/editbooks.py:1079 cps/editbooks.py:1096
+#: cps/editbooks.py:1087 cps/editbooks.py:1104
 msgid "Book Successfully Deleted"
 msgstr "Libro eliminado con éxito"
 
-#: cps/editbooks.py:1100
+#: cps/editbooks.py:1108
 msgid "You are missing permissions to delete books"
 msgstr "Te faltan permisos para eliminar libros"
 
-#: cps/editbooks.py:1174
+#: cps/editbooks.py:1182
 #, python-brace-format
 msgid "Book with id \"{}\" could not be deleted: not found"
 msgstr "El libro con id \"{}\" no pudo ser eliminado: no encontrado"
 
-#: cps/editbooks.py:1216
+#: cps/editbooks.py:1224
 msgid "edit metadata"
 msgstr "editar metadatos"
 
-#: cps/editbooks.py:1278
+#: cps/editbooks.py:1286
 #, python-format
 msgid "Seriesindex: %(seriesindex)s is not a valid number, skipping"
 msgstr "Seriesindex: %(seriesindex)s no es un número válido, saltando"
 
-#: cps/editbooks.py:1480
+#: cps/editbooks.py:1488
 msgid "User has no rights to upload additional file formats"
 msgstr "El usuario no tiene derechos para subir formatos de archivo adicionales"
 
-#: cps/editbooks.py:1504
+#: cps/editbooks.py:1512
 #, python-format
 msgid "Failed to create path %(path)s (Permission denied)."
 msgstr "Error al crear la ruta %(path)s (permiso denegado)"
 
-#: cps/editbooks.py:1511
+#: cps/editbooks.py:1519
 #, python-format
 msgid "Failed to store file %(file)s."
 msgstr "Error al guardar el archivo %(file)s."
 
-#: cps/editbooks.py:1536
+#: cps/editbooks.py:1544
 #, python-format
 msgid "File format %(ext)s added to %(book)s"
 msgstr "Archivo con formato %(ext)s añadido a %(book)s"
@@ -778,9 +778,9 @@ msgstr "Por favor, espera un minuto para registrar el siguiente usuario"
 #: cps/error_handler.py:108 cps/themes/caliblur/templates/layout.html:71
 #: cps/themes/caliblur/templates/login.html:31
 #: cps/themes/standard/templates/layout.html:82
-#: cps/themes/standard/templates/register.html:17 cps/web.py:1301
-#: cps/web.py:1305 cps/web.py:1311 cps/web.py:1335 cps/web.py:1339
-#: cps/web.py:1352 cps/web.py:1355
+#: cps/themes/standard/templates/register.html:17 cps/web.py:1316
+#: cps/web.py:1320 cps/web.py:1326 cps/web.py:1350 cps/web.py:1354
+#: cps/web.py:1367 cps/web.py:1370
 msgid "Register"
 msgstr "Registro"
 
@@ -1021,7 +1021,7 @@ msgid "Error executing Calibre"
 msgstr "Error ejecutando Calibre"
 
 #: cps/helper.py:1181 cps/themes/caliblur/templates/admin.html:158
-#: cps/themes/standard/templates/admin.html:170
+#: cps/themes/standard/templates/admin.html:199
 msgid "Queue all books for metadata backup"
 msgstr "Poner en cola todos los libros para la copia de seguridad de metadatos"
 
@@ -1125,7 +1125,7 @@ msgstr "El token ha expirado"
 #: cps/themes/caliblur/templates/login.html:26
 #: cps/themes/standard/templates/layout.html:81
 #: cps/themes/standard/templates/login.html:7
-#: cps/themes/standard/templates/login.html:31 cps/web.py:1370
+#: cps/themes/standard/templates/login.html:31 cps/web.py:1385
 msgid "Login"
 msgstr "Inicio de sesión"
 
@@ -1173,7 +1173,7 @@ msgid "Show Top Rated Books"
 msgstr "Mostrar libros mejor valorados"
 
 #: cps/render_template.py:80 cps/templates/index.xml:63
-#: cps/templates/index.xml:67 cps/web.py:771
+#: cps/templates/index.xml:67 cps/web.py:786
 msgid "Read Books"
 msgstr "Libros leídos"
 
@@ -1182,7 +1182,7 @@ msgid "Show Read and Unread"
 msgstr "Mostrar leídos y no leídos"
 
 #: cps/render_template.py:84 cps/templates/index.xml:70
-#: cps/templates/index.xml:74 cps/web.py:774
+#: cps/templates/index.xml:74 cps/web.py:789
 msgid "Unread Books"
 msgstr "Libros no leídos"
 
@@ -1204,7 +1204,7 @@ msgstr "Mostrar libros al azar"
 
 #: cps/render_template.py:90 cps/templates/index.xml:97
 #: cps/themes/standard/templates/book_table.html:96
-#: cps/themes/standard/templates/book_table.html:298 cps/web.py:1145
+#: cps/themes/standard/templates/book_table.html:298 cps/web.py:1160
 msgid "Categories"
 msgstr "Categorías"
 
@@ -1215,11 +1215,11 @@ msgstr "Mostrar sección de categorías"
 
 #: cps/render_template.py:93 cps/templates/index.xml:106
 #: cps/themes/caliblur/templates/book_edit.html:88
-#: cps/themes/standard/templates/book_edit.html:87
+#: cps/themes/standard/templates/book_edit.html:89
 #: cps/themes/standard/templates/book_table.html:97
 #: cps/themes/standard/templates/book_table.html:303
-#: cps/themes/standard/templates/search_form.html:70 cps/web.py:1035
-#: cps/web.py:1047
+#: cps/themes/standard/templates/search_form.html:70 cps/web.py:1050
+#: cps/web.py:1062
 msgid "Series"
 msgstr "Series"
 
@@ -1241,7 +1241,7 @@ msgstr "Mostrar sección de autores"
 
 #: cps/render_template.py:100 cps/templates/index.xml:88
 #: cps/themes/standard/templates/book_table.html:101
-#: cps/themes/standard/templates/book_table.html:313 cps/web.py:1003
+#: cps/themes/standard/templates/book_table.html:313 cps/web.py:1018
 msgid "Publishers"
 msgstr "Editores"
 
@@ -1253,7 +1253,7 @@ msgstr "Mostrar sección de editores"
 #: cps/render_template.py:103 cps/templates/index.xml:115
 #: cps/themes/standard/templates/book_table.html:99
 #: cps/themes/standard/templates/book_table.html:308
-#: cps/themes/standard/templates/search_form.html:108 cps/web.py:1117
+#: cps/themes/standard/templates/search_form.html:108 cps/web.py:1132
 msgid "Languages"
 msgstr "Idiomas"
 
@@ -1280,7 +1280,7 @@ msgstr "Formatos de archivo"
 msgid "Show File Formats Section"
 msgstr "Mostrar sección de formatos de archivo"
 
-#: cps/render_template.py:114 cps/web.py:797
+#: cps/render_template.py:114 cps/web.py:812
 msgid "Archived Books"
 msgstr "Libros archivados"
 
@@ -1289,7 +1289,7 @@ msgstr "Libros archivados"
 msgid "Show Archived Books"
 msgstr "Mostrar libros archivados"
 
-#: cps/render_template.py:119 cps/web.py:833
+#: cps/render_template.py:119 cps/web.py:848
 msgid "Books List"
 msgstr "Lista de libros"
 
@@ -1406,7 +1406,7 @@ msgstr "Lo siento, no tienes permiso para eliminar un libro de esta estantería"
 msgid "Create a Shelf"
 msgstr "Crear una estantería"
 
-#: cps/shelf.py:270 cps/shelf.py:312
+#: cps/shelf.py:270 cps/shelf.py:312 cps/shelf.py:492
 msgid "Sorry you are not allowed to edit this shelf"
 msgstr "Lo siento, no tienes permiso para editar este estante"
 
@@ -1455,12 +1455,12 @@ msgstr "Ya existe una estantería pública con el nombre '%(title)s'."
 msgid "A private shelf with the name '%(title)s' already exists."
 msgstr "Ya existe una estantería privada con el nombre '%(title)s'."
 
-#: cps/shelf.py:528
+#: cps/shelf.py:524
 #, python-format
 msgid "Shelf: '%(name)s'"
 msgstr "Estantería: '%(name)s'"
 
-#: cps/shelf.py:534
+#: cps/shelf.py:530
 msgid "Error opening shelf. Shelf does not exist or is not accessible"
 msgstr "Error al abrir una estantería. La estantería no existe o no es accesible"
 
@@ -1528,155 +1528,155 @@ msgid "No release information available"
 msgstr "No hay información de lanzamiento disponible"
 
 #: cps/themes/caliblur/templates/index.html:6
-#: cps/themes/standard/templates/index.html:6 cps/web.py:450
+#: cps/themes/standard/templates/index.html:6 cps/web.py:465
 msgid "Discover (Random Books)"
 msgstr "Descubrir (Libros al azar)"
 
-#: cps/web.py:486
+#: cps/web.py:501
 msgid "Hot Books (Most Downloaded)"
 msgstr "Libros populares (los más descargados)"
 
-#: cps/web.py:517
+#: cps/web.py:532
 #, python-format
 msgid "Downloaded books by %(user)s"
 msgstr "Libros descargados por %(user)s"
 
-#: cps/web.py:550
+#: cps/web.py:565
 #, python-format
 msgid "Author: %(name)s"
 msgstr "Autor/es: %(name)s"
 
-#: cps/web.py:586
+#: cps/web.py:601
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "Editor/es: %(name)s"
 
-#: cps/web.py:614
+#: cps/web.py:629
 #, python-format
 msgid "Series: %(serie)s"
 msgstr "Series: %(serie)s"
 
-#: cps/web.py:628
+#: cps/web.py:643
 msgid "Rating: None"
 msgstr "Valoración: Ninguna estrella"
 
-#: cps/web.py:637
+#: cps/web.py:652
 #, python-format
 msgid "Rating: %(rating)s stars"
 msgstr "Valoración: %(rating)s estrellas"
 
-#: cps/web.py:668
+#: cps/web.py:683
 #, python-format
 msgid "File format: %(format)s"
 msgstr "Formato del archivo: %(format)s"
 
-#: cps/web.py:703
+#: cps/web.py:718
 #, python-format
 msgid "Category: %(name)s"
 msgstr "Categoría : %(name)s"
 
-#: cps/web.py:732
+#: cps/web.py:747
 #, python-format
 msgid "Language: %(name)s"
 msgstr "Idioma: %(name)s"
 
 #: cps/themes/caliblur/templates/admin.html:24
-#: cps/themes/standard/templates/admin.html:26 cps/web.py:975
+#: cps/themes/standard/templates/admin.html:26 cps/web.py:990
 msgid "Downloads"
 msgstr "Descargas"
 
-#: cps/web.py:1077
+#: cps/web.py:1092
 msgid "Ratings list"
 msgstr "Lista de valoraciones"
 
-#: cps/web.py:1104
+#: cps/web.py:1119
 msgid "File formats list"
 msgstr "Lista de formatos"
 
-#: cps/web.py:1271
+#: cps/web.py:1286
 msgid "Book format not supported"
 msgstr ""
 
-#: cps/web.py:1273
+#: cps/web.py:1288
 msgid "Please configure the SMTP mail settings first..."
 msgstr "Por favor, configura primero los ajustes de correo SMTP..."
 
-#: cps/web.py:1279
+#: cps/web.py:1294
 #, python-format
 msgid "Success! Book queued for sending to %(eReadermail)s"
 msgstr "Libro puesto en la cola de envío a %(eReadermail)s"
 
-#: cps/web.py:1282
+#: cps/web.py:1297
 #, python-format
 msgid "Oops! There was an error sending book: %(res)s"
 msgstr "Hubo un error en el envío del libro: %(res)s"
 
-#: cps/web.py:1284
+#: cps/web.py:1299
 msgid "Oops! Please update your profile with a valid eReader Email."
 msgstr "Por favor, actualiza tu perfil con un correo electrónico de eReader válido."
 
-#: cps/web.py:1300 cps/web.py:1351
+#: cps/web.py:1315 cps/web.py:1366
 msgid "Oops! Email server is not configured, please contact your administrator."
 msgstr "El servidor de correo no está configurado, por favor contacta con tu administrador."
 
-#: cps/web.py:1337
+#: cps/web.py:1352
 msgid "Oops! Your Email is not allowed."
 msgstr "Su correo electrónico no está permitido para registrarse."
 
-#: cps/web.py:1340
+#: cps/web.py:1355
 msgid "Success! Confirmation Email has been sent."
 msgstr "Se ha enviado un correo electrónico de verificación a su cuenta de correo."
 
-#: cps/web.py:1385 cps/web.py:1399
+#: cps/web.py:1400 cps/web.py:1414
 msgid "Cannot activate LDAP authentication"
 msgstr "No se puede activar la autenticación LDAP"
 
-#: cps/web.py:1408
+#: cps/web.py:1423
 #, python-format
 msgid "you are now logged in as: '%(nickname)s'"
 msgstr "estás ahora conectado como: '%(nickname)s'"
 
-#: cps/web.py:1415
+#: cps/web.py:1430
 #, python-format
 msgid "Fallback Login as: '%(nickname)s', LDAP Server not reachable, or user not known"
 msgstr "Inicio de sesión alternativo como: '%(nickname)s', servidor LDAP no accesible o usuario no conocido"
 
-#: cps/web.py:1420
+#: cps/web.py:1435
 #, python-format
 msgid "Could not login: %(message)s"
 msgstr "No se pudo iniciar sesión: %(message)s"
 
-#: cps/web.py:1424 cps/web.py:1449
+#: cps/web.py:1439 cps/web.py:1464
 msgid "Wrong Username or Password"
 msgstr "Nombre de usuario o contraseña incorrectos"
 
-#: cps/web.py:1431
+#: cps/web.py:1446
 msgid "New Password was sent to your email address"
 msgstr "Se envió una nueva contraseña a tu dirección de correo electrónico"
 
-#: cps/web.py:1435
+#: cps/web.py:1450
 msgid "An unknown error occurred. Please try again later."
 msgstr "Ha ocurrido un error desconocido. Por favor vuelva a intentarlo más tarde."
 
-#: cps/web.py:1437
+#: cps/web.py:1452
 msgid "Please enter valid username to reset password"
 msgstr "Por favor, introduce un nombre de usuario válido para restablecer la contraseña"
 
-#: cps/web.py:1445
+#: cps/web.py:1460
 #, python-format
 msgid "You are now logged in as: '%(nickname)s'"
 msgstr "Ahora estás conectado como: '%(nickname)s'"
 
-#: cps/web.py:1510 cps/web.py:1560
+#: cps/web.py:1525 cps/web.py:1575
 #, python-format
 msgid "%(name)s's Profile"
 msgstr "Perfil de %(name)s"
 
-#: cps/web.py:1526
+#: cps/web.py:1541
 msgid "Success! Profile Updated"
 msgstr "Perfil actualizado"
 
-#: cps/web.py:1530
+#: cps/web.py:1545
 msgid "Oops! An account already exists for this Email."
 msgstr "Ya existe una cuenta creada para ese correo electrónico."
 
@@ -1935,7 +1935,7 @@ msgstr "Contraseña"
 #: cps/themes/standard/templates/admin.html:32
 #: cps/themes/standard/templates/detail.html:28
 #: cps/themes/standard/templates/detail.html:41
-#: cps/themes/standard/templates/shelf.html:8
+#: cps/themes/standard/templates/shelf.html:11
 #: cps/themes/standard/templates/user_table.html:148
 msgid "Download"
 msgstr "Descargar"
@@ -1949,7 +1949,7 @@ msgstr "Ver libros"
 #: cps/themes/caliblur/templates/user_table.html:133
 #: cps/themes/caliblur/templates/user_table.html:150
 #: cps/themes/standard/templates/admin.html:34
-#: cps/themes/standard/templates/book_table.html:324
+#: cps/themes/standard/templates/book_table.html:326
 #: cps/themes/standard/templates/user_table.html:133
 #: cps/themes/standard/templates/user_table.html:150
 msgid "Edit"
@@ -1959,15 +1959,15 @@ msgstr "Editar"
 #: cps/themes/caliblur/templates/book_edit.html:18
 #: cps/themes/caliblur/templates/modal_dialogs.html:63
 #: cps/themes/caliblur/templates/modal_dialogs.html:118
-#: cps/themes/caliblur/templates/user_edit.html:68
+#: cps/themes/caliblur/templates/user_edit.html:69
 #: cps/themes/caliblur/templates/user_table.html:151
 #: cps/themes/standard/templates/admin.html:35
-#: cps/themes/standard/templates/book_edit.html:18
+#: cps/themes/standard/templates/book_edit.html:19
 #: cps/themes/standard/templates/book_table.html:134
 #: cps/themes/standard/templates/book_table.html:184
-#: cps/themes/standard/templates/modal_dialogs.html:62
-#: cps/themes/standard/templates/modal_dialogs.html:117
-#: cps/themes/standard/templates/user_edit.html:70
+#: cps/themes/standard/templates/modal_dialogs.html:70
+#: cps/themes/standard/templates/modal_dialogs.html:133
+#: cps/themes/standard/templates/user_edit.html:71
 #: cps/themes/standard/templates/user_table.html:151
 msgid "Delete"
 msgstr "Borrar"
@@ -1978,174 +1978,174 @@ msgid "Public Shelf"
 msgstr "Estantería pública"
 
 #: cps/themes/caliblur/templates/admin.html:67
-#: cps/themes/standard/templates/admin.html:70
+#: cps/themes/standard/templates/admin.html:75
 msgid "Import LDAP Users"
 msgstr "Importar usuarios LDAP"
 
 #: cps/themes/caliblur/templates/admin.html:74
-#: cps/themes/standard/templates/admin.html:78
+#: cps/themes/standard/templates/admin.html:84
 msgid "Email Server Settings"
 msgstr "Ajustes del servidor de correo electrónico"
 
 #: cps/themes/caliblur/templates/admin.html:78
 #: cps/themes/caliblur/templates/email_edit.html:33
-#: cps/themes/standard/templates/admin.html:82
+#: cps/themes/standard/templates/admin.html:88
 #: cps/themes/standard/templates/email_edit.html:35
 msgid "SMTP Hostname"
 msgstr "Servidor SMTP"
 
 #: cps/themes/caliblur/templates/admin.html:79
 #: cps/themes/caliblur/templates/email_edit.html:37
-#: cps/themes/standard/templates/admin.html:83
+#: cps/themes/standard/templates/admin.html:89
 #: cps/themes/standard/templates/email_edit.html:41
 msgid "SMTP Port"
 msgstr "Puerto SMTP"
 
 #: cps/themes/caliblur/templates/admin.html:80
 #: cps/themes/caliblur/templates/email_edit.html:41
-#: cps/themes/standard/templates/admin.html:84
+#: cps/themes/standard/templates/admin.html:90
 #: cps/themes/standard/templates/email_edit.html:47
 msgid "Encryption"
 msgstr "Cifrado"
 
 #: cps/themes/caliblur/templates/admin.html:81
 #: cps/themes/caliblur/templates/email_edit.html:49
-#: cps/themes/standard/templates/admin.html:85
+#: cps/themes/standard/templates/admin.html:91
 #: cps/themes/standard/templates/email_edit.html:57
 msgid "SMTP Login"
 msgstr "Login SMTP"
 
 #: cps/themes/caliblur/templates/admin.html:82
 #: cps/themes/caliblur/templates/admin.html:85
-#: cps/themes/caliblur/templates/email_edit.html:57
-#: cps/themes/standard/templates/admin.html:86
-#: cps/themes/standard/templates/admin.html:89
-#: cps/themes/standard/templates/email_edit.html:69
+#: cps/themes/caliblur/templates/email_edit.html:58
+#: cps/themes/standard/templates/admin.html:92
+#: cps/themes/standard/templates/admin.html:95
+#: cps/themes/standard/templates/email_edit.html:70
 msgid "From Email"
 msgstr "Desde el correo electrónico"
 
 #: cps/themes/caliblur/templates/admin.html:84
-#: cps/themes/standard/templates/admin.html:88
+#: cps/themes/standard/templates/admin.html:94
 msgid "Email Service"
 msgstr "Servicio de correo electrónico"
 
 #: cps/themes/caliblur/templates/admin.html:84
-#: cps/themes/standard/templates/admin.html:88
+#: cps/themes/standard/templates/admin.html:94
 msgid "Gmail via Oauth2"
 msgstr "Gmail a través de Oauth2"
 
 #: cps/themes/caliblur/templates/admin.html:95
-#: cps/themes/standard/templates/admin.html:101
+#: cps/themes/standard/templates/admin.html:109
 msgid "Configuration"
 msgstr "Configuración"
 
 #: cps/themes/caliblur/templates/admin.html:97
-#: cps/themes/standard/templates/admin.html:105
+#: cps/themes/standard/templates/admin.html:113
 msgid "Calibre Database Directory"
 msgstr "Directorio de la base de datos de Calibre"
 
 #: cps/themes/caliblur/templates/admin.html:98
 #: cps/themes/caliblur/templates/config_edit.html:60
-#: cps/themes/standard/templates/admin.html:106
+#: cps/themes/standard/templates/admin.html:114
 #: cps/themes/standard/templates/config_edit.html:60
 msgid "Log Level"
 msgstr "Nivel de registro"
 
 #: cps/themes/caliblur/templates/admin.html:99
-#: cps/themes/standard/templates/admin.html:107
+#: cps/themes/standard/templates/admin.html:115
 msgid "Port"
 msgstr "Puerto"
 
 #: cps/themes/caliblur/templates/admin.html:101
-#: cps/themes/standard/templates/admin.html:109
+#: cps/themes/standard/templates/admin.html:117
 msgid "External Port"
 msgstr "Puerto externo"
 
 #: cps/themes/caliblur/templates/admin.html:103
 #: cps/themes/caliblur/templates/config_view_edit.html:26
-#: cps/themes/standard/templates/admin.html:115
+#: cps/themes/standard/templates/admin.html:123
 #: cps/themes/standard/templates/config_view_edit.html:26
 msgid "Books per Page"
 msgstr "Libros por página"
 
 #: cps/themes/caliblur/templates/admin.html:104
-#: cps/themes/standard/templates/admin.html:116
+#: cps/themes/standard/templates/admin.html:124
 msgid "Uploads"
 msgstr "Subidas"
 
 #: cps/themes/caliblur/templates/admin.html:105
 #: cps/themes/caliblur/templates/login.html:37
-#: cps/themes/standard/templates/admin.html:117
+#: cps/themes/standard/templates/admin.html:125
 msgid "Anonymous Browsing"
 msgstr "Navegación anónima"
 
 #: cps/themes/caliblur/templates/admin.html:106
-#: cps/themes/standard/templates/admin.html:118
+#: cps/themes/standard/templates/admin.html:126
 msgid "Public Registration"
 msgstr "Registro público"
 
 #: cps/themes/caliblur/templates/admin.html:107
-#: cps/themes/standard/templates/admin.html:119
+#: cps/themes/standard/templates/admin.html:127
 msgid "Magic Link Remote Login"
 msgstr "Acceso remoto mediante enlace mágico"
 
 #: cps/themes/caliblur/templates/admin.html:108
-#: cps/themes/standard/templates/admin.html:120
+#: cps/themes/standard/templates/admin.html:128
 msgid "Reverse Proxy Login"
 msgstr "Acceso mediante Proxy inverso"
 
 #: cps/themes/caliblur/templates/admin.html:110
 #: cps/themes/caliblur/templates/config_edit.html:170
-#: cps/themes/standard/templates/admin.html:122
+#: cps/themes/standard/templates/admin.html:130
 #: cps/themes/standard/templates/config_edit.html:170
 msgid "Reverse Proxy Header Name"
 msgstr "Nombre de cabecera de Proxy inverso"
 
 #: cps/themes/caliblur/templates/admin.html:111
-#: cps/themes/standard/templates/admin.html:123
+#: cps/themes/standard/templates/admin.html:131
 msgid "Reverse Proxy Trusted IPs/CIDRs"
 msgstr ""
 
 #: cps/themes/caliblur/templates/admin.html:112
 #: cps/themes/caliblur/templates/config_edit.html:183
-#: cps/themes/standard/templates/admin.html:124
+#: cps/themes/standard/templates/admin.html:132
 #: cps/themes/standard/templates/config_edit.html:183
 msgid "Reverse Proxy Shared Secret Header Name"
 msgstr ""
 
 #: cps/themes/caliblur/templates/admin.html:113
-#: cps/themes/standard/templates/admin.html:125
+#: cps/themes/standard/templates/admin.html:133
 msgid "Reverse Proxy Shared Secret Header"
 msgstr ""
 
 #: cps/themes/caliblur/templates/admin.html:114
-#: cps/themes/standard/templates/admin.html:126
+#: cps/themes/standard/templates/admin.html:134
 msgid "Reverse Proxy Shared Secret Configured"
 msgstr ""
 
 #: cps/themes/caliblur/templates/admin.html:117
-#: cps/themes/standard/templates/admin.html:132
+#: cps/themes/standard/templates/admin.html:141
 msgid "Edit Calibre Database Configuration"
 msgstr "Editar la configuración de la base de datos de Calibre"
 
 #: cps/themes/caliblur/templates/admin.html:118
-#: cps/themes/standard/templates/admin.html:133
+#: cps/themes/standard/templates/admin.html:144
 msgid "Edit Basic Configuration"
 msgstr "Editar la configuración básica"
 
 #: cps/themes/caliblur/templates/admin.html:119
-#: cps/themes/standard/templates/admin.html:134
+#: cps/themes/standard/templates/admin.html:147
 msgid "Edit UI Configuration"
 msgstr "Editar la configuración de la interfaz de usuario"
 
 #: cps/themes/caliblur/templates/admin.html:126
-#: cps/themes/standard/templates/admin.html:142
+#: cps/themes/standard/templates/admin.html:156
 msgid "Scheduled Tasks"
 msgstr "Tareas programadas"
 
 #: cps/themes/caliblur/templates/admin.html:128
 #: cps/themes/caliblur/templates/schedule_edit.html:12
-#: cps/themes/standard/templates/admin.html:144
+#: cps/themes/standard/templates/admin.html:158
 #: cps/themes/standard/templates/schedule_edit.html:12
 #: cps/themes/standard/templates/tasks.html:19
 msgid "Start Time"
@@ -2153,14 +2153,14 @@ msgstr "Hora de inicio"
 
 #: cps/themes/caliblur/templates/admin.html:129
 #: cps/themes/caliblur/templates/schedule_edit.html:20
-#: cps/themes/standard/templates/admin.html:145
+#: cps/themes/standard/templates/admin.html:159
 #: cps/themes/standard/templates/schedule_edit.html:20
 msgid "Maximum Duration"
 msgstr "Duración maxima"
 
 #: cps/themes/caliblur/templates/admin.html:130
 #: cps/themes/caliblur/templates/schedule_edit.html:29
-#: cps/themes/standard/templates/admin.html:146
+#: cps/themes/standard/templates/admin.html:160
 #: cps/themes/standard/templates/schedule_edit.html:29
 msgid "Generate Thumbnails"
 msgstr "Generar miniaturas"
@@ -2168,81 +2168,81 @@ msgstr "Generar miniaturas"
 #: cps/themes/caliblur/templates/admin.html:131
 #: cps/themes/caliblur/templates/admin.html:150
 #: cps/themes/caliblur/templates/schedule_edit.html:37
-#: cps/themes/standard/templates/admin.html:147
-#: cps/themes/standard/templates/admin.html:166
+#: cps/themes/standard/templates/admin.html:161
+#: cps/themes/standard/templates/admin.html:189
 #: cps/themes/standard/templates/schedule_edit.html:37
 msgid "Reconnect Calibre Database"
 msgstr "Reconectar la base de datos de Calibre"
 
 #: cps/themes/caliblur/templates/admin.html:132
 #: cps/themes/caliblur/templates/schedule_edit.html:41
-#: cps/themes/standard/templates/admin.html:148
+#: cps/themes/standard/templates/admin.html:162
 #: cps/themes/standard/templates/schedule_edit.html:41
 msgid "Generate Metadata Backup Files"
 msgstr "Generar archivos de copia de seguridad de metadatos"
 
 #: cps/themes/caliblur/templates/admin.html:136
-#: cps/themes/standard/templates/admin.html:153
+#: cps/themes/standard/templates/admin.html:170
 msgid "Refresh Thumbnail Cache"
 msgstr "Actualizar la caché de miniaturas"
 
 #: cps/themes/caliblur/templates/admin.html:144
-#: cps/themes/standard/templates/admin.html:162
+#: cps/themes/standard/templates/admin.html:180
 msgid "Administration"
 msgstr "Administración"
 
 #: cps/themes/caliblur/templates/admin.html:146
-#: cps/themes/standard/templates/admin.html:164
+#: cps/themes/standard/templates/admin.html:183
 msgid "Download Debug Package"
 msgstr "Descargar paquete de debug"
 
 #: cps/themes/caliblur/templates/admin.html:147
-#: cps/themes/standard/templates/admin.html:165
+#: cps/themes/standard/templates/admin.html:186
 msgid "View Logs"
 msgstr "Ver archivos de registro"
 
 #: cps/themes/caliblur/templates/admin.html:153
-#: cps/themes/standard/templates/admin.html:167
+#: cps/themes/standard/templates/admin.html:192
 msgid "Restart"
 msgstr "Reiniciar"
 
 #: cps/themes/caliblur/templates/admin.html:154
-#: cps/themes/standard/templates/admin.html:168
+#: cps/themes/standard/templates/admin.html:195
 msgid "Shutdown"
 msgstr "Apagar"
 
 #: cps/themes/caliblur/templates/admin.html:166
-#: cps/themes/standard/templates/admin.html:178
+#: cps/themes/standard/templates/admin.html:208
 msgid "Version Information"
 msgstr "Información de versión"
 
 #: cps/themes/caliblur/templates/admin.html:171
-#: cps/themes/standard/templates/admin.html:183
+#: cps/themes/standard/templates/admin.html:213
 msgid "Version"
 msgstr "Versión"
 
 #: cps/themes/caliblur/templates/admin.html:172
-#: cps/themes/standard/templates/admin.html:184
+#: cps/themes/standard/templates/admin.html:214
 msgid "Details"
 msgstr "Detalles"
 
 #: cps/themes/caliblur/templates/admin.html:178
-#: cps/themes/standard/templates/admin.html:190
+#: cps/themes/standard/templates/admin.html:220
 msgid "Current Version"
 msgstr "Versión actual"
 
 #: cps/themes/caliblur/templates/admin.html:187
-#: cps/themes/standard/templates/admin.html:200
+#: cps/themes/standard/templates/admin.html:231
 msgid "Check for Update"
 msgstr "Comprobar actualizaciones"
 
 #: cps/themes/caliblur/templates/admin.html:188
-#: cps/themes/standard/templates/admin.html:201
+#: cps/themes/standard/templates/admin.html:234
 msgid "Perform Update"
 msgstr "Realizar actualización"
 
 #: cps/themes/caliblur/templates/admin.html:201
-#: cps/themes/standard/templates/admin.html:216
+#: cps/themes/standard/templates/admin.html:250
 msgid "Restart Calibre-Web"
 msgstr ""
 
@@ -2255,25 +2255,25 @@ msgstr ""
 #: cps/themes/caliblur/templates/layout.html:189
 #: cps/themes/caliblur/templates/layout.html:193
 #: cps/themes/caliblur/templates/modal_dialogs.html:34
-#: cps/themes/caliblur/templates/user_edit.html:167
-#: cps/themes/caliblur/templates/user_edit.html:171
-#: cps/themes/standard/templates/admin.html:217
-#: cps/themes/standard/templates/admin.html:238
-#: cps/themes/standard/templates/book_edit.html:54
-#: cps/themes/standard/templates/book_edit.html:238
-#: cps/themes/standard/templates/book_edit.html:257
+#: cps/themes/caliblur/templates/user_edit.html:168
+#: cps/themes/caliblur/templates/user_edit.html:172
+#: cps/themes/standard/templates/admin.html:251
+#: cps/themes/standard/templates/admin.html:276
+#: cps/themes/standard/templates/book_edit.html:56
+#: cps/themes/standard/templates/book_edit.html:250
+#: cps/themes/standard/templates/book_edit.html:269
 #: cps/themes/standard/templates/layout.html:59
 #: cps/themes/standard/templates/layout.html:169
-#: cps/themes/standard/templates/layout.html:173
-#: cps/themes/standard/templates/modal_dialogs.html:34
+#: cps/themes/standard/templates/layout.html:175
+#: cps/themes/standard/templates/modal_dialogs.html:40
 #: cps/themes/standard/templates/tasks.html:40
-#: cps/themes/standard/templates/user_edit.html:174
-#: cps/themes/standard/templates/user_edit.html:178
+#: cps/themes/standard/templates/user_edit.html:187
+#: cps/themes/standard/templates/user_edit.html:191
 msgid "Close"
 msgstr "Cerrar"
 
 #: cps/themes/caliblur/templates/admin.html:205
-#: cps/themes/standard/templates/admin.html:220
+#: cps/themes/standard/templates/admin.html:254
 msgid "Are you sure you want to restart?"
 msgstr "¿Estás seguro de que deseas reiniciar?"
 
@@ -2281,10 +2281,10 @@ msgstr "¿Estás seguro de que deseas reiniciar?"
 #: cps/themes/caliblur/templates/admin.html:225
 #: cps/themes/caliblur/templates/admin.html:244
 #: cps/themes/caliblur/templates/config_db.html:82
-#: cps/themes/standard/templates/admin.html:226
-#: cps/themes/standard/templates/admin.html:243
-#: cps/themes/standard/templates/admin.html:263
-#: cps/themes/standard/templates/config_db.html:83
+#: cps/themes/standard/templates/admin.html:261
+#: cps/themes/standard/templates/admin.html:282
+#: cps/themes/standard/templates/admin.html:305
+#: cps/themes/standard/templates/config_db.html:89
 msgid "OK"
 msgstr "OK"
 
@@ -2292,62 +2292,62 @@ msgstr "OK"
 #: cps/themes/caliblur/templates/admin.html:226
 #: cps/themes/caliblur/templates/book_edit.html:222
 #: cps/themes/caliblur/templates/config_db.html:64
-#: cps/themes/caliblur/templates/config_edit.html:424
+#: cps/themes/caliblur/templates/config_edit.html:426
 #: cps/themes/caliblur/templates/config_view_edit.html:170
 #: cps/themes/caliblur/templates/detail.html:329
-#: cps/themes/caliblur/templates/email_edit.html:70
+#: cps/themes/caliblur/templates/email_edit.html:71
 #: cps/themes/caliblur/templates/modal_dialogs.html:62
 #: cps/themes/caliblur/templates/modal_dialogs.html:99
 #: cps/themes/caliblur/templates/modal_dialogs.html:117
 #: cps/themes/caliblur/templates/modal_dialogs.html:135
 #: cps/themes/caliblur/templates/remote_login_verify.html:16
 #: cps/themes/caliblur/templates/schedule_edit.html:45
-#: cps/themes/caliblur/templates/user_edit.html:154
-#: cps/themes/standard/templates/admin.html:227
-#: cps/themes/standard/templates/admin.html:244
-#: cps/themes/standard/templates/book_edit.html:221
+#: cps/themes/caliblur/templates/user_edit.html:155
+#: cps/themes/standard/templates/admin.html:264
+#: cps/themes/standard/templates/admin.html:285
+#: cps/themes/standard/templates/book_edit.html:231
 #: cps/themes/standard/templates/book_table.html:166
 #: cps/themes/standard/templates/book_table.html:185
 #: cps/themes/standard/templates/book_table.html:205
 #: cps/themes/standard/templates/book_table.html:225
 #: cps/themes/standard/templates/book_table.html:245
 #: cps/themes/standard/templates/book_table.html:265
-#: cps/themes/standard/templates/book_table.html:325
-#: cps/themes/standard/templates/config_db.html:67
-#: cps/themes/standard/templates/config_edit.html:423
-#: cps/themes/standard/templates/config_view_edit.html:170
-#: cps/themes/standard/templates/detail.html:347
-#: cps/themes/standard/templates/modal_dialogs.html:63
-#: cps/themes/standard/templates/modal_dialogs.html:99
-#: cps/themes/standard/templates/modal_dialogs.html:118
+#: cps/themes/standard/templates/book_table.html:329
+#: cps/themes/standard/templates/config_db.html:71
+#: cps/themes/standard/templates/config_edit.html:429
+#: cps/themes/standard/templates/config_view_edit.html:180
+#: cps/themes/standard/templates/detail.html:350
+#: cps/themes/standard/templates/modal_dialogs.html:71
+#: cps/themes/standard/templates/modal_dialogs.html:112
 #: cps/themes/standard/templates/modal_dialogs.html:136
+#: cps/themes/standard/templates/modal_dialogs.html:160
 #: cps/themes/standard/templates/remote_login_verify.html:16
-#: cps/themes/standard/templates/schedule_edit.html:45
-#: cps/themes/standard/templates/shelf_edit.html:27
+#: cps/themes/standard/templates/schedule_edit.html:49
+#: cps/themes/standard/templates/shelf_edit.html:31
 #: cps/themes/standard/templates/tasks.html:50
-#: cps/themes/standard/templates/user_edit.html:159
+#: cps/themes/standard/templates/user_edit.html:169
 msgid "Cancel"
 msgstr "Cancelar"
 
 #: cps/themes/caliblur/templates/admin.html:220
-#: cps/themes/standard/templates/admin.html:237
+#: cps/themes/standard/templates/admin.html:275
 msgid "Stop Calibre-Web"
 msgstr ""
 
 #: cps/themes/caliblur/templates/admin.html:224
-#: cps/themes/standard/templates/admin.html:241
+#: cps/themes/standard/templates/admin.html:279
 msgid "Are you sure you want to shutdown?"
 msgstr "¿Estás seguro de que deseas apagar?"
 
 #: cps/themes/caliblur/templates/admin.html:235
-#: cps/themes/standard/templates/admin.html:254
+#: cps/themes/standard/templates/admin.html:296
 msgid "Update Calibre-Web"
 msgstr ""
 
 #: cps/themes/caliblur/templates/book_edit.html:11
 #: cps/themes/caliblur/templates/modal_dialogs.html:46
 #: cps/themes/standard/templates/book_edit.html:12
-#: cps/themes/standard/templates/modal_dialogs.html:46
+#: cps/themes/standard/templates/modal_dialogs.html:54
 msgid "Delete Book"
 msgstr "Borrar libro"
 
@@ -2356,56 +2356,56 @@ msgid "Delete Format"
 msgstr ""
 
 #: cps/themes/caliblur/templates/book_edit.html:26
-#: cps/themes/standard/templates/book_edit.html:26
+#: cps/themes/standard/templates/book_edit.html:28
 msgid "Convert book format:"
 msgstr "Convertir formato de libro:"
 
 #: cps/themes/caliblur/templates/book_edit.html:31
-#: cps/themes/standard/templates/book_edit.html:31
+#: cps/themes/standard/templates/book_edit.html:33
 msgid "Convert from:"
 msgstr "Convertir desde:"
 
 #: cps/themes/caliblur/templates/book_edit.html:33
 #: cps/themes/caliblur/templates/book_edit.html:40
-#: cps/themes/standard/templates/book_edit.html:33
-#: cps/themes/standard/templates/book_edit.html:40
+#: cps/themes/standard/templates/book_edit.html:35
+#: cps/themes/standard/templates/book_edit.html:42
 msgid "select an option"
 msgstr "seleccionar una opción"
 
 #: cps/themes/caliblur/templates/book_edit.html:38
-#: cps/themes/standard/templates/book_edit.html:38
+#: cps/themes/standard/templates/book_edit.html:40
 msgid "Convert to:"
 msgstr "Convertir a:"
 
 #: cps/themes/caliblur/templates/book_edit.html:47
-#: cps/themes/standard/templates/book_edit.html:47
+#: cps/themes/standard/templates/book_edit.html:49
 msgid "Convert book"
 msgstr "Convertir libro"
 
 #: cps/themes/caliblur/templates/book_edit.html:54
 #: cps/themes/caliblur/templates/layout.html:80
 #: cps/themes/caliblur/templates/layout.html:128
-#: cps/themes/standard/templates/book_edit.html:54
+#: cps/themes/standard/templates/book_edit.html:56
 #: cps/themes/standard/templates/layout.html:59
 msgid "Uploading..."
 msgstr "Subiendo..."
 
 #: cps/themes/caliblur/templates/book_edit.html:54
 #: cps/themes/caliblur/templates/layout.html:80
-#: cps/themes/standard/templates/book_edit.html:54
+#: cps/themes/standard/templates/book_edit.html:56
 #: cps/themes/standard/templates/layout.html:59
 msgid "Error"
 msgstr "Error"
 
 #: cps/themes/caliblur/templates/book_edit.html:54
 #: cps/themes/caliblur/templates/layout.html:80
-#: cps/themes/standard/templates/book_edit.html:54
+#: cps/themes/standard/templates/book_edit.html:56
 #: cps/themes/standard/templates/layout.html:59
 msgid "Upload done, processing, please wait..."
 msgstr "Carga completada, procesando, por favor espera..."
 
 #: cps/themes/caliblur/templates/book_edit.html:59
-#: cps/themes/standard/templates/book_edit.html:59
+#: cps/themes/standard/templates/book_edit.html:61
 msgid "Upload Format"
 msgstr "Subir formato"
 
@@ -2414,12 +2414,13 @@ msgstr "Subir formato"
 #: cps/themes/caliblur/templates/detail.html:91
 #: cps/themes/caliblur/templates/detail.html:92
 #: cps/themes/standard/templates/book_table.html:276
-#: cps/themes/standard/templates/detail.html:345
+#: cps/themes/standard/templates/detail.html:347
+#: cps/themes/standard/templates/detail.html:358
 msgid "Edit Metadata"
 msgstr "Editar metadatos"
 
 #: cps/themes/caliblur/templates/book_edit.html:73
-#: cps/themes/standard/templates/book_edit.html:72
+#: cps/themes/standard/templates/book_edit.html:74
 #: cps/themes/standard/templates/search_form.html:8
 msgid "Book Title"
 msgstr "Título del libro"
@@ -2428,26 +2429,26 @@ msgstr "Título del libro"
 #: cps/themes/caliblur/templates/book_edit.html:277
 #: cps/themes/caliblur/templates/book_edit.html:295
 #: cps/themes/caliblur/templates/detail.html:183
-#: cps/themes/standard/templates/book_edit.html:79
-#: cps/themes/standard/templates/book_edit.html:277
-#: cps/themes/standard/templates/book_edit.html:295
+#: cps/themes/standard/templates/book_edit.html:81
+#: cps/themes/standard/templates/book_edit.html:289
+#: cps/themes/standard/templates/book_edit.html:307
 #: cps/themes/standard/templates/search_form.html:12
 msgid "Author"
 msgstr "Autor"
 
 #: cps/themes/caliblur/templates/book_edit.html:84
-#: cps/themes/standard/templates/book_edit.html:83
+#: cps/themes/standard/templates/book_edit.html:85
 #: cps/themes/standard/templates/search_form.html:52
 msgid "Tags"
 msgstr "Etiquetas"
 
 #: cps/themes/caliblur/templates/book_edit.html:92
-#: cps/themes/standard/templates/book_edit.html:91
+#: cps/themes/standard/templates/book_edit.html:93
 msgid "Series ID"
 msgstr "ID de serie"
 
 #: cps/themes/caliblur/templates/book_edit.html:95
-#: cps/themes/standard/templates/book_edit.html:94
+#: cps/themes/standard/templates/book_edit.html:98
 msgid "Published Date"
 msgstr "Fecha de publicación"
 
@@ -2457,9 +2458,9 @@ msgstr "Fecha de publicación"
 #: cps/themes/caliblur/templates/detail.html:253
 #: cps/themes/caliblur/templates/listenmp3.html:109
 #: cps/themes/standard/templates/basic_detail.html:61
-#: cps/themes/standard/templates/book_edit.html:103
-#: cps/themes/standard/templates/book_edit.html:279
-#: cps/themes/standard/templates/book_edit.html:296
+#: cps/themes/standard/templates/book_edit.html:107
+#: cps/themes/standard/templates/book_edit.html:291
+#: cps/themes/standard/templates/book_edit.html:308
 #: cps/themes/standard/templates/detail.html:199
 #: cps/themes/standard/templates/listenmp3.html:107
 #: cps/themes/standard/templates/search_form.html:16
@@ -2469,155 +2470,155 @@ msgstr "Editor"
 #: cps/themes/caliblur/templates/book_edit.html:108
 #: cps/themes/caliblur/templates/detail.html:213
 #: cps/themes/caliblur/templates/listenmp3.html:71
-#: cps/themes/caliblur/templates/user_edit.html:34
+#: cps/themes/caliblur/templates/user_edit.html:35
 #: cps/themes/standard/templates/basic_detail.html:41
-#: cps/themes/standard/templates/book_edit.html:107
+#: cps/themes/standard/templates/book_edit.html:111
 #: cps/themes/standard/templates/detail.html:159
 #: cps/themes/standard/templates/listenmp3.html:69
-#: cps/themes/standard/templates/user_edit.html:36
+#: cps/themes/standard/templates/user_edit.html:37
 msgid "Language"
 msgstr "Idioma"
 
 #: cps/themes/caliblur/templates/book_edit.html:112
-#: cps/themes/standard/templates/book_edit.html:111
+#: cps/themes/standard/templates/book_edit.html:115
 msgid "Rating"
 msgstr "Valoración"
 
 #: cps/themes/caliblur/templates/book_edit.html:116
 #: cps/themes/caliblur/templates/book_edit.html:282
 #: cps/themes/caliblur/templates/book_edit.html:297
-#: cps/themes/standard/templates/book_edit.html:115
-#: cps/themes/standard/templates/book_edit.html:282
-#: cps/themes/standard/templates/book_edit.html:297
+#: cps/themes/standard/templates/book_edit.html:119
+#: cps/themes/standard/templates/book_edit.html:294
+#: cps/themes/standard/templates/book_edit.html:309
 #: cps/themes/standard/templates/search_form.html:154
 msgid "Description"
 msgstr "Descripción"
 
 #: cps/themes/caliblur/templates/book_edit.html:120
-#: cps/themes/standard/templates/book_edit.html:119
+#: cps/themes/standard/templates/book_edit.html:123
 msgid "Identifiers"
 msgstr "Identificadores"
 
 #: cps/themes/caliblur/templates/book_edit.html:124
 #: cps/themes/caliblur/templates/book_edit.html:306
-#: cps/themes/standard/templates/book_edit.html:123
-#: cps/themes/standard/templates/book_edit.html:306
+#: cps/themes/standard/templates/book_edit.html:127
+#: cps/themes/standard/templates/book_edit.html:318
 msgid "Identifier Type"
 msgstr "Tipo de identificador"
 
 #: cps/themes/caliblur/templates/book_edit.html:125
 #: cps/themes/caliblur/templates/book_edit.html:307
-#: cps/themes/standard/templates/book_edit.html:124
-#: cps/themes/standard/templates/book_edit.html:307
+#: cps/themes/standard/templates/book_edit.html:128
+#: cps/themes/standard/templates/book_edit.html:319
 msgid "Identifier Value"
 msgstr "Valor de identificador"
 
 #: cps/themes/caliblur/templates/book_edit.html:126
 #: cps/themes/caliblur/templates/book_edit.html:308
 #: cps/themes/caliblur/templates/user_table.html:24
-#: cps/themes/standard/templates/book_edit.html:125
-#: cps/themes/standard/templates/book_edit.html:308
+#: cps/themes/standard/templates/book_edit.html:129
+#: cps/themes/standard/templates/book_edit.html:320
 #: cps/themes/standard/templates/user_table.html:24
 msgid "Remove"
 msgstr "Borrar"
 
 #: cps/themes/caliblur/templates/book_edit.html:131
-#: cps/themes/standard/templates/book_edit.html:130
+#: cps/themes/standard/templates/book_edit.html:134
 msgid "Add Identifier"
 msgstr "Añadir identificador"
 
 #: cps/themes/caliblur/templates/book_edit.html:135
-#: cps/themes/standard/templates/book_edit.html:134
+#: cps/themes/standard/templates/book_edit.html:138
 msgid "Fetch Cover from URL (JPEG - Image will be downloaded and stored in database)"
 msgstr "Obtener portada desde URL (JPEG - La imagen será descargada y almacenada en la base de datos)"
 
 #: cps/themes/caliblur/templates/book_edit.html:139
-#: cps/themes/standard/templates/book_edit.html:138
+#: cps/themes/standard/templates/book_edit.html:142
 msgid "Upload Cover from Local Disk"
 msgstr "Subir portada desde un disco local"
 
 #: cps/themes/caliblur/templates/book_edit.html:151
-#: cps/themes/standard/templates/book_edit.html:150
+#: cps/themes/standard/templates/book_edit.html:154
 #: cps/themes/standard/templates/search_form.html:46
 #: cps/themes/standard/templates/search_form.html:167
 msgid "Yes"
 msgstr "Sí"
 
 #: cps/themes/caliblur/templates/book_edit.html:152
-#: cps/themes/standard/templates/book_edit.html:151
+#: cps/themes/standard/templates/book_edit.html:155
 #: cps/themes/standard/templates/search_form.html:47
 #: cps/themes/standard/templates/search_form.html:168
 msgid "No"
 msgstr "No"
 
 #: cps/themes/caliblur/templates/book_edit.html:217
-#: cps/themes/standard/templates/book_edit.html:216
+#: cps/themes/standard/templates/book_edit.html:220
 msgid "View Book on Save"
 msgstr "Ver libro al guardar"
 
 #: cps/themes/caliblur/templates/book_edit.html:220
 #: cps/themes/caliblur/templates/book_edit.html:237
-#: cps/themes/standard/templates/book_edit.html:219
-#: cps/themes/standard/templates/book_edit.html:237
+#: cps/themes/standard/templates/book_edit.html:225
+#: cps/themes/standard/templates/book_edit.html:249
 msgid "Fetch Metadata"
 msgstr "Obtener metadatos"
 
 #: cps/themes/caliblur/templates/book_edit.html:221
 #: cps/themes/caliblur/templates/config_db.html:65
-#: cps/themes/caliblur/templates/config_edit.html:423
+#: cps/themes/caliblur/templates/config_edit.html:425
 #: cps/themes/caliblur/templates/config_view_edit.html:169
-#: cps/themes/caliblur/templates/email_edit.html:71
+#: cps/themes/caliblur/templates/email_edit.html:72
 #: cps/themes/caliblur/templates/schedule_edit.html:44
 #: cps/themes/caliblur/templates/shelf_order.html:45
-#: cps/themes/caliblur/templates/user_edit.html:156
-#: cps/themes/standard/templates/book_edit.html:220
-#: cps/themes/standard/templates/config_db.html:66
-#: cps/themes/standard/templates/config_edit.html:422
-#: cps/themes/standard/templates/config_view_edit.html:169
-#: cps/themes/standard/templates/email_edit.html:82
-#: cps/themes/standard/templates/schedule_edit.html:44
-#: cps/themes/standard/templates/shelf_edit.html:25
+#: cps/themes/caliblur/templates/user_edit.html:157
+#: cps/themes/standard/templates/book_edit.html:228
+#: cps/themes/standard/templates/config_db.html:68
+#: cps/themes/standard/templates/config_edit.html:426
+#: cps/themes/standard/templates/config_view_edit.html:177
+#: cps/themes/standard/templates/email_edit.html:83
+#: cps/themes/standard/templates/schedule_edit.html:46
+#: cps/themes/standard/templates/shelf_edit.html:27
 #: cps/themes/standard/templates/shelf_order.html:41
-#: cps/themes/standard/templates/user_edit.html:157
+#: cps/themes/standard/templates/user_edit.html:165
 msgid "Save"
 msgstr "Guardar"
 
 #: cps/themes/caliblur/templates/book_edit.html:243
-#: cps/themes/standard/templates/book_edit.html:243
+#: cps/themes/standard/templates/book_edit.html:255
 msgid "Keyword"
 msgstr "Palabra clave"
 
 #: cps/themes/caliblur/templates/book_edit.html:244
-#: cps/themes/standard/templates/book_edit.html:244
+#: cps/themes/standard/templates/book_edit.html:256
 msgid "Search keyword"
 msgstr "Buscar por palabras clave"
 
 #: cps/themes/caliblur/templates/book_edit.html:248
-#: cps/themes/standard/templates/book_edit.html:248
+#: cps/themes/standard/templates/book_edit.html:260
 msgid "Click the cover to load metadata to the form"
 msgstr "Haz clic en la portada para cargar los metadatos en el formulario"
 
 #: cps/themes/caliblur/templates/book_edit.html:253
 #: cps/themes/caliblur/templates/book_edit.html:292
-#: cps/themes/standard/templates/book_edit.html:253
-#: cps/themes/standard/templates/book_edit.html:292
+#: cps/themes/standard/templates/book_edit.html:265
+#: cps/themes/standard/templates/book_edit.html:304
 msgid "Loading..."
 msgstr "Cargando..."
 
 #: cps/themes/caliblur/templates/book_edit.html:284
 #: cps/themes/caliblur/templates/book_edit.html:298
-#: cps/themes/standard/templates/book_edit.html:284
-#: cps/themes/standard/templates/book_edit.html:298
+#: cps/themes/standard/templates/book_edit.html:296
+#: cps/themes/standard/templates/book_edit.html:310
 msgid "Source"
 msgstr "Origen"
 
 #: cps/themes/caliblur/templates/book_edit.html:293
-#: cps/themes/standard/templates/book_edit.html:293
+#: cps/themes/standard/templates/book_edit.html:305
 msgid "Search error!"
 msgstr "¡Error en la búsqueda!"
 
 #: cps/themes/caliblur/templates/book_edit.html:294
-#: cps/themes/standard/templates/book_edit.html:294
+#: cps/themes/standard/templates/book_edit.html:306
 msgid "No Result(s) found! Please try another keyword."
 msgstr "¡No se encontraron resultados! Por favor intenta con otra palabra clave."
 
@@ -2657,7 +2658,7 @@ msgid "Revoke"
 msgstr "Revocar"
 
 #: cps/themes/caliblur/templates/config_db.html:80
-#: cps/themes/standard/templates/config_db.html:81
+#: cps/themes/standard/templates/config_db.html:87
 msgid "New db location is invalid, please enter valid path"
 msgstr "La nueva ubicación de la base de datos no es válida, por favor introduce una ruta válida"
 
@@ -2831,266 +2832,277 @@ msgstr ""
 msgid "Reverse Proxy Shared Secret"
 msgstr ""
 
-#: cps/themes/caliblur/templates/config_edit.html:195
-#: cps/themes/standard/templates/config_edit.html:195
+#: cps/themes/caliblur/templates/config_edit.html:189
+#: cps/themes/caliblur/templates/config_edit.html:266
+#: cps/themes/caliblur/templates/email_edit.html:55
+#: cps/themes/caliblur/templates/user_edit.html:26
+#: cps/themes/standard/templates/config_edit.html:189
+#: cps/themes/standard/templates/config_edit.html:266
+#: cps/themes/standard/templates/email_edit.html:65
+#: cps/themes/standard/templates/user_edit.html:28
+msgid "Leave this field empty to keep the current password."
+msgstr "Deje este campo vacío para mantener la contraseña actual."
+
+#: cps/themes/caliblur/templates/config_edit.html:196
+#: cps/themes/standard/templates/config_edit.html:196
 msgid "Login type"
 msgstr "Tipo de inicio de sesión"
 
-#: cps/themes/caliblur/templates/config_edit.html:197
-#: cps/themes/standard/templates/config_edit.html:197
+#: cps/themes/caliblur/templates/config_edit.html:198
+#: cps/themes/standard/templates/config_edit.html:198
 msgid "Use Standard Authentication"
 msgstr "Usar autenticación estándar"
 
-#: cps/themes/caliblur/templates/config_edit.html:199
-#: cps/themes/standard/templates/config_edit.html:199
+#: cps/themes/caliblur/templates/config_edit.html:200
+#: cps/themes/standard/templates/config_edit.html:200
 msgid "Use LDAP Authentication"
 msgstr "Usar autenticación LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:202
-#: cps/themes/standard/templates/config_edit.html:202
+#: cps/themes/caliblur/templates/config_edit.html:203
+#: cps/themes/standard/templates/config_edit.html:203
 msgid "Use OAuth"
 msgstr "Usar OAuth"
 
-#: cps/themes/caliblur/templates/config_edit.html:209
-#: cps/themes/standard/templates/config_edit.html:209
+#: cps/themes/caliblur/templates/config_edit.html:210
+#: cps/themes/standard/templates/config_edit.html:210
 msgid "LDAP Server Host Name or IP Address"
 msgstr "Nombre de host o dirección IP del servidor LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:213
-#: cps/themes/standard/templates/config_edit.html:213
+#: cps/themes/caliblur/templates/config_edit.html:214
+#: cps/themes/standard/templates/config_edit.html:214
 msgid "LDAP Server Port"
 msgstr "Puerto del servidor LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:217
-#: cps/themes/standard/templates/config_edit.html:217
+#: cps/themes/caliblur/templates/config_edit.html:218
+#: cps/themes/standard/templates/config_edit.html:218
 msgid "LDAP Encryption"
 msgstr "Cifrado LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:220
-#: cps/themes/standard/templates/config_edit.html:220
+#: cps/themes/caliblur/templates/config_edit.html:221
+#: cps/themes/standard/templates/config_edit.html:221
 msgid "TLS"
 msgstr "TLS"
 
-#: cps/themes/caliblur/templates/config_edit.html:221
-#: cps/themes/standard/templates/config_edit.html:221
+#: cps/themes/caliblur/templates/config_edit.html:222
+#: cps/themes/standard/templates/config_edit.html:222
 msgid "SSL"
 msgstr "SSL"
 
-#: cps/themes/caliblur/templates/config_edit.html:225
-#: cps/themes/standard/templates/config_edit.html:225
+#: cps/themes/caliblur/templates/config_edit.html:226
+#: cps/themes/standard/templates/config_edit.html:226
 msgid "LDAP CACertificate Path (Only needed for Client Certificate Authentication)"
 msgstr "Ruta del certificado CA de LDAP (solo necesario para la autenticación con certificado de cliente)"
 
-#: cps/themes/caliblur/templates/config_edit.html:232
-#: cps/themes/standard/templates/config_edit.html:232
+#: cps/themes/caliblur/templates/config_edit.html:233
+#: cps/themes/standard/templates/config_edit.html:233
 msgid "LDAP Certificate Path (Only needed for Client Certificate Authentication)"
 msgstr "Ruta del certificado de LDAP (solo necesario para la autenticación con certificado de cliente)"
 
-#: cps/themes/caliblur/templates/config_edit.html:239
-#: cps/themes/standard/templates/config_edit.html:239
+#: cps/themes/caliblur/templates/config_edit.html:240
+#: cps/themes/standard/templates/config_edit.html:240
 msgid "LDAP Keyfile Path (Only needed for Client Certificate Authentication)"
 msgstr "Ruta del archivo de clave LDAP (solo necesario para la autenticación con certificado de cliente)"
 
-#: cps/themes/caliblur/templates/config_edit.html:248
-#: cps/themes/standard/templates/config_edit.html:248
+#: cps/themes/caliblur/templates/config_edit.html:249
+#: cps/themes/standard/templates/config_edit.html:249
 msgid "LDAP Authentication"
 msgstr "Autenticación LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:250
-#: cps/themes/standard/templates/config_edit.html:250
+#: cps/themes/caliblur/templates/config_edit.html:251
+#: cps/themes/standard/templates/config_edit.html:251
 msgid "Anonymous"
 msgstr "Anónimo"
 
-#: cps/themes/caliblur/templates/config_edit.html:251
-#: cps/themes/standard/templates/config_edit.html:251
+#: cps/themes/caliblur/templates/config_edit.html:252
+#: cps/themes/standard/templates/config_edit.html:252
 msgid "Unauthenticated"
 msgstr "No autenticado"
 
-#: cps/themes/caliblur/templates/config_edit.html:252
-#: cps/themes/standard/templates/config_edit.html:252
+#: cps/themes/caliblur/templates/config_edit.html:253
+#: cps/themes/standard/templates/config_edit.html:253
 msgid "Simple"
 msgstr "Simple"
 
-#: cps/themes/caliblur/templates/config_edit.html:257
-#: cps/themes/standard/templates/config_edit.html:257
+#: cps/themes/caliblur/templates/config_edit.html:258
+#: cps/themes/standard/templates/config_edit.html:258
 msgid "LDAP Administrator Username"
 msgstr "Nombre de usuario de administrador LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:263
-#: cps/themes/standard/templates/config_edit.html:263
+#: cps/themes/caliblur/templates/config_edit.html:264
+#: cps/themes/standard/templates/config_edit.html:264
 msgid "LDAP Administrator Password"
 msgstr "Contraseña de administrador LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:268
-#: cps/themes/standard/templates/config_edit.html:268
+#: cps/themes/caliblur/templates/config_edit.html:270
+#: cps/themes/standard/templates/config_edit.html:270
 msgid "LDAP Distinguished Name (DN)"
 msgstr "Nombre distintivo LDAP (DN)"
 
-#: cps/themes/caliblur/templates/config_edit.html:272
-#: cps/themes/standard/templates/config_edit.html:272
+#: cps/themes/caliblur/templates/config_edit.html:274
+#: cps/themes/standard/templates/config_edit.html:274
 msgid "LDAP User Object Filter"
 msgstr "Filtro de objetos de usuario LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:277
-#: cps/themes/standard/templates/config_edit.html:277
+#: cps/themes/caliblur/templates/config_edit.html:279
+#: cps/themes/standard/templates/config_edit.html:279
 msgid "LDAP Server is OpenLDAP?"
 msgstr "¿El servidor LDAP es OpenLDAP?"
 
-#: cps/themes/caliblur/templates/config_edit.html:279
-#: cps/themes/standard/templates/config_edit.html:279
+#: cps/themes/caliblur/templates/config_edit.html:281
+#: cps/themes/standard/templates/config_edit.html:281
 msgid "Following Settings are Needed For User Import"
 msgstr "Se necesitan las siguientes configuraciones para la importación de usuarios"
 
-#: cps/themes/caliblur/templates/config_edit.html:281
-#: cps/themes/standard/templates/config_edit.html:281
+#: cps/themes/caliblur/templates/config_edit.html:283
+#: cps/themes/standard/templates/config_edit.html:283
 msgid "LDAP Group Object Filter"
 msgstr "Filtro de objetos de grupo LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:285
-#: cps/themes/standard/templates/config_edit.html:285
+#: cps/themes/caliblur/templates/config_edit.html:287
+#: cps/themes/standard/templates/config_edit.html:287
 msgid "LDAP Group Name"
 msgstr "Nombre de grupo LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:289
-#: cps/themes/standard/templates/config_edit.html:289
+#: cps/themes/caliblur/templates/config_edit.html:291
+#: cps/themes/standard/templates/config_edit.html:291
 msgid "LDAP Group Members Field"
 msgstr "Campo de miembros de grupo LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:293
-#: cps/themes/standard/templates/config_edit.html:293
+#: cps/themes/caliblur/templates/config_edit.html:295
+#: cps/themes/standard/templates/config_edit.html:295
 msgid "LDAP Member User Filter Detection"
 msgstr "Detección de filtro de usuarios miembros de LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:295
-#: cps/themes/standard/templates/config_edit.html:295
+#: cps/themes/caliblur/templates/config_edit.html:297
+#: cps/themes/standard/templates/config_edit.html:297
 msgid "Autodetect"
 msgstr "Auto detectar"
 
-#: cps/themes/caliblur/templates/config_edit.html:296
-#: cps/themes/standard/templates/config_edit.html:296
+#: cps/themes/caliblur/templates/config_edit.html:298
+#: cps/themes/standard/templates/config_edit.html:298
 msgid "Custom Filter"
 msgstr "Filtro personalizado"
 
-#: cps/themes/caliblur/templates/config_edit.html:301
-#: cps/themes/standard/templates/config_edit.html:301
+#: cps/themes/caliblur/templates/config_edit.html:303
+#: cps/themes/standard/templates/config_edit.html:303
 msgid "LDAP Member User Filter"
 msgstr "Filtro de usuarios miembros de LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:311
-#: cps/themes/standard/templates/config_edit.html:311
+#: cps/themes/caliblur/templates/config_edit.html:313
+#: cps/themes/standard/templates/config_edit.html:313
 #, python-format
 msgid "Obtain %(provider)s OAuth Credential"
 msgstr "Obtener las credenciales OAuth de %(provider)s"
 
-#: cps/themes/caliblur/templates/config_edit.html:314
-#: cps/themes/standard/templates/config_edit.html:314
+#: cps/themes/caliblur/templates/config_edit.html:316
+#: cps/themes/standard/templates/config_edit.html:316
 #, python-format
 msgid "%(provider)s OAuth Client Id"
 msgstr "ID de cliente OAuth de %(provider)s"
 
-#: cps/themes/caliblur/templates/config_edit.html:318
-#: cps/themes/standard/templates/config_edit.html:318
+#: cps/themes/caliblur/templates/config_edit.html:320
+#: cps/themes/standard/templates/config_edit.html:320
 #, python-format
 msgid "%(provider)s OAuth Client Secret"
 msgstr "Secreto de cliente OAuth (OAuth Client Secret) de %(provider)s"
 
-#: cps/themes/caliblur/templates/config_edit.html:332
-#: cps/themes/standard/templates/config_edit.html:332
+#: cps/themes/caliblur/templates/config_edit.html:334
+#: cps/themes/standard/templates/config_edit.html:334
 msgid "External binaries"
 msgstr "Binarios externos"
 
-#: cps/themes/caliblur/templates/config_edit.html:337
-#: cps/themes/standard/templates/config_edit.html:337
+#: cps/themes/caliblur/templates/config_edit.html:339
+#: cps/themes/standard/templates/config_edit.html:339
 msgid "Path to Calibre Binaries"
 msgstr "Ruta a los binarios de Calibre"
 
-#: cps/themes/caliblur/templates/config_edit.html:343
-#: cps/themes/standard/templates/config_edit.html:343
+#: cps/themes/caliblur/templates/config_edit.html:345
+#: cps/themes/standard/templates/config_edit.html:345
 msgid "Calibre E-Book Converter Settings"
 msgstr "Configuración de Calibre E-Book Converter"
 
-#: cps/themes/caliblur/templates/config_edit.html:346
-#: cps/themes/standard/templates/config_edit.html:346
+#: cps/themes/caliblur/templates/config_edit.html:348
+#: cps/themes/standard/templates/config_edit.html:348
 msgid "Path to Kepubify E-Book Converter"
 msgstr "Ruta para Kepubify E-Book Converter"
 
-#: cps/themes/caliblur/templates/config_edit.html:352
-#: cps/themes/standard/templates/config_edit.html:352
+#: cps/themes/caliblur/templates/config_edit.html:354
+#: cps/themes/standard/templates/config_edit.html:354
 msgid "Location of Unrar binary"
 msgstr "Ubicación del binario de UnRar"
 
-#: cps/themes/caliblur/templates/config_edit.html:365
-#: cps/themes/standard/templates/config_edit.html:365
+#: cps/themes/caliblur/templates/config_edit.html:367
+#: cps/themes/standard/templates/config_edit.html:367
 msgid "Security Settings"
 msgstr "Configuraciones de seguridad"
 
-#: cps/themes/caliblur/templates/config_edit.html:372
-#: cps/themes/standard/templates/config_edit.html:372
+#: cps/themes/caliblur/templates/config_edit.html:374
+#: cps/themes/standard/templates/config_edit.html:374
 msgid "Limit failed login attempts"
 msgstr "Limitar los intentos de inicio de sesión fallidos"
 
-#: cps/themes/caliblur/templates/config_edit.html:376
-#: cps/themes/standard/templates/config_edit.html:376
+#: cps/themes/caliblur/templates/config_edit.html:378
+#: cps/themes/standard/templates/config_edit.html:378
 msgid "Configure Backend for Limiter"
 msgstr "Configurar backend para Limiter"
 
-#: cps/themes/caliblur/templates/config_edit.html:380
-#: cps/themes/standard/templates/config_edit.html:380
+#: cps/themes/caliblur/templates/config_edit.html:382
+#: cps/themes/standard/templates/config_edit.html:382
 msgid "Options for Limiter Backend"
 msgstr "Opciones del backend de Limiter"
 
-#: cps/themes/caliblur/templates/config_edit.html:386
-#: cps/themes/standard/templates/config_edit.html:386
+#: cps/themes/caliblur/templates/config_edit.html:388
+#: cps/themes/standard/templates/config_edit.html:388
 msgid "Check if file extensions matches file content on upload"
 msgstr "Verificar si las extensiones de archivo coinciden con el contenido del archivo al cargar"
 
-#: cps/themes/caliblur/templates/config_edit.html:389
-#: cps/themes/standard/templates/config_edit.html:389
+#: cps/themes/caliblur/templates/config_edit.html:391
+#: cps/themes/standard/templates/config_edit.html:391
 msgid "Session protection"
 msgstr "Protección de sesión"
 
-#: cps/themes/caliblur/templates/config_edit.html:391
-#: cps/themes/standard/templates/config_edit.html:391
+#: cps/themes/caliblur/templates/config_edit.html:393
+#: cps/themes/standard/templates/config_edit.html:393
 msgid "Basic"
 msgstr "Débil"
 
-#: cps/themes/caliblur/templates/config_edit.html:392
-#: cps/themes/standard/templates/config_edit.html:392
+#: cps/themes/caliblur/templates/config_edit.html:394
+#: cps/themes/standard/templates/config_edit.html:394
 msgid "Strong"
 msgstr "Fuerte"
 
-#: cps/themes/caliblur/templates/config_edit.html:397
-#: cps/themes/standard/templates/config_edit.html:397
+#: cps/themes/caliblur/templates/config_edit.html:399
+#: cps/themes/standard/templates/config_edit.html:399
 msgid "User Password policy"
 msgstr "Política de contraseñas de usuario"
 
-#: cps/themes/caliblur/templates/config_edit.html:401
-#: cps/themes/standard/templates/config_edit.html:401
+#: cps/themes/caliblur/templates/config_edit.html:403
+#: cps/themes/standard/templates/config_edit.html:403
 msgid "Minimum password length"
 msgstr "Longitud mínima de la contraseña"
 
-#: cps/themes/caliblur/templates/config_edit.html:405
-#: cps/themes/standard/templates/config_edit.html:405
+#: cps/themes/caliblur/templates/config_edit.html:407
+#: cps/themes/standard/templates/config_edit.html:407
 msgid "Enforce number"
 msgstr "Forzar números"
 
-#: cps/themes/caliblur/templates/config_edit.html:406
-#: cps/themes/standard/templates/config_edit.html:406
+#: cps/themes/caliblur/templates/config_edit.html:408
+#: cps/themes/standard/templates/config_edit.html:408
 msgid "Enforce lowercase characters"
 msgstr "Forzar caracteres en minúscula"
 
-#: cps/themes/caliblur/templates/config_edit.html:407
-#: cps/themes/standard/templates/config_edit.html:407
+#: cps/themes/caliblur/templates/config_edit.html:409
+#: cps/themes/standard/templates/config_edit.html:409
 msgid "Enforce uppercase characters"
 msgstr "Forzar caracteres en mayuscula"
 
-#: cps/themes/caliblur/templates/config_edit.html:408
-#: cps/themes/standard/templates/config_edit.html:408
+#: cps/themes/caliblur/templates/config_edit.html:410
+#: cps/themes/standard/templates/config_edit.html:410
 msgid "Enforce characters (needed For Chinese/Japanese/Korean Characters)"
 msgstr "Forzar caracteres (necesario para caracteres chinos/japoneses/coreanos)"
 
-#: cps/themes/caliblur/templates/config_edit.html:409
-#: cps/themes/standard/templates/config_edit.html:409
+#: cps/themes/caliblur/templates/config_edit.html:411
+#: cps/themes/standard/templates/config_edit.html:411
 msgid "Enforce special characters"
 msgstr "Forzar caracteres especiales"
 
@@ -3149,58 +3161,58 @@ msgid "Default Settings for New Users"
 msgstr "Ajustes por defecto para nuevos usuarios"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:85
-#: cps/themes/caliblur/templates/user_edit.html:93
+#: cps/themes/caliblur/templates/user_edit.html:94
 #: cps/themes/standard/templates/config_view_edit.html:85
-#: cps/themes/standard/templates/user_edit.html:107
+#: cps/themes/standard/templates/user_edit.html:102
 msgid "Admin User"
 msgstr "Usuario administrador"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:89
-#: cps/themes/caliblur/templates/user_edit.html:98
+#: cps/themes/caliblur/templates/user_edit.html:99
 #: cps/themes/standard/templates/config_view_edit.html:89
-#: cps/themes/standard/templates/user_edit.html:112
+#: cps/themes/standard/templates/user_edit.html:107
 msgid "Allow Downloads"
 msgstr "Permitir descargas"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:93
-#: cps/themes/caliblur/templates/user_edit.html:102
+#: cps/themes/caliblur/templates/user_edit.html:103
 #: cps/themes/standard/templates/config_view_edit.html:93
-#: cps/themes/standard/templates/user_edit.html:116
+#: cps/themes/standard/templates/user_edit.html:111
 msgid "Allow eBook Viewer"
 msgstr "Permitir visor de libros"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:98
-#: cps/themes/caliblur/templates/user_edit.html:107
+#: cps/themes/caliblur/templates/user_edit.html:108
 #: cps/themes/standard/templates/config_view_edit.html:98
-#: cps/themes/standard/templates/user_edit.html:121
+#: cps/themes/standard/templates/user_edit.html:116
 msgid "Allow Uploads"
 msgstr "Permitir subidas de archivos"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:103
-#: cps/themes/caliblur/templates/user_edit.html:112
+#: cps/themes/caliblur/templates/user_edit.html:113
 #: cps/themes/standard/templates/config_view_edit.html:103
-#: cps/themes/standard/templates/user_edit.html:126
+#: cps/themes/standard/templates/user_edit.html:121
 msgid "Allow Edit"
 msgstr "Permitir editar"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:108
-#: cps/themes/caliblur/templates/user_edit.html:117
+#: cps/themes/caliblur/templates/user_edit.html:118
 #: cps/themes/standard/templates/config_view_edit.html:108
-#: cps/themes/standard/templates/user_edit.html:131
+#: cps/themes/standard/templates/user_edit.html:126
 msgid "Allow Delete Books"
 msgstr "Permitir borrar libros"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:113
-#: cps/themes/caliblur/templates/user_edit.html:123
+#: cps/themes/caliblur/templates/user_edit.html:124
 #: cps/themes/standard/templates/config_view_edit.html:113
-#: cps/themes/standard/templates/user_edit.html:137
+#: cps/themes/standard/templates/user_edit.html:132
 msgid "Allow Changing Password"
 msgstr "Permitir cambiar la contraseña"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:117
-#: cps/themes/caliblur/templates/user_edit.html:127
+#: cps/themes/caliblur/templates/user_edit.html:128
 #: cps/themes/standard/templates/config_view_edit.html:117
-#: cps/themes/standard/templates/user_edit.html:141
+#: cps/themes/standard/templates/user_edit.html:136
 msgid "Allow Editing Public Shelves"
 msgstr "Permitir editar estantes públicos"
 
@@ -3220,23 +3232,23 @@ msgid "Default Visibilities for New Users"
 msgstr "Visibilidad predeterminada para nuevos usuarios"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:158
-#: cps/themes/caliblur/templates/user_edit.html:85
+#: cps/themes/caliblur/templates/user_edit.html:86
 #: cps/themes/caliblur/templates/user_table.html:156
 #: cps/themes/standard/templates/config_view_edit.html:158
-#: cps/themes/standard/templates/user_edit.html:93
+#: cps/themes/standard/templates/user_edit.html:94
 #: cps/themes/standard/templates/user_table.html:156
 msgid "Show Random Books in Detail View"
 msgstr "Mostrar libros aleatorios en la vista detallada"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:161
-#: cps/themes/caliblur/templates/user_edit.html:142
-#: cps/themes/standard/templates/config_view_edit.html:161
-#: cps/themes/standard/templates/user_edit.html:97
+#: cps/themes/caliblur/templates/user_edit.html:143
+#: cps/themes/standard/templates/config_view_edit.html:163
+#: cps/themes/standard/templates/user_edit.html:151
 msgid "Add Allowed/Denied Tags"
 msgstr "Añadir etiquetas permitidas/prohibidas"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:162
-#: cps/themes/standard/templates/config_view_edit.html:162
+#: cps/themes/standard/templates/config_view_edit.html:166
 msgid "Add Allowed/Denied custom column values"
 msgstr "Añadir valores personalizados permitidos/prohibidos"
 
@@ -3354,46 +3366,46 @@ msgstr "SSL/TLS"
 msgid "SMTP Password"
 msgstr "Contraseña SMTP"
 
-#: cps/themes/caliblur/templates/email_edit.html:60
-#: cps/themes/standard/templates/email_edit.html:74
+#: cps/themes/caliblur/templates/email_edit.html:61
+#: cps/themes/standard/templates/email_edit.html:75
 msgid "Attachment Size Limit"
 msgstr "Límite de tamaño de archivo adjunto"
 
-#: cps/themes/caliblur/templates/email_edit.html:72
-#: cps/themes/standard/templates/email_edit.html:83
+#: cps/themes/caliblur/templates/email_edit.html:73
+#: cps/themes/standard/templates/email_edit.html:86
 msgid "Save and Send Test Email"
 msgstr "Guardar y enviar un correo electrónico de prueba"
 
-#: cps/themes/caliblur/templates/email_edit.html:78
-#: cps/themes/standard/templates/email_edit.html:91
+#: cps/themes/caliblur/templates/email_edit.html:79
+#: cps/themes/standard/templates/email_edit.html:98
 msgid "Allowed Domains (Whitelist)"
 msgstr "Dominios permitidos (Lista blanca)"
 
-#: cps/themes/caliblur/templates/email_edit.html:82
-#: cps/themes/caliblur/templates/email_edit.html:109
-#: cps/themes/standard/templates/email_edit.html:95
-#: cps/themes/standard/templates/email_edit.html:126
+#: cps/themes/caliblur/templates/email_edit.html:83
+#: cps/themes/caliblur/templates/email_edit.html:110
+#: cps/themes/standard/templates/email_edit.html:102
+#: cps/themes/standard/templates/email_edit.html:137
 msgid "Add Domain"
 msgstr "Añadir dominio"
 
-#: cps/themes/caliblur/templates/email_edit.html:85
-#: cps/themes/caliblur/templates/email_edit.html:112
+#: cps/themes/caliblur/templates/email_edit.html:86
+#: cps/themes/caliblur/templates/email_edit.html:113
 #: cps/themes/caliblur/templates/user_table.html:27
-#: cps/themes/standard/templates/email_edit.html:98
-#: cps/themes/standard/templates/email_edit.html:129
+#: cps/themes/standard/templates/email_edit.html:107
+#: cps/themes/standard/templates/email_edit.html:142
 #: cps/themes/standard/templates/user_table.html:27
 msgid "Add"
 msgstr "Añadir"
 
-#: cps/themes/caliblur/templates/email_edit.html:90
-#: cps/themes/caliblur/templates/email_edit.html:100
-#: cps/themes/standard/templates/email_edit.html:104
-#: cps/themes/standard/templates/email_edit.html:116
+#: cps/themes/caliblur/templates/email_edit.html:91
+#: cps/themes/caliblur/templates/email_edit.html:101
+#: cps/themes/standard/templates/email_edit.html:115
+#: cps/themes/standard/templates/email_edit.html:127
 msgid "Enter domainname"
 msgstr "Introducir nombre de dominio"
 
-#: cps/themes/caliblur/templates/email_edit.html:96
-#: cps/themes/standard/templates/email_edit.html:111
+#: cps/themes/caliblur/templates/email_edit.html:97
+#: cps/themes/standard/templates/email_edit.html:122
 msgid "Denied Domains (Blacklist)"
 msgstr "Dominios prohibidos (Lista negra)"
 
@@ -3436,7 +3448,7 @@ msgstr "Cerrar sesión"
 #: cps/themes/standard/templates/index.html:30
 #: cps/themes/standard/templates/index.html:113
 #: cps/themes/standard/templates/search.html:81
-#: cps/themes/standard/templates/shelf.html:58
+#: cps/themes/standard/templates/shelf.html:70
 msgid "reduce"
 msgstr "reducir"
 
@@ -3456,7 +3468,7 @@ msgstr "Ordenar descendientemente según el número de descargas"
 #: cps/themes/standard/templates/author.html:26
 #: cps/themes/standard/templates/index.html:74
 #: cps/themes/standard/templates/search.html:45
-#: cps/themes/standard/templates/shelf.html:20
+#: cps/themes/standard/templates/shelf.html:32
 msgid "Sort according to book date, newest first"
 msgstr "Ordenar en base a fecha de subida del libro, más reciente primero"
 
@@ -3466,7 +3478,7 @@ msgstr "Ordenar en base a fecha de subida del libro, más reciente primero"
 #: cps/themes/standard/templates/author.html:27
 #: cps/themes/standard/templates/index.html:75
 #: cps/themes/standard/templates/search.html:46
-#: cps/themes/standard/templates/shelf.html:21
+#: cps/themes/standard/templates/shelf.html:33
 msgid "Sort according to book date, oldest first"
 msgstr "Ordenar en base a fecha de subida del libro, más antiguo primero"
 
@@ -3476,7 +3488,7 @@ msgstr "Ordenar en base a fecha de subida del libro, más antiguo primero"
 #: cps/themes/standard/templates/author.html:28
 #: cps/themes/standard/templates/index.html:76
 #: cps/themes/standard/templates/search.html:47
-#: cps/themes/standard/templates/shelf.html:22
+#: cps/themes/standard/templates/shelf.html:34
 msgid "Sort title in alphabetical order"
 msgstr "Ordenar en base al título en orden alfabético ascendente"
 
@@ -3486,7 +3498,7 @@ msgstr "Ordenar en base al título en orden alfabético ascendente"
 #: cps/themes/standard/templates/author.html:29
 #: cps/themes/standard/templates/index.html:77
 #: cps/themes/standard/templates/search.html:48
-#: cps/themes/standard/templates/shelf.html:23
+#: cps/themes/standard/templates/shelf.html:35
 msgid "Sort title in reverse alphabetical order"
 msgstr "Ordenar en base al título en orden alfabético descendente"
 
@@ -3495,7 +3507,7 @@ msgstr "Ordenar en base al título en orden alfabético descendente"
 #: cps/themes/caliblur/templates/shelf.html:34
 #: cps/themes/standard/templates/index.html:78
 #: cps/themes/standard/templates/search.html:49
-#: cps/themes/standard/templates/shelf.html:24
+#: cps/themes/standard/templates/shelf.html:36
 msgid "Sort authors in alphabetical order"
 msgstr "Ordenar en base al autor en orden alfabético ascendente"
 
@@ -3504,7 +3516,7 @@ msgstr "Ordenar en base al autor en orden alfabético ascendente"
 #: cps/themes/caliblur/templates/shelf.html:35
 #: cps/themes/standard/templates/index.html:79
 #: cps/themes/standard/templates/search.html:50
-#: cps/themes/standard/templates/shelf.html:25
+#: cps/themes/standard/templates/shelf.html:37
 msgid "Sort authors in reverse alphabetical order"
 msgstr "Ordenar en base al autor en orden alfabético descendente"
 
@@ -3514,7 +3526,7 @@ msgstr "Ordenar en base al autor en orden alfabético descendente"
 #: cps/themes/standard/templates/author.html:30
 #: cps/themes/standard/templates/index.html:80
 #: cps/themes/standard/templates/search.html:51
-#: cps/themes/standard/templates/shelf.html:26
+#: cps/themes/standard/templates/shelf.html:38
 msgid "Sort according to publishing date, newest first"
 msgstr "Ordenar en base a fecha de publicación, más reciente primero"
 
@@ -3524,7 +3536,7 @@ msgstr "Ordenar en base a fecha de publicación, más reciente primero"
 #: cps/themes/standard/templates/author.html:31
 #: cps/themes/standard/templates/index.html:81
 #: cps/themes/standard/templates/search.html:52
-#: cps/themes/standard/templates/shelf.html:27
+#: cps/themes/standard/templates/shelf.html:39
 msgid "Sort according to publishing date, oldest first"
 msgstr "Ordenar en base a fecha de publicación, más antiguo primero"
 
@@ -3562,9 +3574,10 @@ msgstr "Inicio"
 #: cps/themes/caliblur/templates/layout.html:42
 #: cps/themes/caliblur/templates/shelf_order.html:44
 #: cps/themes/caliblur/templates/user_table.html:177
-#: cps/themes/standard/templates/email_edit.html:81
+#: cps/themes/standard/templates/email_edit.html:89
+#: cps/themes/standard/templates/logviewer.html:36
 #: cps/themes/standard/templates/shelf_order.html:42
-#: cps/themes/standard/templates/user_table.html:177
+#: cps/themes/standard/templates/user_table.html:178
 msgid "Back"
 msgstr "Regresar"
 
@@ -3738,57 +3751,57 @@ msgid "Add View Restriction"
 msgstr "Añadir restricción de vista"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:50
-#: cps/themes/standard/templates/modal_dialogs.html:50
+#: cps/themes/standard/templates/modal_dialogs.html:58
 msgid "This book format will be permanently erased from database"
 msgstr "Este libro será eliminado permanentemente de la base de datos"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:51
-#: cps/themes/standard/templates/modal_dialogs.html:51
+#: cps/themes/standard/templates/modal_dialogs.html:59
 msgid "This book will be permanently erased from database and hard disk"
 msgstr ""
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:55
-#: cps/themes/standard/templates/modal_dialogs.html:55
+#: cps/themes/standard/templates/modal_dialogs.html:63
 msgid "Important Kobo Note: deleted books will remain on any paired Kobo device."
 msgstr "Nota de Kobo importante: los libros eliminados permanecerán en los dispositivos Kobo emparejados."
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:56
-#: cps/themes/standard/templates/modal_dialogs.html:56
+#: cps/themes/standard/templates/modal_dialogs.html:64
 msgid "Books must first be archived and the device synced before a book can safely be deleted."
 msgstr "Antes de que un libro pueda ser eliminado con seguridad debe ser archivado y sincronizado con el dispositivo."
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:75
-#: cps/themes/standard/templates/modal_dialogs.html:75
+#: cps/themes/standard/templates/modal_dialogs.html:83
 msgid "Choose File Location"
 msgstr "Escoga la ubicación del archivo"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:82
-#: cps/themes/standard/templates/modal_dialogs.html:82
+#: cps/themes/standard/templates/modal_dialogs.html:90
 msgid "type"
 msgstr "tipo"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:83
-#: cps/themes/standard/templates/modal_dialogs.html:83
+#: cps/themes/standard/templates/modal_dialogs.html:91
 msgid "name"
 msgstr "nombre"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:84
-#: cps/themes/standard/templates/modal_dialogs.html:84
+#: cps/themes/standard/templates/modal_dialogs.html:92
 msgid "size"
 msgstr "tamaño"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:90
-#: cps/themes/standard/templates/modal_dialogs.html:90
+#: cps/themes/standard/templates/modal_dialogs.html:98
 msgid "Parent Directory"
 msgstr "Directorio padre"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:100
-#: cps/themes/standard/templates/modal_dialogs.html:100
+#: cps/themes/standard/templates/modal_dialogs.html:109
 msgid "Select"
 msgstr "Seleccionar"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:136
-#: cps/themes/standard/templates/modal_dialogs.html:135
+#: cps/themes/standard/templates/modal_dialogs.html:157
 #: cps/themes/standard/templates/tasks.html:49
 msgid "Ok"
 msgstr "Ok"
@@ -3871,37 +3884,37 @@ msgid "Remove from shelf"
 msgstr ""
 
 #: cps/themes/caliblur/templates/shelf.html:16
-#: cps/themes/standard/templates/shelf.html:13
+#: cps/themes/standard/templates/shelf.html:16
 msgid "Delete this Shelf"
 msgstr "Borrar esta estanteria"
 
 #: cps/themes/caliblur/templates/shelf.html:17
-#: cps/themes/standard/templates/shelf.html:14
+#: cps/themes/standard/templates/shelf.html:19
 msgid "Edit Shelf Properties"
 msgstr "Editar propiedades de la estantería"
 
 #: cps/themes/caliblur/templates/shelf.html:19
-#: cps/themes/standard/templates/shelf.html:17
+#: cps/themes/standard/templates/shelf.html:29
 msgid "Arrange books manually"
 msgstr "Ordenar libros manualmente"
 
 #: cps/themes/caliblur/templates/shelf.html:28
-#: cps/themes/standard/templates/shelf.html:18
+#: cps/themes/standard/templates/shelf.html:30
 msgid "Disable Change order"
 msgstr "Deshabilitar cambio de orden"
 
 #: cps/themes/caliblur/templates/shelf.html:28
-#: cps/themes/standard/templates/shelf.html:18
+#: cps/themes/standard/templates/shelf.html:30
 msgid "Enable Change order"
 msgstr "Habilitar cambio de orden"
 
 #: cps/themes/caliblur/templates/shelf.html:38
-#: cps/themes/standard/templates/shelf.html:28
+#: cps/themes/standard/templates/shelf.html:40
 msgid "Sort according to book added to shelf, newest first"
 msgstr "Ordenar según la fecha de agregado a la estantería, el más reciente primero"
 
 #: cps/themes/caliblur/templates/shelf.html:39
-#: cps/themes/standard/templates/shelf.html:29
+#: cps/themes/standard/templates/shelf.html:41
 msgid "Sort according to book added to shelf, oldest first"
 msgstr "Ordenar según la fecha de agregado a la estantería, el más antiguo primero"
 
@@ -3960,65 +3973,65 @@ msgstr "Versión instalada"
 msgid "Reset user Password"
 msgstr "Restablecer contraseña de usuario"
 
-#: cps/themes/caliblur/templates/user_edit.html:29
-#: cps/themes/standard/templates/user_edit.html:31
+#: cps/themes/caliblur/templates/user_edit.html:30
+#: cps/themes/standard/templates/user_edit.html:32
 msgid "Send to eReader Email Address. Use comma to separate emails for multiple eReaders"
 msgstr "Enviar a la dirección de correo electrónico del eReader. Usa comas para separar correos electrónicos para múltiples eReaders"
 
-#: cps/themes/caliblur/templates/user_edit.html:44
-#: cps/themes/standard/templates/user_edit.html:45
+#: cps/themes/caliblur/templates/user_edit.html:45
+#: cps/themes/standard/templates/user_edit.html:46
 msgid "Language of Books"
 msgstr "Idioma de los libros"
 
-#: cps/themes/caliblur/templates/user_edit.html:55
-#: cps/themes/standard/templates/user_edit.html:56
+#: cps/themes/caliblur/templates/user_edit.html:56
+#: cps/themes/standard/templates/user_edit.html:57
 msgid "OAuth Settings"
 msgstr "Ajustes de OAuth"
 
-#: cps/themes/caliblur/templates/user_edit.html:57
-#: cps/themes/standard/templates/user_edit.html:58
+#: cps/themes/caliblur/templates/user_edit.html:58
+#: cps/themes/standard/templates/user_edit.html:59
 msgid "Link"
 msgstr "Vincular"
 
-#: cps/themes/caliblur/templates/user_edit.html:59
-#: cps/themes/standard/templates/user_edit.html:60
+#: cps/themes/caliblur/templates/user_edit.html:60
+#: cps/themes/standard/templates/user_edit.html:61
 msgid "Unlink"
 msgstr "Desvincular"
 
-#: cps/themes/caliblur/templates/user_edit.html:65
-#: cps/themes/standard/templates/user_edit.html:67
+#: cps/themes/caliblur/templates/user_edit.html:66
+#: cps/themes/standard/templates/user_edit.html:68
 msgid "Kobo Sync Token"
 msgstr "Token de sincronización de Kobo"
 
-#: cps/themes/caliblur/templates/user_edit.html:67
-#: cps/themes/standard/templates/user_edit.html:69
+#: cps/themes/caliblur/templates/user_edit.html:68
+#: cps/themes/standard/templates/user_edit.html:70
 msgid "Create/View"
 msgstr "Crear/Ver"
 
-#: cps/themes/caliblur/templates/user_edit.html:71
-#: cps/themes/standard/templates/user_edit.html:74
+#: cps/themes/caliblur/templates/user_edit.html:72
+#: cps/themes/standard/templates/user_edit.html:75
 msgid "Force full kobo sync"
 msgstr "Forzar sincronización completa de Kobo"
 
-#: cps/themes/caliblur/templates/user_edit.html:134
-#: cps/themes/standard/templates/user_edit.html:148
+#: cps/themes/caliblur/templates/user_edit.html:135
+#: cps/themes/standard/templates/user_edit.html:143
 msgid "Sync only books in selected shelves with Kobo"
 msgstr "Sincronizar con Kobo solo los libros de las estanterías seleccionadas"
 
-#: cps/themes/caliblur/templates/user_edit.html:143
-#: cps/themes/standard/templates/user_edit.html:98
+#: cps/themes/caliblur/templates/user_edit.html:144
+#: cps/themes/standard/templates/user_edit.html:154
 msgid "Add allowed/Denied Custom Column Values"
 msgstr "Añadir columnas personalizadas de usuario permitidas/prohibidas"
 
-#: cps/themes/caliblur/templates/user_edit.html:150
+#: cps/themes/caliblur/templates/user_edit.html:151
 #: cps/themes/caliblur/templates/user_table.html:171
-#: cps/themes/standard/templates/user_edit.html:162
+#: cps/themes/standard/templates/user_edit.html:174
 #: cps/themes/standard/templates/user_table.html:171
 msgid "Delete User"
 msgstr "Borrar usuario"
 
-#: cps/themes/caliblur/templates/user_edit.html:166
-#: cps/themes/standard/templates/user_edit.html:173
+#: cps/themes/caliblur/templates/user_edit.html:167
+#: cps/themes/standard/templates/user_edit.html:186
 msgid "Generate Kobo Auth URL"
 msgstr "Generar Auth URL de Kobo"
 

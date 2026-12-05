@@ -25,6 +25,7 @@
           <div class="form-group">
               <label for="password" class="form-label">{{_('Password')}}</label>
               <input type="password" class="form-control" name="password" id="password" data-lang="{{ current_user.locale }}" data-verify="{{ config.config_password_policy }}" {% if config.config_password_policy %} data-min={{ config.config_password_min_length }} data-word={{ config.config_password_character }} data-special={{ config.config_password_special }} data-upper={{ config.config_password_upper }} data-lower={{ config.config_password_lower }} data-number={{ config.config_password_number }}{% endif %} value="" autocomplete="off">
+              <div class="form-text">{{ _('Leave this field empty to keep the current password.') }}</div>
           </div>
         {% endif %}
         <div class="form-group">
