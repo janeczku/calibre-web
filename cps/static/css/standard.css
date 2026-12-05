@@ -242,6 +242,23 @@ body .btn-primary:is(:active, .active) {
   font-size: 14px;
 }
 
+#list .list-entry-row {
+  --bs-gutter-x: 0;
+}
+
+#list .list-entry-badge {
+  flex: 0 0 4.25rem;
+  max-width: 4.25rem;
+}
+
+#list .list-entry-badge .badge {
+  min-width: 2.5rem;
+}
+
+#list .list-entry-label {
+  min-width: 0;
+}
+
 .book-edit-layout .identifier-table > :not(caption) > * > td {
   padding: 0.25rem;
   vertical-align: middle;

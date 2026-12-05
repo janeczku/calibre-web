@@ -340,19 +340,19 @@
                 {% if current_user.role_edit() %}
                     <div class="col-sm-12">
                         {% if not is_xhr %}
-                        <div class="config-actions row row-cols-1 row-cols-md-3 gy-2 mt-2">
-                            <div class="col">
+                        <div class="config-actions row gy-2 mt-2">
+                            <div class="col-12 col-md-6 col-lg-4">
                                 <a href="{{ url_for('edit-book.show_edit_book', book_id=entry.id) }}"
                                    class="btn btn-primary w-100" id="edit_book" role="button"><span
                                         class="bi bi-pencil-square"></span> {{ _('Edit Metadata') }}</a>
                             </div>
-                            <div class="col">
+                            <div class="col-12 col-md-6 col-lg-4">
                                 <div class="btn btn-outline-secondary w-100" data-back="{{ url_for('web.index') }}" id="back">{{_('Cancel')}}</div>
                             </div>
                         </div>
                         {% else %}
                         <div class="config-actions row gy-2 mt-2">
-                            <div class="col-12 col-md-4">
+                            <div class="col-12 col-md-6 col-lg-4">
                                 <a href="{{ url_for('edit-book.show_edit_book', book_id=entry.id) }}"
                                    class="btn btn-primary w-100" id="edit_book" role="button"><span
                                         class="bi bi-pencil-square"></span> {{ _('Edit Metadata') }}</a>
