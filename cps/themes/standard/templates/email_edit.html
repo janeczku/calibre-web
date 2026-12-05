@@ -36,13 +36,13 @@
            <input type="text" class="form-control" name="mail_server" id="mail_server" value="{{content.mail_server}}" required>
          </div>
         </div>
-       <div class="col-12 col-md-6">
+       <div class="col-12">
          <div class="mb-3">
            <label for="mail_port" class="form-label">{{_('SMTP Port')}}</label>
            <input type="number" min="1" max="65535" step="1" class="form-control" name="mail_port" id="mail_port" value="{% if content.mail_port != None %}{{ content.mail_port }}{% endif %}" autocomplete="off" required>
          </div>
        </div>
-       <div class="col-12 col-md-6">
+       <div class="col-12">
          <div class="mb-3">
            <label for="mail_use_ssl" class="form-label">{{_('Encryption')}}</label>
              <select name="mail_use_ssl" id="mail_use_ssl" class="form-select">
@@ -61,7 +61,7 @@
        <div class="col-12">
          <div class="mb-3">
            <label for="mail_password_e" class="form-label">{{_('SMTP Password')}}</label>
-           <input type="password" class="form-control" name="mail_password_e" id="mail_password_e" value="">
+           <input type="password" class="form-control" name="mail_password_e" id="mail_password_e" value="" placeholder="{{ _('Leave this field empty to keep the current password.') }}">
          </div>
        </div>
        <div class="col-12">
@@ -77,10 +77,16 @@
            <button type="button" id="attachement_size" class="btn btn-outline-secondary" disabled>MB</button>
          </div>
        </div>
-       <div class="col-12 d-flex flex-wrap gap-2 mt-2">
-         <a href="{{ url_for('admin.admin') }}" id="email_back" class="btn btn-outline-secondary">{{_('Back')}}</a>
-         <button type="submit" name="submit" value="submit" class="btn btn-primary">{{_('Save')}}</button>
-         <button type="submit" name="test" value="test" class="btn btn-outline-secondary">{{_('Save and Send Test Email')}}</button>
+       <div class="col-12 admin-actions row row-cols-1 row-cols-md-2 row-cols-lg-3 gx-1 gy-2 mt-2">
+         <div class="col">
+           <button type="submit" name="submit" value="submit" class="btn btn-primary w-100">{{_('Save')}}</button>
+         </div>
+         <div class="col">
+           <button type="submit" name="test" value="test" class="btn btn-outline-secondary w-100">{{_('Save and Send Test Email')}}</button>
+         </div>
+         <div class="col">
+           <a href="{{ url_for('admin.admin') }}" id="email_back" class="btn btn-outline-secondary w-100">{{_('Back')}}</a>
+         </div>
        </div>
      {% if feature_support['gmail'] %}
       </div>
@@ -95,7 +101,11 @@
        <label for="domainname_allow" class="form-label">{{_('Add Domain')}}</label>
        <input type="text" class="form-control" name="domainname" id="domainname_allow" >
      </div>
-     <button id="domain_allow_submit" class="btn btn-outline-secondary">{{_('Add')}}</button>
+     <div class="row row-cols-1 row-cols-md-2 gx-1 gy-2">
+       <div class="col">
+         <button id="domain_allow_submit" class="btn btn-outline-secondary w-100">{{_('Add')}}</button>
+       </div>
+     </div>
      </form>
     <div class="table-responsive">
      <table class="table table-borderless align-middle" id="domain-allow-table" data-url="{{url_for('admin.list_domain', allow=1)}}" data-id-field="id" data-show-header="false" data-editable-mode="inline" data-locale="{{ current_user.locale }}">
@@ -126,7 +136,11 @@
          <label for="domainname_deny" class="form-label">{{_('Add Domain')}}</label>
          <input type="text" class="form-control" name="domainname" id="domainname_deny" >
        </div>
-       <button id="domain_deny_submit" class="btn btn-outline-secondary">{{_('Add')}}</button>
+       <div class="row row-cols-1 row-cols-md-2 gx-1 gy-2">
+         <div class="col">
+           <button id="domain_deny_submit" class="btn btn-outline-secondary w-100">{{_('Add')}}</button>
+         </div>
+       </div>
      </form>
      </div>
    

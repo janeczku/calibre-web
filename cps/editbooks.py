@@ -343,7 +343,7 @@ def edit_book_param(param, vals, multi=False):
     ret = {}
     out = list()
     for elem in elements:
-        book = calibre_db.get_book(elem)
+        book = calibre_db.get_filtered_book(elem, allow_show_archived=True)
         if not book:
             ret = {"success": False,
                    "msg": _("Oops! Selected book is unavailable. File does not exist or is not accessible")}
@@ -496,13 +496,15 @@ def get_sorted_entry(field, bookid):
 def simulate_merge_list_book():
     vals = request.get_json().get('Merge_books')
     if vals:
-        to_book = calibre_db.get_book(vals[0]).title
+        to_book = calibre_db.get_filtered_book(vals[0], allow_show_archived=True)
         vals.pop(0)
         if to_book:
             from_book = []
             for book_id in vals:
-                from_book.append(calibre_db.get_book(book_id).title)
-            return make_response(jsonify({'to': to_book, 'from': from_book}))
+                source_book = calibre_db.get_filtered_book(book_id, allow_show_archived=True)
+                if source_book:
+                    from_book.append(source_book.title)
+            return make_response(jsonify({'to': to_book.title, 'from': from_book}))
     return ""
 
 @editbook.route("/ajax/displayselectedbooks", methods=['POST'])
@@ -513,7 +515,9 @@ def display_selected_books():
     books = []
     if vals:
         for book_id in vals:
-            books.append(calibre_db.get_book(book_id).title)
+            book = calibre_db.get_filtered_book(book_id, allow_show_archived=True)
+            if book:
+                books.append(book.title)
         return json.dumps({'books': books})
     return ""
 
@@ -563,7 +567,7 @@ def merge_list_book():
     to_file = list()
     if vals:
         # load all formats from target book
-        to_book = calibre_db.get_book(vals[0])
+        to_book = calibre_db.get_filtered_book(vals[0], allow_show_archived=True)
         vals.pop(0)
         if to_book:
             for file in to_book.data:
@@ -572,7 +576,7 @@ def merge_list_book():
                                                 chars=96) + ' - ' + helper.get_valid_filename(to_book.authors[0].name,
                                                                                               chars=96)
             for book_id in vals:
-                from_book = calibre_db.get_book(book_id)
+                from_book = calibre_db.get_filtered_book(book_id, allow_show_archived=True)
                 if from_book:
                     for element in from_book.data:
                         if element.format not in to_file:
@@ -602,7 +606,9 @@ def table_xchange_author_title():
     if vals:
         for val in vals:
             modify_date = False
-            book = calibre_db.get_book(val)
+            book = calibre_db.get_filtered_book(val, allow_show_archived=True)
+            if not book:
+                continue
             authors = book.title
             book.authors = calibre_db.order_authors([book])
             author_names = []
@@ -1062,8 +1068,10 @@ def delete_whole_book(book_id, book):
                 else:
                     del_cc = getattr(book, cc_string)[0]
                     getattr(book, cc_string).remove(del_cc)
-                    log.debug('remove ' + str(c.id))
-                    calibre_db.session.delete(del_cc)
+                    # text/enumeration values are shared between books: only drop an orphaned row
+                    if c.datatype in ('int', 'datetime', 'comments') or len(del_cc.books) == 0:
+                        log.debug('remove ' + str(c.id))
+                        calibre_db.session.delete(del_cc)
                     calibre_db.session.commit()
         else:
             modify_database_object([u''], getattr(book, cc_string), db.cc_classes[c.id],
@@ -1113,7 +1121,7 @@ def check_delete_book(book_id, book_format, json_response, location=""):
 
 
 def delete_book_from_UI(book_id, book_format, location=""):
-    book = calibre_db.get_book(book_id)
+    book = calibre_db.get_filtered_book(book_id, allow_show_archived=True)
     if book:
         try:
             result, error = helper.delete_book(book, config.get_book_path(), book_format=book_format.upper())
@@ -1142,7 +1150,7 @@ def delete_book_from_UI(book_id, book_format, location=""):
 
 
 def delete_book_from_table(book_id):
-    book = calibre_db.get_book(book_id)
+    book = calibre_db.get_filtered_book(book_id, allow_show_archived=True)
     if book:
         try:
             result, error = helper.delete_book(book, config.get_book_path(), book_format="")

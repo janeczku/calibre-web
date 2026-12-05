@@ -19,12 +19,16 @@
         {% if ( current_user and current_user.role_passwd() or current_user.role_admin() ) and not content.role_anonymous() %}
           {% if current_user and current_user.role_admin() and not new_user and not profile and ( mail_configured and content.email if content.email != None ) %}
             <div class="form-group">
-              <a class="btn btn-outline-secondary postAction" id="resend_password" role="button" data-action="{{url_for('admin.reset_user_password', user_id = content.id) }}">{{_('Reset user Password')}}</a>
+              <div class="config-actions row gy-2">
+                <div class="col-12 col-md-6">
+                  <a class="btn btn-outline-secondary postAction w-100" id="resend_password" role="button" data-action="{{url_for('admin.reset_user_password', user_id = content.id) }}">{{_('Reset user Password')}}</a>
+                </div>
+              </div>
             </div>
           {% endif %}
           <div class="form-group">
               <label for="password" class="form-label">{{_('Password')}}</label>
-              <input type="password" class="form-control" name="password" id="password" data-lang="{{ current_user.locale }}" data-verify="{{ config.config_password_policy }}" {% if config.config_password_policy %} data-min={{ config.config_password_min_length }} data-word={{ config.config_password_character }} data-special={{ config.config_password_special }} data-upper={{ config.config_password_upper }} data-lower={{ config.config_password_lower }} data-number={{ config.config_password_number }}{% endif %} value="" autocomplete="off">
+              <input type="password" class="form-control" name="password" id="password" data-lang="{{ current_user.locale }}" data-verify="{{ config.config_password_policy }}" {% if config.config_password_policy %} data-min={{ config.config_password_min_length }} data-word={{ config.config_password_character }} data-special={{ config.config_password_special }} data-upper={{ config.config_password_upper }} data-lower={{ config.config_password_lower }} data-number={{ config.config_password_number }}{% endif %} value="" autocomplete="off" placeholder="{{ _('Leave this field empty to keep the current password.') }}">
           </div>
         {% endif %}
         <div class="form-group">
@@ -55,9 +59,17 @@
         <div class="form-group">
             <label class="form-label">{{ name }} {{_('OAuth Settings')}}</label>
             {% if id not in oauth_status %}
-            <div><a href="{{ url_for('oauth.'+ name +'_login') }}" id="config_{{ id }}_oauth" class="btn btn-primary">{{_('Link')}}</a></div>
+            <div class="config-actions row gy-2">
+              <div class="col-12 col-md-6">
+                <a href="{{ url_for('oauth.'+ name +'_login') }}" id="config_{{ id }}_oauth" class="btn btn-primary w-100">{{_('Link')}}</a>
+              </div>
+            </div>
             {% else %}
-            <div><a href="{{ url_for('oauth.'+ name +'_login_unlink') }}" id="config_{{ id }}_oauth" class="btn btn-primary">{{_('Unlink')}}</a></div>
+            <div class="config-actions row gy-2">
+              <div class="col-12 col-md-6">
+                <a href="{{ url_for('oauth.'+ name +'_login_unlink') }}" id="config_{{ id }}_oauth" class="btn btn-primary w-100">{{_('Unlink')}}</a>
+              </div>
+            </div>
             {% endif %}
         </div>
           {% endfor %}
@@ -65,13 +77,21 @@
         {% if kobo_support and not new_user %}
         <div class="form-group">
             <label class="form-label">{{ _('Kobo Sync Token')}}</label>
-            <div class="d-flex flex-wrap gap-2">
-              <a class="btn btn-outline-secondary" id="config_create_kobo_token" data-bs-toggle="modal" data-bs-target="#modal_kobo_token" data-remote="false" href="{{ url_for('kobo_auth.generate_auth_token', user_id=content.id) }}">{{_('Create/View')}}</a>
-              <div class="btn btn-danger" id="config_delete_kobo_token" data-value="{{ content.id }}" data-remote="false" {% if not content.remote_auth_token.first() %} style="display: none;" {% endif %}>{{_('Delete')}}</div>
+            <div class="config-actions row row-cols-1 row-cols-md-2 gy-2">
+              <div class="col">
+                <a class="btn btn-outline-secondary w-100" id="config_create_kobo_token" data-bs-toggle="modal" data-bs-target="#modal_kobo_token" data-remote="false" href="{{ url_for('kobo_auth.generate_auth_token', user_id=content.id) }}">{{_('Create/View')}}</a>
+              </div>
+              <div class="col">
+                <div class="btn btn-danger w-100" id="config_delete_kobo_token" data-value="{{ content.id }}" data-remote="false" {% if not content.remote_auth_token.first() %} style="display: none;" {% endif %}>{{_('Delete')}}</div>
+              </div>
             </div>
         </div>
         <div class="form-group">
-            <div class="btn btn-outline-secondary" id="kobo_full_sync" data-value="{% if current_user.role_admin() %}{{ content.id }}{% else %}0{% endif %}" {% if not content.remote_auth_token.first() %} style="display: none;" {% endif %}>{{_('Force full kobo sync')}}</div>
+            <div class="config-actions row gy-2">
+              <div class="col-12 col-md-6">
+                <div class="btn btn-outline-secondary w-100" id="kobo_full_sync" data-value="{% if current_user.role_admin() %}{{ content.id }}{% else %}0{% endif %}" {% if not content.remote_auth_token.first() %} style="display: none;" {% endif %}>{{_('Force full kobo sync')}}</div>
+              </div>
+            </div>
         </div>
         {% endif %}
       </div>
@@ -92,12 +112,6 @@
             <input class="form-check-input" type="checkbox" name="Show_detail_random" id="Show_detail_random" {% if content.show_detail_random() %}checked{% endif %}>
             <label class="form-check-label" for="Show_detail_random">{{_('Show Random Books in Detail View')}}</label>
           </div>
-          {% if ( current_user and current_user.role_admin() and not new_user ) and not simple %}
-          <div class="d-flex flex-wrap gap-2 mt-2">
-            <a href="#" id="get_user_tags" class="btn btn-outline-secondary" data-id="{{content.id}}" data-bs-toggle="modal" data-bs-target="#restrictModal">{{_('Add Allowed/Denied Tags')}}</a>
-            <a href="#" id="get_user_column_values" data-id="{{content.id}}" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#restrictModal">{{_('Add allowed/Denied Custom Column Values')}}</a>
-          </div>
-          {% endif %}
         </div>
         <div class="col-12 col-md-6">
           {% if current_user and current_user.role_admin() and not profile %}
@@ -149,17 +163,35 @@
           </div>
           {% endif %}
         </div>
+        {% if ( current_user and current_user.role_admin() and not new_user ) and not simple %}
+        <div class="col-12">
+          <div class="admin-actions row row-cols-1 row-cols-md-2 gx-1 gy-2 mt-2">
+            <div class="col">
+              <a href="#" id="get_user_tags" class="btn btn-outline-secondary w-100" data-id="{{content.id}}" data-bs-toggle="modal" data-bs-target="#restrictModal">{{_('Add Allowed/Denied Tags')}}</a>
+            </div>
+            <div class="col">
+              <a href="#" id="get_user_column_values" data-id="{{content.id}}" class="btn btn-outline-secondary w-100" data-bs-toggle="modal" data-bs-target="#restrictModal">{{_('Add allowed/Denied Custom Column Values')}}</a>
+            </div>
+          </div>
+        </div>
+        {% endif %}
       </div>
     </div>
 
-    <div class="col-12">
-      <div class="d-flex flex-wrap gap-2 mt-2">
-        <button type="button" id="user_submit" class="btn btn-primary">{{_('Save')}}</button>
+    <div class="col-12 col-lg-10">
+      <div class="admin-actions row gx-1 gy-2 mt-2">
+        <div class="col-12 col-md-6 col-lg-4">
+          <button type="button" id="user_submit" class="btn btn-primary w-100">{{_('Save')}}</button>
+        </div>
         {% if not profile %}
-          <button type="button" class="btn btn-outline-secondary" data-back="{{ url_for('admin.admin') }}" id="back">{{_('Cancel')}}</button>
+          <div class="col-12 col-md-6 col-lg-4">
+            <button type="button" class="btn btn-outline-secondary w-100" data-back="{{ url_for('admin.admin') }}" id="back">{{_('Cancel')}}</button>
+          </div>
         {% endif %}
         {% if current_user and current_user.role_admin() and not profile and not new_user and not content.role_anonymous() %}
-          <button type="button" class="btn btn-danger" id="btndeluser" data-value="{{ content.id }}" data-remote="false">{{_('Delete User')}}</button>
+          <div class="col-12 col-md-6 col-lg-4">
+            <button type="button" class="btn btn-danger w-100" id="btndeluser" data-value="{{ content.id }}" data-remote="false">{{_('Delete User')}}</button>
+          </div>
         {% endif %}
       </div>
     </div>
@@ -175,7 +207,7 @@
       </div>
       <div class="modal-body">...</div>
       <div class="modal-footer">
-        <button type="button" id="kobo_close" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{_('Close')}}</button>
+        <button type="button" id="kobo_close" class="btn btn-outline-secondary w-100" data-bs-dismiss="modal">{{_('Close')}}</button>
       </div>
     </div>
   </div>

@@ -42,6 +42,15 @@ h2, .h2 { font-size: 30px; }
 h3, .h3 { font-size: 24px; }
 h4, .h4 { font-size: 18px; }
 
+.accordion .accordion-header {
+  margin-top: 0;
+}
+
+.config-accordion .accordion-button .bi-plus-lg {
+  font-size: 1.4rem;
+  color: #111;
+}
+
 .row {
   --bs-gutter-x: 30px;
 }
@@ -175,6 +184,41 @@ body .btn-primary:is(:active, .active) {
   --bs-btn-border-radius: 4px;
 }
 
+.admin-dashboard .btn,
+.admin-modal .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-dashboard .admin-actions {
+  --bs-gutter-x: 0.5rem;
+}
+
+.user-edit-page .admin-actions {
+  --bs-gutter-x: 0.5rem;
+}
+
+#restrictModal .restrict-actions {
+  --bs-gutter-x: 0.5rem;
+}
+
+.shelf-actions {
+  --bs-gutter-x: 0.5rem;
+}
+
+#GeneralDeleteModal .modal-actions,
+#GeneralChangeModal .modal-actions,
+.admin-modal .modal-actions,
+#fileModal .modal-actions,
+#edit_selected_modal .modal-actions {
+  --bs-gutter-x: 0.5rem;
+}
+
+.config-actions {
+  --bs-gutter-x: 0.5rem;
+}
+
 .layout-icon {
   color: inherit;
 }
@@ -196,6 +240,41 @@ body .btn-primary:is(:active, .active) {
 .filterheader .btn {
   padding: 6px 12px;
   font-size: 14px;
+}
+
+#list .list-entry-row {
+  --bs-gutter-x: 0;
+}
+
+#list .list-entry-badge {
+  flex: 0 0 4.25rem;
+  max-width: 4.25rem;
+}
+
+#list .list-entry-badge .badge {
+  min-width: 2.5rem;
+}
+
+#list .list-entry-label {
+  min-width: 0;
+}
+
+.book-edit-layout .identifier-table > :not(caption) > * > td {
+  padding: 0.25rem;
+  vertical-align: middle;
+}
+
+.book-edit-layout .identifier-table > :not(caption) > * > td:first-child {
+  padding-left: 0;
+}
+
+.book-edit-layout .identifier-table > :not(caption) > * > td:last-child {
+  padding-right: 0;
+}
+
+.book-edit-layout .identifier-table .identifier-action-cell {
+  width: 9rem;
+  white-space: nowrap;
 }
 
 @media (min-width: 768px) {

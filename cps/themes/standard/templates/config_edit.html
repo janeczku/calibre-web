@@ -185,7 +185,7 @@
         </div>
         <div class="form-group">
           <label for="config_reverse_proxy_login_header_secret_e">{{_('Reverse Proxy Shared Secret')}}</label>
-          <input type="password" class="form-control" id="config_reverse_proxy_login_header_secret_e" name="config_reverse_proxy_login_header_secret_e" value="" autocomplete="off">
+          <input type="password" class="form-control" id="config_reverse_proxy_login_header_secret_e" name="config_reverse_proxy_login_header_secret_e" value="" autocomplete="off" placeholder="{{ _('Leave this field empty to keep the current password.') }}">
         </div>
       </div>
     </div>
@@ -261,7 +261,7 @@
         <div data-related="ldap-auth-password-2">
           <div class="form-group">
             <label for="config_ldap_serv_password_e">{{_('LDAP Administrator Password')}}</label>
-            <input type="password" class="form-control" id="config_ldap_serv_password_e" name="config_ldap_serv_password_e" value="" autocomplete="off">
+            <input type="password" class="form-control" id="config_ldap_serv_password_e" name="config_ldap_serv_password_e" value="" autocomplete="off" placeholder="{{ _('Leave this field empty to keep the current password.') }}">
           </div>
         </div>
         <div class="form-group">
@@ -419,8 +419,14 @@
   </div>
     {% endif %}
     <div class="col-12 mt-3">
-      <button type="button" name="submit" id="config_submit" class="btn btn-primary">{{_('Save')}}</button>
-      <a href="{{ url_for('admin.admin') }}" id="config_back" class="btn btn-outline-secondary">{{_('Cancel')}}</a>
+      <div class="config-actions row row-cols-1 row-cols-md-2 gy-2">
+        <div class="col">
+          <button type="button" name="submit" id="config_submit" class="btn btn-primary w-100">{{_('Save')}}</button>
+        </div>
+        <div class="col">
+          <a href="{{ url_for('admin.admin') }}" id="config_back" class="btn btn-outline-secondary w-100">{{_('Cancel')}}</a>
+        </div>
+      </div>
     </div>
   </form>
 </div>

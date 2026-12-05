@@ -22,10 +22,16 @@
           </label>
       </div>
     {% endif %}
-    <button type="submit" class="btn btn-primary" id="submit">{{_('Save')}}</button>
-    {% if shelf.id != None %}
-      <a href="{{ url_for('shelf.show_shelf', shelf_id=shelf.id) }}" class="btn btn-outline-secondary">{{_('Cancel')}}</a>
-    {% endif %}
+    <div class="shelf-actions row gx-1 gy-2 mt-4">
+      <div class="col-12 col-md-4">
+        <button type="submit" class="btn btn-primary w-100" id="submit">{{_('Save')}}</button>
+      </div>
+      {% if shelf.id != None %}
+      <div class="col-12 col-md-4">
+        <a href="{{ url_for('shelf.show_shelf', shelf_id=shelf.id) }}" class="btn btn-outline-secondary w-100">{{_('Cancel')}}</a>
+      </div>
+      {% endif %}
+    </div>
   </form>
 </div>
 {% endblock %}

@@ -470,32 +470,28 @@ def render_show_shelf(shelf_type, shelf_id, page_no, sort_param):
     if shelf and check_shelf_view_permissions(shelf):
         if shelf_type == 1:
             if status != 'on':
+                sort_orders = {
+                    'pubnew': [db.Books.pubdate.desc()],
+                    'pubold': [db.Books.pubdate],
+                    'shelfnew': [ub.BookShelf.date_added.desc()],
+                    'shelfold': [ub.BookShelf.date_added],
+                    'abc': [db.Books.sort],
+                    'zyx': [db.Books.sort.desc()],
+                    'new': [db.Books.timestamp.desc()],
+                    'old': [db.Books.timestamp],
+                    'authaz': [db.Books.author_sort.asc(), db.Series.name, db.Books.series_index],
+                    'authza': [db.Books.author_sort.desc(), db.Series.name.desc(), db.Books.series_index.desc()],
+                }
                 if sort_param == 'stored':
                     sort_param = current_user.get_view_property("shelf", 'stored')
                 else:
                     current_user.set_view_property("shelf", 'stored', sort_param)
-                if sort_param == 'pubnew':
-                    change_shelf_order(shelf_id, [db.Books.pubdate.desc()])
-                if sort_param == 'pubold':
-                    change_shelf_order(shelf_id, [db.Books.pubdate])
-                if sort_param == 'shelfnew':
-                    change_shelf_order(shelf_id, [ub.BookShelf.date_added.desc()])
-                if sort_param == 'shelfold':
-                    change_shelf_order(shelf_id, [ub.BookShelf.date_added])
-                if sort_param == 'abc':
-                    change_shelf_order(shelf_id, [db.Books.sort])
-                if sort_param == 'zyx':
-                    change_shelf_order(shelf_id, [db.Books.sort.desc()])
-                if sort_param == 'new':
-                    change_shelf_order(shelf_id, [db.Books.timestamp.desc()])
-                if sort_param == 'old':
-                    change_shelf_order(shelf_id, [db.Books.timestamp])
-                if sort_param == 'authaz':
-                    change_shelf_order(shelf_id, [db.Books.author_sort.asc(), db.Series.name, db.Books.series_index])
-                if sort_param == 'authza':
-                    change_shelf_order(shelf_id, [db.Books.author_sort.desc(),
-                                                  db.Series.name.desc(),
-                                                  db.Books.series_index.desc()])
+                order = sort_orders.get(sort_param)
+                if order:
+                    if not check_shelf_edit_permissions(shelf):
+                        flash(_("Sorry you are not allowed to edit this shelf"), category="error")
+                        return redirect(url_for('shelf.show_shelf', shelf_id=shelf_id))
+                    change_shelf_order(shelf_id, order)
             page = "shelf.html"
             pagesize = 0
         else:

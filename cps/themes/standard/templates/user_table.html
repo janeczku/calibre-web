@@ -173,8 +173,10 @@
     </thead>
     </table>
   </div>
-  <div class="errorlink mt-3">
-    <button type="button" class="btn btn-outline-secondary" data-back="{{ url_for('admin.admin') }}" id="back">{{_('Back')}}</button>
+  <div class="errorlink row mt-3">
+    <div class="col-12 col-md-4">
+      <button type="button" class="btn btn-outline-secondary w-100" data-back="{{ url_for('admin.admin') }}" id="back">{{_('Back')}}</button>
+    </div>
   </div>
 </div>
 {% endblock %}

@@ -239,7 +239,7 @@ def get_epub_info(tmp_file_path, original_file_name, original_file_extension, no
         if not separator or reference != 'codelist5' or prefixes.get(prefix) != onix_vocabulary:
             continue
         refines = refinement.get('refines', '')
-        identifier_type = ONIX_IDENTIFIER_TYPES.get((refinement.text or '').strip())
+        identifier_type = ONIX_IDENTIFIER_TYPES.get(strip_whitespaces(refinement.text or ''))
         if refines.startswith('#') and identifier_type:
             identifier_types[refines[1:]] = identifier_type
 
@@ -251,7 +251,7 @@ def get_epub_info(tmp_file_path, original_file_name, original_file_extension, no
         # EPUB 2 uses opf:scheme; EPUB 3 can refine the identifier or use a typed URN.
         identifier_name = node.get('{http://www.idpf.org/2007/opf}scheme')
         if not identifier_name:
-            value = identifier_value.strip()
+            value = strip_whitespaces(identifier_value)
             refined_type = identifier_types.get(node.get('id'))
             is_doi_url = refined_type == 'doi' and value.lower().startswith(
                 ('http://doi.org/', 'https://doi.org/', 'http://dx.doi.org/', 'https://dx.doi.org/'))
@@ -356,13 +356,13 @@ def parse_epub_series(ns, tree, epub_metadata):
     """
     series = tree.xpath("/pkg:package/pkg:metadata/pkg:meta[@name='calibre:series']/@content", namespaces=ns)
     if len(series) > 0:
-        epub_metadata['series'] = series[0]
+        epub_metadata['series'] = strip_whitespaces(series[0])
     else:
         epub_metadata['series'] = ''
 
     series_id = tree.xpath("/pkg:package/pkg:metadata/pkg:meta[@name='calibre:series_index']/@content", namespaces=ns)
     if len(series_id) > 0:
-        epub_metadata['series_id'] = series_id[0]
+        epub_metadata['series_id'] = strip_whitespaces(series_id[0])
     else:
         epub_metadata['series_id'] = '1'
 
@@ -372,7 +372,7 @@ def parse_epub_series(ns, tree, epub_metadata):
                                      namespaces=ns)
         for collection in collections:
             collection_id = collection.get('id')
-            name = (collection.text or '').strip()
+            name = strip_whitespaces(collection.text or '')
             if not collection_id or not name:
                 continue
             refinements = metadata.xpath('pkg:meta[@refines=$ref]', namespaces=ns, ref='#' + collection_id)
@@ -380,7 +380,7 @@ def parse_epub_series(ns, tree, epub_metadata):
                        and (item.text or '').strip() == 'series' for item in refinements):
                 continue
             epub_metadata['series'] = name
-            positions = [item.text.strip() for item in refinements
+            positions = [strip_whitespaces(item.text) for item in refinements
                          if item.get('property') == 'group-position' and item.text and item.text.strip()]
             epub_metadata['series_id'] = positions[0] if positions else '1'
             break
