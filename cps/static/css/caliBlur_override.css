@@ -416,6 +416,28 @@ body.shelfedit .discover form #submit {
   border-color: var(--color-secondary);
 }
 
+body.shelfcreate .discover form > .checkbox,
+body.shelfedit .discover form > .checkbox {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+body.shelfcreate .discover form > .checkbox > label,
+body.shelfedit .discover form > .checkbox > label {
+  display: inline-block;
+  padding-left: 0;
+  margin-bottom: 0;
+  line-height: 24px;
+}
+
+body.shelfcreate .discover form > .checkbox > label > input[type="checkbox"],
+body.shelfedit .discover form > .checkbox > label > input[type="checkbox"] {
+  margin-left: 0;
+  margin-right: 8px;
+  position: relative;
+  vertical-align: baseline;
+}
+
 body.shelfcreate .discover form #submit:hover,
 body.shelfcreate .discover form #submit:focus,
 body.shelfedit .discover form #submit:hover,

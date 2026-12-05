@@ -58,7 +58,7 @@
                                                    data-shelf-action="remove"
                                                 >
 									              <span {% if not shelf.is_public or current_user.role_edit_shelfs() %}
-									                  class="bi bi-x"
+									                  class="bi bi-x-lg"
 									              {% endif %}></span> {{ shelf.name }}{% if shelf.is_public == 1 %} {{ _('(Public)') }}{% endif %}
                                                 </a>
                                             {% endif %}
@@ -346,7 +346,7 @@
 <script type="text/template" id="template-shelf-remove">
     <a data-href="<%= remove %>" data-add-href="<%= add %>" class="btn btn-sm btn-outline-secondary"
        data-shelf-action="remove">
-        <i class="bi bi-x"></i> <%= content %>
+        <span class="bi bi-x-lg"></span> <%= content %>
     </a>
 </script>
 <script src="{{ url_for('static', filename='js/details.js') }}"></script>
