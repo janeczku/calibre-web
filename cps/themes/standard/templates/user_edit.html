@@ -160,16 +160,16 @@
 
     <div class="col-12 col-lg-10">
       <div class="admin-actions row gx-1 gy-2 mt-2">
-        <div class="col-12 col-md-4">
+        <div class="col-12 col-md-6 col-lg-4">
           <button type="button" id="user_submit" class="btn btn-primary w-100">{{_('Save')}}</button>
         </div>
         {% if not profile %}
-          <div class="col-12 col-md-4">
+          <div class="col-12 col-md-6 col-lg-4">
             <button type="button" class="btn btn-outline-secondary w-100" data-back="{{ url_for('admin.admin') }}" id="back">{{_('Cancel')}}</button>
           </div>
         {% endif %}
         {% if current_user and current_user.role_admin() and not profile and not new_user and not content.role_anonymous() %}
-          <div class="col-12 col-md-4">
+          <div class="col-12 col-md-6 col-lg-4">
             <button type="button" class="btn btn-danger w-100" id="btndeluser" data-value="{{ content.id }}" data-remote="false">{{_('Delete User')}}</button>
           </div>
         {% endif %}

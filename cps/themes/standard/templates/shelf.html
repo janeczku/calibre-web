@@ -5,7 +5,7 @@
   <h2>{{title}}</h2>
       <!--form  method="post"--->
   {% if current_user.role_download() or (current_user.is_authenticated and ((current_user.role_edit_shelfs() and shelf.is_public ) or not shelf.is_public)) %}
-  <div class="shelf-actions row row-cols-1 row-cols-md-3 gy-2 mt-2">
+  <div class="shelf-actions row row-cols-1 row-cols-md-2 row-cols-lg-3 gy-2 mt-2">
     {% if current_user.role_download() %}
     <div class="col">
       <a id="shelf_down" href="{{ url_for('shelf.show_simpleshelf', shelf_id=shelf.id) }}" class="btn btn-primary w-100">{{ _('Download') }} </a>
