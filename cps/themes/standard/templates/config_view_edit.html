@@ -158,16 +158,28 @@
             <label for="Show_detail_random">{{_('Show Random Books in Detail View')}}</label>
         </div>
       {% if not simple %}
-        <a href="#" id="get_tags" data-id="0" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#restrictModal">{{_('Add Allowed/Denied Tags')}}</a>
-        <a href="#" id="get_column_values" data-id="0" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#restrictModal">{{_('Add Allowed/Denied custom column values')}}</a>
+        <div class="config-actions row row-cols-1 row-cols-md-2 gx-1 gy-2 mt-2">
+          <div class="col">
+            <a href="#" id="get_tags" data-id="0" class="btn btn-outline-secondary w-100" data-bs-toggle="modal" data-bs-target="#restrictModal">{{_('Add Allowed/Denied Tags')}}</a>
+          </div>
+          <div class="col">
+            <a href="#" id="get_column_values" data-id="0" class="btn btn-outline-secondary w-100" data-bs-toggle="modal" data-bs-target="#restrictModal">{{_('Add Allowed/Denied custom column values')}}</a>
+          </div>
+        </div>
       {% endif %}
       </div>
     </div>
   </div>
 </div>
-    <div class="col-12 mt-3">
-    <button type="submit" name="submit" class="btn btn-primary">{{_('Save')}}</button>
-    <a href="{{ url_for('admin.admin') }}" class="btn btn-outline-secondary">{{_('Cancel')}}</a>
+    <div class="col-12 col-lg-8 mt-3">
+      <div class="config-actions row row-cols-1 row-cols-md-2 gy-2">
+        <div class="col">
+          <button type="submit" name="submit" class="btn btn-primary w-100">{{_('Save')}}</button>
+        </div>
+        <div class="col">
+          <a href="{{ url_for('admin.admin') }}" class="btn btn-outline-secondary w-100">{{_('Cancel')}}</a>
+        </div>
+      </div>
     </div>
   </form>
 </div>

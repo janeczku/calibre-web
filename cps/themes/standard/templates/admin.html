@@ -61,13 +61,19 @@
         </table>
       </div>
       {% endif %}
-      <div class="admin-actions d-flex flex-wrap gap-2 mt-3">
+      <div class="admin-actions row row-cols-1 row-cols-md-3 gx-1 gy-2 mt-3">
         {% if not simple %}
-        <a class="btn btn-outline-secondary" id="admin_user_table" href="{{url_for('admin.edit_user_table')}}">{{_('Edit Users')}}</a>
+        <div class="col">
+          <a class="btn btn-outline-secondary w-100" id="admin_user_table" href="{{url_for('admin.edit_user_table')}}">{{_('Edit Users')}}</a>
+        </div>
         {% endif %}
-        <a class="btn btn-outline-secondary" id="admin_new_user" href="{{url_for('admin.new_user')}}">{{_('Add New User')}}</a>
+        <div class="col">
+          <a class="btn btn-outline-secondary w-100" id="admin_new_user" href="{{url_for('admin.new_user')}}">{{_('Add New User')}}</a>
+        </div>
         {% if config.config_login_type == 1 %}
-        <button type="button" class="btn btn-outline-secondary" id="import_ldap_users" data-bs-toggle="modal" data-bs-target="#StatusDialog">{{_('Import LDAP Users')}}</button>
+        <div class="col">
+          <button type="button" class="btn btn-outline-secondary w-100" id="import_ldap_users" data-bs-toggle="modal" data-bs-target="#StatusDialog">{{_('Import LDAP Users')}}</button>
+        </div>
         {% endif %}
       </div>
     </div>
@@ -90,8 +96,10 @@
           {% endif %}
         </div>
       {% endif %}
-      <div class="admin-actions d-flex flex-wrap gap-2 mt-3">
-        <a class="btn btn-outline-secondary emailconfig" id="admin_edit_email" href="{{url_for('admin.edit_mailsettings')}}">{{_('Edit Email Server Settings')}}</a>
+      <div class="admin-actions row row-cols-1 row-cols-md-3 mt-3 gx-1 gy-2">
+        <div class="col">
+          <a class="btn btn-outline-secondary emailconfig w-100" id="admin_edit_email" href="{{url_for('admin.edit_mailsettings')}}">{{_('Edit Email Server Settings')}}</a>
+        </div>
       </div>
     </div>
   </div>
@@ -128,10 +136,16 @@
           </div>
         </div>
       </div>
-      <div class="admin-actions d-flex flex-wrap gap-2 mt-3">
-        <a class="btn btn-outline-secondary" id="db_config" href="{{url_for('admin.db_configuration')}}">{{_('Edit Calibre Database Configuration')}}</a>
-        <a class="btn btn-outline-secondary" id="basic_config" href="{{url_for('admin.configuration')}}">{{_('Edit Basic Configuration')}}</a>
-        <a class="btn btn-outline-secondary" id="view_config" href="{{url_for('admin.view_configuration')}}">{{_('Edit UI Configuration')}}</a>
+      <div class="admin-actions row row-cols-1 row-cols-md-3 mt-3 gx-1 gy-2">
+        <div class="col">
+          <a class="btn btn-outline-secondary w-100" id="db_config" href="{{url_for('admin.db_configuration')}}">{{_('Edit Calibre Database Configuration')}}</a>
+        </div>
+        <div class="col">
+          <a class="btn btn-outline-secondary w-100" id="basic_config" href="{{url_for('admin.configuration')}}">{{_('Edit Basic Configuration')}}</a>
+        </div>
+        <div class="col">
+          <a class="btn btn-outline-secondary w-100" id="view_config" href="{{url_for('admin.view_configuration')}}">{{_('Edit UI Configuration')}}</a>
+        </div>
       </div>
     </div>
   </div>
@@ -147,10 +161,14 @@
         {{ detail_row(_('Reconnect Calibre Database'), display_bool_setting(config.schedule_reconnect), 'col-6 col-md-3', 'col-6 col-md-3') }}
         {{ detail_row(_('Generate Metadata Backup Files'), display_bool_setting(config.schedule_metadata_backup), 'col-6 col-md-3', 'col-6 col-md-3') }}
       </div>
-      <div class="admin-actions d-flex flex-wrap gap-2 mt-3">
-        <a class="btn btn-outline-secondary scheduledtasks" id="admin_edit_scheduled_tasks" href="{{url_for('admin.edit_scheduledtasks')}}">{{_('Edit Scheduled Tasks Settings')}}</a>
+      <div class="admin-actions row row-cols-1 row-cols-md-3 mt-3 gx-1 gy-2">
+        <div class="col">
+          <a class="btn btn-outline-secondary scheduledtasks w-100" id="admin_edit_scheduled_tasks" href="{{url_for('admin.edit_scheduledtasks')}}">{{_('Edit Scheduled Tasks Settings')}}</a>
+        </div>
         {% if config.schedule_generate_book_covers %}
-        <a class="btn btn-outline-secondary" id="admin_refresh_cover_cache">{{_('Refresh Thumbnail Cache')}}</a>
+        <div class="col">
+          <a class="btn btn-outline-secondary w-100" id="admin_refresh_cover_cache">{{_('Refresh Thumbnail Cache')}}</a>
+        </div>
         {% endif %}
       </div>
     </div>
@@ -160,14 +178,26 @@
   <div class="row mb-4">
     <div class="col">
       <h2 class="h4 mb-3">{{_('Administration')}}</h2>
-      <div class="admin-actions d-flex flex-wrap gap-2">
-        <a class="btn btn-outline-secondary" id="debug" href="{{url_for('admin.download_debug')}}">{{_('Download Debug Package')}}</a>
-        <a class="btn btn-outline-secondary" id="logfile" href="{{url_for('admin.view_logfile')}}">{{_('View Logs')}}</a>
-        <button type="button" class="btn btn-outline-secondary" id="restart_database" data-bs-toggle="modal" data-bs-target="#StatusDialog">{{_('Reconnect Calibre Database')}}</button>
-        <button type="button" class="btn btn-outline-secondary" id="admin_restart" data-bs-toggle="modal" data-bs-target="#RestartDialog">{{_('Restart')}}</button>
-        <button type="button" class="btn btn-outline-secondary" id="admin_stop" data-bs-toggle="modal" data-bs-target="#ShutdownDialog">{{_('Shutdown')}}</button>
+      <div class="admin-actions row row-cols-1 row-cols-md-3 gx-1 gy-2">
+        <div class="col">
+          <a class="btn btn-outline-secondary w-100" id="debug" href="{{url_for('admin.download_debug')}}">{{_('Download Debug Package')}}</a>
+        </div>
+        <div class="col">
+          <a class="btn btn-outline-secondary w-100" id="logfile" href="{{url_for('admin.view_logfile')}}">{{_('View Logs')}}</a>
+        </div>
+        <div class="col">
+          <button type="button" class="btn btn-outline-secondary w-100" id="restart_database" data-bs-toggle="modal" data-bs-target="#StatusDialog">{{_('Reconnect Calibre Database')}}</button>
+        </div>
+        <div class="col">
+          <button type="button" class="btn btn-outline-secondary w-100" id="admin_restart" data-bs-toggle="modal" data-bs-target="#RestartDialog">{{_('Restart')}}</button>
+        </div>
+        <div class="col">
+          <button type="button" class="btn btn-outline-secondary w-100" id="admin_stop" data-bs-toggle="modal" data-bs-target="#ShutdownDialog">{{_('Shutdown')}}</button>
+        </div>
         {% if config.schedule_metadata_backup %}
-        <button type="button" class="btn btn-outline-secondary" id="metadata_backup" data-bs-toggle="modal" data-bs-target="#StatusDialog">{{_('Queue all books for metadata backup')}}</button>
+        <div class="col">
+          <button type="button" class="btn btn-outline-secondary w-100" id="metadata_backup" data-bs-toggle="modal" data-bs-target="#StatusDialog">{{_('Queue all books for metadata backup')}}</button>
+        </div>
         {% endif %}
       </div>
     </div>
@@ -196,9 +226,13 @@
       {% if feature_support['updater'] %}
       <div class="alert alert-danger d-none mt-3" id="update_error"><span>{{update_error}}</span></div>
       <div class="alert alert-warning d-none mt-3" id="update_info"><span></span></div>
-      <div class="admin-actions d-flex flex-wrap gap-2 mt-3">
-        <button type="button" class="btn btn-primary" id="check_for_update">{{_('Check for Update')}}</button>
-        <button type="button" class="btn btn-primary d-none" id="perform_update" data-bs-toggle="modal" data-bs-target="#StatusDialog">{{_('Perform Update')}}</button>
+      <div class="admin-actions row row-cols-1 row-cols-md-3 gx-1 gy-2 mt-3">
+        <div class="col">
+          <button type="button" class="btn btn-primary w-100" id="check_for_update">{{_('Check for Update')}}</button>
+        </div>
+        <div class="col">
+          <button type="button" class="btn btn-primary d-none w-100" id="perform_update" data-bs-toggle="modal" data-bs-target="#StatusDialog">{{_('Perform Update')}}</button>
+        </div>
       </div>
       {% endif %}
     </div>

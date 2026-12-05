@@ -24,14 +24,22 @@
             <label for="add_element" class="form-label">{{_('Add View Restriction')}}</label>
             <input type="text" class="form-control" name="add_element" id="add_element">
           </div>
-          <div class="d-flex flex-wrap gap-2 mt-2">
-            <input type="button" class="btn btn-primary" value="{{_('Allow')}}" name="submit_allow" id="submit_allow" data-bs-dismiss="static">
-            <input type="button" class="btn btn-outline-secondary" value="{{_('Deny')}}" name="submit_deny" id="submit_restrict" data-bs-dismiss="static">
+          <div class="restrict-actions row row-cols-1 row-cols-md-2 gx-1 gy-2 mt-2">
+            <div class="col">
+              <input type="button" class="btn btn-primary w-100" value="{{_('Allow')}}" name="submit_allow" id="submit_allow" data-bs-dismiss="static">
+            </div>
+            <div class="col">
+              <input type="button" class="btn btn-outline-secondary w-100" value="{{_('Deny')}}" name="submit_deny" id="submit_restrict" data-bs-dismiss="static">
+            </div>
           </div>
           </form>
       </div>
       <div class="modal-footer">
-        <button type="button" id="restrict_close" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{_('Close')}}</button>
+        <div class="d-flex justify-content-end w-100">
+          <div class="col-12 col-md-4 p-0">
+            <button type="button" id="restrict_close" class="btn btn-outline-secondary w-100" data-bs-dismiss="modal">{{_('Close')}}</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -114,8 +122,14 @@
       <div class="modal-body text-center">
         <span id="text-GeneralDeleteModal"></span>
           <p></p>
-        <button id="btnConfirmYes-GeneralDeleteModal" type="button" class="btn btn-danger">{{_('Delete')}}</button>
-        <button id="btnConfirmNo-GeneralDeleteModal" type="button" class="btn btn-outline-secondary">{{_('Cancel')}}</button>
+        <div class="modal-actions row row-cols-2 gx-1 gy-2 mt-2">
+          <div class="col">
+            <button id="btnConfirmYes-GeneralDeleteModal" type="button" class="btn btn-danger w-100">{{_('Delete')}}</button>
+          </div>
+          <div class="col">
+            <button id="btnConfirmNo-GeneralDeleteModal" type="button" class="btn btn-outline-secondary w-100">{{_('Cancel')}}</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -132,8 +146,14 @@
       <div class="modal-body text-center">
         <span id="text-GeneralChangeModal"></span>
           <p></p>
-        <button id="btnConfirmYes-GeneralChangeModal" type="button" class="btn btn-primary">{{_('Ok')}}</button>
-        <button id="btnConfirmNo-GeneralChangeModal" type="button" class="btn btn-outline-secondary">{{_('Cancel')}}</button>
+        <div class="modal-actions row row-cols-2 gx-1 gy-2 mt-2">
+          <div class="col">
+            <button id="btnConfirmYes-GeneralChangeModal" type="button" class="btn btn-primary w-100">{{_('Ok')}}</button>
+          </div>
+          <div class="col">
+            <button id="btnConfirmNo-GeneralChangeModal" type="button" class="btn btn-outline-secondary w-100">{{_('Cancel')}}</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>

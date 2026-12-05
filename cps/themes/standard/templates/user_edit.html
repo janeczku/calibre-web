@@ -92,12 +92,6 @@
             <input class="form-check-input" type="checkbox" name="Show_detail_random" id="Show_detail_random" {% if content.show_detail_random() %}checked{% endif %}>
             <label class="form-check-label" for="Show_detail_random">{{_('Show Random Books in Detail View')}}</label>
           </div>
-          {% if ( current_user and current_user.role_admin() and not new_user ) and not simple %}
-          <div class="d-flex flex-wrap gap-2 mt-2">
-            <a href="#" id="get_user_tags" class="btn btn-outline-secondary" data-id="{{content.id}}" data-bs-toggle="modal" data-bs-target="#restrictModal">{{_('Add Allowed/Denied Tags')}}</a>
-            <a href="#" id="get_user_column_values" data-id="{{content.id}}" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#restrictModal">{{_('Add allowed/Denied Custom Column Values')}}</a>
-          </div>
-          {% endif %}
         </div>
         <div class="col-12 col-md-6">
           {% if current_user and current_user.role_admin() and not profile %}
@@ -149,17 +143,35 @@
           </div>
           {% endif %}
         </div>
+        {% if ( current_user and current_user.role_admin() and not new_user ) and not simple %}
+        <div class="col-12">
+          <div class="admin-actions row row-cols-1 row-cols-md-2 gx-1 gy-2 mt-2">
+            <div class="col">
+              <a href="#" id="get_user_tags" class="btn btn-outline-secondary w-100" data-id="{{content.id}}" data-bs-toggle="modal" data-bs-target="#restrictModal">{{_('Add Allowed/Denied Tags')}}</a>
+            </div>
+            <div class="col">
+              <a href="#" id="get_user_column_values" data-id="{{content.id}}" class="btn btn-outline-secondary w-100" data-bs-toggle="modal" data-bs-target="#restrictModal">{{_('Add allowed/Denied Custom Column Values')}}</a>
+            </div>
+          </div>
+        </div>
+        {% endif %}
       </div>
     </div>
 
-    <div class="col-12">
-      <div class="d-flex flex-wrap gap-2 mt-2">
-        <button type="button" id="user_submit" class="btn btn-primary">{{_('Save')}}</button>
+    <div class="col-12 col-lg-10">
+      <div class="admin-actions row gx-1 gy-2 mt-2">
+        <div class="col-12 col-md-4">
+          <button type="button" id="user_submit" class="btn btn-primary w-100">{{_('Save')}}</button>
+        </div>
         {% if not profile %}
-          <button type="button" class="btn btn-outline-secondary" data-back="{{ url_for('admin.admin') }}" id="back">{{_('Cancel')}}</button>
+          <div class="col-12 col-md-4">
+            <button type="button" class="btn btn-outline-secondary w-100" data-back="{{ url_for('admin.admin') }}" id="back">{{_('Cancel')}}</button>
+          </div>
         {% endif %}
         {% if current_user and current_user.role_admin() and not profile and not new_user and not content.role_anonymous() %}
-          <button type="button" class="btn btn-danger" id="btndeluser" data-value="{{ content.id }}" data-remote="false">{{_('Delete User')}}</button>
+          <div class="col-12 col-md-4">
+            <button type="button" class="btn btn-danger w-100" id="btndeluser" data-value="{{ content.id }}" data-remote="false">{{_('Delete User')}}</button>
+          </div>
         {% endif %}
       </div>
     </div>

@@ -42,6 +42,15 @@ h2, .h2 { font-size: 30px; }
 h3, .h3 { font-size: 24px; }
 h4, .h4 { font-size: 18px; }
 
+.accordion .accordion-header {
+  margin-top: 0;
+}
+
+.config-accordion .accordion-button .bi-plus-lg {
+  font-size: 1.4rem;
+  color: #111;
+}
+
 .row {
   --bs-gutter-x: 30px;
 }
@@ -180,6 +189,31 @@ body .btn-primary:is(:active, .active) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.admin-dashboard .admin-actions {
+  --bs-gutter-x: 0.5rem;
+}
+
+.user-edit-page .admin-actions {
+  --bs-gutter-x: 0.5rem;
+}
+
+#restrictModal .restrict-actions {
+  --bs-gutter-x: 0.5rem;
+}
+
+.shelf-actions {
+  --bs-gutter-x: 0.5rem;
+}
+
+#GeneralDeleteModal .modal-actions,
+#GeneralChangeModal .modal-actions {
+  --bs-gutter-x: 0.5rem;
+}
+
+.config-actions {
+  --bs-gutter-x: 0.5rem;
 }
 
 .layout-icon {

@@ -419,8 +419,14 @@
   </div>
     {% endif %}
     <div class="col-12 mt-3">
-      <button type="button" name="submit" id="config_submit" class="btn btn-primary">{{_('Save')}}</button>
-      <a href="{{ url_for('admin.admin') }}" id="config_back" class="btn btn-outline-secondary">{{_('Cancel')}}</a>
+      <div class="config-actions row row-cols-1 row-cols-md-2 gy-2">
+        <div class="col">
+          <button type="button" name="submit" id="config_submit" class="btn btn-primary w-100">{{_('Save')}}</button>
+        </div>
+        <div class="col">
+          <a href="{{ url_for('admin.admin') }}" id="config_back" class="btn btn-outline-secondary w-100">{{_('Cancel')}}</a>
+        </div>
+      </div>
     </div>
   </form>
 </div>
