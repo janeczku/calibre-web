@@ -1835,6 +1835,19 @@ def _configuration_update_helper():
         _config_checkbox_int(to_save, "config_register_email")
         reboot_required |= _config_checkbox_int(to_save, "config_kobo_sync")
         _config_int(to_save, "config_external_port")
+        try:
+            kobo_sync_limit = int(to_save.get("config_kobo_sync_limit", constants.DEFAULT_KOBO_SYNC_LIMIT))
+        except (TypeError, ValueError):
+            return _configuration_result(
+                _('Kobo sync batch size has to be between 1 and %(max)d',
+                  max=constants.MAX_KOBO_SYNC_LIMIT)
+            )
+        if not 1 <= kobo_sync_limit <= constants.MAX_KOBO_SYNC_LIMIT:
+            return _configuration_result(
+                _('Kobo sync batch size has to be between 1 and %(max)d',
+                  max=constants.MAX_KOBO_SYNC_LIMIT)
+            )
+        _config_int(to_save, "config_kobo_sync_limit")
         _config_checkbox_int(to_save, "config_kobo_proxy")
 
         if "config_upload_formats" in to_save:
