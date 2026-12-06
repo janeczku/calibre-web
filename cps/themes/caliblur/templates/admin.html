@@ -182,8 +182,8 @@
       </div>
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       {% if feature_support['updater'] %}
-      <div class="alert alert-danger d-none" id="update_error"><span>{{update_error}}</span></div>
-      <div class="alert alert-warning d-none" id="update_info"><span></span></div>
+      <div class="alert alert-danger d-none" id="update_error">{{update_error}}</div>
+      <div class="alert alert-warning d-none" id="update_info"></div>
       <button type="button" class="btn btn-primary" id="check_for_update">{{_('Check for Update')}}</button>
       <button type="button" class="btn btn-primary d-none" id="perform_update" data-bs-toggle="modal" data-bs-target="#StatusDialog">{{_('Perform Update')}}</button>
       {% endif %}

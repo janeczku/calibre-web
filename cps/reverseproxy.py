@@ -37,6 +37,7 @@
 # Inspired by http://flask.pocoo.org/snippets/35/
 
 import ipaddress
+import os
 
 from . import logger
 from .reverse_proxy_auth import is_trusted_proxy_source, to_wsgi_header_key
@@ -61,6 +62,16 @@ class ReverseProxied(object):
         proxy_set_header X-Script-Name /myprefix;
         }
 
+    If you cannot configure these headers (for instance, if you are serving calibre-web from
+    behind an opaque TLS terminator or unconfigurable reverse proxy), then
+    you may also use optional environment variables to achieve the same
+    result.
+
+    To configure a prefix override (script name), set PROXY_SCRIPT_NAME
+    To configure a scheme override, set PROXY_SCHEME
+    To configure a host override, set PROXY_HOST
+    To configure a port override, set PROXY_PORT
+
     When the direct peer address is listed in the "Reverse Proxy Trusted
     IPs/CIDRs" admin setting, REMOTE_ADDR is also replaced with the first
     address in X-Forwarded-For, so per-IP rate limiting (e.g. the Kobo sync
@@ -68,9 +79,30 @@ class ReverseProxied(object):
     every request.
     """
 
-    def __init__(self, application):
+    def __init__(self, application,
+                 script_name=None, scheme=None, forwarded_host=None, port=None):
         self.app = application
         self.proxied = False
+        self.script_name = "/"
+
+        self.env_script = script_name or os.getenv('PROXY_SCRIPT_NAME', '')
+        self.env_scheme = scheme or os.getenv('PROXY_SCHEME', '')
+        self.env_host = forwarded_host or os.getenv('PROXY_HOST', '')
+        self.env_port = str(port or os.getenv('PROXY_PORT', '')).strip()
+
+    @staticmethod
+    def _apply_port_to_host(host, port):
+        if not host or not port:
+            return host
+        if host.startswith('['):
+            closing = host.find(']')
+            if closing != -1:
+                # IPv6 literal with optional :port suffix after the closing bracket.
+                return host[:closing + 1] + ':' + port
+            return host
+        if ':' in host:
+            return host.rsplit(':', 1)[0] + ':' + port
+        return host + ':' + port
 
     def __call__(self, environ, start_response):
         from . import config
@@ -110,22 +142,33 @@ class ReverseProxied(object):
 
         self.proxied = False
         self.script_name = "/"
-        script_name = environ.get('HTTP_X_SCRIPT_NAME', '')
+
+        script_name = environ.get('HTTP_X_SCRIPT_NAME', self.env_script)
         if script_name:
             self.proxied = True
             environ['SCRIPT_NAME'] = script_name
-            path_info = environ.get('PATH_INFO', '')
             self.script_name = script_name
+            path_info = environ.get('PATH_INFO', '')
             if path_info and path_info.startswith(script_name):
                 environ['PATH_INFO'] = path_info[len(script_name):]
 
-        scheme = environ.get('HTTP_X_SCHEME', '')
+        scheme = (
+            environ.get('HTTP_X_SCHEME', '') or
+            environ.get('HTTP_X_FORWARDED_PROTO', '')
+        ) or self.env_scheme
         if scheme:
             environ['wsgi.url_scheme'] = scheme
-        servr = environ.get('HTTP_X_FORWARDED_HOST', '')
-        if servr:
-            environ['HTTP_HOST'] = servr
+
+        host = environ.get('HTTP_X_FORWARDED_HOST', '') or self.env_host
+        host_from_proxy_or_env = bool(host)
+        if not host:
+            host = environ.get('HTTP_HOST', '')
+        host = self._apply_port_to_host(host, self.env_port)
+        if host:
+            environ['HTTP_HOST'] = host
+        if host_from_proxy_or_env or (self.env_port and host):
             self.proxied = True
+
         return self.app(environ, start_response)
 
     @property
