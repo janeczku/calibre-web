@@ -1331,7 +1331,7 @@ body > div.container-fluid > div > div.col-sm-10 > div > form > a:hover {
     line-height: 1.71428571;
     width: 100%;
     white-space: nowrap;
-    overflow: hidden
+    overflow: hidden;
 }
 
 .navigation li {
@@ -4353,7 +4353,7 @@ body.shelf.modal-open > .container-fluid {
 #remove-from-shelves > .btn {
     background-color: rgba(0, 0, 0, .15);
     color: hsla(0, 0%, 100%, .7);
-    padding: 0 10px;
+    padding: 0 24px 0 10px;
     font-size: 13px;
     display: inline-block;
     overflow: hidden;
@@ -4369,20 +4369,13 @@ body.shelf.modal-open > .container-fluid {
     text-transform: none
 }
 
-#remove-from-shelves > .btn > span {
+#remove-from-shelves > .btn > .bi {
     font-size: 10px;
     display: inline-block;
     top: 3px;
     line-height: inherit;
     position: absolute;
     right: 5px
-}
-
-#remove-from-shelves > .btn > span:before {
-    content: "\EA52";
-    font-family: plex-icons-new, serif;
-    color: transparent;
-    padding-left: 5px
 }
 
 #remove-from-shelves > a:first-of-type {
@@ -4403,7 +4396,7 @@ body.shelf.modal-open > .container-fluid {
 }
 
 #remove-from-shelves > .btn:hover {
-    padding-right: 20px;
+    padding-right: 28px;
     background: #ce3d2a;
     color: #fff;
     -webkit-transition: all .2s;
@@ -4411,7 +4404,7 @@ body.shelf.modal-open > .container-fluid {
     transition: all .2s
 }
 
-#remove-from-shelves > .btn:hover span:before {
+#remove-from-shelves > .btn:hover > .bi {
     color: #fff;
     -webkit-transition: all .2s ease-out;
     -o-transition: all .2s ease-out;
@@ -4424,7 +4417,7 @@ body.shelf.modal-open > .container-fluid {
     position: relative
 }
 
-#remove-from-shelves > a.btn:last-of-type {
+#remove-from-shelves > a.btn {
     margin-bottom: 35px
 }
 
@@ -4744,6 +4737,15 @@ body.edituser.admin > div.container-fluid > div.row > div.col-sm-10 > div.discov
 
 body.edituser.admin > div.container-fluid > div.row > div.col-sm-10 > div.discover > form > div.col-sm-12 #back:hover, body.newuser.admin > div.container-fluid > div.row > div.col-sm-10 > div.discover > form > div.col-sm-12 #back:hover {
     background-color: hsla(0, 0%, 100%, .3)
+}
+
+body.usertable.admin .discover .errorlink #back {
+    background-color: hsla(0, 0%, 100%, .25);
+    color: #eee;
+}
+
+body.usertable.admin .discover .errorlink #back:hover {
+    background-color: hsla(0, 0%, 100%, .3);
 }
 
 body.edituser.admin > div.container-fluid > div.row > div.col-sm-10 > div.discover > form > div.col-sm-12 > .pull-right, body.newuser.admin > div.container-fluid > div.row > div.col-sm-10 > div.discover > form > div.col-sm-12 > .pull-right {
@@ -5897,7 +5899,7 @@ body.admin.modal-open .navbar {
     border-radius: 3px
 }
 
-#ShutdownDialog > .modal-dialog > .modal-content > .modal-body > #shutdown, #StatusDialog > .modal-dialog > .modal-content > .modal-body > #updateFinished {
+#ShutdownDialog > .modal-dialog > .modal-content > .modal-body > #shutdown {
     float: right;
     z-index: 9;
     position: relative;
@@ -5968,7 +5970,7 @@ body.admin.modal-open .navbar {
     box-shadow: 0 5px 15px rgba(0, 0, 0, .5)
 }
 
-#ShutdownDialog > .modal-dialog > .modal-content > .modal-body:after, #StatusDialog > .modal-dialog > .modal-content > .modal-body:after {
+#ShutdownDialog > .modal-dialog > .modal-content > .modal-body:after {
     content: '';
     position: absolute;
     width: 100%;
