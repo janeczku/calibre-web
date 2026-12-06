@@ -21,6 +21,7 @@
 import os
 import json
 import mimetypes
+from datetime import datetime
 import chardet  # dependency of requests
 from importlib.metadata import metadata
 from types import SimpleNamespace
@@ -45,8 +46,8 @@ from .search import render_search_results, render_adv_search_results
 from .gdriveutils import getFileFromEbooksFolder, do_gdrive_download
 from .helper import check_valid_domain, check_email, check_username, \
     get_book_cover, get_series_cover_thumbnail, get_download_link, send_mail, generate_random_password, \
-    send_registration_mail, check_send_to_ereader, check_read_formats, tags_filters, reset_password, valid_email, \
-    edit_book_read_status, valid_password
+    send_registration_mail, send_password_reset_mail, create_password_reset_token, check_send_to_ereader, \
+    check_read_formats, tags_filters, valid_email, edit_book_read_status, valid_password
 from .binary_helper import resolve_binary_path, SUPPORTED_UNRAR_BINARIES
 from .pagination import Pagination
 from .redirect import get_redirect_location
@@ -1391,6 +1392,66 @@ def render_login(username="", password=""):
                                  mail=config.get_mail_server_configured(), page="login")
 
 
+def render_password_reset(token):
+    return render_title_template('reset_password.html',
+                                 title=_("Reset Password"),
+                                 config=config,
+                                 token=token,
+                                 page="login")
+
+
+@web.route('/reset-password/<token>', methods=['GET', 'POST'])
+def reset_password_token(token):
+    auth_token = ub.session.query(ub.RemoteAuthToken).filter(ub.RemoteAuthToken.auth_token == token).\
+        filter(ub.RemoteAuthToken.token_type == 2).first()
+    now = datetime.now()
+    if auth_token is None or now > auth_token.expiration:
+        if auth_token is not None:
+            ub.session.delete(auth_token)
+            ub.session_commit()
+        flash(_(u"The password reset link is invalid or has expired."), category="error")
+        return redirect(url_for('web.login'))
+
+    if request.method == 'POST':
+        password = request.form.get('password', '')
+        confirm_password = request.form.get('confirm_password', '')
+        if not password:
+            flash(_(u"Please enter a new password."), category="error")
+            return render_password_reset(token)
+        if password != confirm_password:
+            flash(_(u"Passwords do not match."), category="error")
+            return render_password_reset(token)
+
+        user = ub.session.query(ub.User).filter(ub.User.id == auth_token.user_id).first()
+        if user is None or user.name == "Guest":
+            ub.session.delete(auth_token)
+            ub.session_commit()
+            flash(_(u"The password reset link is invalid or has expired."), category="error")
+            return redirect(url_for('web.login'))
+
+        try:
+            validated_password = valid_password(password)
+        except Exception as ex:
+            flash(str(ex), category="error")
+            return render_password_reset(token)
+        user.password = generate_password_hash(validated_password)
+
+        try:
+            ub.session.query(ub.RemoteAuthToken).filter(ub.RemoteAuthToken.user_id == user.id).\
+                filter(ub.RemoteAuthToken.token_type == 2).delete()
+            ub.session.commit()
+        except (OperationalError, InvalidRequestError) as ex:
+            ub.session.rollback()
+            log.error_or_exception(ex)
+            flash(_(u"An unknown error occurred. Please try again later."), category="error")
+            return render_password_reset(token)
+
+        flash(_(u"Your password has been updated. Please log in."), category="success")
+        return redirect(url_for('web.login'))
+
+    return render_password_reset(token)
+
+
 @web.route('/login', methods=['GET'])
 def login():
     if current_user is not None and current_user.is_authenticated:
@@ -1440,17 +1501,21 @@ def login_post():
     else:
         ip_address = request.headers.get('X-Forwarded-For', request.remote_addr)
         if form.get('forgot', "") == 'forgot':
-            if user is not None and user.name != "Guest":
-                ret, __ = reset_password(user.id)
-                if ret == 1:
-                    flash(_(u"New Password was sent to your email address"), category="info")
-                    log.info('Password reset for user "%s" IP-address: %s', username, ip_address)
-                else:
-                    log.error(u"An unknown error occurred. Please try again later")
-                    flash(_(u"An unknown error occurred. Please try again later."), category="error")
-            else:
+            if not username:
                 flash(_(u"Please enter valid username to reset password"), category="error")
-                log.warning('Username missing for password reset IP-address: %s', ip_address)
+                log.warning('Username field empty for password reset IP-address: %s', ip_address)
+            else:
+                if user is not None and user.name != "Guest" and user.email:
+                    token = create_password_reset_token(user.id)
+                    if token:
+                        reset_link = url_for('web.reset_password_token', token=token, _external=True)
+                        send_password_reset_mail(user.email, user.name, reset_link, user.locale)
+                        log.info('Password reset link generated for user "%s" IP-address: %s', username, ip_address)
+                    else:
+                        log.error('Could not generate password reset token for user "%s" IP-address: %s',
+                                  username, ip_address)
+                flash(_(u"If the username exists, you will receive an email with password reset instructions."),
+                      category="info")
         else:
             if user and check_password_hash(str(user.password), form['password']) and user.name != "Guest":
                 config.config_is_initial = False

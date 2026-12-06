@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Calibre-Web\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 11:15+0100\n"
+"POT-Creation-Date: 2026-12-06 09:04+0100\n"
 "PO-Revision-Date: 2026-01-15 11:30+0000\n"
 "Last-Translator: <thovi98@gmail.com>\n"
 "Language: fr\n"
@@ -61,7 +61,7 @@ msgid "UI Configuration"
 msgstr "Configuration de l’interface utilisateur"
 
 #: cps/admin.py:320 cps/admin.py:1011 cps/db.py:809 cps/search.py:150
-#: cps/web.py:453 cps/web.py:767
+#: cps/web.py:454 cps/web.py:768
 #, python-format
 msgid "Custom Column No.%(column)d does not exist in calibre database"
 msgstr "La colonne personnalisée N°%(column)d n'existe pas dans la base de données Calibre"
@@ -88,10 +88,10 @@ msgid "{} users deleted successfully"
 msgstr "{} Utilisateurs supprimés avec succès"
 
 #: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:130
-#: cps/themes/caliblur/templates/user_edit.html:47
+#: cps/themes/caliblur/templates/user_edit.html:46
 #: cps/themes/caliblur/templates/user_table.html:81
 #: cps/themes/standard/templates/config_view_edit.html:130
-#: cps/themes/standard/templates/user_edit.html:48
+#: cps/themes/standard/templates/user_edit.html:51
 #: cps/themes/standard/templates/user_table.html:81
 msgid "Show All"
 msgstr "Afficher tout"
@@ -100,7 +100,7 @@ msgstr "Afficher tout"
 msgid "Malformed request"
 msgstr "Requête malformée"
 
-#: cps/admin.py:482 cps/admin.py:2161
+#: cps/admin.py:482 cps/admin.py:2169
 msgid "Guest Name can't be changed"
 msgstr "Le nom de l’invité ne peut pas être modifié"
 
@@ -108,7 +108,7 @@ msgstr "Le nom de l’invité ne peut pas être modifié"
 msgid "Guest can't have this role"
 msgstr "L’invité ne peut pas avoir ce rôle"
 
-#: cps/admin.py:506 cps/admin.py:2115
+#: cps/admin.py:506 cps/admin.py:2123
 msgid "No admin user remaining, can't remove admin role"
 msgstr "Aucun administrateur restant, impossible de supprimer le rôle administrateur"
 
@@ -157,7 +157,7 @@ msgstr "Colonne restreinte non valide"
 msgid "Invalid Theme"
 msgstr "Thème non valide"
 
-#: cps/admin.py:613 cps/admin.py:1986
+#: cps/admin.py:613 cps/admin.py:1994
 msgid "Calibre-Web configuration updated"
 msgstr "Configuration de Calibre-Web mise à jour"
 
@@ -337,11 +337,11 @@ msgstr "Modifier les paramètres du serveur de courriels"
 msgid "Success! Gmail Account Verified."
 msgstr "Succès ! Compte Gmail vérifié."
 
-#: cps/admin.py:1374 cps/admin.py:1377 cps/admin.py:1762 cps/admin.py:1970
-#: cps/admin.py:2068 cps/admin.py:2189 cps/editbooks.py:170
+#: cps/admin.py:1374 cps/admin.py:1377 cps/admin.py:1770 cps/admin.py:1978
+#: cps/admin.py:2076 cps/admin.py:2197 cps/editbooks.py:170
 #: cps/editbooks.py:785 cps/editbooks.py:1537 cps/shelf.py:90 cps/shelf.py:144
 #: cps/shelf.py:194 cps/shelf.py:237 cps/shelf.py:287 cps/shelf.py:327
-#: cps/shelf.py:401 cps/shelf.py:519 cps/tasks/convert.py:162 cps/web.py:1550
+#: cps/shelf.py:401 cps/shelf.py:519 cps/tasks/convert.py:162 cps/web.py:1611
 #, python-format
 msgid "Oops! Database Error: %(error)s."
 msgstr "Oups ! Erreur de la base de données : %(error)s."
@@ -381,7 +381,8 @@ msgstr "Durée non valide pour la tâche spécifiée"
 msgid "Scheduled tasks settings updated"
 msgstr "Durée non valide pour la tâche spécifiée"
 
-#: cps/admin.py:1451 cps/admin.py:1500 cps/admin.py:2185 cps/web.py:1349
+#: cps/admin.py:1451 cps/admin.py:1497 cps/admin.py:1505 cps/admin.py:2193
+#: cps/web.py:1350
 msgid "Oops! An unknown error occurred. Please try again later."
 msgstr "Oups ! Une erreur inconnue est survenue. Veuillez réessayer plus tard."
 
@@ -389,206 +390,206 @@ msgstr "Oups ! Une erreur inconnue est survenue. Veuillez réessayer plus tard."
 msgid "Settings DB is not Writeable"
 msgstr "La base de données des paramètres n'est pas accessible en écriture"
 
-#: cps/admin.py:1485 cps/admin.py:2177
+#: cps/admin.py:1485 cps/admin.py:2185
 #, python-format
 msgid "Edit User %(nick)s"
 msgstr "Éditer l'utilisateur %(nick)s"
 
-#: cps/admin.py:1497
-#, python-format
-msgid "Success! Password for user %(user)s reset"
-msgstr "Succès ! Mot de passe de l'utilisateur %(user)s réinitialisé"
-
-#: cps/admin.py:1503
+#: cps/admin.py:1500
 msgid "Oops! Please configure the SMTP mail settings."
 msgstr "Oups ! Veuillez configurer les paramètres de messagerie SMTP."
 
-#: cps/admin.py:1514
+#: cps/admin.py:1510
+#, python-format
+msgid "Success! Password reset instructions sent to %(user)s"
+msgstr ""
+
+#: cps/admin.py:1522
 msgid "Logfile viewer"
 msgstr "Visualiseur de fichier journal"
 
-#: cps/admin.py:1580
+#: cps/admin.py:1588
 msgid "Requesting update package"
 msgstr "Demande de mise à jour"
 
-#: cps/admin.py:1581
+#: cps/admin.py:1589
 msgid "Downloading update package"
 msgstr "Téléchargement de la mise à jour"
 
-#: cps/admin.py:1582
+#: cps/admin.py:1590
 msgid "Unzipping update package"
 msgstr "Décompression de la mise à jour"
 
-#: cps/admin.py:1583
+#: cps/admin.py:1591
 msgid "Replacing files"
 msgstr "Remplacement des fichiers"
 
-#: cps/admin.py:1584
+#: cps/admin.py:1592
 msgid "Database connections are closed"
 msgstr "Les connexions à la base de données ont été fermées"
 
-#: cps/admin.py:1585
+#: cps/admin.py:1593
 msgid "Stopping server"
 msgstr "Arrêt du serveur"
 
-#: cps/admin.py:1586
+#: cps/admin.py:1594
 msgid "Update finished, please press okay and reload page"
 msgstr "Mise à jour terminée, merci d’appuyer sur okay et de rafraîchir la page"
 
-#: cps/admin.py:1587 cps/admin.py:1588 cps/admin.py:1589 cps/admin.py:1590
-#: cps/admin.py:1591 cps/admin.py:1592
+#: cps/admin.py:1595 cps/admin.py:1596 cps/admin.py:1597 cps/admin.py:1598
+#: cps/admin.py:1599 cps/admin.py:1600
 msgid "Update failed:"
 msgstr "La mise à jour a échoué :"
 
-#: cps/admin.py:1587 cps/updater.py:391 cps/updater.py:626 cps/updater.py:628
+#: cps/admin.py:1595 cps/updater.py:391 cps/updater.py:626 cps/updater.py:628
 msgid "HTTP Error"
 msgstr "Erreur HTTP"
 
-#: cps/admin.py:1588 cps/updater.py:393 cps/updater.py:630
+#: cps/admin.py:1596 cps/updater.py:393 cps/updater.py:630
 msgid "Connection error"
 msgstr "Erreur de connexion"
 
-#: cps/admin.py:1589 cps/updater.py:395 cps/updater.py:632
+#: cps/admin.py:1597 cps/updater.py:395 cps/updater.py:632
 msgid "Timeout while establishing connection"
 msgstr "Délai d'attente dépassé lors de l'établissement de la connexion"
 
-#: cps/admin.py:1590 cps/updater.py:397 cps/updater.py:634
+#: cps/admin.py:1598 cps/updater.py:397 cps/updater.py:634
 msgid "General error"
 msgstr "Erreur générale"
 
-#: cps/admin.py:1591
+#: cps/admin.py:1599
 msgid "Update file could not be saved in temp dir"
 msgstr "Le fichier de mise à jour n'a pas pu être enregistré dans le répertoire temporaire"
 
-#: cps/admin.py:1592
+#: cps/admin.py:1600
 msgid "Files could not be replaced during update"
 msgstr "Les fichiers n’ont pas pu être remplacés pendant la mise à jour"
 
-#: cps/admin.py:1616
+#: cps/admin.py:1624
 msgid "Failed to extract at least One LDAP User"
 msgstr "Échec de l'extraction d'au moins un utilisateur LDAP"
 
-#: cps/admin.py:1661
+#: cps/admin.py:1669
 msgid "Failed to Create at Least One LDAP User"
 msgstr "Impossible de créer au moins un utilisateur LDAP"
 
-#: cps/admin.py:1674
+#: cps/admin.py:1682
 #, python-format
 msgid "Error: %(ldaperror)s"
 msgstr "Erreur : %(ldaperror)s"
 
-#: cps/admin.py:1678
+#: cps/admin.py:1686
 msgid "Error: No user returned in response of LDAP server"
 msgstr "Erreur : Aucun utilisateur renvoyé dans la réponse LDAP du serveur"
 
-#: cps/admin.py:1714
+#: cps/admin.py:1722
 msgid "At Least One LDAP User Not Found in Database"
 msgstr "Au moins un utilisateur LDAP introuvable dans la base de données"
 
-#: cps/admin.py:1716
+#: cps/admin.py:1724
 #, python-brace-format
 msgid "{} User Successfully Imported"
 msgstr "{} Utilisateur importé avec succès"
 
-#: cps/admin.py:1774
+#: cps/admin.py:1782
 msgid "Books path not valid"
 msgstr "Chemin d'accès aux livres incorrect"
 
-#: cps/admin.py:1780
+#: cps/admin.py:1788
 msgid "DB Location is not Valid, Please Enter Correct Path"
 msgstr "L'emplacement de la base de données est incorrect, veuillez saisir un chemin valide"
 
-#: cps/admin.py:1808
+#: cps/admin.py:1816
 msgid "DB is not Writeable"
 msgstr "La base de données n'est pas accessible en écriture"
 
-#: cps/admin.py:1822
+#: cps/admin.py:1830
 msgid "Keyfile Location is not Valid, Please Enter Correct Path"
 msgstr "L'emplacement du fichier Keyfile est incorrect, veuillez saisir un chemin valide"
 
-#: cps/admin.py:1826
+#: cps/admin.py:1834
 msgid "Certfile Location is not Valid, Please Enter Correct Path"
 msgstr "L'emplacement du fichier Certfile est incorrect, veuillez saisir un chemin valide"
 
-#: cps/admin.py:1850
+#: cps/admin.py:1858
 msgid "Kepubify binary not found"
 msgstr "Fichier binaire Kepubify introuvable"
 
-#: cps/admin.py:1899
+#: cps/admin.py:1907
 msgid "reverse proxy login header name"
 msgstr "nom de l'en-tête du compte du proxy inverse"
 
-#: cps/admin.py:1909
+#: cps/admin.py:1917
 msgid "reverse proxy shared secret header name"
 msgstr "nom de l'en-tête du secret partagé du proxy inverse"
 
-#: cps/admin.py:1918
+#: cps/admin.py:1926
 msgid "Please configure both reverse proxy shared secret header name and secret"
 msgstr "Veuillez configurer le secret et le nom de l'en-tête du secret partagé du proxy inverse"
 
-#: cps/admin.py:1922
+#: cps/admin.py:1930
 msgid "Please configure reverse proxy shared secret header name and secret or disable the feature"
 msgstr "Veuillez configurer le secret et le nom de l'en-tête du secret partagé du proxy inverse, ou désactivez cette option"
 
-#: cps/admin.py:1927
+#: cps/admin.py:1935
 msgid "Please configure at least one trusted reverse proxy IP or CIDR"
 msgstr "Veuillez configurer au moins une IP ou un CIDR de confiance du proxy inverse"
 
-#: cps/admin.py:1951
+#: cps/admin.py:1959
 msgid "Password length has to be between 1 and 40"
 msgstr "La longueur du mot de passe doit être comprise entre 1 et 40 caractères"
 
-#: cps/admin.py:1962 cps/helper.py:1034
+#: cps/admin.py:1970 cps/helper.py:1073
 msgid "Please specify a valid UnRar directory"
 msgstr "Veuillez indiquer un répertoire UnRAr valide"
 
-#: cps/admin.py:2009
+#: cps/admin.py:2017
 msgid "Database Settings updated"
 msgstr "Paramètres de la base de données mis à jour"
 
-#: cps/admin.py:2017
+#: cps/admin.py:2025
 msgid "Database Configuration"
 msgstr "Configuration de la base de données"
 
-#: cps/admin.py:2032 cps/web.py:1319
+#: cps/admin.py:2040 cps/web.py:1320
 msgid "Oops! Please complete all fields."
 msgstr "Oups ! Veuillez compléter tous les champs."
 
-#: cps/admin.py:2041
+#: cps/admin.py:2049
 msgid "E-mail is not from valid domain"
 msgstr "Cette adresse électronique n’appartient pas à un domaine valide"
 
-#: cps/admin.py:2047
+#: cps/admin.py:2055
 msgid "Add new user"
 msgstr "Ajouter un nouvel utilisateur"
 
-#: cps/admin.py:2058
+#: cps/admin.py:2066
 #, python-format
 msgid "User '%(user)s' created"
 msgstr "Utilisateur \"%(user)s\" créé"
 
-#: cps/admin.py:2064
+#: cps/admin.py:2072
 msgid "Oops! An account already exists for this Email. or name."
 msgstr "Oups ! Un compte existe déjà pour cette adresse électronique ou ce nom."
 
-#: cps/admin.py:2094
+#: cps/admin.py:2102
 #, python-format
 msgid "User '%(nick)s' deleted"
 msgstr "Utilisateur \"%(nick)s\" supprimé"
 
-#: cps/admin.py:2097
+#: cps/admin.py:2105
 msgid "Can't delete Guest User"
 msgstr "Impossible de supprimer l’utilisateur Invité"
 
-#: cps/admin.py:2100
+#: cps/admin.py:2108
 msgid "No admin user remaining, can't delete user"
 msgstr "Aucun administrateur restant, impossible de supprimer l’utilisateur"
 
-#: cps/admin.py:2155 cps/web.py:1499
+#: cps/admin.py:2163 cps/web.py:1560
 msgid "Email can't be empty and has to be a valid Email"
 msgstr "L'adresse électronique ne peut pas être vide et doit être valide"
 
-#: cps/admin.py:2181
+#: cps/admin.py:2189
 #, python-format
 msgid "User '%(nick)s' updated"
 msgstr "Utilisateur \"%(nick)s\" mis à jour"
@@ -614,14 +615,14 @@ msgstr "non installé"
 msgid "Execution permissions missing"
 msgstr "Droits d'exécution manquants"
 
-#: cps/db.py:1136 cps/themes/caliblur/templates/config_edit.html:220
+#: cps/db.py:1136 cps/themes/caliblur/templates/config_edit.html:219
 #: cps/themes/caliblur/templates/config_view_edit.html:61
 #: cps/themes/caliblur/templates/email_edit.html:43
-#: cps/themes/standard/templates/config_edit.html:220
+#: cps/themes/standard/templates/config_edit.html:219
 #: cps/themes/standard/templates/config_view_edit.html:61
-#: cps/themes/standard/templates/email_edit.html:49 cps/web.py:582
-#: cps/web.py:616 cps/web.py:661 cps/web.py:701 cps/web.py:728 cps/web.py:1014
-#: cps/web.py:1044 cps/web.py:1089 cps/web.py:1117 cps/web.py:1156
+#: cps/themes/standard/templates/email_edit.html:49 cps/web.py:583
+#: cps/web.py:617 cps/web.py:662 cps/web.py:702 cps/web.py:729 cps/web.py:1015
+#: cps/web.py:1045 cps/web.py:1090 cps/web.py:1118 cps/web.py:1157
 msgid "None"
 msgstr "Aucun"
 
@@ -665,8 +666,8 @@ msgid "Value is missing on request"
 msgstr "La valeur est manquante dans la requête"
 
 #: cps/editbooks.py:342 cps/editbooks.py:349 cps/editbooks.py:656
-#: cps/editbooks.py:1189 cps/web.py:549 cps/web.py:1591 cps/web.py:1637
-#: cps/web.py:1687
+#: cps/editbooks.py:1189 cps/web.py:550 cps/web.py:1652 cps/web.py:1698
+#: cps/web.py:1748
 msgid "Oops! Selected book is unavailable. File does not exist or is not accessible"
 msgstr "Oups ! Le livre sélectionné n'est pas disponible. Le fichier n'existe pas ou n'est pas accessible"
 
@@ -771,9 +772,9 @@ msgstr "Veuillez patienter une minute pour enregistrer le prochain utilisateur"
 #: cps/error_handler.py:108 cps/themes/caliblur/templates/layout.html:71
 #: cps/themes/caliblur/templates/login.html:31
 #: cps/themes/standard/templates/layout.html:82
-#: cps/themes/standard/templates/register.html:17 cps/web.py:1316
-#: cps/web.py:1320 cps/web.py:1326 cps/web.py:1350 cps/web.py:1354
-#: cps/web.py:1367 cps/web.py:1370
+#: cps/themes/standard/templates/register.html:17 cps/web.py:1317
+#: cps/web.py:1321 cps/web.py:1327 cps/web.py:1351 cps/web.py:1355
+#: cps/web.py:1368 cps/web.py:1371
 msgid "Register"
 msgstr "Créer un compte"
 
@@ -804,14 +805,14 @@ msgstr "%(format)s introuvable sur Google Drive : %(fn)s"
 msgid "%(format)s not found: %(fn)s"
 msgstr "%(format)s introuvable : %(fn)s"
 
-#: cps/helper.py:100 cps/helper.py:231
+#: cps/helper.py:100 cps/helper.py:253
 #: cps/themes/caliblur/templates/detail.html:125
 #: cps/themes/caliblur/templates/detail.html:126
 #: cps/themes/standard/templates/detail.html:66
 msgid "Send to eReader"
 msgstr "Envoyer à la liseuse"
 
-#: cps/helper.py:101 cps/helper.py:121 cps/helper.py:233
+#: cps/helper.py:101 cps/helper.py:121 cps/helper.py:255
 msgid "This Email has been sent via Calibre-Web."
 msgstr "Ce courriel a été envoyé via Calibre-Web."
 
@@ -823,7 +824,7 @@ msgstr "Courriel de test Calibre-Web"
 msgid "Test Email"
 msgstr "Courriel de test"
 
-#: cps/helper.py:128
+#: cps/helper.py:128 cps/helper.py:152
 #, python-format
 msgid "Hi %(name)s!"
 msgstr "Bonjour %(name)s !"
@@ -850,9 +851,9 @@ msgstr "Mot de passe : %(password)s"
 msgid "Don't forget to change your password after your first login."
 msgstr "N'oubliez pas de changer votre mot de passe après votre première connexion."
 
-#: cps/helper.py:135
-msgid "Regards,"
-msgstr "Cordialement,"
+#: cps/helper.py:135 cps/helper.py:157
+msgid "Regards"
+msgstr "Cordialement"
 
 #: cps/helper.py:137
 msgid "Get Started with Calibre-Web"
@@ -863,157 +864,178 @@ msgstr "Bien démarrer avec Calibre-Web"
 msgid "Registration Email for user: %(name)s"
 msgstr "Courriel d'inscription pour l'utilisateur : %(name)s"
 
-#: cps/helper.py:155 cps/helper.py:161
+#: cps/helper.py:153
+msgid "You requested a password reset for your Calibre-Web account."
+msgstr ""
+
+#: cps/helper.py:154
+msgid "Use the following link to set a new password:"
+msgstr ""
+
+#: cps/helper.py:156
+msgid "If you did not request this, you can ignore this email."
+msgstr ""
+
+#: cps/helper.py:159
+msgid "Reset your Calibre-Web password"
+msgstr ""
+
+#: cps/helper.py:166
+#, python-format
+msgid "Password reset email for user: %(name)s"
+msgstr ""
+
+#: cps/helper.py:177 cps/helper.py:183
 #, python-format
 msgid "Convert %(orig)s to %(format)s and send to eReader"
 msgstr "Convertir %(orig)s en %(format)s et envoyer à la liseuse"
 
-#: cps/helper.py:180 cps/helper.py:184 cps/helper.py:188
+#: cps/helper.py:202 cps/helper.py:206 cps/helper.py:210
 #, python-format
 msgid "Send %(format)s to eReader"
 msgstr "Envoyer %(format)s à la liseuse"
 
-#: cps/helper.py:228
+#: cps/helper.py:250
 #, python-format
 msgid "%(book)s send to eReader"
 msgstr "%(book)s envoyé a la liseuse"
 
-#: cps/helper.py:235
+#: cps/helper.py:257
 msgid "The requested file could not be read. Maybe wrong permissions?"
 msgstr "Le fichier demandé n’a pas pu être lu. Les droits d'accés sont peut-être incorrectes ?"
 
-#: cps/helper.py:348
+#: cps/helper.py:370
 #, python-brace-format
 msgid "Read status could not set: {}"
 msgstr "Impossible de définir le statut de lecture : {}"
 
-#: cps/helper.py:371
+#: cps/helper.py:393
 #, python-format
 msgid "Deleting bookfolder for book %(id)s failed, path has subfolders: %(path)s"
 msgstr "Échec de la suppression du dossier de livre pour le livre %(id)s, le chemin d’accès comporte des sous-dossiers : %(path)s"
 
-#: cps/helper.py:377
+#: cps/helper.py:399
 #, python-format
 msgid "Deleting book %(id)s failed: %(message)s"
 msgstr "La suppression du livre %(id)s a échoué : %(message)s"
 
-#: cps/helper.py:388
+#: cps/helper.py:410
 #, python-format
 msgid "Deleting book %(id)s from database only, book path in database not valid: %(path)s"
 msgstr "Suppression du livre %(id)s de la base de données uniquement, chemin d'accès au livre dans la base de données incorrect : %(path)s"
 
-#: cps/helper.py:402
+#: cps/helper.py:424
 #, python-format
 msgid "Moving book path of Book %(book_id)s to: '%(src)s' failed with error: %(error)s"
 msgstr "Le déplacement du chemin d'accès au livre %(book_id)s vers : \"%(src)s\" a échoué avec l'erreur : %(error)s"
 
-#: cps/helper.py:461
+#: cps/helper.py:483
 #, python-format
 msgid "Rename author from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
 msgstr "Renommer l'auteur de : \"%(src)s\" à \"%(dest)s\" a échoué avec l'erreur : %(error)s"
 
-#: cps/helper.py:531 cps/helper.py:540
+#: cps/helper.py:553 cps/helper.py:562
 #, python-format
 msgid "File %(file)s not found on Google Drive"
 msgstr "Fichier %(file)s introuvable sur Google Drive"
 
-#: cps/helper.py:584
+#: cps/helper.py:606
 #, python-format
 msgid "Rename title from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
 msgstr "Renommer le titre de : \"%(src)s\" à \"%(dest)s\" a échoué avec l’erreur : %(error)s"
 
-#: cps/helper.py:603
+#: cps/helper.py:625
 #, python-format
 msgid "Book path %(path)s not found on Google Drive"
 msgstr "Le chemin du livre %(path)s est introuvable sur Google Drive"
 
-#: cps/helper.py:663
+#: cps/helper.py:702
 msgid "Found an existing account for this Email address"
 msgstr "Un compte existant a été trouvé pour cette adresse électronique"
 
-#: cps/helper.py:671
+#: cps/helper.py:710
 msgid "This username is already taken"
 msgstr "Ce nom d'utilisateur est déjà pris"
 
-#: cps/helper.py:685
+#: cps/helper.py:724
 msgid "Invalid Email address format"
 msgstr "Format d'adresse électronique non valide"
 
-#: cps/helper.py:707
+#: cps/helper.py:746
 msgid "Password doesn't comply with password validation rules"
 msgstr "Le mot de passe ne respecte pas les règles de validation des mots de passe"
 
-#: cps/helper.py:853
+#: cps/helper.py:892
 msgid "Python module 'advocate' is not installed but is needed for cover uploads"
 msgstr "Le module Python \"advocate\" n'est pas installé, mais il est nécessaire pour les téléversements de couvertures"
 
-#: cps/helper.py:863
+#: cps/helper.py:902
 msgid "Error Downloading Cover"
 msgstr "Erreur lors du téléchargement de la couverture"
 
-#: cps/helper.py:866
+#: cps/helper.py:905
 msgid "Cover Format Error"
 msgstr "Erreur de format de couverture"
 
-#: cps/helper.py:869
+#: cps/helper.py:908
 msgid "You are not allowed to access localhost or the local network for cover uploads"
 msgstr "Vous n'êtes pas autorisé à accéder à localhost ou au réseau local pour les téléversements de couvertures"
 
-#: cps/helper.py:879
+#: cps/helper.py:918
 msgid "Failed to create path for cover"
 msgstr "Impossible de créer le chemin pour la couverture"
 
-#: cps/helper.py:895
+#: cps/helper.py:934
 msgid "Cover-file is not a valid image file, or could not be stored"
 msgstr "Le fichier couverture n'est pas un fichier image valide, ou ne peut pas être stocké"
 
-#: cps/helper.py:906
+#: cps/helper.py:945
 msgid "Only jpg/jpeg/png/webp/bmp files are supported as coverfile"
 msgstr "Seuls les fichiers jpg/jpeg/png/webp/bmp sont supportés comme fichier de couverture"
 
-#: cps/helper.py:918
+#: cps/helper.py:957
 msgid "Invalid cover file content"
 msgstr "Contenu du fichier de couverture non valide"
 
-#: cps/helper.py:922
+#: cps/helper.py:961
 msgid "Only jpg/jpeg files are supported as coverfile"
 msgstr "Seuls les fichiers jpg/jpeg sont supportés comme fichier de couverture"
 
-#: cps/helper.py:1016 cps/helper.py:1179
+#: cps/helper.py:1055 cps/helper.py:1218
 msgid "Cover"
 msgstr "Couverture"
 
-#: cps/helper.py:1044
+#: cps/helper.py:1083
 msgid "Error executing UnRar"
 msgstr "Erreur lors de l'exécution de UnRar"
 
-#: cps/helper.py:1052
+#: cps/helper.py:1091
 msgid "Could not find the specified directory"
 msgstr "Impossible de trouver le répertoire spécifié"
 
-#: cps/helper.py:1055
+#: cps/helper.py:1094
 msgid "Please specify a directory, not a file"
 msgstr "Veuillez spécifier un répertoire, pas un fichier"
 
-#: cps/helper.py:1069
+#: cps/helper.py:1108
 msgid "Calibre binaries not viable"
 msgstr "Les fichiers binaires Calibre ne sont pas viables"
 
-#: cps/helper.py:1078
+#: cps/helper.py:1117
 #, python-format
 msgid "Missing calibre binaries: %(missing)s"
 msgstr "Fichiers binaires de Calibre manquants : %(missing)s"
 
-#: cps/helper.py:1080
+#: cps/helper.py:1119
 #, python-format
 msgid "Missing executable permissions: %(missing)s"
 msgstr "Droits d'exécution manquants : %(missing)s"
 
-#: cps/helper.py:1085
+#: cps/helper.py:1124
 msgid "Error executing Calibre"
 msgstr "Erreur lors de l'exécution de Calibre"
 
-#: cps/helper.py:1181 cps/themes/caliblur/templates/admin.html:158
+#: cps/helper.py:1220 cps/themes/caliblur/templates/admin.html:158
 #: cps/themes/standard/templates/admin.html:199
 msgid "Queue all books for metadata backup"
 msgstr "Mettre tous les livres en file d'attente pour la sauvegarde des métadonnées"
@@ -1118,7 +1140,7 @@ msgstr "Jeton expiré"
 #: cps/themes/caliblur/templates/login.html:26
 #: cps/themes/standard/templates/layout.html:81
 #: cps/themes/standard/templates/login.html:7
-#: cps/themes/standard/templates/login.html:31 cps/web.py:1385
+#: cps/themes/standard/templates/login.html:31 cps/web.py:1386
 msgid "Login"
 msgstr "Connexion"
 
@@ -1130,7 +1152,7 @@ msgstr "Jeton déjà validé"
 msgid "Success! Please return to your device"
 msgstr "Succès ! Veuillez revenir à votre appareil"
 
-#: cps/render_template.py:60 cps/web.py:423
+#: cps/render_template.py:60 cps/web.py:424
 msgid "Books"
 msgstr "Livres"
 
@@ -1156,7 +1178,7 @@ msgstr "Livres téléchargés"
 msgid "Show Downloaded Books"
 msgstr "Afficher les livres téléchargés"
 
-#: cps/render_template.py:77 cps/templates/index.xml:36 cps/web.py:438
+#: cps/render_template.py:77 cps/templates/index.xml:36 cps/web.py:439
 msgid "Top Rated Books"
 msgstr "Livres les mieux notés"
 
@@ -1166,7 +1188,7 @@ msgid "Show Top Rated Books"
 msgstr "Afficher les livres les mieux notés"
 
 #: cps/render_template.py:80 cps/templates/index.xml:63
-#: cps/templates/index.xml:67 cps/web.py:786
+#: cps/templates/index.xml:67 cps/web.py:787
 msgid "Read Books"
 msgstr "Livres lus"
 
@@ -1175,7 +1197,7 @@ msgid "Show Read and Unread"
 msgstr "Afficher les éléments lus et non lus"
 
 #: cps/render_template.py:84 cps/templates/index.xml:70
-#: cps/templates/index.xml:74 cps/web.py:789
+#: cps/templates/index.xml:74 cps/web.py:790
 msgid "Unread Books"
 msgstr "Livres non-lus"
 
@@ -1197,7 +1219,7 @@ msgstr "Afficher des livres choisis au hasard"
 
 #: cps/render_template.py:90 cps/templates/index.xml:97
 #: cps/themes/standard/templates/book_table.html:96
-#: cps/themes/standard/templates/book_table.html:298 cps/web.py:1160
+#: cps/themes/standard/templates/book_table.html:298 cps/web.py:1161
 msgid "Categories"
 msgstr "Catégories"
 
@@ -1211,8 +1233,8 @@ msgstr "Afficher la section Catégorie"
 #: cps/themes/standard/templates/book_edit.html:89
 #: cps/themes/standard/templates/book_table.html:97
 #: cps/themes/standard/templates/book_table.html:303
-#: cps/themes/standard/templates/search_form.html:70 cps/web.py:1050
-#: cps/web.py:1062
+#: cps/themes/standard/templates/search_form.html:70 cps/web.py:1051
+#: cps/web.py:1063
 msgid "Series"
 msgstr "Séries"
 
@@ -1234,7 +1256,7 @@ msgstr "Afficher la Section Auteur"
 
 #: cps/render_template.py:100 cps/templates/index.xml:88
 #: cps/themes/standard/templates/book_table.html:101
-#: cps/themes/standard/templates/book_table.html:313 cps/web.py:1018
+#: cps/themes/standard/templates/book_table.html:313 cps/web.py:1019
 msgid "Publishers"
 msgstr "Éditeurs"
 
@@ -1246,7 +1268,7 @@ msgstr "Afficher la Section Editeur"
 #: cps/render_template.py:103 cps/templates/index.xml:115
 #: cps/themes/standard/templates/book_table.html:99
 #: cps/themes/standard/templates/book_table.html:308
-#: cps/themes/standard/templates/search_form.html:108 cps/web.py:1132
+#: cps/themes/standard/templates/search_form.html:108 cps/web.py:1133
 msgid "Languages"
 msgstr "Langues"
 
@@ -1273,7 +1295,7 @@ msgstr "Formats de fichier"
 msgid "Show File Formats Section"
 msgstr "Afficher la section du format des fichiers"
 
-#: cps/render_template.py:114 cps/web.py:812
+#: cps/render_template.py:114 cps/web.py:813
 msgid "Archived Books"
 msgstr "Livres archivés"
 
@@ -1282,7 +1304,7 @@ msgstr "Livres archivés"
 msgid "Show Archived Books"
 msgstr "Afficher livres archivés"
 
-#: cps/render_template.py:119 cps/web.py:848
+#: cps/render_template.py:119 cps/web.py:849
 msgid "Books List"
 msgstr "Liste des livres"
 
@@ -1521,155 +1543,172 @@ msgid "No release information available"
 msgstr "Aucune information concernant cette version n’est disponible"
 
 #: cps/themes/caliblur/templates/index.html:6
-#: cps/themes/standard/templates/index.html:6 cps/web.py:465
+#: cps/themes/standard/templates/index.html:6 cps/web.py:466
 msgid "Discover (Random Books)"
 msgstr "Découvrir (Livres choisis au hasard)"
 
-#: cps/web.py:501
+#: cps/web.py:502
 msgid "Hot Books (Most Downloaded)"
 msgstr "Livres populaires (les plus téléchargés)"
 
-#: cps/web.py:532
+#: cps/web.py:533
 #, python-format
 msgid "Downloaded books by %(user)s"
 msgstr "Livres téléchargés par %(user)s"
 
-#: cps/web.py:565
+#: cps/web.py:566
 #, python-format
 msgid "Author: %(name)s"
 msgstr "Auteur : %(name)s"
 
-#: cps/web.py:601
+#: cps/web.py:602
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "Éditeur : %(name)s"
 
-#: cps/web.py:629
+#: cps/web.py:630
 #, python-format
 msgid "Series: %(serie)s"
 msgstr "Séries : %(serie)s"
 
-#: cps/web.py:643
+#: cps/web.py:644
 msgid "Rating: None"
 msgstr "Évaluation : Aucune"
 
-#: cps/web.py:652
+#: cps/web.py:653
 #, python-format
 msgid "Rating: %(rating)s stars"
 msgstr "Évaluation : %(rating)s étoiles"
 
-#: cps/web.py:683
+#: cps/web.py:684
 #, python-format
 msgid "File format: %(format)s"
 msgstr "Format de fichier : %(format)s"
 
-#: cps/web.py:718
+#: cps/web.py:719
 #, python-format
 msgid "Category: %(name)s"
 msgstr "Catégorie : %(name)s"
 
-#: cps/web.py:747
+#: cps/web.py:748
 #, python-format
 msgid "Language: %(name)s"
 msgstr "Langue : %(name)s"
 
 #: cps/themes/caliblur/templates/admin.html:24
-#: cps/themes/standard/templates/admin.html:26 cps/web.py:990
+#: cps/themes/standard/templates/admin.html:26 cps/web.py:991
 msgid "Downloads"
 msgstr "Téléchargements"
 
-#: cps/web.py:1092
+#: cps/web.py:1093
 msgid "Ratings list"
 msgstr "Liste des évaluations"
 
-#: cps/web.py:1119
+#: cps/web.py:1120
 msgid "File formats list"
 msgstr "Liste de formats de fichiers"
 
-#: cps/web.py:1286
+#: cps/web.py:1287
 msgid "Book format not supported"
 msgstr "Format de livre non supporté"
 
-#: cps/web.py:1288
+#: cps/web.py:1289
 msgid "Please configure the SMTP mail settings first..."
 msgstr "Veuillez d'abord configurer les paramètres de messagerie SMTP..."
 
-#: cps/web.py:1294
+#: cps/web.py:1295
 #, python-format
 msgid "Success! Book queued for sending to %(eReadermail)s"
 msgstr "Succès ! Le livre a été mis en file d'attente pour l'envoi vers %(eReadermail)s"
 
-#: cps/web.py:1297
+#: cps/web.py:1298
 #, python-format
 msgid "Oops! There was an error sending book: %(res)s"
 msgstr "Oups ! Une erreur est survenue lors de l'envoi du livre : %(res)s"
 
-#: cps/web.py:1299
+#: cps/web.py:1300
 msgid "Oops! Please update your profile with a valid eReader Email."
 msgstr "Oups ! Veuillez mettre à jour votre profil avec une adresse électronique valide pour votre liseuse."
 
-#: cps/web.py:1315 cps/web.py:1366
+#: cps/web.py:1316 cps/web.py:1367
 msgid "Oops! Email server is not configured, please contact your administrator."
 msgstr "Oups ! Le serveur de courriels n'est pas configuré, veuillez contacter votre administrateur."
 
-#: cps/web.py:1352
+#: cps/web.py:1353
 msgid "Oops! Your Email is not allowed."
 msgstr "Oups ! Votre adresse électronique n’est pas autorisé."
 
-#: cps/web.py:1355
+#: cps/web.py:1356
 msgid "Success! Confirmation Email has been sent."
 msgstr "Succès ! Le courriel de confirmation a été envoyé à votre adresse."
 
-#: cps/web.py:1400 cps/web.py:1414
+#: cps/themes/caliblur/templates/reset_password.html:4
+#: cps/themes/standard/templates/reset_password.html:7 cps/web.py:1397
+msgid "Reset Password"
+msgstr ""
+
+#: cps/web.py:1412 cps/web.py:1429
+msgid "The password reset link is invalid or has expired."
+msgstr ""
+
+#: cps/web.py:1419
+msgid "Please enter a new password."
+msgstr ""
+
+#: cps/web.py:1422
+msgid "Passwords do not match."
+msgstr ""
+
+#: cps/web.py:1446
+msgid "An unknown error occurred. Please try again later."
+msgstr "Une erreur inconnue s'est produite. Veuillez réessayer plus tard."
+
+#: cps/web.py:1449
+msgid "Your password has been updated. Please log in."
+msgstr ""
+
+#: cps/web.py:1461 cps/web.py:1475
 msgid "Cannot activate LDAP authentication"
 msgstr "Impossible d'activer l'authentification LDAP"
 
-#: cps/web.py:1423
+#: cps/web.py:1484
 #, python-format
 msgid "you are now logged in as: '%(nickname)s'"
 msgstr "vous êtes maintenant connecté en tant que : \"%(nickname)s\""
 
-#: cps/web.py:1430
+#: cps/web.py:1491
 #, python-format
 msgid "Fallback Login as: '%(nickname)s', LDAP Server not reachable, or user not known"
 msgstr "Connexion de secours en tant que : \"%(nickname)s\", serveur LDAP inaccessible ou utilisateur inconnu"
 
-#: cps/web.py:1435
+#: cps/web.py:1496
 #, python-format
 msgid "Could not login: %(message)s"
 msgstr "Impossible de se connecter : %(message)s"
 
-#: cps/web.py:1439 cps/web.py:1464
+#: cps/web.py:1500 cps/web.py:1525
 msgid "Wrong Username or Password"
 msgstr "Nom d'utilisateur ou mot de passe incorrect"
 
-#: cps/web.py:1446
-msgid "New Password was sent to your email address"
-msgstr "Un nouveau mot de passe a été envoyé à votre adresse électronique"
+#: cps/web.py:1513
+msgid "If the username exists, you will receive an email with password reset instructions."
+msgstr ""
 
-#: cps/web.py:1450
-msgid "An unknown error occurred. Please try again later."
-msgstr "Une erreur inconnue s'est produite. Veuillez réessayer plus tard."
-
-#: cps/web.py:1452
-msgid "Please enter valid username to reset password"
-msgstr "Veuillez saisir un nom d'utilisateur valide pour réinitialiser votre mot de passe"
-
-#: cps/web.py:1460
+#: cps/web.py:1521
 #, python-format
 msgid "You are now logged in as: '%(nickname)s'"
 msgstr "Vous êtes maintenant connecté en tant que : \"%(nickname)s\""
 
-#: cps/web.py:1525 cps/web.py:1575
+#: cps/web.py:1586 cps/web.py:1636
 #, python-format
 msgid "%(name)s's Profile"
 msgstr "Profil de %(name)s"
 
-#: cps/web.py:1541
+#: cps/web.py:1602
 msgid "Success! Profile Updated"
 msgstr "Succès ! Profil mis à jour"
 
-#: cps/web.py:1545
+#: cps/web.py:1606
 msgid "Oops! An account already exists for this Email."
 msgstr "Oups ! Un compte existe déjà pour cette adresse électronique."
 
@@ -1917,7 +1956,7 @@ msgstr "Administration"
 #: cps/themes/standard/templates/admin.html:28
 #: cps/themes/standard/templates/login.html:16
 #: cps/themes/standard/templates/login.html:18
-#: cps/themes/standard/templates/user_edit.html:26
+#: cps/themes/standard/templates/user_edit.html:30
 msgid "Password"
 msgstr "Mot de passe"
 
@@ -1952,7 +1991,7 @@ msgstr "Éditer"
 #: cps/themes/caliblur/templates/book_edit.html:18
 #: cps/themes/caliblur/templates/modal_dialogs.html:63
 #: cps/themes/caliblur/templates/modal_dialogs.html:118
-#: cps/themes/caliblur/templates/user_edit.html:69
+#: cps/themes/caliblur/templates/user_edit.html:68
 #: cps/themes/caliblur/templates/user_table.html:151
 #: cps/themes/standard/templates/admin.html:35
 #: cps/themes/standard/templates/book_edit.html:19
@@ -1960,7 +1999,7 @@ msgstr "Éditer"
 #: cps/themes/standard/templates/book_table.html:184
 #: cps/themes/standard/templates/modal_dialogs.html:70
 #: cps/themes/standard/templates/modal_dialogs.html:133
-#: cps/themes/standard/templates/user_edit.html:71
+#: cps/themes/standard/templates/user_edit.html:85
 #: cps/themes/standard/templates/user_table.html:151
 msgid "Delete"
 msgstr "Supprimer"
@@ -2010,10 +2049,10 @@ msgstr "Nom d'utilisateur SMTP"
 
 #: cps/themes/caliblur/templates/admin.html:82
 #: cps/themes/caliblur/templates/admin.html:85
-#: cps/themes/caliblur/templates/email_edit.html:58
+#: cps/themes/caliblur/templates/email_edit.html:57
 #: cps/themes/standard/templates/admin.html:92
 #: cps/themes/standard/templates/admin.html:95
-#: cps/themes/standard/templates/email_edit.html:70
+#: cps/themes/standard/templates/email_edit.html:69
 msgid "From Email"
 msgstr "Expéditeur des courriels"
 
@@ -2248,8 +2287,8 @@ msgstr "Redémarrer Calibre-Web"
 #: cps/themes/caliblur/templates/layout.html:189
 #: cps/themes/caliblur/templates/layout.html:193
 #: cps/themes/caliblur/templates/modal_dialogs.html:34
-#: cps/themes/caliblur/templates/user_edit.html:168
-#: cps/themes/caliblur/templates/user_edit.html:172
+#: cps/themes/caliblur/templates/user_edit.html:167
+#: cps/themes/caliblur/templates/user_edit.html:171
 #: cps/themes/standard/templates/admin.html:251
 #: cps/themes/standard/templates/admin.html:276
 #: cps/themes/standard/templates/book_edit.html:56
@@ -2260,8 +2299,8 @@ msgstr "Redémarrer Calibre-Web"
 #: cps/themes/standard/templates/layout.html:175
 #: cps/themes/standard/templates/modal_dialogs.html:40
 #: cps/themes/standard/templates/tasks.html:40
-#: cps/themes/standard/templates/user_edit.html:187
-#: cps/themes/standard/templates/user_edit.html:191
+#: cps/themes/standard/templates/user_edit.html:206
+#: cps/themes/standard/templates/user_edit.html:210
 msgid "Close"
 msgstr "Fermer"
 
@@ -2285,17 +2324,17 @@ msgstr "OK"
 #: cps/themes/caliblur/templates/admin.html:226
 #: cps/themes/caliblur/templates/book_edit.html:222
 #: cps/themes/caliblur/templates/config_db.html:64
-#: cps/themes/caliblur/templates/config_edit.html:426
+#: cps/themes/caliblur/templates/config_edit.html:424
 #: cps/themes/caliblur/templates/config_view_edit.html:170
 #: cps/themes/caliblur/templates/detail.html:329
-#: cps/themes/caliblur/templates/email_edit.html:71
+#: cps/themes/caliblur/templates/email_edit.html:70
 #: cps/themes/caliblur/templates/modal_dialogs.html:62
 #: cps/themes/caliblur/templates/modal_dialogs.html:99
 #: cps/themes/caliblur/templates/modal_dialogs.html:117
 #: cps/themes/caliblur/templates/modal_dialogs.html:135
 #: cps/themes/caliblur/templates/remote_login_verify.html:16
 #: cps/themes/caliblur/templates/schedule_edit.html:45
-#: cps/themes/caliblur/templates/user_edit.html:155
+#: cps/themes/caliblur/templates/user_edit.html:154
 #: cps/themes/standard/templates/admin.html:264
 #: cps/themes/standard/templates/admin.html:285
 #: cps/themes/standard/templates/book_edit.html:231
@@ -2307,7 +2346,7 @@ msgstr "OK"
 #: cps/themes/standard/templates/book_table.html:265
 #: cps/themes/standard/templates/book_table.html:329
 #: cps/themes/standard/templates/config_db.html:71
-#: cps/themes/standard/templates/config_edit.html:429
+#: cps/themes/standard/templates/config_edit.html:427
 #: cps/themes/standard/templates/config_view_edit.html:180
 #: cps/themes/standard/templates/detail.html:350
 #: cps/themes/standard/templates/modal_dialogs.html:71
@@ -2318,7 +2357,7 @@ msgstr "OK"
 #: cps/themes/standard/templates/schedule_edit.html:49
 #: cps/themes/standard/templates/shelf_edit.html:31
 #: cps/themes/standard/templates/tasks.html:50
-#: cps/themes/standard/templates/user_edit.html:169
+#: cps/themes/standard/templates/user_edit.html:188
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -2463,12 +2502,12 @@ msgstr "Éditeur"
 #: cps/themes/caliblur/templates/book_edit.html:108
 #: cps/themes/caliblur/templates/detail.html:213
 #: cps/themes/caliblur/templates/listenmp3.html:71
-#: cps/themes/caliblur/templates/user_edit.html:35
+#: cps/themes/caliblur/templates/user_edit.html:34
 #: cps/themes/standard/templates/basic_detail.html:41
 #: cps/themes/standard/templates/book_edit.html:111
 #: cps/themes/standard/templates/detail.html:159
 #: cps/themes/standard/templates/listenmp3.html:69
-#: cps/themes/standard/templates/user_edit.html:37
+#: cps/themes/standard/templates/user_edit.html:40
 msgid "Language"
 msgstr "Langue"
 
@@ -2558,21 +2597,21 @@ msgstr "Obtenir les métadonnées"
 
 #: cps/themes/caliblur/templates/book_edit.html:221
 #: cps/themes/caliblur/templates/config_db.html:65
-#: cps/themes/caliblur/templates/config_edit.html:425
+#: cps/themes/caliblur/templates/config_edit.html:423
 #: cps/themes/caliblur/templates/config_view_edit.html:169
-#: cps/themes/caliblur/templates/email_edit.html:72
+#: cps/themes/caliblur/templates/email_edit.html:71
 #: cps/themes/caliblur/templates/schedule_edit.html:44
 #: cps/themes/caliblur/templates/shelf_order.html:45
-#: cps/themes/caliblur/templates/user_edit.html:157
+#: cps/themes/caliblur/templates/user_edit.html:156
 #: cps/themes/standard/templates/book_edit.html:228
 #: cps/themes/standard/templates/config_db.html:68
-#: cps/themes/standard/templates/config_edit.html:426
+#: cps/themes/standard/templates/config_edit.html:424
 #: cps/themes/standard/templates/config_view_edit.html:177
-#: cps/themes/standard/templates/email_edit.html:83
+#: cps/themes/standard/templates/email_edit.html:82
 #: cps/themes/standard/templates/schedule_edit.html:46
 #: cps/themes/standard/templates/shelf_edit.html:27
 #: cps/themes/standard/templates/shelf_order.html:41
-#: cps/themes/standard/templates/user_edit.html:165
+#: cps/themes/standard/templates/user_edit.html:184
 msgid "Save"
 msgstr "Sauvegarder"
 
@@ -2825,277 +2864,277 @@ msgstr "Activer l'en-tête du secret partagé du proxy inverse"
 msgid "Reverse Proxy Shared Secret"
 msgstr "Secret partagé du proxy inverse"
 
-#: cps/themes/caliblur/templates/config_edit.html:189
-#: cps/themes/caliblur/templates/config_edit.html:266
-#: cps/themes/caliblur/templates/email_edit.html:55
-#: cps/themes/caliblur/templates/user_edit.html:26
-#: cps/themes/standard/templates/config_edit.html:189
-#: cps/themes/standard/templates/config_edit.html:266
-#: cps/themes/standard/templates/email_edit.html:65
-#: cps/themes/standard/templates/user_edit.html:28
+#: cps/themes/caliblur/templates/config_edit.html:188
+#: cps/themes/caliblur/templates/config_edit.html:264
+#: cps/themes/caliblur/templates/email_edit.html:54
+#: cps/themes/caliblur/templates/user_edit.html:25
+#: cps/themes/standard/templates/config_edit.html:188
+#: cps/themes/standard/templates/config_edit.html:264
+#: cps/themes/standard/templates/email_edit.html:64
+#: cps/themes/standard/templates/user_edit.html:31
 msgid "Leave this field empty to keep the current password."
 msgstr "Laissez ce champ vide pour conserver le mot de passe actuel."
 
-#: cps/themes/caliblur/templates/config_edit.html:196
-#: cps/themes/standard/templates/config_edit.html:196
+#: cps/themes/caliblur/templates/config_edit.html:195
+#: cps/themes/standard/templates/config_edit.html:195
 msgid "Login type"
 msgstr "Type de connexion"
 
-#: cps/themes/caliblur/templates/config_edit.html:198
-#: cps/themes/standard/templates/config_edit.html:198
+#: cps/themes/caliblur/templates/config_edit.html:197
+#: cps/themes/standard/templates/config_edit.html:197
 msgid "Use Standard Authentication"
 msgstr "Utiliser l’authentification standard"
 
-#: cps/themes/caliblur/templates/config_edit.html:200
-#: cps/themes/standard/templates/config_edit.html:200
+#: cps/themes/caliblur/templates/config_edit.html:199
+#: cps/themes/standard/templates/config_edit.html:199
 msgid "Use LDAP Authentication"
 msgstr "Utiliser l’authentification LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:203
-#: cps/themes/standard/templates/config_edit.html:203
+#: cps/themes/caliblur/templates/config_edit.html:202
+#: cps/themes/standard/templates/config_edit.html:202
 msgid "Use OAuth"
 msgstr "Utiliser OAuth"
 
-#: cps/themes/caliblur/templates/config_edit.html:210
-#: cps/themes/standard/templates/config_edit.html:210
+#: cps/themes/caliblur/templates/config_edit.html:209
+#: cps/themes/standard/templates/config_edit.html:209
 msgid "LDAP Server Host Name or IP Address"
 msgstr "Nom d'hôte ou Adresse IP du serveur LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:214
-#: cps/themes/standard/templates/config_edit.html:214
+#: cps/themes/caliblur/templates/config_edit.html:213
+#: cps/themes/standard/templates/config_edit.html:213
 msgid "LDAP Server Port"
 msgstr "Port du serveur LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:218
-#: cps/themes/standard/templates/config_edit.html:218
+#: cps/themes/caliblur/templates/config_edit.html:217
+#: cps/themes/standard/templates/config_edit.html:217
 msgid "LDAP Encryption"
 msgstr "Chiffrement LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:221
-#: cps/themes/standard/templates/config_edit.html:221
+#: cps/themes/caliblur/templates/config_edit.html:220
+#: cps/themes/standard/templates/config_edit.html:220
 msgid "TLS"
 msgstr "TLS"
 
-#: cps/themes/caliblur/templates/config_edit.html:222
-#: cps/themes/standard/templates/config_edit.html:222
+#: cps/themes/caliblur/templates/config_edit.html:221
+#: cps/themes/standard/templates/config_edit.html:221
 msgid "SSL"
 msgstr "SSL"
 
-#: cps/themes/caliblur/templates/config_edit.html:226
-#: cps/themes/standard/templates/config_edit.html:226
+#: cps/themes/caliblur/templates/config_edit.html:225
+#: cps/themes/standard/templates/config_edit.html:225
 msgid "LDAP CACertificate Path (Only needed for Client Certificate Authentication)"
 msgstr "Chemin d’accès LDAP CACertificat (uniquement requis pour l’authentification par certificat client)"
 
-#: cps/themes/caliblur/templates/config_edit.html:233
-#: cps/themes/standard/templates/config_edit.html:233
+#: cps/themes/caliblur/templates/config_edit.html:232
+#: cps/themes/standard/templates/config_edit.html:232
 msgid "LDAP Certificate Path (Only needed for Client Certificate Authentication)"
 msgstr "Chemin d’accès LDAP CACertificat (requis uniquement pour l’authentification par certificat client)"
 
-#: cps/themes/caliblur/templates/config_edit.html:240
-#: cps/themes/standard/templates/config_edit.html:240
+#: cps/themes/caliblur/templates/config_edit.html:239
+#: cps/themes/standard/templates/config_edit.html:239
 msgid "LDAP Keyfile Path (Only needed for Client Certificate Authentication)"
 msgstr "Chemin d’accès au fichier de clés LDAP (requis uniquement pour l’authentification par certificat client)"
 
-#: cps/themes/caliblur/templates/config_edit.html:249
-#: cps/themes/standard/templates/config_edit.html:249
+#: cps/themes/caliblur/templates/config_edit.html:248
+#: cps/themes/standard/templates/config_edit.html:248
 msgid "LDAP Authentication"
 msgstr "Authentification LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:251
-#: cps/themes/standard/templates/config_edit.html:251
+#: cps/themes/caliblur/templates/config_edit.html:250
+#: cps/themes/standard/templates/config_edit.html:250
 msgid "Anonymous"
 msgstr "Anonyme"
 
-#: cps/themes/caliblur/templates/config_edit.html:252
-#: cps/themes/standard/templates/config_edit.html:252
+#: cps/themes/caliblur/templates/config_edit.html:251
+#: cps/themes/standard/templates/config_edit.html:251
 msgid "Unauthenticated"
 msgstr "Non authentifié"
 
-#: cps/themes/caliblur/templates/config_edit.html:253
-#: cps/themes/standard/templates/config_edit.html:253
+#: cps/themes/caliblur/templates/config_edit.html:252
+#: cps/themes/standard/templates/config_edit.html:252
 msgid "Simple"
 msgstr "Simple"
 
-#: cps/themes/caliblur/templates/config_edit.html:258
-#: cps/themes/standard/templates/config_edit.html:258
+#: cps/themes/caliblur/templates/config_edit.html:257
+#: cps/themes/standard/templates/config_edit.html:257
 msgid "LDAP Administrator Username"
 msgstr "Nom d'utilisateur de l'administrateur LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:264
-#: cps/themes/standard/templates/config_edit.html:264
+#: cps/themes/caliblur/templates/config_edit.html:263
+#: cps/themes/standard/templates/config_edit.html:263
 msgid "LDAP Administrator Password"
 msgstr "Mot de passe de l'administrateur LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:270
-#: cps/themes/standard/templates/config_edit.html:270
+#: cps/themes/caliblur/templates/config_edit.html:268
+#: cps/themes/standard/templates/config_edit.html:268
 msgid "LDAP Distinguished Name (DN)"
 msgstr "LDAP Distinguished Name (DN)"
 
-#: cps/themes/caliblur/templates/config_edit.html:274
-#: cps/themes/standard/templates/config_edit.html:274
+#: cps/themes/caliblur/templates/config_edit.html:272
+#: cps/themes/standard/templates/config_edit.html:272
 msgid "LDAP User Object Filter"
 msgstr "Filtre objet de l'utilisateur LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:279
-#: cps/themes/standard/templates/config_edit.html:279
+#: cps/themes/caliblur/templates/config_edit.html:277
+#: cps/themes/standard/templates/config_edit.html:277
 msgid "LDAP Server is OpenLDAP?"
 msgstr "Est-ce que le serveur LDAP est OpenLDAP ?"
 
-#: cps/themes/caliblur/templates/config_edit.html:281
-#: cps/themes/standard/templates/config_edit.html:281
+#: cps/themes/caliblur/templates/config_edit.html:279
+#: cps/themes/standard/templates/config_edit.html:279
 msgid "Following Settings are Needed For User Import"
 msgstr "Les paramètres suivant sont nécessaires pour importer un utilisateur"
 
-#: cps/themes/caliblur/templates/config_edit.html:283
-#: cps/themes/standard/templates/config_edit.html:283
+#: cps/themes/caliblur/templates/config_edit.html:281
+#: cps/themes/standard/templates/config_edit.html:281
 msgid "LDAP Group Object Filter"
 msgstr "Filtre objet de groupe LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:287
-#: cps/themes/standard/templates/config_edit.html:287
+#: cps/themes/caliblur/templates/config_edit.html:285
+#: cps/themes/standard/templates/config_edit.html:285
 msgid "LDAP Group Name"
 msgstr "Nom de groupe LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:291
-#: cps/themes/standard/templates/config_edit.html:291
+#: cps/themes/caliblur/templates/config_edit.html:289
+#: cps/themes/standard/templates/config_edit.html:289
 msgid "LDAP Group Members Field"
 msgstr "Champ des membres de groupe LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:295
-#: cps/themes/standard/templates/config_edit.html:295
+#: cps/themes/caliblur/templates/config_edit.html:293
+#: cps/themes/standard/templates/config_edit.html:293
 msgid "LDAP Member User Filter Detection"
 msgstr "Filtre de détection des utilisateurs membres LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:297
-#: cps/themes/standard/templates/config_edit.html:297
+#: cps/themes/caliblur/templates/config_edit.html:295
+#: cps/themes/standard/templates/config_edit.html:295
 msgid "Autodetect"
 msgstr "Détecter automatiquement"
 
-#: cps/themes/caliblur/templates/config_edit.html:298
-#: cps/themes/standard/templates/config_edit.html:298
+#: cps/themes/caliblur/templates/config_edit.html:296
+#: cps/themes/standard/templates/config_edit.html:296
 msgid "Custom Filter"
 msgstr "Filtre personnalisé"
 
-#: cps/themes/caliblur/templates/config_edit.html:303
-#: cps/themes/standard/templates/config_edit.html:303
+#: cps/themes/caliblur/templates/config_edit.html:301
+#: cps/themes/standard/templates/config_edit.html:301
 msgid "LDAP Member User Filter"
 msgstr "Filtre utilisateur des membres LDAP"
 
-#: cps/themes/caliblur/templates/config_edit.html:313
-#: cps/themes/standard/templates/config_edit.html:313
+#: cps/themes/caliblur/templates/config_edit.html:311
+#: cps/themes/standard/templates/config_edit.html:311
 #, python-format
 msgid "Obtain %(provider)s OAuth Credential"
 msgstr "Obtenir les identifiants OAuth %(provider)s"
 
-#: cps/themes/caliblur/templates/config_edit.html:316
-#: cps/themes/standard/templates/config_edit.html:316
+#: cps/themes/caliblur/templates/config_edit.html:314
+#: cps/themes/standard/templates/config_edit.html:314
 #, python-format
 msgid "%(provider)s OAuth Client Id"
 msgstr "Client Id OAuth %(provider)s"
 
-#: cps/themes/caliblur/templates/config_edit.html:320
-#: cps/themes/standard/templates/config_edit.html:320
+#: cps/themes/caliblur/templates/config_edit.html:318
+#: cps/themes/standard/templates/config_edit.html:318
 #, python-format
 msgid "%(provider)s OAuth Client Secret"
 msgstr "Client secret OAuth %(provider)s"
 
-#: cps/themes/caliblur/templates/config_edit.html:334
-#: cps/themes/standard/templates/config_edit.html:334
+#: cps/themes/caliblur/templates/config_edit.html:332
+#: cps/themes/standard/templates/config_edit.html:332
 msgid "External binaries"
 msgstr "Fichiers binaires externes"
 
-#: cps/themes/caliblur/templates/config_edit.html:339
-#: cps/themes/standard/templates/config_edit.html:339
+#: cps/themes/caliblur/templates/config_edit.html:337
+#: cps/themes/standard/templates/config_edit.html:337
 msgid "Path to Calibre Binaries"
 msgstr "Chemin d'accès aux fichiers binaires Calibre"
 
-#: cps/themes/caliblur/templates/config_edit.html:345
-#: cps/themes/standard/templates/config_edit.html:345
+#: cps/themes/caliblur/templates/config_edit.html:343
+#: cps/themes/standard/templates/config_edit.html:343
 msgid "Calibre E-Book Converter Settings"
 msgstr "Paramètres du convertisseur de livres électroniques Calibre"
 
-#: cps/themes/caliblur/templates/config_edit.html:348
-#: cps/themes/standard/templates/config_edit.html:348
+#: cps/themes/caliblur/templates/config_edit.html:346
+#: cps/themes/standard/templates/config_edit.html:346
 msgid "Path to Kepubify E-Book Converter"
 msgstr "Chemin vers le convertisseur de livres électroniques Kepubify"
 
-#: cps/themes/caliblur/templates/config_edit.html:354
-#: cps/themes/standard/templates/config_edit.html:354
+#: cps/themes/caliblur/templates/config_edit.html:352
+#: cps/themes/standard/templates/config_edit.html:352
 msgid "Location of Unrar binary"
 msgstr "Emplacement du fichier binaire Unrar"
 
-#: cps/themes/caliblur/templates/config_edit.html:367
-#: cps/themes/standard/templates/config_edit.html:367
+#: cps/themes/caliblur/templates/config_edit.html:365
+#: cps/themes/standard/templates/config_edit.html:365
 msgid "Security Settings"
 msgstr "Paramètres de sécurité"
 
-#: cps/themes/caliblur/templates/config_edit.html:374
-#: cps/themes/standard/templates/config_edit.html:374
+#: cps/themes/caliblur/templates/config_edit.html:372
+#: cps/themes/standard/templates/config_edit.html:372
 msgid "Limit failed login attempts"
 msgstr "Limiter les tentatives de connexion infructueuses"
 
-#: cps/themes/caliblur/templates/config_edit.html:378
-#: cps/themes/standard/templates/config_edit.html:378
+#: cps/themes/caliblur/templates/config_edit.html:376
+#: cps/themes/standard/templates/config_edit.html:376
 msgid "Configure Backend for Limiter"
 msgstr "Configurer le backend pour le limiteur"
 
-#: cps/themes/caliblur/templates/config_edit.html:382
-#: cps/themes/standard/templates/config_edit.html:382
+#: cps/themes/caliblur/templates/config_edit.html:380
+#: cps/themes/standard/templates/config_edit.html:380
 msgid "Options for Limiter Backend"
 msgstr "Options pour le backend du limiteur"
 
-#: cps/themes/caliblur/templates/config_edit.html:388
-#: cps/themes/standard/templates/config_edit.html:388
+#: cps/themes/caliblur/templates/config_edit.html:386
+#: cps/themes/standard/templates/config_edit.html:386
 msgid "Check if file extensions matches file content on upload"
 msgstr "Vérifier si les extensions de fichiers sont cohérentes avec le contenu lors du téléversement"
 
-#: cps/themes/caliblur/templates/config_edit.html:391
-#: cps/themes/standard/templates/config_edit.html:391
+#: cps/themes/caliblur/templates/config_edit.html:389
+#: cps/themes/standard/templates/config_edit.html:389
 msgid "Session protection"
 msgstr "Protection de session"
 
-#: cps/themes/caliblur/templates/config_edit.html:393
-#: cps/themes/standard/templates/config_edit.html:393
+#: cps/themes/caliblur/templates/config_edit.html:391
+#: cps/themes/standard/templates/config_edit.html:391
 msgid "Basic"
 msgstr "Basique"
 
-#: cps/themes/caliblur/templates/config_edit.html:394
-#: cps/themes/standard/templates/config_edit.html:394
+#: cps/themes/caliblur/templates/config_edit.html:392
+#: cps/themes/standard/templates/config_edit.html:392
 msgid "Strong"
 msgstr "Fort"
 
-#: cps/themes/caliblur/templates/config_edit.html:399
-#: cps/themes/standard/templates/config_edit.html:399
+#: cps/themes/caliblur/templates/config_edit.html:397
+#: cps/themes/standard/templates/config_edit.html:397
 msgid "User Password policy"
 msgstr "Politique relative aux mots de passe des utilisateurs"
 
-#: cps/themes/caliblur/templates/config_edit.html:403
-#: cps/themes/standard/templates/config_edit.html:403
+#: cps/themes/caliblur/templates/config_edit.html:401
+#: cps/themes/standard/templates/config_edit.html:401
 msgid "Minimum password length"
 msgstr "Longueur minimale du mot de passe"
 
-#: cps/themes/caliblur/templates/config_edit.html:407
-#: cps/themes/standard/templates/config_edit.html:407
+#: cps/themes/caliblur/templates/config_edit.html:405
+#: cps/themes/standard/templates/config_edit.html:405
 msgid "Enforce number"
 msgstr "Imposer les chiffres"
 
-#: cps/themes/caliblur/templates/config_edit.html:408
-#: cps/themes/standard/templates/config_edit.html:408
+#: cps/themes/caliblur/templates/config_edit.html:406
+#: cps/themes/standard/templates/config_edit.html:406
 msgid "Enforce lowercase characters"
 msgstr "Imposer les caractères minuscules"
 
-#: cps/themes/caliblur/templates/config_edit.html:409
-#: cps/themes/standard/templates/config_edit.html:409
+#: cps/themes/caliblur/templates/config_edit.html:407
+#: cps/themes/standard/templates/config_edit.html:407
 msgid "Enforce uppercase characters"
 msgstr "Imposer les caractères majuscules"
 
-#: cps/themes/caliblur/templates/config_edit.html:410
-#: cps/themes/standard/templates/config_edit.html:410
+#: cps/themes/caliblur/templates/config_edit.html:408
+#: cps/themes/standard/templates/config_edit.html:408
 msgid "Enforce characters (needed For Chinese/Japanese/Korean Characters)"
 msgstr "Imposer les caractères (nécessaire pour les caractères chinois/japonais/coréens)"
 
-#: cps/themes/caliblur/templates/config_edit.html:411
-#: cps/themes/standard/templates/config_edit.html:411
+#: cps/themes/caliblur/templates/config_edit.html:409
+#: cps/themes/standard/templates/config_edit.html:409
 msgid "Enforce special characters"
 msgstr "Imposer les caractères spéciaux"
 
@@ -3154,58 +3193,58 @@ msgid "Default Settings for New Users"
 msgstr "Réglages par défaut pour les nouveaux utilisateurs"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:85
-#: cps/themes/caliblur/templates/user_edit.html:94
+#: cps/themes/caliblur/templates/user_edit.html:93
 #: cps/themes/standard/templates/config_view_edit.html:85
-#: cps/themes/standard/templates/user_edit.html:102
+#: cps/themes/standard/templates/user_edit.html:121
 msgid "Admin User"
 msgstr "Administrateur"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:89
-#: cps/themes/caliblur/templates/user_edit.html:99
+#: cps/themes/caliblur/templates/user_edit.html:98
 #: cps/themes/standard/templates/config_view_edit.html:89
-#: cps/themes/standard/templates/user_edit.html:107
+#: cps/themes/standard/templates/user_edit.html:126
 msgid "Allow Downloads"
 msgstr "Autoriser les téléchargements"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:93
-#: cps/themes/caliblur/templates/user_edit.html:103
+#: cps/themes/caliblur/templates/user_edit.html:102
 #: cps/themes/standard/templates/config_view_edit.html:93
-#: cps/themes/standard/templates/user_edit.html:111
+#: cps/themes/standard/templates/user_edit.html:130
 msgid "Allow eBook Viewer"
 msgstr "Autoriser le visionneur de livres électroniques"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:98
-#: cps/themes/caliblur/templates/user_edit.html:108
+#: cps/themes/caliblur/templates/user_edit.html:107
 #: cps/themes/standard/templates/config_view_edit.html:98
-#: cps/themes/standard/templates/user_edit.html:116
+#: cps/themes/standard/templates/user_edit.html:135
 msgid "Allow Uploads"
 msgstr "Autoriser les téléversements"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:103
-#: cps/themes/caliblur/templates/user_edit.html:113
+#: cps/themes/caliblur/templates/user_edit.html:112
 #: cps/themes/standard/templates/config_view_edit.html:103
-#: cps/themes/standard/templates/user_edit.html:121
+#: cps/themes/standard/templates/user_edit.html:140
 msgid "Allow Edit"
 msgstr "Autoriser l'édition"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:108
-#: cps/themes/caliblur/templates/user_edit.html:118
+#: cps/themes/caliblur/templates/user_edit.html:117
 #: cps/themes/standard/templates/config_view_edit.html:108
-#: cps/themes/standard/templates/user_edit.html:126
+#: cps/themes/standard/templates/user_edit.html:145
 msgid "Allow Delete Books"
 msgstr "Autoriser la suppression de livres"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:113
-#: cps/themes/caliblur/templates/user_edit.html:124
+#: cps/themes/caliblur/templates/user_edit.html:123
 #: cps/themes/standard/templates/config_view_edit.html:113
-#: cps/themes/standard/templates/user_edit.html:132
+#: cps/themes/standard/templates/user_edit.html:151
 msgid "Allow Changing Password"
 msgstr "Autoriser le changement de mot de passe"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:117
-#: cps/themes/caliblur/templates/user_edit.html:128
+#: cps/themes/caliblur/templates/user_edit.html:127
 #: cps/themes/standard/templates/config_view_edit.html:117
-#: cps/themes/standard/templates/user_edit.html:136
+#: cps/themes/standard/templates/user_edit.html:155
 msgid "Allow Editing Public Shelves"
 msgstr "Autoriser la modification d’étagères publiques"
 
@@ -3225,18 +3264,18 @@ msgid "Default Visibilities for New Users"
 msgstr "Mode de visualisation par défaut pour les nouveaux utilisateurs"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:158
-#: cps/themes/caliblur/templates/user_edit.html:86
+#: cps/themes/caliblur/templates/user_edit.html:85
 #: cps/themes/caliblur/templates/user_table.html:156
 #: cps/themes/standard/templates/config_view_edit.html:158
-#: cps/themes/standard/templates/user_edit.html:94
+#: cps/themes/standard/templates/user_edit.html:113
 #: cps/themes/standard/templates/user_table.html:156
 msgid "Show Random Books in Detail View"
 msgstr "Afficher des livres choisis au hasard dans la vue détaillée"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:161
-#: cps/themes/caliblur/templates/user_edit.html:143
+#: cps/themes/caliblur/templates/user_edit.html:142
 #: cps/themes/standard/templates/config_view_edit.html:163
-#: cps/themes/standard/templates/user_edit.html:151
+#: cps/themes/standard/templates/user_edit.html:170
 msgid "Add Allowed/Denied Tags"
 msgstr "Ajouter les étiquettes autorisées/refusées"
 
@@ -3359,46 +3398,46 @@ msgstr "SSL/TLS"
 msgid "SMTP Password"
 msgstr "Mot de passe SMTP"
 
-#: cps/themes/caliblur/templates/email_edit.html:61
-#: cps/themes/standard/templates/email_edit.html:75
+#: cps/themes/caliblur/templates/email_edit.html:60
+#: cps/themes/standard/templates/email_edit.html:74
 msgid "Attachment Size Limit"
 msgstr "Limite de la taille de la pièce jointe"
 
-#: cps/themes/caliblur/templates/email_edit.html:73
-#: cps/themes/standard/templates/email_edit.html:86
+#: cps/themes/caliblur/templates/email_edit.html:72
+#: cps/themes/standard/templates/email_edit.html:85
 msgid "Save and Send Test Email"
 msgstr "Enregistrer et envoyer un courriel de test"
 
-#: cps/themes/caliblur/templates/email_edit.html:79
-#: cps/themes/standard/templates/email_edit.html:98
+#: cps/themes/caliblur/templates/email_edit.html:78
+#: cps/themes/standard/templates/email_edit.html:97
 msgid "Allowed Domains (Whitelist)"
 msgstr "Domaines autorisés (Liste d'autorisation)"
 
-#: cps/themes/caliblur/templates/email_edit.html:83
-#: cps/themes/caliblur/templates/email_edit.html:110
-#: cps/themes/standard/templates/email_edit.html:102
-#: cps/themes/standard/templates/email_edit.html:137
+#: cps/themes/caliblur/templates/email_edit.html:82
+#: cps/themes/caliblur/templates/email_edit.html:109
+#: cps/themes/standard/templates/email_edit.html:101
+#: cps/themes/standard/templates/email_edit.html:136
 msgid "Add Domain"
 msgstr "Ajouter un domaine"
 
-#: cps/themes/caliblur/templates/email_edit.html:86
-#: cps/themes/caliblur/templates/email_edit.html:113
+#: cps/themes/caliblur/templates/email_edit.html:85
+#: cps/themes/caliblur/templates/email_edit.html:112
 #: cps/themes/caliblur/templates/user_table.html:27
-#: cps/themes/standard/templates/email_edit.html:107
-#: cps/themes/standard/templates/email_edit.html:142
+#: cps/themes/standard/templates/email_edit.html:106
+#: cps/themes/standard/templates/email_edit.html:141
 #: cps/themes/standard/templates/user_table.html:27
 msgid "Add"
 msgstr "Ajouter"
 
-#: cps/themes/caliblur/templates/email_edit.html:91
-#: cps/themes/caliblur/templates/email_edit.html:101
-#: cps/themes/standard/templates/email_edit.html:115
-#: cps/themes/standard/templates/email_edit.html:127
+#: cps/themes/caliblur/templates/email_edit.html:90
+#: cps/themes/caliblur/templates/email_edit.html:100
+#: cps/themes/standard/templates/email_edit.html:114
+#: cps/themes/standard/templates/email_edit.html:126
 msgid "Enter domainname"
 msgstr "Saisir le nom du domaine"
 
-#: cps/themes/caliblur/templates/email_edit.html:97
-#: cps/themes/standard/templates/email_edit.html:122
+#: cps/themes/caliblur/templates/email_edit.html:96
+#: cps/themes/standard/templates/email_edit.html:121
 msgid "Denied Domains (Blacklist)"
 msgstr "Domaines refusés (Liste de refus)"
 
@@ -3567,7 +3606,7 @@ msgstr "Accueil"
 #: cps/themes/caliblur/templates/layout.html:42
 #: cps/themes/caliblur/templates/shelf_order.html:44
 #: cps/themes/caliblur/templates/user_table.html:177
-#: cps/themes/standard/templates/email_edit.html:89
+#: cps/themes/standard/templates/email_edit.html:88
 #: cps/themes/standard/templates/logviewer.html:36
 #: cps/themes/standard/templates/shelf_order.html:42
 #: cps/themes/standard/templates/user_table.html:178
@@ -3658,13 +3697,25 @@ msgid "Archived"
 msgstr "Archivé"
 
 #: cps/themes/caliblur/templates/login.html:16
+#: cps/themes/caliblur/templates/reset_password.html:11
+#: cps/themes/caliblur/templates/reset_password.html:12
+#: cps/themes/caliblur/templates/reset_password.html:22
+#: cps/themes/caliblur/templates/reset_password.html:23
 #: cps/themes/standard/templates/login.html:19
 #: cps/themes/standard/templates/login.html:20
+#: cps/themes/standard/templates/reset_password.html:14
+#: cps/themes/standard/templates/reset_password.html:15
+#: cps/themes/standard/templates/reset_password.html:25
+#: cps/themes/standard/templates/reset_password.html:26
 msgid "Show password"
 msgstr "Montrer le mot de passe"
 
 #: cps/themes/caliblur/templates/login.html:16
+#: cps/themes/caliblur/templates/reset_password.html:11
+#: cps/themes/caliblur/templates/reset_password.html:22
 #: cps/themes/standard/templates/login.html:19
+#: cps/themes/standard/templates/reset_password.html:14
+#: cps/themes/standard/templates/reset_password.html:25
 msgid "Hide password"
 msgstr "Cacher le mot de passe"
 
@@ -3850,6 +3901,25 @@ msgstr "Si vous validez cette demande, l'appareil qui en est à l'origine sera c
 msgid "Approve Login"
 msgstr "Valider la connexion"
 
+#: cps/themes/caliblur/templates/reset_password.html:8
+#: cps/themes/caliblur/templates/reset_password.html:10
+#: cps/themes/standard/templates/reset_password.html:11
+#: cps/themes/standard/templates/reset_password.html:13
+msgid "New Password"
+msgstr ""
+
+#: cps/themes/caliblur/templates/reset_password.html:19
+#: cps/themes/caliblur/templates/reset_password.html:21
+#: cps/themes/standard/templates/reset_password.html:22
+#: cps/themes/standard/templates/reset_password.html:24
+msgid "Confirm Password"
+msgstr ""
+
+#: cps/themes/caliblur/templates/reset_password.html:29
+#: cps/themes/standard/templates/reset_password.html:32
+msgid "Set Password"
+msgstr ""
+
 #: cps/themes/caliblur/templates/schedule_edit.html:33
 #: cps/themes/standard/templates/schedule_edit.html:33
 msgid "Generate Series Cover Thumbnails"
@@ -3962,69 +4032,69 @@ msgid "Installed Version"
 msgstr "Version installée"
 
 #: cps/themes/caliblur/templates/user_edit.html:21
-#: cps/themes/standard/templates/user_edit.html:22
+#: cps/themes/standard/templates/user_edit.html:24
 msgid "Reset user Password"
 msgstr "Réinitialiser le mot de passe de l’utilisateur"
 
-#: cps/themes/caliblur/templates/user_edit.html:30
-#: cps/themes/standard/templates/user_edit.html:32
+#: cps/themes/caliblur/templates/user_edit.html:29
+#: cps/themes/standard/templates/user_edit.html:35
 msgid "Send to eReader Email Address. Use comma to separate emails for multiple eReaders"
 msgstr "Envoyer à l'adresse électronique de la liseuse. Utilisez une virgule pour séparer les adresses si vous avez plusieurs liseuses"
 
-#: cps/themes/caliblur/templates/user_edit.html:45
-#: cps/themes/standard/templates/user_edit.html:46
+#: cps/themes/caliblur/templates/user_edit.html:44
+#: cps/themes/standard/templates/user_edit.html:49
 msgid "Language of Books"
 msgstr "Langue des livres"
 
-#: cps/themes/caliblur/templates/user_edit.html:56
-#: cps/themes/standard/templates/user_edit.html:57
+#: cps/themes/caliblur/templates/user_edit.html:55
+#: cps/themes/standard/templates/user_edit.html:60
 msgid "OAuth Settings"
 msgstr "Réglages OAuth"
 
-#: cps/themes/caliblur/templates/user_edit.html:58
-#: cps/themes/standard/templates/user_edit.html:59
+#: cps/themes/caliblur/templates/user_edit.html:57
+#: cps/themes/standard/templates/user_edit.html:64
 msgid "Link"
 msgstr "Relier"
 
-#: cps/themes/caliblur/templates/user_edit.html:60
-#: cps/themes/standard/templates/user_edit.html:61
+#: cps/themes/caliblur/templates/user_edit.html:59
+#: cps/themes/standard/templates/user_edit.html:70
 msgid "Unlink"
 msgstr "Dissocier"
 
-#: cps/themes/caliblur/templates/user_edit.html:66
-#: cps/themes/standard/templates/user_edit.html:68
+#: cps/themes/caliblur/templates/user_edit.html:65
+#: cps/themes/standard/templates/user_edit.html:79
 msgid "Kobo Sync Token"
 msgstr "Jeton de synchronisation Kobo"
 
-#: cps/themes/caliblur/templates/user_edit.html:68
-#: cps/themes/standard/templates/user_edit.html:70
+#: cps/themes/caliblur/templates/user_edit.html:67
+#: cps/themes/standard/templates/user_edit.html:82
 msgid "Create/View"
 msgstr "Créer/visualiser"
 
-#: cps/themes/caliblur/templates/user_edit.html:72
-#: cps/themes/standard/templates/user_edit.html:75
+#: cps/themes/caliblur/templates/user_edit.html:71
+#: cps/themes/standard/templates/user_edit.html:92
 msgid "Force full kobo sync"
 msgstr "Forcer une synchronisation complète Kobo"
 
-#: cps/themes/caliblur/templates/user_edit.html:135
-#: cps/themes/standard/templates/user_edit.html:143
+#: cps/themes/caliblur/templates/user_edit.html:134
+#: cps/themes/standard/templates/user_edit.html:162
 msgid "Sync only books in selected shelves with Kobo"
 msgstr "Synchroniser uniquement les livres dans les étagères sélectionnées avec Kobo"
 
-#: cps/themes/caliblur/templates/user_edit.html:144
-#: cps/themes/standard/templates/user_edit.html:154
+#: cps/themes/caliblur/templates/user_edit.html:143
+#: cps/themes/standard/templates/user_edit.html:173
 msgid "Add allowed/Denied Custom Column Values"
 msgstr "Ajouter les valeurs de colonnes personnalisées autorisées/refusées"
 
-#: cps/themes/caliblur/templates/user_edit.html:151
+#: cps/themes/caliblur/templates/user_edit.html:150
 #: cps/themes/caliblur/templates/user_table.html:171
-#: cps/themes/standard/templates/user_edit.html:174
+#: cps/themes/standard/templates/user_edit.html:193
 #: cps/themes/standard/templates/user_table.html:171
 msgid "Delete User"
 msgstr "Supprimer l'utilisateur"
 
-#: cps/themes/caliblur/templates/user_edit.html:167
-#: cps/themes/standard/templates/user_edit.html:186
+#: cps/themes/caliblur/templates/user_edit.html:166
+#: cps/themes/standard/templates/user_edit.html:205
 msgid "Generate Kobo Auth URL"
 msgstr "Générer l'URL d'authentification Kobo"
 

@@ -47,8 +47,8 @@ from sqlalchemy.sql.expression import func, or_, text
 from . import constants, logger, helper, services, cli_param, themes
 from . import db, calibre_db, ub, web_server, config, updater_thread, gdriveutils, \
     kobo_sync_status, schedule
-from .helper import check_valid_domain, send_test_mail, reset_password, generate_password_hash, check_email, \
-    valid_email, check_username
+from .helper import check_valid_domain, send_test_mail, create_password_reset_token, send_password_reset_mail, \
+    generate_password_hash, check_email, valid_email, check_username
 from .embed_helper import get_calibre_binarypath
 from .gdriveutils import is_gdrive_ready, gdrive_support
 from .binary_helper import resolve_binary_path, SUPPORTED_KEPUBIFY_BINARIES, SUPPORTED_UNRAR_BINARIES
@@ -1491,16 +1491,24 @@ def edit_user(user_id):
 @admin_required
 def reset_user_password(user_id):
     if current_user is not None and current_user.is_authenticated:
-        ret, message = reset_password(user_id)
-        if ret == 1:
-            log.debug("Password for user %s reset", message)
-            flash(_("Success! Password for user %(user)s reset", user=message), category="success")
-        elif ret == 0:
-            log.error("An unknown error occurred. Please try again later.")
+        existing_user = ub.session.query(ub.User).filter(ub.User.id == user_id).first()
+        if not existing_user or existing_user.name == "Guest" or not existing_user.email:
+            log.error("Could not send password reset mail for user id %s", user_id)
             flash(_("Oops! An unknown error occurred. Please try again later."), category="error")
-        else:
+        elif not config.get_mail_server_configured():
             log.error("Please configure the SMTP mail settings.")
             flash(_("Oops! Please configure the SMTP mail settings."), category="error")
+        else:
+            token = create_password_reset_token(existing_user.id)
+            if not token:
+                log.error("Could not generate password reset token for user %s", existing_user.name)
+                flash(_("Oops! An unknown error occurred. Please try again later."), category="error")
+            else:
+                reset_link = url_for('web.reset_password_token', token=token, _external=True)
+                send_password_reset_mail(existing_user.email, existing_user.name, reset_link, existing_user.locale)
+                log.debug("Password reset link sent for user %s", existing_user.name)
+                flash(_("Success! Password reset instructions sent to %(user)s", user=existing_user.name),
+                      category="success")
     return redirect(url_for('admin.admin'))
 
 

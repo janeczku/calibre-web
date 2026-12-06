@@ -637,6 +637,12 @@ div.log {
     margin-top: 5px;
   }
 
+.input-group > ul.error-list {
+  flex: 0 0 100%;
+  order: 10;
+  width: 100%;
+}
+
 body > div.container-fluid > div.row-fluid > div.col-sm-10 {
   max-height: calc(100vh - 111px);
   overflow-y: auto;
