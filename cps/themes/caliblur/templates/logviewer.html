@@ -30,6 +30,11 @@
       {% endif %}
     </div>
   </div>
+  <div class="row">
+    <div class="col-6 col-sm-7">
+      <a class="btn btn-outline-secondary" id="log_back" href="{{url_for('admin.admin')}}">{{_('Back')}}</a>
+    </div>
+  </div>
   <div id="renderer" class="log"></div>
 {% endblock %}
 {% block js %}
