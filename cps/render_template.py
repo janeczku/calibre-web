@@ -22,7 +22,7 @@ from jinja2 import TemplateNotFound
 from flask_babel import gettext as _
 from werkzeug.local import LocalProxy
 from .cw_login import current_user
-from sqlalchemy.sql.expression import or_
+from sqlalchemy.sql.expression import or_, func
 
 from . import config, constants, logger, ub, themes
 from .ub import User
@@ -121,6 +121,11 @@ def get_sidebar_config(kwargs=None):
              "show_text": _('Show Books List'), "config_show": content, "no_param":True})
     g.shelves_access = ub.session.query(ub.Shelf).filter(
         or_(ub.Shelf.is_public == 1, ub.Shelf.user_id == current_user.id)).order_by(ub.Shelf.name).all()
+    # Book count per shelf for the sidebar badges, in one query instead of loading every shelf's books
+    shelf_ids = [shelf.id for shelf in g.shelves_access]
+    g.shelf_sizes = dict(ub.session.query(ub.BookShelf.shelf, func.count(ub.BookShelf.id))
+                         .filter(ub.BookShelf.shelf.in_(shelf_ids))
+                         .group_by(ub.BookShelf.shelf).all()) if shelf_ids else {}
 
     return sidebar, simple
 
