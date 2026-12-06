@@ -49,11 +49,11 @@ def load_dependencies(optional=False):
                                             res.group(7) + val[0] + "." + "{:02d}".format(int(val[1]))):
                                     continue
                             elif res.group(10) and res.group(11):
-                                # only installed if platform is eqal, don't check if platform is not equal
+                                # only installed if platform is equal, don't check if platform is not equal
                                 if res.group(10) == "==":
                                     if sys.platform != res.group(11):
                                         continue
-                                # installed if platform is not eqal, don't check if platform is equal
+                                # installed if platform is not equal, don't check if platform is equal
                                 elif res.group(10) == "!=":
                                     if sys.platform == res.group(11):
                                         continue

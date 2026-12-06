@@ -452,7 +452,7 @@ def get_metadata(book):
                         "Format": kobo_format,
                         "Size": book_data.uncompressed_size,
                         "Url": get_download_url_for_book(book.id, book_data.format),
-                        # The Kobo forma accepts platforms: (Generic, Android)
+                        # The Kobo format accepts platforms: (Generic, Android)
                         "Platform": "Generic",
                         # "DrmType": "None", # Not required
                     }
@@ -1043,7 +1043,7 @@ def HandleProductsRequest(dummy=None):
 
 def make_calibre_web_auth_response():
     # As described in kobo_auth.py, CalibreWeb doesn't make use practical use of this auth/device API call for
-    # authentation (nor for authorization). We return a dummy response just to keep the device happy.
+    # authentication (nor for authorization). We return a dummy response just to keep the device happy.
     content = request.get_json()
     AccessToken = base64.b64encode(os.urandom(24)).decode('utf-8')
     RefreshToken = base64.b64encode(os.urandom(24)).decode('utf-8')

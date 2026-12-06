@@ -45,7 +45,7 @@ $("#sort_name").click(function() {
     // Find count of middle element
     if (count > 20) {
         var middle = parseInt(count / 2, 10) + (count % 2);
-        // search for the middle of all visibe elements
+        // search for the middle of all visible elements
         listItems.each(function() {
             index++;
             if ($(this).css("display") !== "none") {
@@ -200,7 +200,7 @@ $(".char").click(function() {
     if (count > 20) {
         // Find count of middle element
         var middle = parseInt(count / 2, 10) + (count % 2);
-        // search for the middle of all visibe elements
+        // search for the middle of all visible elements
         listItems.each(function() {
             index++;
             if ($(this).css("display") !== "none") {
