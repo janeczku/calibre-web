@@ -21241,7 +21241,7 @@ function getViewerConfiguration() {
       next: document.getElementById("next"),
       zoomIn: document.getElementById("zoomInButton"),
       zoomOut: document.getElementById("zoomOutButton"),
-      print: document.getElementById("printButton"),
+      print: document.getElementById("printButton") || document.getElementById("print"),
       editorCommentButton: document.getElementById("editorCommentButton"),
       editorCommentParamsToolbar: document.getElementById("editorCommentParamsToolbar"),
       editorFreeTextButton: document.getElementById("editorFreeTextButton"),
@@ -21261,7 +21261,7 @@ function getViewerConfiguration() {
       signaturePropertiesBanner: document.getElementById("signaturePropertiesBanner"),
       signaturePropertiesList: document.getElementById("signaturePropertiesList"),
       signaturePropertiesSeparator: document.getElementById("signaturePropertiesSeparator"),
-      download: document.getElementById("downloadButton")
+      download: document.getElementById("downloadButton") || document.getElementById("download")
     },
     secondaryToolbar: {
       toolbar: document.getElementById("secondaryToolbar"),

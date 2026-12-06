@@ -37,20 +37,20 @@
       <div class="row">
         <div class="col-xs-6 col-md-6 col-sm-offset-3" style="margin-top:50px;">
             
-            <p class='text-justify attribute'><strong>Start Time: </strong>2026-12-05T14:45:24.000001</p>
+            <p class='text-justify attribute'><strong>Start Time: </strong>2026-12-06T12:16:27.000001</p>
             
         </div>
       </div>
       <div class="row">
         <div class="col-xs-6 col-md-6 col-sm-offset-3">
             
-            <p class='text-justify attribute'><strong>Stop Time: </strong>2026-12-05T22:01:28.000001</p>
+            <p class='text-justify attribute'><strong>Stop Time: </strong>2026-12-06T20:47:46.000001</p>
             
         </div>
       </div>
       <div class="row">
         <div class="col-xs-6 col-md-6 col-sm-offset-3">
-           <p class='text-justify attribute'><strong>Duration: </strong>6h 10 min</p>
+           <p class='text-justify attribute'><strong>Duration: </strong>6h 12 min</p>
         </div>
       </div>
       </div>
@@ -3299,19 +3299,28 @@
 
     <tr id="su" class="passClass">
         <td>TestKoboConfiguration</td>
-        <td class="text-center">1</td>
-        <td class="text-center">1</td>
+        <td class="text-center">2</td>
+        <td class="text-center">2</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c30', 1)">Detail</a>
+            <a onclick="showClassDetail('c30', 2)">Detail</a>
         </td>
     </tr>
 
     
     
         <tr id='pt30.1' class='hiddenRow bg-success'>
+            <td>
+                <div class='testcase'>TestKoboConfiguration - test_kobo_sync_limit_has_maximum_of_1000</div>
+            </td>
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
+    
+        <tr id='pt30.2' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestKoboConfiguration - test_rejected_kobo_configuration_restores_settings</div>
             </td>
@@ -3446,13 +3455,13 @@
 
     <tr id="su" class="passClass">
         <td>TestKoboSyncBig</td>
-        <td class="text-center">6</td>
-        <td class="text-center">6</td>
+        <td class="text-center">7</td>
+        <td class="text-center">7</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c32', 6)">Detail</a>
+            <a onclick="showClassDetail('c32', 7)">Detail</a>
         </td>
     </tr>
 
@@ -3487,7 +3496,7 @@
     
         <tr id='pt32.4' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestKoboSyncBig - test_sync_changed_book</div>
+                <div class='testcase'>TestKoboSyncBig - test_kobo_sync_uses_configured_limit_below_100</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -3496,7 +3505,7 @@
     
         <tr id='pt32.5' class='hiddenRow bg-success'>
             <td>
-                <div class='testcase'>TestKoboSyncBig - test_sync_reading_state</div>
+                <div class='testcase'>TestKoboSyncBig - test_sync_changed_book</div>
             </td>
             <td colspan='6' align='center'>PASS</td>
         </tr>
@@ -3504,6 +3513,15 @@
     
     
         <tr id='pt32.6' class='hiddenRow bg-success'>
+            <td>
+                <div class='testcase'>TestKoboSyncBig - test_sync_reading_state</div>
+            </td>
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
+    
+        <tr id='pt32.7' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestKoboSyncBig - test_sync_shelf</div>
             </td>
@@ -4532,11 +4550,11 @@
     
 
 
-    <tr id="su" class="passClass">
+    <tr id="su" class="failClass">
         <td>TestReader</td>
         <td class="text-center">9</td>
-        <td class="text-center">8</td>
-        <td class="text-center">0</td>
+        <td class="text-center">7</td>
+        <td class="text-center">1</td>
         <td class="text-center">0</td>
         <td class="text-center">1</td>
         <td class="text-center">
@@ -4591,11 +4609,32 @@
     
     
     
-        <tr id='pt44.6' class='hiddenRow bg-success'>
+        <tr id="ft44.6" class="hiddenRow bg-danger">
             <td>
                 <div class='testcase'>TestReader - test_pdf_reader</div>
             </td>
-            <td colspan='6' align='center'>PASS</td>
+            <td colspan='6'>
+                <div class="text-center">
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft44.6')">FAIL</a>
+                </div>
+                <!--css div popup start-->
+                <div id="div_ft44.6" class="popup_window test_output" style="display:block;">
+                    <div class='close_button pull-right'>
+                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
+                                onclick="document.getElementById('div_ft44.6').style.display='none'"><span
+                                aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="text-left pull-left">
+                        <pre class="text-left">Traceback (most recent call last):
+  File &#34;/home/ozzie/Development/calibre-web-test/test/test_reader.py&#34;, line 142, in test_pdf_reader
+    self.assertTrue(content)
+AssertionError: [] is not true
+</pre>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!--css div popup end-->
+            </td>
         </tr>
     
     
@@ -4715,11 +4754,11 @@
     
 
 
-    <tr id="su" class="failClass">
+    <tr id="su" class="passClass">
         <td>TestReverseProxy</td>
         <td class="text-center">15</td>
-        <td class="text-center">14</td>
-        <td class="text-center">1</td>
+        <td class="text-center">15</td>
+        <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
@@ -4855,32 +4894,35 @@
     
     
     
-        <tr id="ft46.15" class="hiddenRow bg-danger">
+        <tr id='pt46.15' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestReverseProxy - test_reverse_about</div>
             </td>
-            <td colspan='6'>
-                <div class="text-center">
-                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft46.15')">FAIL</a>
-                </div>
-                <!--css div popup start-->
-                <div id="div_ft46.15" class="popup_window test_output" style="display:block;">
-                    <div class='close_button pull-right'>
-                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
-                                onclick="document.getElementById('div_ft46.15').style.display='none'"><span
-                                aria-hidden="true">&times;</span></button>
-                    </div>
-                    <div class="text-left pull-left">
-                        <pre class="text-left">Traceback (most recent call last):
-  File &#34;/home/ozzie/Development/calibre-web-test/test/test_reverse_proxy.py&#34;, line 65, in test_reverse_about
-    self.assertTrue(self.goto_page(&#39;nav_about&#39;))
-AssertionError: False is not true
-</pre>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <!--css div popup end-->
+            <td colspan='6' align='center'>PASS</td>
+        </tr>
+    
+    
+
+
+    <tr id="su" class="passClass">
+        <td>TestReverseProxyEnv</td>
+        <td class="text-center">1</td>
+        <td class="text-center">1</td>
+        <td class="text-center">0</td>
+        <td class="text-center">0</td>
+        <td class="text-center">0</td>
+        <td class="text-center">
+            <a onclick="showClassDetail('c47', 1)">Detail</a>
+        </td>
+    </tr>
+
+    
+    
+        <tr id='pt47.1' class='hiddenRow bg-success'>
+            <td>
+                <div class='testcase'>TestReverseProxyEnv - test_proxy_env_script_name_login_without_script_header</div>
             </td>
+            <td colspan='6' align='center'>PASS</td>
         </tr>
     
     
@@ -4894,13 +4936,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c47', 7)">Detail</a>
+            <a onclick="showClassDetail('c48', 7)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt47.1' class='hiddenRow bg-success'>
+        <tr id='pt48.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSSL - test_SSL_None_setup_error</div>
             </td>
@@ -4909,7 +4951,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt47.2' class='hiddenRow bg-success'>
+        <tr id='pt48.2' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSSL - test_SSL_STARTTLS_setup_error</div>
             </td>
@@ -4918,7 +4960,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt47.3' class='hiddenRow bg-success'>
+        <tr id='pt48.3' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSSL - test_SSL_logging_email</div>
             </td>
@@ -4927,7 +4969,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt47.4' class='hiddenRow bg-success'>
+        <tr id='pt48.4' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSSL - test_SSL_non_admin_user</div>
             </td>
@@ -4936,7 +4978,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt47.5' class='hiddenRow bg-success'>
+        <tr id='pt48.5' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSSL - test_SSL_only</div>
             </td>
@@ -4945,7 +4987,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt47.6' class='hiddenRow bg-success'>
+        <tr id='pt48.6' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSSL - test_email_limit</div>
             </td>
@@ -4954,7 +4996,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt47.7' class='hiddenRow bg-success'>
+        <tr id='pt48.7' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSSL - test_filepicker_two_file</div>
             </td>
@@ -4972,13 +5014,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c48', 3)">Detail</a>
+            <a onclick="showClassDetail('c49', 3)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt48.1' class='hiddenRow bg-success'>
+        <tr id='pt49.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSTARTTLS - test_STARTTLS</div>
             </td>
@@ -4987,7 +5029,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt48.2' class='hiddenRow bg-success'>
+        <tr id='pt49.2' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSTARTTLS - test_STARTTLS_SSL_setup_error</div>
             </td>
@@ -4996,7 +5038,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt48.3' class='hiddenRow bg-success'>
+        <tr id='pt49.3' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSTARTTLS - test_STARTTLS_resend_password</div>
             </td>
@@ -5006,21 +5048,21 @@ AssertionError: False is not true
     
 
 
-    <tr id="su" class="failClass">
+    <tr id="su" class="passClass">
         <td>TestSecurity</td>
         <td class="text-center">6</td>
-        <td class="text-center">4</td>
-        <td class="text-center">1</td>
+        <td class="text-center">5</td>
+        <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">1</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c49', 6)">Detail</a>
+            <a onclick="showClassDetail('c50', 6)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt49.1' class='hiddenRow bg-success'>
+        <tr id='pt50.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSecurity - test_login_limit</div>
             </td>
@@ -5029,37 +5071,16 @@ AssertionError: False is not true
     
     
     
-        <tr id="ft49.2" class="hiddenRow bg-danger">
+        <tr id='pt50.2' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSecurity - test_opds_limit</div>
             </td>
-            <td colspan='6'>
-                <div class="text-center">
-                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_ft49.2')">FAIL</a>
-                </div>
-                <!--css div popup start-->
-                <div id="div_ft49.2" class="popup_window test_output" style="display:block;">
-                    <div class='close_button pull-right'>
-                        <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
-                                onclick="document.getElementById('div_ft49.2').style.display='none'"><span
-                                aria-hidden="true">&times;</span></button>
-                    </div>
-                    <div class="text-left pull-left">
-                        <pre class="text-left">Traceback (most recent call last):
-  File &#34;/home/ozzie/Development/calibre-web-test/test/test_limiter.py&#34;, line 65, in test_opds_limit
-    self.assertTrue(self.check_element_on_page((By.ID, &#34;flash_success&#34;)))
-AssertionError: False is not true
-</pre>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <!--css div popup end-->
-            </td>
+            <td colspan='6' align='center'>PASS</td>
         </tr>
     
     
     
-        <tr id='pt49.3' class='hiddenRow bg-success'>
+        <tr id='pt50.3' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSecurity - test_password_strength</div>
             </td>
@@ -5068,7 +5089,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt49.4' class='hiddenRow bg-success'>
+        <tr id='pt50.4' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSecurity - test_redis_backend</div>
             </td>
@@ -5077,7 +5098,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt49.5' class='hiddenRow bg-success'>
+        <tr id='pt50.5' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSecurity - test_register_limit</div>
             </td>
@@ -5086,7 +5107,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='st49.6' class='hiddenRow bg-warning'>
+        <tr id='st50.6' class='hiddenRow bg-warning'>
             <td>
                 <div class='testcase'>TestSecurity - test_x_forwarded_host</div>
             </td>
@@ -5104,13 +5125,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c50', 1)">Detail</a>
+            <a onclick="showClassDetail('c51', 1)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt50.1' class='hiddenRow bg-success'>
+        <tr id='pt51.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSetupGdrive - test_config_gdrive</div>
             </td>
@@ -5128,13 +5149,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">1</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c51', 18)">Detail</a>
+            <a onclick="showClassDetail('c52', 18)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt51.1' class='hiddenRow bg-success'>
+        <tr id='pt52.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_access_shelf</div>
             </td>
@@ -5143,7 +5164,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.2' class='hiddenRow bg-success'>
+        <tr id='pt52.2' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_add_shelf_from_search</div>
             </td>
@@ -5152,7 +5173,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.3' class='hiddenRow bg-success'>
+        <tr id='pt52.3' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_adv_search_shelf</div>
             </td>
@@ -5161,7 +5182,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.4' class='hiddenRow bg-success'>
+        <tr id='pt52.4' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_arrange_shelf</div>
             </td>
@@ -5170,7 +5191,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.5' class='hiddenRow bg-success'>
+        <tr id='pt52.5' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_create_public_shelf</div>
             </td>
@@ -5179,7 +5200,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.6' class='hiddenRow bg-success'>
+        <tr id='pt52.6' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_create_public_shelf_no_permission</div>
             </td>
@@ -5188,7 +5209,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.7' class='hiddenRow bg-success'>
+        <tr id='pt52.7' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_delete_book_of_shelf</div>
             </td>
@@ -5197,7 +5218,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.8' class='hiddenRow bg-success'>
+        <tr id='pt52.8' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_private_shelf</div>
             </td>
@@ -5206,7 +5227,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.9' class='hiddenRow bg-success'>
+        <tr id='pt52.9' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_public_private_shelf</div>
             </td>
@@ -5215,7 +5236,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.10' class='hiddenRow bg-success'>
+        <tr id='pt52.10' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_public_shelf</div>
             </td>
@@ -5224,7 +5245,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.11' class='hiddenRow bg-success'>
+        <tr id='pt52.11' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_public_shelf_sort_requires_edit_permission</div>
             </td>
@@ -5233,7 +5254,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.12' class='hiddenRow bg-success'>
+        <tr id='pt52.12' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_rename_shelf</div>
             </td>
@@ -5242,7 +5263,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.13' class='hiddenRow bg-success'>
+        <tr id='pt52.13' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_shelf_action_non_shelf_edit_role</div>
             </td>
@@ -5251,7 +5272,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.14' class='hiddenRow bg-success'>
+        <tr id='pt52.14' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_shelf_anonymous</div>
             </td>
@@ -5260,19 +5281,19 @@ AssertionError: False is not true
     
     
     
-        <tr id="st51.15" class="hiddenRow bg-warning">
+        <tr id="st52.15" class="hiddenRow bg-warning">
             <td>
                 <div class='testcase'>TestShelf - test_shelf_database_change</div>
             </td>
             <td colspan='6'>
                 <div class="text-center">
-                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_st51.15')">SKIP</a>
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_st52.15')">SKIP</a>
                 </div>
                 <!--css div popup start-->
-                <div id="div_st51.15" class="popup_window test_output" style="display:none;">
+                <div id="div_st52.15" class="popup_window test_output" style="display:none;">
                     <div class='close_button pull-right'>
                         <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
-                                onclick="document.getElementById('div_st51.15').style.display='none'"><span
+                                onclick="document.getElementById('div_st52.15').style.display='none'"><span
                                 aria-hidden="true">&times;</span></button>
                     </div>
                     <div class="text-left pull-left">
@@ -5286,7 +5307,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.16' class='hiddenRow bg-success'>
+        <tr id='pt52.16' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_shelf_long_name</div>
             </td>
@@ -5295,7 +5316,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.17' class='hiddenRow bg-success'>
+        <tr id='pt52.17' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_shelf_order</div>
             </td>
@@ -5304,7 +5325,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt51.18' class='hiddenRow bg-success'>
+        <tr id='pt52.18' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestShelf - test_xss_shelf</div>
             </td>
@@ -5322,13 +5343,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c52', 1)">Detail</a>
+            <a onclick="showClassDetail('c53', 1)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt52.1' class='hiddenRow bg-success'>
+        <tr id='pt53.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSocket - test_socket_communication</div>
             </td>
@@ -5346,13 +5367,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">2</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c53', 8)">Detail</a>
+            <a onclick="showClassDetail('c54', 8)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt53.1' class='hiddenRow bg-success'>
+        <tr id='pt54.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSplitLibrary - test_change_ebook</div>
             </td>
@@ -5361,7 +5382,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt53.2' class='hiddenRow bg-success'>
+        <tr id='pt54.2' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSplitLibrary - test_convert_ebook</div>
             </td>
@@ -5370,7 +5391,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt53.3' class='hiddenRow bg-success'>
+        <tr id='pt54.3' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSplitLibrary - test_download_book</div>
             </td>
@@ -5379,7 +5400,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt53.4' class='hiddenRow bg-success'>
+        <tr id='pt54.4' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSplitLibrary - test_email_ebook</div>
             </td>
@@ -5388,19 +5409,19 @@ AssertionError: False is not true
     
     
     
-        <tr id="st53.5" class="hiddenRow bg-warning">
+        <tr id="st54.5" class="hiddenRow bg-warning">
             <td>
                 <div class='testcase'>TestSplitLibrary - test_kobo</div>
             </td>
             <td colspan='6'>
                 <div class="text-center">
-                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_st53.5')">SKIP</a>
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_st54.5')">SKIP</a>
                 </div>
                 <!--css div popup start-->
-                <div id="div_st53.5" class="popup_window test_output" style="display:none;">
+                <div id="div_st54.5" class="popup_window test_output" style="display:none;">
                     <div class='close_button pull-right'>
                         <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
-                                onclick="document.getElementById('div_st53.5').style.display='none'"><span
+                                onclick="document.getElementById('div_st54.5').style.display='none'"><span
                                 aria-hidden="true">&times;</span></button>
                     </div>
                     <div class="text-left pull-left">
@@ -5414,7 +5435,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt53.6' class='hiddenRow bg-success'>
+        <tr id='pt54.6' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSplitLibrary - test_thumbnails</div>
             </td>
@@ -5423,7 +5444,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt53.7' class='hiddenRow bg-success'>
+        <tr id='pt54.7' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSplitLibrary - test_upload_ebook</div>
             </td>
@@ -5432,19 +5453,19 @@ AssertionError: False is not true
     
     
     
-        <tr id="st53.8" class="hiddenRow bg-warning">
+        <tr id="st54.8" class="hiddenRow bg-warning">
             <td>
                 <div class='testcase'>TestSplitLibrary - test_wrong_config_lib</div>
             </td>
             <td colspan='6'>
                 <div class="text-center">
-                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_st53.8')">SKIP</a>
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_st54.8')">SKIP</a>
                 </div>
                 <!--css div popup start-->
-                <div id="div_st53.8" class="popup_window test_output" style="display:none;">
+                <div id="div_st54.8" class="popup_window test_output" style="display:none;">
                     <div class='close_button pull-right'>
                         <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
-                                onclick="document.getElementById('div_st53.8').style.display='none'"><span
+                                onclick="document.getElementById('div_st54.8').style.display='none'"><span
                                 aria-hidden="true">&times;</span></button>
                     </div>
                     <div class="text-left pull-left">
@@ -5467,13 +5488,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c54', 1)">Detail</a>
+            <a onclick="showClassDetail('c55', 1)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt54.1' class='hiddenRow bg-success'>
+        <tr id='pt55.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestSystemdActivation - test_systemd_activation</div>
             </td>
@@ -5491,13 +5512,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">1</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c55', 8)">Detail</a>
+            <a onclick="showClassDetail('c56', 8)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt55.1' class='hiddenRow bg-success'>
+        <tr id='pt56.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestThumbnails - test_cache_non_writable</div>
             </td>
@@ -5506,7 +5527,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt55.2' class='hiddenRow bg-success'>
+        <tr id='pt56.2' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestThumbnails - test_cache_of_deleted_book</div>
             </td>
@@ -5515,7 +5536,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt55.3' class='hiddenRow bg-success'>
+        <tr id='pt56.3' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestThumbnails - test_cover_cache_on_database_change</div>
             </td>
@@ -5524,7 +5545,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt55.4' class='hiddenRow bg-success'>
+        <tr id='pt56.4' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestThumbnails - test_cover_change_on_upload_new_cover</div>
             </td>
@@ -5533,7 +5554,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='st55.5' class='hiddenRow bg-warning'>
+        <tr id='st56.5' class='hiddenRow bg-warning'>
             <td>
                 <div class='testcase'>TestThumbnails - test_cover_for_series</div>
             </td>
@@ -5542,7 +5563,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt55.6' class='hiddenRow bg-success'>
+        <tr id='pt56.6' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestThumbnails - test_cover_on_upload_book</div>
             </td>
@@ -5551,7 +5572,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt55.7' class='hiddenRow bg-success'>
+        <tr id='pt56.7' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestThumbnails - test_remove_cover_from_cache</div>
             </td>
@@ -5560,7 +5581,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt55.8' class='hiddenRow bg-success'>
+        <tr id='pt56.8' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestThumbnails - test_sideloaded_book</div>
             </td>
@@ -5578,13 +5599,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c56', 1)">Detail</a>
+            <a onclick="showClassDetail('c57', 1)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt56.1' class='hiddenRow bg-success'>
+        <tr id='pt57.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestThumbnailsEnv - test_cover_cache_env_on_database_change</div>
             </td>
@@ -5602,13 +5623,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">1</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c57', 9)">Detail</a>
+            <a onclick="showClassDetail('c58', 9)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt57.1' class='hiddenRow bg-success'>
+        <tr id='pt58.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUpdater - test_check_update_nightly_errors</div>
             </td>
@@ -5617,7 +5638,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt57.2' class='hiddenRow bg-success'>
+        <tr id='pt58.2' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUpdater - test_check_update_nightly_request_errors</div>
             </td>
@@ -5626,7 +5647,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt57.3' class='hiddenRow bg-success'>
+        <tr id='pt58.3' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUpdater - test_check_update_stable_errors</div>
             </td>
@@ -5635,7 +5656,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt57.4' class='hiddenRow bg-success'>
+        <tr id='pt58.4' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUpdater - test_check_update_stable_versions</div>
             </td>
@@ -5644,7 +5665,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt57.5' class='hiddenRow bg-success'>
+        <tr id='pt58.5' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUpdater - test_perform_update</div>
             </td>
@@ -5653,7 +5674,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt57.6' class='hiddenRow bg-success'>
+        <tr id='pt58.6' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUpdater - test_perform_update_stable_errors</div>
             </td>
@@ -5662,19 +5683,19 @@ AssertionError: False is not true
     
     
     
-        <tr id="st57.7" class="hiddenRow bg-warning">
+        <tr id="st58.7" class="hiddenRow bg-warning">
             <td>
                 <div class='testcase'>TestUpdater - test_perform_update_timeout</div>
             </td>
             <td colspan='6'>
                 <div class="text-center">
-                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_st57.7')">SKIP</a>
+                    <a class="popup_link text-center" onfocus='blur()' onclick="showTestDetail('div_st58.7')">SKIP</a>
                 </div>
                 <!--css div popup start-->
-                <div id="div_st57.7" class="popup_window test_output" style="display:none;">
+                <div id="div_st58.7" class="popup_window test_output" style="display:none;">
                     <div class='close_button pull-right'>
                         <button type="button" class="close" aria-label="Close" onfocus="this.blur();"
-                                onclick="document.getElementById('div_st57.7').style.display='none'"><span
+                                onclick="document.getElementById('div_st58.7').style.display='none'"><span
                                 aria-hidden="true">&times;</span></button>
                     </div>
                     <div class="text-left pull-left">
@@ -5688,7 +5709,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt57.8' class='hiddenRow bg-success'>
+        <tr id='pt58.8' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUpdater - test_reconnect_database</div>
             </td>
@@ -5697,7 +5718,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt57.9' class='hiddenRow bg-success'>
+        <tr id='pt58.9' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUpdater - test_update_write_protect</div>
             </td>
@@ -5715,13 +5736,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c58', 12)">Detail</a>
+            <a onclick="showClassDetail('c59', 12)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt58.1' class='hiddenRow bg-success'>
+        <tr id='pt59.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadAudio - test_upload_aac</div>
             </td>
@@ -5730,7 +5751,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt58.2' class='hiddenRow bg-success'>
+        <tr id='pt59.2' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadAudio - test_upload_aiff</div>
             </td>
@@ -5739,7 +5760,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt58.3' class='hiddenRow bg-success'>
+        <tr id='pt59.3' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadAudio - test_upload_asf</div>
             </td>
@@ -5748,7 +5769,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt58.4' class='hiddenRow bg-success'>
+        <tr id='pt59.4' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadAudio - test_upload_flac</div>
             </td>
@@ -5757,7 +5778,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt58.5' class='hiddenRow bg-success'>
+        <tr id='pt59.5' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadAudio - test_upload_m4a</div>
             </td>
@@ -5766,7 +5787,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt58.6' class='hiddenRow bg-success'>
+        <tr id='pt59.6' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadAudio - test_upload_m4b</div>
             </td>
@@ -5775,7 +5796,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt58.7' class='hiddenRow bg-success'>
+        <tr id='pt59.7' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadAudio - test_upload_mp3</div>
             </td>
@@ -5784,7 +5805,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt58.8' class='hiddenRow bg-success'>
+        <tr id='pt59.8' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadAudio - test_upload_mp4</div>
             </td>
@@ -5793,7 +5814,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt58.9' class='hiddenRow bg-success'>
+        <tr id='pt59.9' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadAudio - test_upload_oggvorbis</div>
             </td>
@@ -5802,7 +5823,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt58.10' class='hiddenRow bg-success'>
+        <tr id='pt59.10' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadAudio - test_upload_ogv</div>
             </td>
@@ -5811,7 +5832,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt58.11' class='hiddenRow bg-success'>
+        <tr id='pt59.11' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadAudio - test_upload_opus</div>
             </td>
@@ -5820,7 +5841,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt58.12' class='hiddenRow bg-success'>
+        <tr id='pt59.12' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadAudio - test_upload_wav</div>
             </td>
@@ -5838,13 +5859,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c59', 10)">Detail</a>
+            <a onclick="showClassDetail('c60', 10)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt59.1' class='hiddenRow bg-success'>
+        <tr id='pt60.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadEPubs - test_upload_epub_author_accent_sequence</div>
             </td>
@@ -5853,7 +5874,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt59.2' class='hiddenRow bg-success'>
+        <tr id='pt60.2' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadEPubs - test_upload_epub_comments</div>
             </td>
@@ -5862,7 +5883,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt59.3' class='hiddenRow bg-success'>
+        <tr id='pt60.3' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadEPubs - test_upload_epub_cover</div>
             </td>
@@ -5871,7 +5892,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt59.4' class='hiddenRow bg-success'>
+        <tr id='pt60.4' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadEPubs - test_upload_epub_cover_formats</div>
             </td>
@@ -5880,7 +5901,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt59.5' class='hiddenRow bg-success'>
+        <tr id='pt60.5' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadEPubs - test_upload_epub_cover_urls_and_formats</div>
             </td>
@@ -5889,7 +5910,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt59.6' class='hiddenRow bg-success'>
+        <tr id='pt60.6' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadEPubs - test_upload_epub_duplicate</div>
             </td>
@@ -5898,7 +5919,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt59.7' class='hiddenRow bg-success'>
+        <tr id='pt60.7' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadEPubs - test_upload_epub_identifier</div>
             </td>
@@ -5907,7 +5928,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt59.8' class='hiddenRow bg-success'>
+        <tr id='pt60.8' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadEPubs - test_upload_epub_lang</div>
             </td>
@@ -5916,7 +5937,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt59.9' class='hiddenRow bg-success'>
+        <tr id='pt60.9' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadEPubs - test_upload_epub_series</div>
             </td>
@@ -5925,7 +5946,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt59.10' class='hiddenRow bg-success'>
+        <tr id='pt60.10' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadEPubs - test_upload_epub_title_and_creator_order</div>
             </td>
@@ -5943,13 +5964,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c60', 1)">Detail</a>
+            <a onclick="showClassDetail('c61', 1)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt60.1' class='hiddenRow bg-success'>
+        <tr id='pt61.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUploadPDF - test_upload_invalid_pdf</div>
             </td>
@@ -5967,13 +5988,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c61', 19)">Detail</a>
+            <a onclick="showClassDetail('c62', 19)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt61.1' class='hiddenRow bg-success'>
+        <tr id='pt62.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_edit_user_email</div>
             </td>
@@ -5982,7 +6003,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.2' class='hiddenRow bg-success'>
+        <tr id='pt62.2' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_list_visibility</div>
             </td>
@@ -5991,7 +6012,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.3' class='hiddenRow bg-success'>
+        <tr id='pt62.3' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_admin_role</div>
             </td>
@@ -6000,7 +6021,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.4' class='hiddenRow bg-success'>
+        <tr id='pt62.4' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_check_sort</div>
             </td>
@@ -6009,7 +6030,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.5' class='hiddenRow bg-success'>
+        <tr id='pt62.5' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_denied_tags</div>
             </td>
@@ -6018,7 +6039,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.6' class='hiddenRow bg-success'>
+        <tr id='pt62.6' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_download_role</div>
             </td>
@@ -6027,7 +6048,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.7' class='hiddenRow bg-success'>
+        <tr id='pt62.7' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_edit_button</div>
             </td>
@@ -6036,7 +6057,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.8' class='hiddenRow bg-success'>
+        <tr id='pt62.8' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_edit_email</div>
             </td>
@@ -6045,7 +6066,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.9' class='hiddenRow bg-success'>
+        <tr id='pt62.9' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_edit_kindle</div>
             </td>
@@ -6054,7 +6075,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.10' class='hiddenRow bg-success'>
+        <tr id='pt62.10' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_edit_language</div>
             </td>
@@ -6063,7 +6084,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.11' class='hiddenRow bg-success'>
+        <tr id='pt62.11' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_edit_locale</div>
             </td>
@@ -6072,7 +6093,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.12' class='hiddenRow bg-success'>
+        <tr id='pt62.12' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_edit_name</div>
             </td>
@@ -6081,7 +6102,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.13' class='hiddenRow bg-success'>
+        <tr id='pt62.13' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_edit_visiblility</div>
             </td>
@@ -6090,7 +6111,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.14' class='hiddenRow bg-success'>
+        <tr id='pt62.14' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_guest_edit</div>
             </td>
@@ -6099,7 +6120,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.15' class='hiddenRow bg-success'>
+        <tr id='pt62.15' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_invalid_order</div>
             </td>
@@ -6108,7 +6129,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.16' class='hiddenRow bg-success'>
+        <tr id='pt62.16' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_remove_admin</div>
             </td>
@@ -6117,7 +6138,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.17' class='hiddenRow bg-success'>
+        <tr id='pt62.17' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_requests</div>
             </td>
@@ -6126,7 +6147,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.18' class='hiddenRow bg-success'>
+        <tr id='pt62.18' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_search</div>
             </td>
@@ -6135,7 +6156,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt61.19' class='hiddenRow bg-success'>
+        <tr id='pt62.19' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserList - test_user_list_sort</div>
             </td>
@@ -6153,13 +6174,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c62', 1)">Detail</a>
+            <a onclick="showClassDetail('c63', 1)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt62.1' class='hiddenRow bg-success'>
+        <tr id='pt63.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserLoad - test_user_change_vis</div>
             </td>
@@ -6177,13 +6198,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c63', 21)">Detail</a>
+            <a onclick="showClassDetail('c64', 21)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt63.1' class='hiddenRow bg-success'>
+        <tr id='pt64.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_allow_column_restriction</div>
             </td>
@@ -6192,7 +6213,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.2' class='hiddenRow bg-success'>
+        <tr id='pt64.2' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_allow_tag_restriction</div>
             </td>
@@ -6201,7 +6222,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.3' class='hiddenRow bg-success'>
+        <tr id='pt64.3' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_archived_format_template</div>
             </td>
@@ -6210,7 +6231,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.4' class='hiddenRow bg-success'>
+        <tr id='pt64.4' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_author_user_template</div>
             </td>
@@ -6219,7 +6240,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.5' class='hiddenRow bg-success'>
+        <tr id='pt64.5' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_best_user_template</div>
             </td>
@@ -6228,7 +6249,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.6' class='hiddenRow bg-success'>
+        <tr id='pt64.6' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_category_user_template</div>
             </td>
@@ -6237,7 +6258,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.7' class='hiddenRow bg-success'>
+        <tr id='pt64.7' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_deny_column_restriction</div>
             </td>
@@ -6246,7 +6267,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.8' class='hiddenRow bg-success'>
+        <tr id='pt64.8' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_deny_tag_restriction</div>
             </td>
@@ -6255,7 +6276,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.9' class='hiddenRow bg-success'>
+        <tr id='pt64.9' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_detail_random_user_template</div>
             </td>
@@ -6264,7 +6285,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.10' class='hiddenRow bg-success'>
+        <tr id='pt64.10' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_download_user_template</div>
             </td>
@@ -6273,7 +6294,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.11' class='hiddenRow bg-success'>
+        <tr id='pt64.11' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_format_user_template</div>
             </td>
@@ -6282,7 +6303,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.12' class='hiddenRow bg-success'>
+        <tr id='pt64.12' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_hot_user_template</div>
             </td>
@@ -6291,7 +6312,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.13' class='hiddenRow bg-success'>
+        <tr id='pt64.13' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_language_user_template</div>
             </td>
@@ -6300,7 +6321,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.14' class='hiddenRow bg-success'>
+        <tr id='pt64.14' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_limit_book_languages</div>
             </td>
@@ -6309,7 +6330,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.15' class='hiddenRow bg-success'>
+        <tr id='pt64.15' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_list_user_template</div>
             </td>
@@ -6318,7 +6339,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.16' class='hiddenRow bg-success'>
+        <tr id='pt64.16' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_publisher_user_template</div>
             </td>
@@ -6327,7 +6348,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.17' class='hiddenRow bg-success'>
+        <tr id='pt64.17' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_random_user_template</div>
             </td>
@@ -6336,7 +6357,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.18' class='hiddenRow bg-success'>
+        <tr id='pt64.18' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_read_user_template</div>
             </td>
@@ -6345,7 +6366,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.19' class='hiddenRow bg-success'>
+        <tr id='pt64.19' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_recent_user_template</div>
             </td>
@@ -6354,7 +6375,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.20' class='hiddenRow bg-success'>
+        <tr id='pt64.20' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_series_user_template</div>
             </td>
@@ -6363,7 +6384,7 @@ AssertionError: False is not true
     
     
     
-        <tr id='pt63.21' class='hiddenRow bg-success'>
+        <tr id='pt64.21' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestUserTemplate - test_ui_language_settings</div>
             </td>
@@ -6381,13 +6402,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c64', 1)">Detail</a>
+            <a onclick="showClassDetail('c65', 1)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt64.1' class='hiddenRow bg-success'>
+        <tr id='pt65.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestZZDebug - test_c</div>
             </td>
@@ -6405,13 +6426,13 @@ AssertionError: False is not true
         <td class="text-center">0</td>
         <td class="text-center">0</td>
         <td class="text-center">
-            <a onclick="showClassDetail('c65', 1)">Detail</a>
+            <a onclick="showClassDetail('c66', 1)">Detail</a>
         </td>
     </tr>
 
     
     
-        <tr id='pt65.1' class='hiddenRow bg-success'>
+        <tr id='pt66.1' class='hiddenRow bg-success'>
             <td>
                 <div class='testcase'>TestZZPwTheme - test_caliblur_password_rules</div>
             </td>
@@ -6422,9 +6443,9 @@ AssertionError: False is not true
 
     <tr id='total_row' class="text-center bg-grey">
         <td>Total</td>
-        <td>574</td>
-        <td>561</td>
-        <td>2</td>
+        <td>577</td>
+        <td>565</td>
+        <td>1</td>
         <td>0</td>
         <td>11</td>
         <td>&nbsp;</td>
@@ -6700,7 +6721,7 @@ AssertionError: False is not true
 </div>
 
 <script>
-    drawCircle(561, 2, 0, 11);
+    drawCircle(565, 1, 0, 11);
     showCase(5);
 </script>
 
