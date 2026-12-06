@@ -242,20 +242,24 @@ body .btn-primary:is(:active, .active) {
   font-size: 14px;
 }
 
-#list .list-entry-row {
+#list .list-entry-row,
+#second .list-entry-row {
   --bs-gutter-x: 0;
 }
 
-#list .list-entry-badge {
+#list .list-entry-badge,
+#second .list-entry-badge {
   flex: 0 0 4.25rem;
   max-width: 4.25rem;
 }
 
-#list .list-entry-badge .badge {
+#list .list-entry-badge .badge,
+#second .list-entry-badge .badge {
   min-width: 2.5rem;
 }
 
-#list .list-entry-label {
+#list .list-entry-label,
+#second .list-entry-label {
   min-width: 0;
 }
 
