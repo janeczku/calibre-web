@@ -204,7 +204,7 @@
       <div class="modal-body text-center">
         <p>{{_('Are you sure you want to restart?')}}</p>
         <div id="spinner" class="spinner d-none">
-          <img id="img-spinner" src="{{ url_for('static', filename='css/libs/images/loading-icon.gif') }}" alt="">
+          <div class="spinner-border text-white" role="status" aria-hidden="true"></div>
         </div>
         <p></p>
         <button type="button" class="btn btn-outline-secondary" id="restart">{{_('OK')}}</button>
@@ -236,7 +236,7 @@
       </div>
       <div class="modal-body text-center">
         <div id="spinner2" class="spinner2 d-none">
-          <img id="img-spinner2" src="{{ url_for('static', filename='css/libs/images/loading-icon.gif') }}" alt="">
+          <div class="spinner-border text-white" role="status" aria-hidden="true"></div>
         </div>
         <p></p>
         <div id="DialogContent"></div>

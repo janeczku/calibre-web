@@ -1,7 +1,7 @@
 {% extends theme("layout.html") %}
 {% block flash %}
 <div id="spinning_success" class="row text-center" style="display:none;">
-    <div class="alert alert-info"><img id="img-spinner" src="{{ url_for('static', filename='css/libs/images/loading-icon.gif') }}" alt="" aria-hidden="true"></div>
+    <div class="alert alert-info"><div class="spinner-border text-white" role="status" aria-hidden="true"></div></div>
 </div>
 {% endblock %}
 {% block body %}

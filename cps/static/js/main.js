@@ -511,7 +511,7 @@ $(function() {
             url: getPath() + "/shutdown",
             data: JSON.stringify({"parameter":0}),
             success: function success() {
-                $("#spinner").show();
+                showElements($("#spinner"));
                 waitForAdminAlive(restartTimer);
             }
         });
