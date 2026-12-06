@@ -94,8 +94,13 @@ def register_user_with_oauth(user=None):
 
 def logout_oauth_user():
     for oauth_key in oauth_check.keys():
-        if str(oauth_key) + '_oauth_user_id' in session:
-            session.pop(str(oauth_key) + '_oauth_user_id')
+        session.pop(str(oauth_key) + '_oauth_user_id', None)
+        session.pop(str(oauth_key) + '_oauth_token', None)
+
+
+def clear_oauth_provider_session(provider_id):
+    session.pop(str(provider_id) + '_oauth_user_id', None)
+    session.pop(str(provider_id) + '_oauth_token', None)
 
 
 def oauth_update_token(provider_id, token, provider_user_id):
@@ -340,11 +345,15 @@ def github_login():
         if account_info.ok:
             account_info_json = account_info.json()
             return bind_oauth_or_register(oauthblueprints[0]['id'], account_info_json['id'], 'github.login', 'github')
+        if account_info.status_code in (401, 403):
+            clear_oauth_provider_session(oauthblueprints[0]['id'])
+            return redirect(url_for('github.login'))
         flash(_("GitHub Oauth error, please retry later."), category="error")
         log.error("GitHub Oauth error, please retry later")
-    except (InvalidGrantError, TokenExpiredError) as e:
-        flash(_("GitHub Oauth error: {}").format(e), category="error")
-        log.error(e)
+    except (InvalidGrantError, TokenExpiredError):
+        clear_oauth_provider_session(oauthblueprints[0]['id'])
+        log.info("GitHub OAuth token invalid or expired, forcing re-authentication")
+        return redirect(url_for('github.login'))
     return redirect(url_for('web.login'))
 
 
@@ -364,11 +373,15 @@ def google_login():
         if resp.ok:
             account_info_json = resp.json()
             return bind_oauth_or_register(oauthblueprints[1]['id'], account_info_json['id'], 'google.login', 'google')
+        if resp.status_code in (401, 403):
+            clear_oauth_provider_session(oauthblueprints[1]['id'])
+            return redirect(url_for("google.login"))
         flash(_("Google Oauth error, please retry later."), category="error")
         log.error("Google Oauth error, please retry later")
-    except (InvalidGrantError, TokenExpiredError) as e:
-        flash(_("Google Oauth error: {}").format(e), category="error")
-        log.error(e)
+    except (InvalidGrantError, TokenExpiredError):
+        clear_oauth_provider_session(oauthblueprints[1]['id'])
+        log.info("Google OAuth token invalid or expired, forcing re-authentication")
+        return redirect(url_for("google.login"))
     return redirect(url_for('web.login'))
 
 
