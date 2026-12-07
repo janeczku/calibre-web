@@ -22,7 +22,7 @@ from jinja2 import TemplateNotFound
 from flask_babel import gettext as _
 from werkzeug.local import LocalProxy
 from .cw_login import current_user
-from sqlalchemy.sql.expression import or_
+from sqlalchemy.sql.expression import or_, func
 
 from . import config, constants, logger, ub, themes
 from .ub import User
@@ -119,8 +119,20 @@ def get_sidebar_config(kwargs=None):
             {"glyph": "bi-list-ul", "text": _('Books List'), "link": 'web.books_table', "id": "list",
              "visibility": constants.SIDEBAR_LIST, 'public': (not current_user.is_anonymous),
              "show_text": _('Show Books List'), "config_show": content, "no_param":True})
-    g.shelves_access = ub.session.query(ub.Shelf).filter(
-        or_(ub.Shelf.is_public == 1, ub.Shelf.user_id == current_user.id)).order_by(ub.Shelf.name).all()
+    shelf_sizes_subquery = (ub.session.query(
+        ub.BookShelf.shelf.label("shelf_id"),
+        func.count(ub.BookShelf.id).label("shelf_size"))
+        .group_by(ub.BookShelf.shelf)
+        .subquery())
+    shelf_rows = (ub.session.query(
+        ub.Shelf,
+        func.coalesce(shelf_sizes_subquery.c.shelf_size, 0))
+        .outerjoin(shelf_sizes_subquery, shelf_sizes_subquery.c.shelf_id == ub.Shelf.id)
+        .filter(or_(ub.Shelf.is_public == 1, ub.Shelf.user_id == current_user.id))
+        .order_by(ub.Shelf.name)
+        .all())
+    g.shelves_access = [shelf for shelf, _ in shelf_rows]
+    g.shelf_sizes = {shelf.id: shelf_size for shelf, shelf_size in shelf_rows}
 
     return sidebar, simple
 

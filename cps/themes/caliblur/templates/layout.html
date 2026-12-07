@@ -145,7 +145,7 @@
                 <li class="nav-head d-none d-sm-block public-shelves">{{_('Shelves')}}</li>
                 {% for shelf in g.shelves_access|sort(attribute='is_public') %}
                   <li>
-                    {% set shelf_len = shelf.books.all()|length %}
+                    {% set shelf_len = g.shelf_sizes.get(shelf.id, 0) %}
                     <a href="{{url_for('shelf.show_shelf', shelf_id=shelf.id)}}" data-bs-toggle="tooltip" data-bs-placement="right" title="{{shelf.name}} ({{shelf_len}})">
                       <i class="bi {% if shelf.is_public == 1 %}bi-globe{% else %}bi-lock{% endif %} shelf" aria-hidden="true"></i>
                       {{shelf.name|shortentitle(40)}}
