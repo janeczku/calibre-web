@@ -732,7 +732,47 @@ $(function() {
         }
     });
 
-    $("#restrictModal").on("hidden.bs.modal", function (e) {
+    function setupRestrictionSelect(type, userId) {
+        $.ajax({
+            method: "get",
+            url: getPath() + "/ajax/restrictionelements/" + type + "/" + userId,
+            async: true,
+            timeout: 900,
+            success: function (data) {
+                var select = $("#add_element");
+                var options = $.map(data, function (item) {
+                    return {value: item.id, text: item.text};
+                });
+
+                if (typeof TomSelect !== "undefined") {
+                    if (select[0].tomselect) {
+                        select[0].tomselect.clear(true);
+                        select[0].tomselect.clearOptions();
+                        select[0].tomselect.addOptions(options);
+                        select[0].tomselect.refreshOptions(false);
+                        return;
+                    }
+
+                    new TomSelect(select[0], {
+                        maxItems: null,
+                        persist: false,
+                        create: false,
+                        plugins: ["remove_button"],
+                        closeAfterSelect: false,
+                        options: options
+                    });
+                    return;
+                }
+
+                select.empty();
+                $.each(data, function (_index, item) {
+                    select.append($("<option>").val(item.id).text(item.text));
+                });
+            }
+        });
+    }
+
+    $("#restrictModal").on("hidden.bs.modal", function () {
         // Destroy table and remove hooks for buttons
         $("#restrict-elements-table").unbind();
         $("#restrict-elements-table").bootstrapTable("destroy");
@@ -741,7 +781,16 @@ $(function() {
         $("#h2").addClass("hidden");
         $("#h3").addClass("hidden");
         $("#h4").addClass("hidden");
-        $("#add_element").val("");
+        $("#submit_allow").removeClass("hidden");
+        $("#submit_restrict").removeClass("hidden");
+        if ($("#add_element")[0].tomselect) {
+            $("#add_element")[0].tomselect.clear(true);
+            $("#add_element")[0].tomselect.clearOptions();
+            $("#add_element")[0].tomselect.destroy();
+        } else {
+            $("#add_element").val([]);
+            $("#add_element").empty();
+        }
     });
 
     function startTable(target, userId) {
@@ -834,13 +883,23 @@ $(function() {
                 data: row
             });
         });
+        setupRestrictionSelect(type, userId);
         $("[id^=submit_]").click(function() {
+            var selected = $("#add_element").val() || [];
+            if (!selected.length) {
+                return;
+            }
             $(this)[0].blur();
             $.ajax({
                 url: getPath() + "/ajax/addrestriction/" + type + "/" + userId,
                 type: "Post",
-                data: $(this).closest("form").serialize() + "&" + $(this)[0].name + "=",
+                data: $.param({"add_element[]": selected}, true) + "&" + $(this)[0].name + "=",
                 success: function () {
+                    if ($("#add_element")[0].tomselect) {
+                        $("#add_element")[0].tomselect.clear();
+                    } else {
+                        $("#add_element").val([]);
+                    }
                     $.ajax ({
                         method:"get",
                         url: getPath() + "/ajax/listrestriction/" + type + "/" + userId,

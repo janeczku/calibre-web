@@ -573,6 +573,7 @@ def update_table_settings():
 @admin_required
 def update_view_configuration():
     to_save = request.form.to_dict()
+    previous_restricted_column = config.config_restricted_column
 
     _config_string(to_save, "config_calibre_web_title")
     _config_string(to_save, "config_columns_to_ignore")
@@ -611,6 +612,9 @@ def update_view_configuration():
 
     config.save()
     flash(_("Calibre-Web configuration updated"), category="success")
+    if previous_restricted_column != config.config_restricted_column:
+        flash(_("View restrictions may contain invalid values after changing the restricted Calibre column."),
+              category="info")
     log.debug("Calibre-Web configuration updated")
     before_request()
 
@@ -796,19 +800,24 @@ def add_user_0_restriction(res_type):
 @admin_required
 def add_restriction(res_type, user_id):
     element = request.form.to_dict()
+    try:
+        add_elements = get_restriction_add_elements(res_type)
+    except Exception as ex:
+        log.error_or_exception(ex)
+        return str(ex), 400
     if res_type == 0:  # Tags as template
         if 'submit_allow' in element:
-            config.config_allowed_tags = restriction_addition(element, config.list_allowed_tags)
+            config.config_allowed_tags = restriction_addition(add_elements, config.list_allowed_tags)
             config.save()
         elif 'submit_deny' in element:
-            config.config_denied_tags = restriction_addition(element, config.list_denied_tags)
+            config.config_denied_tags = restriction_addition(add_elements, config.list_denied_tags)
             config.save()
     if res_type == 1:  # CCustom as template
         if 'submit_allow' in element:
-            config.config_allowed_column_value = restriction_addition(element, config.list_denied_column_values)
+            config.config_allowed_column_value = restriction_addition(add_elements, config.list_allowed_column_values)
             config.save()
         elif 'submit_deny' in element:
-            config.config_denied_column_value = restriction_addition(element, config.list_allowed_column_values)
+            config.config_denied_column_value = restriction_addition(add_elements, config.list_denied_column_values)
             config.save()
     if res_type == 2:  # Tags per user
         if isinstance(user_id, int):
@@ -816,10 +825,10 @@ def add_restriction(res_type, user_id):
         else:
             usr = current_user
         if 'submit_allow' in element:
-            usr.allowed_tags = restriction_addition(element, usr.list_allowed_tags)
+            usr.allowed_tags = restriction_addition(add_elements, usr.list_allowed_tags)
             ub.session_commit("Changed allowed tags of user {} to {}".format(usr.name, usr.list_allowed_tags()))
         elif 'submit_deny' in element:
-            usr.denied_tags = restriction_addition(element, usr.list_denied_tags)
+            usr.denied_tags = restriction_addition(add_elements, usr.list_denied_tags)
             ub.session_commit("Changed denied tags of user {} to {}".format(usr.name, usr.list_denied_tags()))
     if res_type == 3:  # CustomC per user
         if isinstance(user_id, int):
@@ -827,11 +836,11 @@ def add_restriction(res_type, user_id):
         else:
             usr = current_user
         if 'submit_allow' in element:
-            usr.allowed_column_value = restriction_addition(element, usr.list_allowed_column_values)
+            usr.allowed_column_value = restriction_addition(add_elements, usr.list_allowed_column_values)
             ub.session_commit("Changed allowed columns of user {} to {}".format(usr.name,
                                                                                 usr.list_allowed_column_values()))
         elif 'submit_deny' in element:
-            usr.denied_column_value = restriction_addition(element, usr.list_denied_column_values)
+            usr.denied_column_value = restriction_addition(add_elements, usr.list_denied_column_values)
             ub.session_commit("Changed denied columns of user {} to {}".format(usr.name,
                                                                                usr.list_denied_column_values()))
     return ""
@@ -936,6 +945,34 @@ def list_restriction(res_type, user_id):
     return response
 
 
+@admi.route("/ajax/restrictionelements/<int:res_type>", methods=['GET'])
+@admi.route("/ajax/restrictionelements/<int:res_type>/<int:user_id>", methods=['GET'])
+@user_login_required
+@admin_required
+def list_restriction_elements(res_type, user_id=0):
+    elements = []
+    if res_type in [0, 2]:
+        tags = calibre_db.session.query(db.Tags) \
+            .join(db.books_tags_link) \
+            .join(db.Books) \
+            .filter(calibre_db.common_filters()) \
+            .group_by(text('books_tags_link.tag')) \
+            .order_by(db.Tags.name).all()
+        elements = [{"id": str(tag.id), "text": tag.name} for tag in tags if tag.name]
+    elif res_type in [1, 3]:
+        if config.config_restricted_column:
+            try:
+                values = calibre_db.session.query(db.cc_classes[config.config_restricted_column]) \
+                    .order_by(db.cc_classes[config.config_restricted_column].value.asc()).all()
+            except (KeyError, AttributeError, IndexError):
+                log.error("Custom Column No.{} does not exist in calibre database".format(
+                    config.config_restricted_column))
+                return _("Custom Column No.%(column)d does not exist in calibre database",
+                         column=config.config_restricted_column), 400
+            elements = [{"id": str(value.id), "text": value.value} for value in values if value.value]
+    return make_response(jsonify(elements))
+
+
 @admi.route("/ajax/fullsync", methods=["POST"])
 @user_login_required
 def ajax_self_fullsync():
@@ -979,12 +1016,45 @@ def check_valid_restricted_column(column):
     return True
 
 
-def restriction_addition(element, list_func):
+def get_restriction_add_elements(res_type):
+    selected_ids = request.form.getlist('add_element[]')
+    if selected_ids:
+        return resolve_restriction_elements_from_ids(res_type, selected_ids)
+
+    fallback = strip_whitespaces(request.form.get('add_element', ''))
+    return [fallback] if fallback else []
+
+
+def resolve_restriction_elements_from_ids(res_type, selected_ids):
+    if res_type in [0, 2]:
+        db_entries = calibre_db.session.query(db.Tags).filter(db.Tags.id.in_(selected_ids)).all()
+        values_by_id = {str(entry.id): entry.name for entry in db_entries if entry.name}
+        missing_ids = [element_id for element_id in selected_ids if element_id not in values_by_id]
+        if missing_ids:
+            raise Exception(_("Tag not found"))
+        return [values_by_id[element_id] for element_id in selected_ids]
+    if res_type in [1, 3]:
+        try:
+            column_entries = calibre_db.session.query(db.cc_classes[config.config_restricted_column]) \
+                .filter(db.cc_classes[config.config_restricted_column].id.in_(selected_ids)).all()
+        except (KeyError, AttributeError, IndexError):
+            raise Exception(_("Custom Column No.%(column)d does not exist in calibre database",
+                              column=config.config_restricted_column))
+        values_by_id = {str(entry.id): entry.value for entry in column_entries if entry.value}
+        missing_ids = [element_id for element_id in selected_ids if element_id not in values_by_id]
+        if missing_ids:
+            raise Exception(_("Custom Column value not found"))
+        return [values_by_id[element_id] for element_id in selected_ids]
+    return []
+
+
+def restriction_addition(add_elements, list_func):
     elementlist = list_func()
     if elementlist == ['']:
         elementlist = []
-    if not element['add_element'] in elementlist:
-        elementlist += [element['add_element']]
+    for add_element in add_elements:
+        if add_element and add_element not in elementlist:
+            elementlist.append(add_element)
     return ','.join(elementlist)
 
 
