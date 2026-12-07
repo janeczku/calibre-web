@@ -159,7 +159,7 @@ msgstr "표시 제한이 올바르지 않습니다."
 
 #: cps/admin.py:595
 msgid "Invalid Theme"
-msgstr ""
+msgstr "잘못된 테마입니다."
 
 #: cps/admin.py:613 cps/admin.py:1986
 msgid "Calibre-Web configuration updated"
@@ -265,12 +265,12 @@ msgstr "잘못된 작업입니다."
 #: cps/admin.py:1143
 #, python-format
 msgid "Invalid reverse proxy trusted IP/CIDR entry: %(entry)s"
-msgstr ""
+msgstr "신뢰할 수 있는 리버스 프록시 IP/CIDR 항목이 올바르지 않습니다: %(entry)s"
 
 #: cps/admin.py:1154
 #, python-format
 msgid "Invalid %(label)s: %(value)s"
-msgstr ""
+msgstr "%(label)s이(가) 올바르지 않습니다: %(value)s"
 
 #: cps/admin.py:1172
 msgid "client_secrets.json Is Not Configured For Web Application"
@@ -516,27 +516,27 @@ msgstr "인증서 파일 경로가 유효하지 않습니다."
 
 #: cps/admin.py:1850
 msgid "Kepubify binary not found"
-msgstr ""
+msgstr "Kepubify 실행 파일을 찾을 수 없습니다."
 
 #: cps/admin.py:1899
 msgid "reverse proxy login header name"
-msgstr ""
+msgstr "리버스 프록시 로그인 헤더 이름"
 
 #: cps/admin.py:1909
 msgid "reverse proxy shared secret header name"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 헤더 이름"
 
 #: cps/admin.py:1918
 msgid "Please configure both reverse proxy shared secret header name and secret"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 헤더 이름과 비밀키를 모두 설정하세요."
 
 #: cps/admin.py:1922
 msgid "Please configure reverse proxy shared secret header name and secret or disable the feature"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 헤더 이름과 비밀키를 설정하거나 이 기능을 끄세요."
 
 #: cps/admin.py:1927
 msgid "Please configure at least one trusted reverse proxy IP or CIDR"
-msgstr ""
+msgstr "신뢰할 수 있는 리버스 프록시 IP 또는 CIDR을 하나 이상 설정하세요."
 
 #: cps/admin.py:1951
 msgid "Password length has to be between 1 and 40"
@@ -544,7 +544,7 @@ msgstr "비밀번호는 1~40자 사이로 입력해주세요."
 
 #: cps/admin.py:1962 cps/helper.py:1034
 msgid "Please specify a valid UnRar directory"
-msgstr ""
+msgstr "올바른 UnRar 폴더를 지정하세요."
 
 #: cps/admin.py:2009
 msgid "Database Settings updated"
@@ -640,11 +640,11 @@ msgstr "변환할 원본 또는 대상 파일 형식이 지정되지 않았습�
 
 #: cps/editbooks.py:189 cps/editbooks.py:197
 msgid "Source format for conversion not supported"
-msgstr ""
+msgstr "변환을 지원하지 않는 원본 파일 형식입니다."
 
 #: cps/editbooks.py:201
 msgid "Destination format for conversion not supported"
-msgstr ""
+msgstr "변환을 지원하지 않는 대상 파일 형식입니다."
 
 #: cps/editbooks.py:209
 #, python-format
@@ -658,7 +658,7 @@ msgstr "책 변환 중 오류가 발생했습니다: %(res)s"
 
 #: cps/editbooks.py:262
 msgid "Invalid request"
-msgstr ""
+msgstr "잘못된 요청입니다."
 
 #: cps/editbooks.py:320
 msgid "Changes successfully applied"
@@ -830,33 +830,33 @@ msgstr "테스트 이메일"
 #: cps/helper.py:128
 #, python-format
 msgid "Hi %(name)s!"
-msgstr ""
+msgstr "%(name)s님, 안녕하세요!"
 
 #: cps/helper.py:130
 msgid "Your account at Calibre-Web has been created."
-msgstr ""
+msgstr "Calibre-Web 계정이 만들어졌습니다."
 
 #: cps/helper.py:131
 msgid "Please log in using the following information:"
-msgstr ""
+msgstr "아래 정보로 로그인하세요:"
 
 #: cps/helper.py:132
 #, python-format
 msgid "Username: %(name)s"
-msgstr ""
+msgstr "사용자 이름: %(name)s"
 
 #: cps/helper.py:133
 #, python-format
 msgid "Password: %(password)s"
-msgstr ""
+msgstr "비밀번호: %(password)s"
 
 #: cps/helper.py:134
 msgid "Don't forget to change your password after your first login."
-msgstr ""
+msgstr "처음 로그인한 뒤에는 꼭 비밀번호를 변경하세요."
 
 #: cps/helper.py:135
 msgid "Regards,"
-msgstr ""
+msgstr "감사합니다."
 
 #: cps/helper.py:137
 msgid "Get Started with Calibre-Web"
@@ -1038,7 +1038,7 @@ msgstr "%(provider)s로 가입"
 #: cps/oauth_bb.py:140
 #, python-format
 msgid "This %(oauth)s account is already linked to a different user"
-msgstr ""
+msgstr "이 %(oauth)s 계정은 이미 다른 사용자와 연결되어 있습니다."
 
 #: cps/oauth_bb.py:147 cps/remotelogin.py:150
 #, python-format
@@ -1128,7 +1128,7 @@ msgstr "로그인"
 
 #: cps/remotelogin.py:100
 msgid "Token already approved"
-msgstr ""
+msgstr "이미 승인된 토큰입니다."
 
 #: cps/remotelogin.py:108
 msgid "Success! Please return to your device"
@@ -1592,7 +1592,7 @@ msgstr "파일 형식 목록"
 
 #: cps/web.py:1286
 msgid "Book format not supported"
-msgstr ""
+msgstr "지원하지 않는 파일 형식입니다."
 
 #: cps/web.py:1288
 msgid "Please configure the SMTP mail settings first..."
@@ -1707,7 +1707,7 @@ msgstr "알 수 없는 오류로 변환에 실패했습니다."
 #: cps/tasks/convert.py:230
 #, python-format
 msgid "Metadata export failed: %(error)s"
-msgstr ""
+msgstr "메타데이터 내보내기에 실패했습니다: %(error)s"
 
 #: cps/tasks/convert.py:241
 #, python-format
@@ -2101,24 +2101,24 @@ msgstr "리버스 프록시 헤더 이름"
 #: cps/themes/caliblur/templates/admin.html:111
 #: cps/themes/standard/templates/admin.html:131
 msgid "Reverse Proxy Trusted IPs/CIDRs"
-msgstr ""
+msgstr "신뢰할 수 있는 리버스 프록시 IP/CIDR"
 
 #: cps/themes/caliblur/templates/admin.html:112
 #: cps/themes/caliblur/templates/config_edit.html:183
 #: cps/themes/standard/templates/admin.html:132
 #: cps/themes/standard/templates/config_edit.html:183
 msgid "Reverse Proxy Shared Secret Header Name"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 헤더 이름"
 
 #: cps/themes/caliblur/templates/admin.html:113
 #: cps/themes/standard/templates/admin.html:133
 msgid "Reverse Proxy Shared Secret Header"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 헤더"
 
 #: cps/themes/caliblur/templates/admin.html:114
 #: cps/themes/standard/templates/admin.html:134
 msgid "Reverse Proxy Shared Secret Configured"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 설정 여부"
 
 #: cps/themes/caliblur/templates/admin.html:117
 #: cps/themes/standard/templates/admin.html:141
@@ -2241,7 +2241,7 @@ msgstr "업데이트 실행"
 #: cps/themes/caliblur/templates/admin.html:201
 #: cps/themes/standard/templates/admin.html:250
 msgid "Restart Calibre-Web"
-msgstr ""
+msgstr "Calibre-Web 재시작"
 
 #: cps/themes/caliblur/templates/admin.html:202
 #: cps/themes/caliblur/templates/admin.html:221
@@ -2329,7 +2329,7 @@ msgstr "취소"
 #: cps/themes/caliblur/templates/admin.html:220
 #: cps/themes/standard/templates/admin.html:275
 msgid "Stop Calibre-Web"
-msgstr ""
+msgstr "Calibre-Web 종료"
 
 #: cps/themes/caliblur/templates/admin.html:224
 #: cps/themes/standard/templates/admin.html:279
@@ -2339,7 +2339,7 @@ msgstr "종료하시겠습니까?"
 #: cps/themes/caliblur/templates/admin.html:235
 #: cps/themes/standard/templates/admin.html:296
 msgid "Update Calibre-Web"
-msgstr ""
+msgstr "Calibre-Web 업데이트"
 
 #: cps/themes/caliblur/templates/book_edit.html:11
 #: cps/themes/caliblur/templates/modal_dialogs.html:46
@@ -2350,7 +2350,7 @@ msgstr "책 삭제"
 
 #: cps/themes/caliblur/templates/book_edit.html:15
 msgid "Delete Format"
-msgstr ""
+msgstr "파일 형식 삭제"
 
 #: cps/themes/caliblur/templates/book_edit.html:26
 #: cps/themes/standard/templates/book_edit.html:28
@@ -2807,27 +2807,27 @@ msgstr "리버스 프록시 인증 허용"
 #: cps/themes/caliblur/templates/config_edit.html:166
 #: cps/themes/standard/templates/config_edit.html:166
 msgid "Security Warning"
-msgstr ""
+msgstr "보안 경고"
 
 #: cps/themes/caliblur/templates/config_edit.html:167
 #: cps/themes/standard/templates/config_edit.html:167
 msgid "Only enable this when Calibre-Web is reachable exclusively through a trusted reverse proxy. Never expose Calibre-Web directly to untrusted networks while reverse proxy authentication is enabled."
-msgstr ""
+msgstr "신뢰할 수 있는 리버스 프록시를 통해서만 Calibre-Web에 접속할 수 있을 때만 사용하세요. 리버스 프록시 인증을 사용하는 동안에는 Calibre-Web을 신뢰할 수 없는 네트워크에 직접 노출하지 마세요."
 
 #: cps/themes/caliblur/templates/config_edit.html:174
 #: cps/themes/standard/templates/config_edit.html:174
 msgid "Reverse Proxy Trusted IPs/CIDRs (Comma Separated)"
-msgstr ""
+msgstr "신뢰할 수 있는 리버스 프록시 IP/CIDR (쉼표로 구분)"
 
 #: cps/themes/caliblur/templates/config_edit.html:179
 #: cps/themes/standard/templates/config_edit.html:179
 msgid "Enable Reverse Proxy Shared Secret Header"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 헤더 사용"
 
 #: cps/themes/caliblur/templates/config_edit.html:187
 #: cps/themes/standard/templates/config_edit.html:187
 msgid "Reverse Proxy Shared Secret"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키"
 
 #: cps/themes/caliblur/templates/config_edit.html:189
 #: cps/themes/caliblur/templates/config_edit.html:266
@@ -3549,11 +3549,11 @@ msgstr "시리즈 순서 내림차순 정렬"
 
 #: cps/themes/caliblur/templates/layout.html:30
 msgid "Read more"
-msgstr ""
+msgstr "더 보기"
 
 #: cps/themes/caliblur/templates/layout.html:30
 msgid "Read less"
-msgstr ""
+msgstr "접기"
 
 #: cps/themes/caliblur/templates/layout.html:35
 #: cps/themes/caliblur/templates/layout.html:36
@@ -3610,11 +3610,11 @@ msgstr "로그아웃"
 
 #: cps/themes/caliblur/templates/layout.html:83
 msgid "Upload Book"
-msgstr ""
+msgstr "책 업로드"
 
 #: cps/themes/caliblur/templates/layout.html:93
 msgid "Manage"
-msgstr ""
+msgstr "관리"
 
 #: cps/themes/caliblur/templates/layout.html:96
 #: cps/themes/standard/templates/read.html:87
@@ -3665,12 +3665,12 @@ msgstr "숨김"
 #: cps/themes/standard/templates/login.html:19
 #: cps/themes/standard/templates/login.html:20
 msgid "Show password"
-msgstr ""
+msgstr "비밀번호 보기"
 
 #: cps/themes/caliblur/templates/login.html:16
 #: cps/themes/standard/templates/login.html:19
 msgid "Hide password"
-msgstr ""
+msgstr "비밀번호 숨기기"
 
 #: cps/themes/caliblur/templates/login.html:23
 #: cps/themes/standard/templates/login.html:28
@@ -3826,33 +3826,33 @@ msgstr "인증 링크는 10분 뒤 만료됩니다."
 #: cps/themes/caliblur/templates/remote_login_verify.html:5
 #: cps/themes/standard/templates/remote_login_verify.html:5
 msgid "Approve Magic Link Login"
-msgstr ""
+msgstr "매직 링크 로그인 승인"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:6
 #: cps/themes/standard/templates/remote_login_verify.html:6
 msgid "Review the device that requested access before approving this login."
-msgstr ""
+msgstr "로그인을 승인하기 전에 접속을 요청한 기기를 확인하세요."
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:8
 #: cps/themes/standard/templates/remote_login_verify.html:8
 msgid "IP address"
-msgstr ""
+msgstr "IP 주소"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:10
 #: cps/themes/standard/templates/remote_login_verify.html:10
 msgid "Browser"
-msgstr ""
+msgstr "브라우저"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:13
 #: cps/themes/standard/templates/remote_login_verify.html:13
 #, python-format
 msgid "If you approve this request, the device that started it will be logged in as %(username)s."
-msgstr ""
+msgstr "이 요청을 승인하면 요청한 기기가 %(username)s(으)로 로그인됩니다."
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:15
 #: cps/themes/standard/templates/remote_login_verify.html:15
 msgid "Approve Login"
-msgstr ""
+msgstr "로그인 승인"
 
 #: cps/themes/caliblur/templates/schedule_edit.html:33
 #: cps/themes/standard/templates/schedule_edit.html:33
@@ -4361,14 +4361,14 @@ msgstr "변경할 필드만 수정하세요. 빈 필드는 무시됩니다: "
 
 #: cps/themes/standard/templates/book_table.html:280
 msgid "Remove clears all values from the selected books."
-msgstr ""
+msgstr "'선택한 책에서 제거'에 체크하면 선택한 책의 해당 항목을 모두 비웁니다."
 
 #: cps/themes/standard/templates/book_table.html:300
 #: cps/themes/standard/templates/book_table.html:305
 #: cps/themes/standard/templates/book_table.html:310
 #: cps/themes/standard/templates/book_table.html:315
 msgid "Remove from selected books"
-msgstr ""
+msgstr "선택한 책에서 제거"
 
 #: cps/themes/standard/templates/detail.html:272
 msgid "Mark Book as archived or not, to hide it in Calibre-Web and delete it from Kobo Reader"
@@ -4384,11 +4384,11 @@ msgstr "Kobo 토큰:"
 
 #: cps/themes/standard/templates/login.html:44
 msgid "Log in with GitHub"
-msgstr ""
+msgstr "GitHub로 로그인"
 
 #: cps/themes/standard/templates/login.html:51
 msgid "Log in with Google"
-msgstr ""
+msgstr "Google로 로그인"
 
 #: cps/themes/standard/templates/read.html:7
 msgid "epub Reader"
@@ -4697,7 +4697,7 @@ msgstr "이 서재를 Kobo 기기와 동기화"
 
 #: cps/themes/standard/templates/tasks.html:9
 msgid "No Records Found"
-msgstr ""
+msgstr "기록이 없습니다."
 
 #: cps/themes/standard/templates/tasks.html:13
 msgid "User"
