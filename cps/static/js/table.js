@@ -88,7 +88,7 @@ $(function() {
     });
 
     $("#books-table").on("check.bs.table check-all.bs.table uncheck.bs.table uncheck-all.bs.table",
-        function (e, rowsAfter, rowsBefore) {
+        function (e, rowsAfter, __) {
             var rows = rowsAfter;
 
             if (e.type === "uncheck-all") {
@@ -514,7 +514,7 @@ $(function() {
                     }
                 }
             };
-            if ($(this).attr("data-editable-type") == "wysihtml5") {
+            if ($(this).attr("data-editable-type") === "wysihtml5") {
                 //if (this.id == "comments") {
                 element.editable.display = shorten_html;
             }
@@ -911,14 +911,13 @@ $(function() {
                     });
                 }
             });
-            return;
         });
     }
 
     $("#restrictModal").on("show.bs.modal", function(e) {
          var target = $(e.relatedTarget).attr('id');
          var dataId;
-         $(e.relatedTarget).one('focus', function(e){$(this).blur();});
+         $(e.relatedTarget).one('focus', function(){$(this).blur();});
          if ($(e.relatedTarget).hasClass("button_head")) {
              dataId = $('#user-table').bootstrapTable('getSelections').map(a => a.id);
          } else {
@@ -1015,7 +1014,7 @@ $(function() {
     });
 
     $("#user-table").on("check.bs.table check-all.bs.table uncheck.bs.table uncheck-all.bs.table",
-    function (e, rowsAfter, rowsBefore) {
+    function (e, rowsAfter, __) {
         var rows = rowsAfter;
 
         if (e.type === "uncheck-all") {
@@ -1145,14 +1144,14 @@ function singlecheckboxFormatter(value, row){
         return '<input type="checkbox" class="chk" data-pk="' + row.id + '" data-name="' + this.field + '" onchange="checkboxChange(this, ' + row.id + ', \'' + this.name + '\', 0)">';
 }
 
-function ratingFormatter(value, row) {
-    if (value == 0) {
+function ratingFormatter(value, __) {
+    if (value === 0) {
         return "";
     }
     return (value/2);
 }
 
-function seriesIndexFormatter(value, row) {
+function seriesIndexFormatter(value, __) {
     if (!value) {
         return value;
     }
@@ -1423,7 +1422,7 @@ function storeLocation() {
     window.sessionStorage.setItem("back", window.location.pathname);
 }
 
-function user_handle (userId) {
+/*function user_handle (userId) {
     $.ajax({
         method:"post",
         contentType: "application/json; charset=utf-8",
@@ -1432,9 +1431,9 @@ function user_handle (userId) {
         url: getPath() + "/ajax/deleteuser",
     });
     $("#user-table").bootstrapTable("refresh");
-}
+}*/
 
-function shorten_html(value, response) {
+function shorten_html(value, __) {
     if(value) {
         $(this).html("[...]");
     }
