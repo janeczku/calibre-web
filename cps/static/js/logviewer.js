@@ -15,40 +15,129 @@
  *  along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
+var refreshIntervalMs = 10000;
+var currentLogType = null;
+var currentFilter = "all";
+var logLines = [];
+var reloadTimerId = null;
+
 // Upon loading load the logfile for the first option (event log)
 $(function() {
-    if ($("#log_group input").length) {
-        var element = $("#log_group input[type='radio']:checked").val();
-        init(element);
+    if (!$("#log_group input").length) {
+        return;
     }
+
+    currentLogType = $("#log_group input[type='radio']:checked").val();
+    $("#log_group input").on("change", function() {
+        currentLogType = $("#log_group input[type='radio']:checked").val();
+        fetchAndRenderLog();
+    });
+
+    $("#log_filter_group .log-filter-btn").on("click", function() {
+        var renderer = document.getElementById("renderer");
+        var scrollTop = renderer ? renderer.scrollTop : 0;
+        var scrollHeight = renderer ? renderer.scrollHeight : 0;
+        currentFilter = ($(this).data("filter") || "all").toString().toLowerCase();
+        updateFilterButtons();
+        renderLogLines(scrollTop, scrollHeight);
+    });
+
+    updateFilterButtons();
+    fetchAndRenderLog();
+    startAutoReload();
 });
 
-// After change the radio option load the corresponding log file
-$("#log_group input").on("change", function() {
-    var element = $("#log_group input[type='radio']:checked").val();
-    init(element);
-});
+function startAutoReload() {
+    if (reloadTimerId !== null) {
+        clearInterval(reloadTimerId);
+    }
+    reloadTimerId = setInterval(function() {
+        if (currentLogType !== null) {
+            fetchAndRenderLog();
+        }
+    }, refreshIntervalMs);
+}
 
+function updateFilterButtons() {
+    $("#log_filter_group .log-filter-btn").each(function() {
+        var $button = $(this);
+        var isActive = ($button.data("filter") || "all").toString().toLowerCase() === currentFilter;
+        $button.toggleClass("active", isActive);
+        $button.attr("aria-pressed", isActive ? "true" : "false");
+    });
+}
 
 // Handle reloading of the log file and display the content
-function init(logType) {
-    var d = document.getElementById("renderer");
-    d.innerHTML = "loading ...";
+function fetchAndRenderLog() {
+    var renderer = document.getElementById("renderer");
+    if (!renderer || currentLogType === null) {
+        return;
+    }
+
+    var scrollTop = renderer.scrollTop;
+    var scrollHeight = renderer.scrollHeight;
+    if (!renderer.dataset.initialized) {
+        renderer.innerHTML = "loading ...";
+    }
 
     $.ajax({
-        url: getPath() + "/ajax/log/" + logType,
+        url: getPath() + "/ajax/log/" + currentLogType,
         datatype: "text",
         cache: false
     })
-        .done( function(data) {
-            var text;
-            $("#renderer").text("");
-            text = (data).split("\n");
-            // console.log(text.length);
-            for (var i = 0; i < text.length; i++) {
-                $("#renderer").append( "<div>" + _sanitize(text[i]) + "</div>" );
-            }
+        .done(function(data) {
+            logLines = (data || "").split("\n");
+            renderLogLines(scrollTop, scrollHeight);
+            renderer.dataset.initialized = "true";
         });
+}
+
+function lineMatchesFilter(line) {
+    if (currentFilter === "all") {
+        return true;
+    }
+    if (currentFilter === "debug") {
+        return /\bDEBUG\b/i.test(line);
+    }
+    if (currentFilter === "warning") {
+        return /\bWARNING\b/i.test(line);
+    }
+    if (currentFilter === "info") {
+        return /\bINFO\b/i.test(line);
+    }
+    if (currentFilter === "error") {
+        return /\bERROR\b/i.test(line);
+    }
+    return true;
+}
+
+function renderLogLines(previousScrollTop, previousScrollHeight) {
+    var renderer = document.getElementById("renderer");
+    var isAtBottomBefore = false;
+    var maxPreviousScrollTop;
+    if (!renderer) {
+        return;
+    }
+
+    if (typeof previousScrollTop === "number" && typeof previousScrollHeight === "number") {
+        isAtBottomBefore = previousScrollTop + renderer.clientHeight >= previousScrollHeight - 1;
+    }
+
+    $("#renderer").text("");
+    for (var i = 0; i < logLines.length; i++) {
+        if (lineMatchesFilter(logLines[i])) {
+            $("#renderer").append("<div>" + _sanitize(logLines[i]) + "</div>");
+        }
+    }
+
+    if (typeof previousScrollTop === "number") {
+        if (isAtBottomBefore) {
+            renderer.scrollTop = renderer.scrollHeight;
+            return;
+        }
+        maxPreviousScrollTop = Math.max(renderer.scrollHeight - renderer.clientHeight, 0);
+        renderer.scrollTop = Math.min(previousScrollTop, maxPreviousScrollTop);
+    }
 }
 
 
@@ -61,4 +150,3 @@ function _sanitize(t) {
 
     return t;
 }
-

@@ -1130,13 +1130,6 @@ function loadSuccess() {
 }
 
 function move_header_elements() {
-    $(".header_select").each(function () {
-        var item = $(this).parent();
-        var parent = item.parent().parent();
-        if (parent.prop('nodeName') === "TH") {
-            item.prependTo(parent);
-        }
-    });
     $(".form-check").each(function () {
         var item = $(this).parent();
         var parent = item.parent().parent();
