@@ -209,8 +209,8 @@ def remove_from_shelf(shelf_id, book_id):
             return redirect(url_for('web.index'))
         return "Invalid shelf specified", 400
 
-    # if shelf is public and use is allowed to edit shelfs, or if shelf is private and user is owner
-    # allow editing shelfs
+    # if shelf is public and user is allowed to edit shelves, or if shelf is private and user is owner
+    # allow editing shelves
     # result   shelf public   user allowed    user owner
     #   false        1             0             x
     #   true         1             1             x
