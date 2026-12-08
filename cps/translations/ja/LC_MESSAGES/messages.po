@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Calibre-Web\n"
 "Report-Msgid-Bugs-To: https://github.com/janeczku/Calibre-Web\n"
-"POT-Creation-Date: 2026-12-07 16:07+0100\n"
+"POT-Creation-Date: 2026-12-08 06:15+0100\n"
 "PO-Revision-Date: 2018-02-07 02:20-0500\n"
 "Last-Translator: subdiox <subdiox@gmail.com>\n"
 "Language: ja\n"
@@ -24,15 +24,15 @@ msgstr "統計"
 
 #: cps/admin.py:156
 msgid "Server restarted, please reload page."
-msgstr ""
+msgstr "サーバーが再起動されました。ページを再読み込みしてください。"
 
 #: cps/admin.py:158
 msgid "Performing Server shutdown, please close window."
-msgstr ""
+msgstr "サーバーのシャットダウンを実行しています。ウィンドウを閉じてください。"
 
 #: cps/admin.py:166
 msgid "Success! Database Reconnected"
-msgstr ""
+msgstr "成功しました！データベースが再接続されました"
 
 #: cps/admin.py:169
 msgid "Unknown command"
@@ -40,7 +40,7 @@ msgstr "不明なコマンド"
 
 #: cps/admin.py:180
 msgid "Success! Books queued for Metadata Backup, please check Tasks for result"
-msgstr ""
+msgstr "成功しました！帳簿がメタデータバックアップのキューに入れられました。結果についてはタスクをご確認ください。"
 
 #: cps/admin.py:213 cps/editbooks.py:846 cps/editbooks.py:900
 #: cps/editbooks.py:1601
@@ -64,8 +64,8 @@ msgstr "基本設定"
 msgid "UI Configuration"
 msgstr "UI設定"
 
-#: cps/admin.py:320 cps/admin.py:1011 cps/db.py:809 cps/search.py:150
-#: cps/web.py:453 cps/web.py:767
+#: cps/admin.py:320 cps/admin.py:970 cps/admin.py:1041 cps/admin.py:1081
+#: cps/db.py:809 cps/search.py:150 cps/web.py:454 cps/web.py:768
 #, python-format
 msgid "Custom Column No.%(column)d does not exist in calibre database"
 msgstr "カスタムカラムの%(column)d列目がcalibreのDBに存在しません"
@@ -77,12 +77,14 @@ msgstr "ユーザーを編集"
 
 #: cps/admin.py:383 cps/opds.py:571 cps/themes/caliblur/templates/grid.html:14
 #: cps/themes/caliblur/templates/list.html:38
+#: cps/themes/caliblur/templates/logviewer.html:36
 #: cps/themes/standard/templates/grid.html:15
 #: cps/themes/standard/templates/list.html:13
+#: cps/themes/standard/templates/logviewer.html:42
 msgid "All"
 msgstr "全て"
 
-#: cps/admin.py:406 cps/admin.py:1466
+#: cps/admin.py:406 cps/admin.py:1536
 msgid "User not found"
 msgstr "ユーザーが見つかりません"
 
@@ -91,10 +93,10 @@ msgstr "ユーザーが見つかりません"
 msgid "{} users deleted successfully"
 msgstr "{}人のユーザーが削除されました"
 
-#: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:130
+#: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:131
 #: cps/themes/caliblur/templates/user_edit.html:46
 #: cps/themes/caliblur/templates/user_table.html:81
-#: cps/themes/standard/templates/config_view_edit.html:130
+#: cps/themes/standard/templates/config_view_edit.html:131
 #: cps/themes/standard/templates/user_edit.html:51
 #: cps/themes/standard/templates/user_table.html:81
 msgid "Show All"
@@ -104,7 +106,7 @@ msgstr "全て表示"
 msgid "Malformed request"
 msgstr "不正なリクエスト"
 
-#: cps/admin.py:482 cps/admin.py:2174
+#: cps/admin.py:482 cps/admin.py:2252
 msgid "Guest Name can't be changed"
 msgstr "ゲストユーザーの名前は変更できません"
 
@@ -112,7 +114,7 @@ msgstr "ゲストユーザーの名前は変更できません"
 msgid "Guest can't have this role"
 msgstr "ゲストユーザーはこのロールを持つことができません"
 
-#: cps/admin.py:506 cps/admin.py:2128
+#: cps/admin.py:506 cps/admin.py:2206
 msgid "No admin user remaining, can't remove admin role"
 msgstr "管理者ユーザーが残っておらず、管理者ロールを削除できません"
 
@@ -149,87 +151,91 @@ msgstr "有効な本の言語がありません"
 msgid "Parameter not found"
 msgstr "パラメータが見つかりません"
 
-#: cps/admin.py:583
+#: cps/admin.py:584
 msgid "Invalid Read Column"
 msgstr "無効な読み取り列"
 
-#: cps/admin.py:589
+#: cps/admin.py:590
 msgid "Invalid Restricted Column"
 msgstr "無効な制限列"
 
-#: cps/admin.py:595
+#: cps/admin.py:596
 msgid "Invalid Theme"
-msgstr ""
+msgstr "無効なテーマ。"
 
-#: cps/admin.py:613 cps/admin.py:1999
+#: cps/admin.py:614 cps/admin.py:2077
 msgid "Calibre-Web configuration updated"
 msgstr "Calibre-Webの設定を更新しました"
 
-#: cps/admin.py:625
+#: cps/admin.py:616
+msgid "View restrictions may contain invalid values after changing the restricted Calibre column."
+msgstr "制限されたCalibre列を変更した後、ビューの制限に無効な値が含まれている可能性があります。"
+
+#: cps/admin.py:629
 msgid "Do you really want to delete the Kobo Token?"
 msgstr "Koboのトークンを削除してもよろしいですか？"
 
-#: cps/admin.py:627
+#: cps/admin.py:631
 msgid "Do you really want to delete this domain?"
 msgstr "このドメインを削除してもよろしいですか？"
 
-#: cps/admin.py:629
+#: cps/admin.py:633
 msgid "Do you really want to delete this user?"
 msgstr "このユーザーを削除してもよろしいですか？"
 
-#: cps/admin.py:631
+#: cps/admin.py:635
 msgid "Do you really want to delete this book?"
-msgstr ""
+msgstr "本当にこの行を削除してよいですか ?"
 
-#: cps/admin.py:633
+#: cps/admin.py:637
 msgid "Are you sure you want to delete this shelf?"
 msgstr "この本棚を削除してもよろしいですか？"
 
-#: cps/admin.py:635
+#: cps/admin.py:639
 msgid "Are you sure you want to change locales of selected user(s)?"
 msgstr "選択したユーザーの言語設定を変更してもよろしいですか？"
 
-#: cps/admin.py:637
+#: cps/admin.py:641
 msgid "Are you sure you want to change visible book languages for selected user(s)?"
 msgstr "選択したユーザーが表示できる本の言語を変更してもよろしいですか？"
 
-#: cps/admin.py:639
+#: cps/admin.py:643
 msgid "Are you sure you want to change the selected role for the selected user(s)?"
 msgstr "選択したユーザーの選択したロールを変更してもよろしいですか？"
 
-#: cps/admin.py:641
-msgid "Are you sure you want to change the archive status for the selected book(s)?"
-msgstr ""
-
-#: cps/admin.py:643
-msgid "Are you sure you want to change the read status for the selected book(s)?"
-msgstr ""
-
 #: cps/admin.py:645
+msgid "Are you sure you want to change the archive status for the selected book(s)?"
+msgstr "選択した帳簿のアーカイブステータスを変更してもよろしいですか？"
+
+#: cps/admin.py:647
+msgid "Are you sure you want to change the read status for the selected book(s)?"
+msgstr "選択した書籍の読了ステータスを変更してもよろしいですか？"
+
+#: cps/admin.py:649
 msgid "Are you sure you want to change the selected restrictions for the selected user(s)?"
 msgstr "選択したユーザーの選択した制限を変更してもよろしいですか？"
 
-#: cps/admin.py:647
+#: cps/admin.py:651
 msgid "Are you sure you want to change the selected visibility restrictions for the selected user(s)?"
 msgstr "選択したユーザーの選択した表示制限を変更してもよろしいですか？"
 
-#: cps/admin.py:650
+#: cps/admin.py:654
 msgid "Are you sure you want to change shelf sync behavior for the selected user(s)?"
 msgstr "選択したユーザーの本棚同期の動作を変更してもよろしいですか？"
 
-#: cps/admin.py:652
+#: cps/admin.py:656
 msgid "Are you sure you want to change Calibre library location?"
 msgstr "Calibreライブラリのパスを変更してもよろしいですか？"
 
-#: cps/admin.py:654
+#: cps/admin.py:658
 msgid "Calibre-Web will search for updated Covers and update Cover Thumbnails, this may take a while?"
 msgstr "Calibre-Webは新しい表紙を検索してそのサムネイルを更新しますが、これにはしばらく時間がかかるかもしれません"
 
-#: cps/admin.py:657
+#: cps/admin.py:661
 msgid "Are you sure you want delete Calibre-Web's sync database to force a full sync with your Kobo Reader?"
 msgstr "Calibre-Webの同期DBを削除して強制的にKoboリーダーと同期してもよろしいですか？"
 
-#: cps/admin.py:900 cps/admin.py:906 cps/admin.py:916 cps/admin.py:926
+#: cps/admin.py:909 cps/admin.py:915 cps/admin.py:925 cps/admin.py:935
 #: cps/themes/caliblur/templates/modal_dialogs.html:29
 #: cps/themes/caliblur/templates/user_table.html:41
 #: cps/themes/caliblur/templates/user_table.html:58
@@ -239,7 +245,7 @@ msgstr "Calibre-Webの同期DBを削除して強制的にKoboリーダーと同�
 msgid "Deny"
 msgstr "拒否"
 
-#: cps/admin.py:902 cps/admin.py:908 cps/admin.py:918 cps/admin.py:928
+#: cps/admin.py:911 cps/admin.py:917 cps/admin.py:927 cps/admin.py:937
 #: cps/themes/caliblur/templates/modal_dialogs.html:28
 #: cps/themes/caliblur/templates/user_table.html:44
 #: cps/themes/caliblur/templates/user_table.html:61
@@ -249,355 +255,360 @@ msgstr "拒否"
 msgid "Allow"
 msgstr "許可"
 
-#: cps/admin.py:961
+#: cps/admin.py:998
 #, python-brace-format
 msgid "{} sync entries deleted"
 msgstr "{}件の同期項目を削除しました"
 
-#: cps/admin.py:1002
+#: cps/admin.py:1034 cps/admin.py:1072
 msgid "Tag not found"
 msgstr "タグが見つかりません"
 
-#: cps/admin.py:1020
+#: cps/admin.py:1046
+msgid "Custom Column value not found"
+msgstr "カスタム列の値が見つかりません"
+
+#: cps/admin.py:1090
 msgid "Invalid Action"
 msgstr "無効なアクションです"
 
-#: cps/admin.py:1143
+#: cps/admin.py:1213
 #, python-format
 msgid "Invalid reverse proxy trusted IP/CIDR entry: %(entry)s"
-msgstr ""
+msgstr "無効なリバースプロキシの信頼できるIP/CIDRエントリー：%(entry)s"
 
-#: cps/admin.py:1154
+#: cps/admin.py:1224
 #, python-format
 msgid "Invalid %(label)s: %(value)s"
-msgstr ""
+msgstr "無効な%(label)s：%(value)s"
 
-#: cps/admin.py:1172
+#: cps/admin.py:1242
 msgid "client_secrets.json Is Not Configured For Web Application"
 msgstr "client_secrets.jsonがWebアプリケーション用に設定されていません"
 
-#: cps/admin.py:1217
+#: cps/admin.py:1287
 msgid "Logfile Location is not Valid, Please Enter Correct Path"
 msgstr "ログファイルの場所が無効です。正しいパスを入力してください"
 
-#: cps/admin.py:1223
+#: cps/admin.py:1293
 msgid "Access Logfile Location is not Valid, Please Enter Correct Path"
 msgstr "アクセスログファイルの場所が無効です。正しいパスを入力してください"
 
-#: cps/admin.py:1257
+#: cps/admin.py:1327
 msgid "Please Enter a LDAP Provider, Port, DN and User Object Identifier"
 msgstr "LDAPのプロバイダ、ポート番号、DN、ユーザーIDを入力してください"
 
-#: cps/admin.py:1263
+#: cps/admin.py:1333
 msgid "Please Enter a LDAP Service Account and Password"
 msgstr "LDAPのサービスアカウント名とパスワードを入力してください"
 
-#: cps/admin.py:1266
+#: cps/admin.py:1336
 msgid "Please Enter a LDAP Service Account"
 msgstr "LDAPのサービスアカウント名を入力してください"
 
-#: cps/admin.py:1271
+#: cps/admin.py:1341
 #, python-format
 msgid "LDAP Group Object Filter Needs to Have One \"%s\" Format Identifier"
 msgstr "LDAPのグループフィルタには \"%s\" というフォーマットのIDが一つ必要です"
 
-#: cps/admin.py:1273
+#: cps/admin.py:1343
 msgid "LDAP Group Object Filter Has Unmatched Parenthesis"
 msgstr "LDAPのグループフィルタ内の括弧が一致しません"
 
-#: cps/admin.py:1277
+#: cps/admin.py:1347
 #, python-format
 msgid "LDAP User Object Filter needs to Have One \"%s\" Format Identifier"
 msgstr "LDAPのユーザーフィルタには \"%s\" というフォーマットのIDが一つ必要です"
 
-#: cps/admin.py:1279
+#: cps/admin.py:1349
 msgid "LDAP User Object Filter Has Unmatched Parenthesis"
 msgstr "LDAPのユーザーフィルタ内の括弧が一致しません"
 
-#: cps/admin.py:1286
+#: cps/admin.py:1356
 #, python-format
 msgid "LDAP Member User Filter needs to Have One \"%s\" Format Identifier"
 msgstr "LDAPのメンバーフィルタには \"%s\" というフォーマットのIDが一つ必要です"
 
-#: cps/admin.py:1288
+#: cps/admin.py:1358
 msgid "LDAP Member User Filter Has Unmatched Parenthesis"
 msgstr "LDAPのメンバーフィルタ内の括弧が一致しません"
 
-#: cps/admin.py:1295
+#: cps/admin.py:1365
 msgid "LDAP CACertificate, Certificate or Key Location is not Valid, Please Enter Correct Path"
 msgstr "LDAPのCA証明書、証明書、キーの場所が無効です。正しいパスを入力してください"
 
-#: cps/admin.py:1326 cps/themes/caliblur/templates/admin.html:65
+#: cps/admin.py:1396 cps/themes/caliblur/templates/admin.html:65
 #: cps/themes/standard/templates/admin.html:71
 msgid "Add New User"
 msgstr "新規ユーザーを追加"
 
-#: cps/admin.py:1335 cps/themes/caliblur/templates/admin.html:89
+#: cps/admin.py:1405 cps/themes/caliblur/templates/admin.html:89
 #: cps/themes/standard/templates/admin.html:101
 msgid "Edit Email Server Settings"
 msgstr "メールサーバー設定を編集"
 
-#: cps/admin.py:1354
+#: cps/admin.py:1424
 msgid "Success! Gmail Account Verified."
-msgstr ""
+msgstr "完了しました！Gmailアカウントが認証されました。"
 
-#: cps/admin.py:1374 cps/admin.py:1377 cps/admin.py:1762 cps/admin.py:1983
-#: cps/admin.py:2081 cps/admin.py:2202 cps/editbooks.py:170
+#: cps/admin.py:1444 cps/admin.py:1447 cps/admin.py:1840 cps/admin.py:2061
+#: cps/admin.py:2159 cps/admin.py:2280 cps/editbooks.py:170
 #: cps/editbooks.py:787 cps/editbooks.py:1555 cps/shelf.py:90 cps/shelf.py:144
 #: cps/shelf.py:194 cps/shelf.py:237 cps/shelf.py:287 cps/shelf.py:327
-#: cps/shelf.py:401 cps/shelf.py:519 cps/tasks/convert.py:162 cps/web.py:1550
+#: cps/shelf.py:401 cps/shelf.py:519 cps/tasks/convert.py:162 cps/web.py:1615
 #, python-format
 msgid "Oops! Database Error: %(error)s."
 msgstr "DBエラー: %(error)s"
 
-#: cps/admin.py:1384
+#: cps/admin.py:1454
 #, python-format
 msgid "Test e-mail queued for sending to %(email)s, please check Tasks for result"
 msgstr "%(email)s へのテストメール送信がキューに追加されました。結果を見るにはタスクを確認してください"
 
-#: cps/admin.py:1387
+#: cps/admin.py:1457
 #, python-format
 msgid "There was an error sending the Test e-mail: %(res)s"
 msgstr "%(res)s へのテストメール送信中にエラーが発生しました"
 
-#: cps/admin.py:1389
+#: cps/admin.py:1459
 msgid "Please configure your e-mail address first..."
 msgstr "初めにメールアドレスを設定してください"
 
-#: cps/admin.py:1391
+#: cps/admin.py:1461
 msgid "Email Server Settings updated"
 msgstr "メールサーバーの設定を更新しました"
 
-#: cps/admin.py:1414 cps/themes/caliblur/templates/admin.html:134
+#: cps/admin.py:1484 cps/themes/caliblur/templates/admin.html:134
 #: cps/themes/standard/templates/admin.html:166
 msgid "Edit Scheduled Tasks Settings"
 msgstr "スケジュールタスク設定を編集"
 
-#: cps/admin.py:1426
+#: cps/admin.py:1496
 msgid "Invalid start time for task specified"
 msgstr "指定したタスクの開始時刻が無効です"
 
-#: cps/admin.py:1431
+#: cps/admin.py:1501
 msgid "Invalid duration for task specified"
 msgstr "指定したタスクの期間が無効です"
 
-#: cps/admin.py:1441
+#: cps/admin.py:1511
 msgid "Scheduled tasks settings updated"
 msgstr "スケジュールタスクの設定を更新しました"
 
-#: cps/admin.py:1451 cps/admin.py:1500 cps/admin.py:2198 cps/web.py:1349
+#: cps/admin.py:1521 cps/admin.py:1567 cps/admin.py:1575 cps/admin.py:2276
+#: cps/web.py:1350
 msgid "Oops! An unknown error occurred. Please try again later."
 msgstr "不明なエラーが発生しました。あとで再試行してください。"
 
-#: cps/admin.py:1455
+#: cps/admin.py:1525
 msgid "Settings DB is not Writeable"
 msgstr "設定DBが書き込みできません"
 
-#: cps/admin.py:1485 cps/admin.py:2190
+#: cps/admin.py:1555 cps/admin.py:2268
 #, python-format
 msgid "Edit User %(nick)s"
 msgstr "ユーザー %(nick)s を編集"
 
-#: cps/admin.py:1497
-#, python-format
-msgid "Success! Password for user %(user)s reset"
-msgstr ""
-
-#: cps/admin.py:1503
+#: cps/admin.py:1570
 msgid "Oops! Please configure the SMTP mail settings."
-msgstr ""
+msgstr "おっと！SMTPメール設定を行ってください。"
 
-#: cps/admin.py:1514
+#: cps/admin.py:1580
+#, python-format
+msgid "Success! Password reset instructions sent to %(user)s"
+msgstr "成功しました！パスワードリセットの手順が%(user)sに送信されました"
+
+#: cps/admin.py:1592
 msgid "Logfile viewer"
 msgstr "ログファイルビューア"
 
-#: cps/admin.py:1580
+#: cps/admin.py:1658
 msgid "Requesting update package"
 msgstr "更新データを要求中"
 
-#: cps/admin.py:1581
+#: cps/admin.py:1659
 msgid "Downloading update package"
 msgstr "更新データをダウンロード中"
 
-#: cps/admin.py:1582
+#: cps/admin.py:1660
 msgid "Unzipping update package"
 msgstr "更新データを展開中"
 
-#: cps/admin.py:1583
+#: cps/admin.py:1661
 msgid "Replacing files"
 msgstr "ファイルを置換中"
 
-#: cps/admin.py:1584
+#: cps/admin.py:1662
 msgid "Database connections are closed"
 msgstr "DB接続を切断"
 
-#: cps/admin.py:1585
+#: cps/admin.py:1663
 msgid "Stopping server"
 msgstr "サーバー停止中"
 
-#: cps/admin.py:1586
+#: cps/admin.py:1664
 msgid "Update finished, please press okay and reload page"
 msgstr "アップデート完了、OKを押してページを再読み込みしてください"
 
-#: cps/admin.py:1587 cps/admin.py:1588 cps/admin.py:1589 cps/admin.py:1590
-#: cps/admin.py:1591 cps/admin.py:1592
+#: cps/admin.py:1665 cps/admin.py:1666 cps/admin.py:1667 cps/admin.py:1668
+#: cps/admin.py:1669 cps/admin.py:1670
 msgid "Update failed:"
 msgstr "アップデート失敗:"
 
-#: cps/admin.py:1587 cps/updater.py:391 cps/updater.py:626 cps/updater.py:628
+#: cps/admin.py:1665 cps/updater.py:391 cps/updater.py:626 cps/updater.py:628
 msgid "HTTP Error"
 msgstr "HTTPエラー"
 
-#: cps/admin.py:1588 cps/updater.py:393 cps/updater.py:630
+#: cps/admin.py:1666 cps/updater.py:393 cps/updater.py:630
 msgid "Connection error"
 msgstr "接続エラー"
 
-#: cps/admin.py:1589 cps/updater.py:395 cps/updater.py:632
+#: cps/admin.py:1667 cps/updater.py:395 cps/updater.py:632
 msgid "Timeout while establishing connection"
 msgstr "接続確立中にタイムアウトしました"
 
-#: cps/admin.py:1590 cps/updater.py:397 cps/updater.py:634
+#: cps/admin.py:1668 cps/updater.py:397 cps/updater.py:634
 msgid "General error"
 msgstr "エラー発生"
 
-#: cps/admin.py:1591
+#: cps/admin.py:1669
 msgid "Update file could not be saved in temp dir"
 msgstr "更新データを一時フォルダに保存できませんでした"
 
-#: cps/admin.py:1592
+#: cps/admin.py:1670
 msgid "Files could not be replaced during update"
 msgstr "更新中にファイルを置換できませんでした"
 
-#: cps/admin.py:1616
+#: cps/admin.py:1694
 msgid "Failed to extract at least One LDAP User"
 msgstr "少なくとも1人のLDAPユーザーの抽出に失敗しました"
 
-#: cps/admin.py:1661
+#: cps/admin.py:1739
 msgid "Failed to Create at Least One LDAP User"
 msgstr "少なくとも1人のLDAPユーザーの作成に失敗しました"
 
-#: cps/admin.py:1674
+#: cps/admin.py:1752
 #, python-format
 msgid "Error: %(ldaperror)s"
 msgstr "エラー: %(ldaperror)s"
 
-#: cps/admin.py:1678
+#: cps/admin.py:1756
 msgid "Error: No user returned in response of LDAP server"
 msgstr "エラー: LDAPサーバーのレスポンスでユーザーが返されません"
 
-#: cps/admin.py:1714
+#: cps/admin.py:1792
 msgid "At Least One LDAP User Not Found in Database"
 msgstr "DB内にLDAPユーザーが1人も見つかりません"
 
-#: cps/admin.py:1716
+#: cps/admin.py:1794
 #, python-brace-format
 msgid "{} User Successfully Imported"
 msgstr "{}人のユーザーをインポートしました"
 
-#: cps/admin.py:1774
+#: cps/admin.py:1852
 msgid "Books path not valid"
-msgstr ""
+msgstr "書籍のパスが無効です"
 
-#: cps/admin.py:1780
+#: cps/admin.py:1858
 msgid "DB Location is not Valid, Please Enter Correct Path"
 msgstr "DBの場所が無効です。正しいパスを入力してください"
 
-#: cps/admin.py:1808
+#: cps/admin.py:1886
 msgid "DB is not Writeable"
 msgstr "DBへの書き込みができません"
 
-#: cps/admin.py:1822
+#: cps/admin.py:1900
 msgid "Keyfile Location is not Valid, Please Enter Correct Path"
 msgstr "キーファイルの場所が無効です。正しいパスを入力してください"
 
-#: cps/admin.py:1826
+#: cps/admin.py:1904
 msgid "Certfile Location is not Valid, Please Enter Correct Path"
 msgstr "証明書ファイルの場所が無効です。正しいパスを入力してください"
 
-#: cps/admin.py:1842 cps/admin.py:1847
+#: cps/admin.py:1920 cps/admin.py:1925
 #, python-format
 msgid "Kobo sync batch size has to be between 1 and %(max)d"
 msgstr "Kobo 同期のバッチサイズは 1 から %(max)d の間である必要があります"
 
-#: cps/admin.py:1863
+#: cps/admin.py:1941
 msgid "Kepubify binary not found"
-msgstr ""
+msgstr "Kepubifyバイナリが見つかりません"
 
-#: cps/admin.py:1912
+#: cps/admin.py:1990
 msgid "reverse proxy login header name"
-msgstr ""
+msgstr "リバースプロキシログインヘッダー名"
 
-#: cps/admin.py:1922
+#: cps/admin.py:2000
 msgid "reverse proxy shared secret header name"
-msgstr ""
+msgstr "リバースプロキシ共有秘密鍵ヘッダー名"
 
-#: cps/admin.py:1931
+#: cps/admin.py:2009
 msgid "Please configure both reverse proxy shared secret header name and secret"
-msgstr ""
+msgstr "リバースプロキシの共有シークレットヘッダー名とシークレットの両方を設定してください"
 
-#: cps/admin.py:1935
+#: cps/admin.py:2013
 msgid "Please configure reverse proxy shared secret header name and secret or disable the feature"
-msgstr ""
+msgstr "リバースプロキシの共有秘密鍵のヘッダー名と秘密鍵を設定するか、機能を無効にしてください"
 
-#: cps/admin.py:1940
+#: cps/admin.py:2018
 msgid "Please configure at least one trusted reverse proxy IP or CIDR"
-msgstr ""
+msgstr "少なくとも1つの信頼できるリバースプロキシIPまたはCIDRを設定してください"
 
-#: cps/admin.py:1964
+#: cps/admin.py:2042
 msgid "Password length has to be between 1 and 40"
-msgstr ""
+msgstr "パスワードの長さは1～40文字でなければなりません"
 
-#: cps/admin.py:1975 cps/helper.py:1034
+#: cps/admin.py:2053 cps/helper.py:1073
 msgid "Please specify a valid UnRar directory"
-msgstr ""
+msgstr "有効なUnRarディレクトリを指定してください"
 
-#: cps/admin.py:2022
+#: cps/admin.py:2100
 msgid "Database Settings updated"
 msgstr "DB設定を更新しました"
 
-#: cps/admin.py:2030
+#: cps/admin.py:2108
 msgid "Database Configuration"
 msgstr "DB設定"
 
-#: cps/admin.py:2045 cps/web.py:1319
+#: cps/admin.py:2123 cps/web.py:1320
 msgid "Oops! Please complete all fields."
 msgstr "全ての項目を入力してください"
 
-#: cps/admin.py:2054
+#: cps/admin.py:2132
 msgid "E-mail is not from valid domain"
 msgstr "このメールは有効なドメインからのものではありません"
 
-#: cps/admin.py:2060
+#: cps/admin.py:2138
 msgid "Add new user"
 msgstr "新規ユーザー追加"
 
-#: cps/admin.py:2071
+#: cps/admin.py:2149
 #, python-format
 msgid "User '%(user)s' created"
 msgstr "ユーザー '%(user)s' を作成しました"
 
-#: cps/admin.py:2077
+#: cps/admin.py:2155
 msgid "Oops! An account already exists for this Email. or name."
 msgstr "このメールアドレスかニックネームで登録されたアカウントがすでに存在します。"
 
-#: cps/admin.py:2107
+#: cps/admin.py:2185
 #, python-format
 msgid "User '%(nick)s' deleted"
 msgstr "ユーザー '%(nick)s' を削除しました"
 
-#: cps/admin.py:2110
+#: cps/admin.py:2188
 msgid "Can't delete Guest User"
 msgstr "ゲストユーザーは削除できません"
 
-#: cps/admin.py:2113
+#: cps/admin.py:2191
 msgid "No admin user remaining, can't delete user"
 msgstr "管理者ユーザーが残っておらず、ユーザーを削除できません"
 
-#: cps/admin.py:2168 cps/web.py:1499
+#: cps/admin.py:2246 cps/web.py:1564
 msgid "Email can't be empty and has to be a valid Email"
-msgstr ""
+msgstr "メールアドレスは空欄にできず、有効なメールアドレスである必要があります"
 
-#: cps/admin.py:2194
+#: cps/admin.py:2272
 #, python-format
 msgid "User '%(nick)s' updated"
 msgstr "ユーザー '%(nick)s' を更新しました"
@@ -624,13 +635,13 @@ msgid "Execution permissions missing"
 msgstr "実行権限がありません"
 
 #: cps/db.py:1136 cps/themes/caliblur/templates/config_edit.html:223
-#: cps/themes/caliblur/templates/config_view_edit.html:61
+#: cps/themes/caliblur/templates/config_view_edit.html:62
 #: cps/themes/caliblur/templates/email_edit.html:43
 #: cps/themes/standard/templates/config_edit.html:223
-#: cps/themes/standard/templates/config_view_edit.html:61
-#: cps/themes/standard/templates/email_edit.html:49 cps/web.py:582
-#: cps/web.py:616 cps/web.py:661 cps/web.py:701 cps/web.py:728 cps/web.py:1014
-#: cps/web.py:1044 cps/web.py:1089 cps/web.py:1117 cps/web.py:1156
+#: cps/themes/standard/templates/config_view_edit.html:62
+#: cps/themes/standard/templates/email_edit.html:49 cps/web.py:583
+#: cps/web.py:617 cps/web.py:662 cps/web.py:702 cps/web.py:729 cps/web.py:1015
+#: cps/web.py:1045 cps/web.py:1090 cps/web.py:1118 cps/web.py:1157
 msgid "None"
 msgstr "なし"
 
@@ -645,11 +656,11 @@ msgstr "変換元の形式または変換後の形式が指定されていませ
 
 #: cps/editbooks.py:189 cps/editbooks.py:197
 msgid "Source format for conversion not supported"
-msgstr ""
+msgstr "変換用のソース形式がサポートされていません"
 
 #: cps/editbooks.py:201
 msgid "Destination format for conversion not supported"
-msgstr ""
+msgstr "変換先の形式がサポートされていません"
 
 #: cps/editbooks.py:209
 #, python-format
@@ -663,19 +674,19 @@ msgstr "この本の変換中にエラーが発生しました: %(res)s"
 
 #: cps/editbooks.py:262
 msgid "Invalid request"
-msgstr ""
+msgstr "無効なリクエスト"
 
 #: cps/editbooks.py:320
 msgid "Changes successfully applied"
-msgstr ""
+msgstr "変更は適用されました。"
 
 #: cps/editbooks.py:340
 msgid "Value is missing on request"
-msgstr ""
+msgstr "リクエストに値がありません"
 
 #: cps/editbooks.py:342 cps/editbooks.py:349 cps/editbooks.py:656
-#: cps/editbooks.py:1197 cps/web.py:549 cps/web.py:1591 cps/web.py:1637
-#: cps/web.py:1687
+#: cps/editbooks.py:1197 cps/web.py:550 cps/web.py:1656 cps/web.py:1702
+#: cps/web.py:1752
 msgid "Oops! Selected book is unavailable. File does not exist or is not accessible"
 msgstr "選択した本は利用できません。ファイルが存在しないか、アクセスできません"
 
@@ -707,7 +718,7 @@ msgstr "アップロードした本はすでにライブラリに存在します
 
 #: cps/editbooks.py:998 cps/editbooks.py:1491
 msgid "File type isn't allowed to be uploaded to this server"
-msgstr ""
+msgstr "このサーバーには、この種類のファイルをアップロードできません"
 
 #: cps/editbooks.py:1004 cps/editbooks.py:1502
 #, python-format
@@ -743,7 +754,7 @@ msgstr "本を削除する権限がありません"
 #: cps/editbooks.py:1190
 #, python-brace-format
 msgid "Book with id \"{}\" could not be deleted: not found"
-msgstr ""
+msgstr "IDが「{}」の帳簿を削除できませんでした：見つかりません"
 
 #: cps/editbooks.py:1232
 msgid "edit metadata"
@@ -752,7 +763,7 @@ msgstr "メタデータを編集"
 #: cps/editbooks.py:1294
 #, python-format
 msgid "Seriesindex: %(seriesindex)s is not a valid number, skipping"
-msgstr ""
+msgstr "シリーズインデックス：%(seriesindex)sは有効な番号ではありません。スキップします"
 
 #: cps/editbooks.py:1496
 msgid "User has no rights to upload additional file formats"
@@ -780,20 +791,20 @@ msgstr "ファイル形式 %(ext)s が %(book)s に追加されました"
 
 #: cps/error_handler.py:107
 msgid "Please wait one minute to register next user"
-msgstr ""
+msgstr "次のユーザーを登録するには1分お待ちください"
 
 #: cps/error_handler.py:108 cps/themes/caliblur/templates/layout.html:71
 #: cps/themes/caliblur/templates/login.html:31
 #: cps/themes/standard/templates/layout.html:82
-#: cps/themes/standard/templates/register.html:17 cps/web.py:1316
-#: cps/web.py:1320 cps/web.py:1326 cps/web.py:1350 cps/web.py:1354
-#: cps/web.py:1367 cps/web.py:1370
+#: cps/themes/standard/templates/register.html:17 cps/web.py:1317
+#: cps/web.py:1321 cps/web.py:1327 cps/web.py:1351 cps/web.py:1355
+#: cps/web.py:1368 cps/web.py:1371
 msgid "Register"
 msgstr "登録"
 
 #: cps/error_handler.py:112
 msgid "Please wait one minute before next login"
-msgstr ""
+msgstr "次のログインまで1分お待ちください"
 
 #: cps/gdrive.py:58
 msgid "Google Drive setup not completed, try to deactivate and activate Google Drive again"
@@ -818,55 +829,55 @@ msgstr "Googleドライブ: %(fn)s に %(format)s はありません"
 msgid "%(format)s not found: %(fn)s"
 msgstr "%(format)s がありません: %(fn)s"
 
-#: cps/helper.py:100 cps/helper.py:231
+#: cps/helper.py:100 cps/helper.py:253
 #: cps/themes/caliblur/templates/detail.html:125
 #: cps/themes/caliblur/templates/detail.html:126
 #: cps/themes/standard/templates/detail.html:66
 msgid "Send to eReader"
 msgstr "E-Readerに送信"
 
-#: cps/helper.py:101 cps/helper.py:121 cps/helper.py:233
+#: cps/helper.py:101 cps/helper.py:121 cps/helper.py:255
 msgid "This Email has been sent via Calibre-Web."
-msgstr ""
+msgstr "このメールはCalibre-Webから送信されました。"
 
 #: cps/helper.py:119
 msgid "Calibre-Web Test Email"
-msgstr ""
+msgstr "Calibre-Webテストメール"
 
 #: cps/helper.py:120
 msgid "Test Email"
-msgstr ""
+msgstr "テストメール"
 
-#: cps/helper.py:128
+#: cps/helper.py:128 cps/helper.py:152
 #, python-format
 msgid "Hi %(name)s!"
-msgstr ""
+msgstr "%(name)sさん、こんにちは！"
 
 #: cps/helper.py:130
 msgid "Your account at Calibre-Web has been created."
-msgstr ""
+msgstr "Calibre-Webのアカウントが作成されました。"
 
 #: cps/helper.py:131
 msgid "Please log in using the following information:"
-msgstr ""
+msgstr "次の情報を使用してログインしてください。"
 
 #: cps/helper.py:132
 #, python-format
 msgid "Username: %(name)s"
-msgstr ""
+msgstr "ユーザー名：%(name)s"
 
 #: cps/helper.py:133
 #, python-format
 msgid "Password: %(password)s"
-msgstr ""
+msgstr "パスワード：%(password)s"
 
 #: cps/helper.py:134
 msgid "Don't forget to change your password after your first login."
-msgstr ""
+msgstr "初回ログイン後は、パスワードを変更することをお忘れなく。"
 
-#: cps/helper.py:135
-msgid "Regards,"
-msgstr ""
+#: cps/helper.py:135 cps/helper.py:157
+msgid "Regards"
+msgstr "よろしくお願いいたします"
 
 #: cps/helper.py:137
 msgid "Get Started with Calibre-Web"
@@ -875,162 +886,183 @@ msgstr "Calibre-Webを始める"
 #: cps/helper.py:144
 #, python-format
 msgid "Registration Email for user: %(name)s"
-msgstr ""
+msgstr "ユーザーの登録用メールアドレス：%(name)s"
 
-#: cps/helper.py:155 cps/helper.py:161
+#: cps/helper.py:153
+msgid "You requested a password reset for your Calibre-Web account."
+msgstr "Calibre-Webアカウントのパスワードリセットをリクエストされました。"
+
+#: cps/helper.py:154
+msgid "Use the following link to set a new password:"
+msgstr "次のリンクを使用して、新しいパスワードを設定してください。"
+
+#: cps/helper.py:156
+msgid "If you did not request this, you can ignore this email."
+msgstr "この変更をリクエストしていない場合は、無視していただいて大丈夫です。"
+
+#: cps/helper.py:159
+msgid "Reset your Calibre-Web password"
+msgstr "Calibre-Webのパスワードをリセットする"
+
+#: cps/helper.py:166
+#, python-format
+msgid "Password reset email for user: %(name)s"
+msgstr "ユーザーのパスワードリセット用メール：%(name)s"
+
+#: cps/helper.py:177 cps/helper.py:183
 #, python-format
 msgid "Convert %(orig)s to %(format)s and send to eReader"
-msgstr ""
+msgstr "%(orig)sを%(format)sに変換してeReaderに送信"
 
-#: cps/helper.py:180 cps/helper.py:184 cps/helper.py:188
+#: cps/helper.py:202 cps/helper.py:206 cps/helper.py:210
 #, python-format
 msgid "Send %(format)s to eReader"
-msgstr ""
+msgstr "%(format)sをeリーダーに送信"
 
-#: cps/helper.py:228
+#: cps/helper.py:250
 #, python-format
 msgid "%(book)s send to eReader"
-msgstr ""
+msgstr "%(book)sをeReaderに送信"
 
-#: cps/helper.py:235
+#: cps/helper.py:257
 msgid "The requested file could not be read. Maybe wrong permissions?"
 msgstr "要求されたファイルを読み込めませんでした。権限設定が正しいか確認してください。"
 
-#: cps/helper.py:348
+#: cps/helper.py:370
 #, python-brace-format
 msgid "Read status could not set: {}"
 msgstr "読み込みステータスを設定できません: {}"
 
-#: cps/helper.py:371
+#: cps/helper.py:393
 #, python-format
 msgid "Deleting bookfolder for book %(id)s failed, path has subfolders: %(path)s"
 msgstr "%(id)s の本フォルダの削除に失敗しました。そこにはサブフォルダがあります: %(path)s"
 
-#: cps/helper.py:377
+#: cps/helper.py:399
 #, python-format
 msgid "Deleting book %(id)s failed: %(message)s"
 msgstr "本 %(id)s の削除に失敗しました: %(message)s"
 
-#: cps/helper.py:388
+#: cps/helper.py:410
 #, python-format
 msgid "Deleting book %(id)s from database only, book path in database not valid: %(path)s"
 msgstr "本 %(id)s はDBのみから削除されます。DB内の本のパスが有効ではありません: %(path)s"
 
-#: cps/helper.py:402
+#: cps/helper.py:424
 #, python-format
 msgid "Moving book path of Book %(book_id)s to: '%(src)s' failed with error: %(error)s"
-msgstr ""
+msgstr "帳簿%(book_id)sの帳簿パスを「%(src)s」に移動できませんでした。エラー：%(error)s"
 
-#: cps/helper.py:461
+#: cps/helper.py:483
 #, python-format
 msgid "Rename author from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
 msgstr "エラー: %(error)s により、著者名を %(src)s から %(dest)s に変更できませんでした"
 
-#: cps/helper.py:531 cps/helper.py:540
+#: cps/helper.py:553 cps/helper.py:562
 #, python-format
 msgid "File %(file)s not found on Google Drive"
 msgstr "ファイル %(file)s はGoogleドライブ上にありません"
 
-#: cps/helper.py:584
+#: cps/helper.py:606
 #, python-format
 msgid "Rename title from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
 msgstr "エラー: %(error)s により、タイトルを %(src)s から %(dest)s に変更できませんでした"
 
-#: cps/helper.py:603
+#: cps/helper.py:625
 #, python-format
 msgid "Book path %(path)s not found on Google Drive"
 msgstr "本のパス %(path)s はGoogleドライブ上にありません"
 
-#: cps/helper.py:663
+#: cps/helper.py:702
 msgid "Found an existing account for this Email address"
-msgstr ""
+msgstr "このメールアドレスに既存のアカウントが見つかりました"
 
-#: cps/helper.py:671
+#: cps/helper.py:710
 msgid "This username is already taken"
 msgstr "このユーザー名はすでに使われています"
 
-#: cps/helper.py:685
+#: cps/helper.py:724
 msgid "Invalid Email address format"
-msgstr ""
+msgstr "メールアドレスの書式が不正です"
 
-#: cps/helper.py:707
+#: cps/helper.py:746
 msgid "Password doesn't comply with password validation rules"
-msgstr ""
+msgstr "パスワードがパスワード検証ルールに準拠していません"
 
-#: cps/helper.py:853
+#: cps/helper.py:892
 msgid "Python module 'advocate' is not installed but is needed for cover uploads"
 msgstr "表紙のアップロードに必要なPythonモジュール 'advocate' がインストールされていません"
 
-#: cps/helper.py:863
+#: cps/helper.py:902
 msgid "Error Downloading Cover"
 msgstr "表紙のダウンロードに失敗しました"
 
-#: cps/helper.py:866
+#: cps/helper.py:905
 msgid "Cover Format Error"
 msgstr "表紙形式エラー"
 
-#: cps/helper.py:869
+#: cps/helper.py:908
 msgid "You are not allowed to access localhost or the local network for cover uploads"
 msgstr "表紙アップロードのためにlocalhostやローカルネットワークにアクセスすることは許可されていません"
 
-#: cps/helper.py:879
+#: cps/helper.py:918
 msgid "Failed to create path for cover"
 msgstr "表紙ファイルの作成に失敗しました"
 
-#: cps/helper.py:895
+#: cps/helper.py:934
 msgid "Cover-file is not a valid image file, or could not be stored"
 msgstr "表紙ファイルが有効な画像ファイルでないか、または保存できませんでした"
 
-#: cps/helper.py:906
+#: cps/helper.py:945
 msgid "Only jpg/jpeg/png/webp/bmp files are supported as coverfile"
 msgstr "表紙ファイルは jpg/jpeg/png/webp/bmp のみ対応しています"
 
-#: cps/helper.py:918
+#: cps/helper.py:957
 msgid "Invalid cover file content"
 msgstr "表紙ファイルの内容が無効です"
 
-#: cps/helper.py:922
+#: cps/helper.py:961
 msgid "Only jpg/jpeg files are supported as coverfile"
 msgstr "表紙ファイルは jpg/jpeg のみ対応しています"
 
-#: cps/helper.py:1016 cps/helper.py:1179
+#: cps/helper.py:1055 cps/helper.py:1218
 msgid "Cover"
-msgstr ""
+msgstr "カバー"
 
-#: cps/helper.py:1044
+#: cps/helper.py:1083
 msgid "Error executing UnRar"
-msgstr ""
+msgstr "UnRarの実行中にエラーが発生しました"
 
-#: cps/helper.py:1052
+#: cps/helper.py:1091
 msgid "Could not find the specified directory"
-msgstr ""
+msgstr "指定されたディレクトリが見つかりませんでした"
 
-#: cps/helper.py:1055
+#: cps/helper.py:1094
 msgid "Please specify a directory, not a file"
-msgstr ""
+msgstr "ファイルではなく、ディレクトリを指定してください"
 
-#: cps/helper.py:1069
+#: cps/helper.py:1108
 msgid "Calibre binaries not viable"
-msgstr ""
+msgstr "Calibreバイナリは実行できません"
 
-#: cps/helper.py:1078
+#: cps/helper.py:1117
 #, python-format
 msgid "Missing calibre binaries: %(missing)s"
-msgstr ""
+msgstr "calibreバイナリがありません：%(missing)s"
 
-#: cps/helper.py:1080
+#: cps/helper.py:1119
 #, python-format
 msgid "Missing executable permissions: %(missing)s"
-msgstr ""
+msgstr "実行可能ファイルの権限がありません：%(missing)s"
 
-#: cps/helper.py:1085
+#: cps/helper.py:1124
 msgid "Error executing Calibre"
-msgstr ""
+msgstr "Calibreの実行中にエラーが発生しました"
 
-#: cps/helper.py:1181 cps/themes/caliblur/templates/admin.html:158
+#: cps/helper.py:1220 cps/themes/caliblur/templates/admin.html:158
 #: cps/themes/standard/templates/admin.html:199
 msgid "Queue all books for metadata backup"
-msgstr ""
+msgstr "すべての書籍をメタデータバックアップのキューに入れる"
 
 #: cps/kobo_auth.py:93
 msgid "Please access Calibre-Web from non localhost to get valid api_endpoint for kobo device"
@@ -1045,73 +1077,63 @@ msgstr "Kobo設定"
 msgid "Register with %(provider)s"
 msgstr "%(provider)s で登録"
 
-#: cps/oauth_bb.py:140
+#: cps/oauth_bb.py:145
 #, python-format
 msgid "This %(oauth)s account is already linked to a different user"
-msgstr ""
+msgstr "この%(oauth)sアカウントはすでに別のユーザーに紐づけられています"
 
-#: cps/oauth_bb.py:147 cps/remotelogin.py:150
+#: cps/oauth_bb.py:152 cps/remotelogin.py:150
 #, python-format
 msgid "Success! You are now logged in as: %(nickname)s"
 msgstr "%(nickname)s としてログイン中"
 
-#: cps/oauth_bb.py:157
+#: cps/oauth_bb.py:162
 #, python-format
 msgid "Link to %(oauth)s Succeeded"
 msgstr "%(oauth)s との連携に成功しました"
 
-#: cps/oauth_bb.py:164
+#: cps/oauth_bb.py:169
 msgid "Login failed, No User Linked With OAuth Account"
 msgstr "ログイン失敗、OAuthアカウントと連携しているユーザーが存在しません"
 
-#: cps/oauth_bb.py:206
+#: cps/oauth_bb.py:211
 #, python-format
 msgid "Unlink to %(oauth)s Succeeded"
 msgstr "%(oauth)s との連携解除に成功しました"
 
-#: cps/oauth_bb.py:211
+#: cps/oauth_bb.py:216
 #, python-format
 msgid "Unlink to %(oauth)s Failed"
 msgstr "%(oauth)s との連携解除に失敗しました"
 
-#: cps/oauth_bb.py:214
+#: cps/oauth_bb.py:219
 #, python-format
 msgid "Not Linked to %(oauth)s"
 msgstr "%(oauth)s と連携していません"
 
-#: cps/oauth_bb.py:271
+#: cps/oauth_bb.py:276
 msgid "Failed to log in with GitHub."
 msgstr "GitHubアカウントでのログインに失敗しました。"
 
-#: cps/oauth_bb.py:277
+#: cps/oauth_bb.py:282
 msgid "Failed to fetch user info from GitHub."
 msgstr "GitHubからのユーザー情報取得に失敗しました。"
 
-#: cps/oauth_bb.py:289
+#: cps/oauth_bb.py:294
 msgid "Failed to log in with Google."
 msgstr "Googleアカウントでのログインに失敗しました。"
 
-#: cps/oauth_bb.py:295
+#: cps/oauth_bb.py:300
 msgid "Failed to fetch user info from Google."
 msgstr "Googleからのユーザー情報取得に失敗しました。"
 
-#: cps/oauth_bb.py:343
+#: cps/oauth_bb.py:351
 msgid "GitHub Oauth error, please retry later."
 msgstr "GitHub OAuth エラー、再度お試しください。"
 
-#: cps/oauth_bb.py:346
-#, python-brace-format
-msgid "GitHub Oauth error: {}"
-msgstr "GitHub OAuth エラー: {}"
-
-#: cps/oauth_bb.py:367
+#: cps/oauth_bb.py:379
 msgid "Google Oauth error, please retry later."
 msgstr "Google OAuth エラー、再度お試しください。"
-
-#: cps/oauth_bb.py:370
-#, python-brace-format
-msgid "Google Oauth error: {}"
-msgstr "Google OAuth エラー: {}"
 
 #: cps/opds.py:309
 #, python-brace-format
@@ -1132,19 +1154,19 @@ msgstr "トークンが無効です"
 #: cps/themes/caliblur/templates/login.html:26
 #: cps/themes/standard/templates/layout.html:81
 #: cps/themes/standard/templates/login.html:7
-#: cps/themes/standard/templates/login.html:31 cps/web.py:1385
+#: cps/themes/standard/templates/login.html:31 cps/web.py:1386
 msgid "Login"
 msgstr "ログイン"
 
 #: cps/remotelogin.py:100
 msgid "Token already approved"
-msgstr ""
+msgstr "トークンはすでに承認されています"
 
 #: cps/remotelogin.py:108
 msgid "Success! Please return to your device"
 msgstr "成功です！端末に戻ってください"
 
-#: cps/render_template.py:60 cps/web.py:423
+#: cps/render_template.py:60 cps/web.py:424
 msgid "Books"
 msgstr "本"
 
@@ -1170,7 +1192,7 @@ msgstr "ダウンロードされた本"
 msgid "Show Downloaded Books"
 msgstr "ダウンロードされた本を表示"
 
-#: cps/render_template.py:77 cps/templates/index.xml:36 cps/web.py:438
+#: cps/render_template.py:77 cps/templates/index.xml:36 cps/web.py:439
 msgid "Top Rated Books"
 msgstr "高評価の本"
 
@@ -1180,16 +1202,16 @@ msgid "Show Top Rated Books"
 msgstr "高評価の本を表示"
 
 #: cps/render_template.py:80 cps/templates/index.xml:63
-#: cps/templates/index.xml:67 cps/web.py:786
+#: cps/templates/index.xml:67 cps/web.py:787
 msgid "Read Books"
 msgstr "既読の本"
 
 #: cps/render_template.py:82
 msgid "Show Read and Unread"
-msgstr ""
+msgstr "既読と未読を表示"
 
 #: cps/render_template.py:84 cps/templates/index.xml:70
-#: cps/templates/index.xml:74 cps/web.py:789
+#: cps/templates/index.xml:74 cps/web.py:790
 msgid "Unread Books"
 msgstr "未読の本"
 
@@ -1211,29 +1233,29 @@ msgstr "ランダムに本を表示"
 
 #: cps/render_template.py:90 cps/templates/index.xml:97
 #: cps/themes/standard/templates/book_table.html:96
-#: cps/themes/standard/templates/book_table.html:298 cps/web.py:1160
+#: cps/themes/standard/templates/book_table.html:298 cps/web.py:1161
 msgid "Categories"
 msgstr "カテゴリ"
 
 #: cps/render_template.py:92 cps/themes/caliblur/templates/user_table.html:160
 #: cps/themes/standard/templates/user_table.html:160
 msgid "Show Category Section"
-msgstr ""
+msgstr "カテゴリセクションを表示"
 
 #: cps/render_template.py:93 cps/templates/index.xml:106
 #: cps/themes/caliblur/templates/book_edit.html:88
 #: cps/themes/standard/templates/book_edit.html:89
 #: cps/themes/standard/templates/book_table.html:97
 #: cps/themes/standard/templates/book_table.html:303
-#: cps/themes/standard/templates/search_form.html:70 cps/web.py:1050
-#: cps/web.py:1062
+#: cps/themes/standard/templates/search_form.html:70 cps/web.py:1051
+#: cps/web.py:1063
 msgid "Series"
 msgstr "シリーズ"
 
 #: cps/render_template.py:95 cps/themes/caliblur/templates/user_table.html:159
 #: cps/themes/standard/templates/user_table.html:159
 msgid "Show Series Section"
-msgstr ""
+msgstr "シリーズセクションを表示"
 
 #: cps/render_template.py:96 cps/templates/index.xml:79
 #: cps/themes/standard/templates/book_table.html:95
@@ -1244,30 +1266,30 @@ msgstr "著者"
 #: cps/render_template.py:98 cps/themes/caliblur/templates/user_table.html:162
 #: cps/themes/standard/templates/user_table.html:162
 msgid "Show Author Section"
-msgstr ""
+msgstr "作成者セクションを表示"
 
 #: cps/render_template.py:100 cps/templates/index.xml:88
 #: cps/themes/standard/templates/book_table.html:101
-#: cps/themes/standard/templates/book_table.html:313 cps/web.py:1018
+#: cps/themes/standard/templates/book_table.html:313 cps/web.py:1019
 msgid "Publishers"
 msgstr "出版社"
 
 #: cps/render_template.py:102 cps/themes/caliblur/templates/user_table.html:165
 #: cps/themes/standard/templates/user_table.html:165
 msgid "Show Publisher Section"
-msgstr ""
+msgstr "パブリッシャーセクションを表示"
 
 #: cps/render_template.py:103 cps/templates/index.xml:115
 #: cps/themes/standard/templates/book_table.html:99
 #: cps/themes/standard/templates/book_table.html:308
-#: cps/themes/standard/templates/search_form.html:108 cps/web.py:1132
+#: cps/themes/standard/templates/search_form.html:108 cps/web.py:1133
 msgid "Languages"
 msgstr "言語"
 
 #: cps/render_template.py:106 cps/themes/caliblur/templates/user_table.html:157
 #: cps/themes/standard/templates/user_table.html:157
 msgid "Show Language Section"
-msgstr ""
+msgstr "言語セクションを表示"
 
 #: cps/render_template.py:107 cps/templates/index.xml:124
 msgid "Ratings"
@@ -1276,7 +1298,7 @@ msgstr "評価"
 #: cps/render_template.py:109 cps/themes/caliblur/templates/user_table.html:166
 #: cps/themes/standard/templates/user_table.html:166
 msgid "Show Ratings Section"
-msgstr ""
+msgstr "評価セクションを表示"
 
 #: cps/render_template.py:110 cps/templates/index.xml:133
 msgid "File formats"
@@ -1285,18 +1307,18 @@ msgstr "ファイル形式"
 #: cps/render_template.py:112 cps/themes/caliblur/templates/user_table.html:167
 #: cps/themes/standard/templates/user_table.html:167
 msgid "Show File Formats Section"
-msgstr ""
+msgstr "ファイル形式セクションを表示"
 
-#: cps/render_template.py:114 cps/web.py:812
+#: cps/render_template.py:114 cps/web.py:813
 msgid "Archived Books"
 msgstr "アーカイブされた本"
 
 #: cps/render_template.py:116 cps/themes/caliblur/templates/user_table.html:168
 #: cps/themes/standard/templates/user_table.html:168
 msgid "Show Archived Books"
-msgstr ""
+msgstr "アーカイブされた書籍を表示"
 
-#: cps/render_template.py:119 cps/web.py:848
+#: cps/render_template.py:119 cps/web.py:849
 msgid "Books List"
 msgstr "本の一覧"
 
@@ -1326,7 +1348,7 @@ msgstr "評価 >= %(rating)s"
 #: cps/search.py:247
 #, python-format
 msgid "Read Status = '%(status)s'"
-msgstr ""
+msgstr "読み取りステータス = '%(status)s'"
 
 #: cps/search.py:365
 msgid "Error on search for custom columns, please restart Calibre-Web"
@@ -1354,7 +1376,7 @@ msgstr "この本は %(shelfname)s にすでに追加されています"
 #: cps/shelf.py:77
 #, python-format
 msgid "%(book_id)s is a invalid Book Id. Could not be added to Shelf"
-msgstr ""
+msgstr "%(book_id)sは無効な書籍IDです。本棚に追加できませんでした"
 
 #: cps/shelf.py:97
 #, python-format
@@ -1363,22 +1385,22 @@ msgstr "本を %(sname)s に追加しました"
 
 #: cps/shelf.py:116
 msgid "You are not allowed to remove a book from the shelf"
-msgstr ""
+msgstr "本を棚から取り除くことはできません"
 
 #: cps/shelf.py:129
 #, python-format
 msgid "No Books are part of the shelf: %(name)s"
-msgstr ""
+msgstr "この棚には本がありません：%(name)s"
 
 #: cps/shelf.py:140
 #, python-format
 msgid "Books have been removed from shelf: %(sname)s"
-msgstr ""
+msgstr "書籍が棚から取り除かれました：%(sname)s"
 
 #: cps/shelf.py:147
 #, python-format
 msgid "Could not remove books from shelf: %(sname)s"
-msgstr ""
+msgstr "本を棚から削除できませんでした：%(sname)s"
 
 #: cps/shelf.py:162
 msgid "You are not allowed to add a book to the shelf"
@@ -1535,155 +1557,176 @@ msgid "No release information available"
 msgstr "リリース情報がありません"
 
 #: cps/themes/caliblur/templates/index.html:6
-#: cps/themes/standard/templates/index.html:6 cps/web.py:465
+#: cps/themes/standard/templates/index.html:6 cps/web.py:466
 msgid "Discover (Random Books)"
 msgstr "本を見つける (ランダムに表示)"
 
-#: cps/web.py:501
+#: cps/web.py:502
 msgid "Hot Books (Most Downloaded)"
 msgstr "人気の本 (最もダウンロードされた本)"
 
-#: cps/web.py:532
+#: cps/web.py:533
 #, python-format
 msgid "Downloaded books by %(user)s"
 msgstr "%(user)s がダウンロードした本"
 
-#: cps/web.py:565
+#: cps/web.py:566
 #, python-format
 msgid "Author: %(name)s"
 msgstr "著者: %(name)s"
 
-#: cps/web.py:601
+#: cps/web.py:602
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "出版社: %(name)s"
 
-#: cps/web.py:629
+#: cps/web.py:630
 #, python-format
 msgid "Series: %(serie)s"
 msgstr "シリーズ: %(serie)s"
 
-#: cps/web.py:643
+#: cps/web.py:644
 msgid "Rating: None"
 msgstr "評価: なし"
 
-#: cps/web.py:652
+#: cps/web.py:653
 #, python-format
 msgid "Rating: %(rating)s stars"
 msgstr "評価: 星%(rating)s"
 
-#: cps/web.py:683
+#: cps/web.py:684
 #, python-format
 msgid "File format: %(format)s"
 msgstr "ファイル形式: %(format)s"
 
-#: cps/web.py:718
+#: cps/web.py:719
 #, python-format
 msgid "Category: %(name)s"
 msgstr "カテゴリ: %(name)s"
 
-#: cps/web.py:747
+#: cps/web.py:748
 #, python-format
 msgid "Language: %(name)s"
 msgstr "言語: %(name)s"
 
 #: cps/themes/caliblur/templates/admin.html:24
-#: cps/themes/standard/templates/admin.html:26 cps/web.py:990
+#: cps/themes/standard/templates/admin.html:26 cps/web.py:991
 msgid "Downloads"
 msgstr "ダウンロード数"
 
-#: cps/web.py:1092
+#: cps/web.py:1093
 msgid "Ratings list"
 msgstr "評価一覧"
 
-#: cps/web.py:1119
+#: cps/web.py:1120
 msgid "File formats list"
 msgstr "ファイル形式一覧"
 
-#: cps/web.py:1286
+#: cps/web.py:1287
 msgid "Book format not supported"
-msgstr ""
+msgstr ".Png 形式のみサポートされています。"
 
-#: cps/web.py:1288
+#: cps/web.py:1289
 msgid "Please configure the SMTP mail settings first..."
-msgstr ""
+msgstr "最初にSMTPメール設定を行ってください..."
 
-#: cps/web.py:1294
+#: cps/web.py:1295
 #, python-format
 msgid "Success! Book queued for sending to %(eReadermail)s"
 msgstr "本の %(eReadermail)s への送信がキューに追加されました"
 
-#: cps/web.py:1297
+#: cps/web.py:1298
 #, python-format
 msgid "Oops! There was an error sending book: %(res)s"
 msgstr "%(res)s を送信中にエラーが発生しました"
 
-#: cps/web.py:1299
+#: cps/web.py:1300
 msgid "Oops! Please update your profile with a valid eReader Email."
-msgstr ""
+msgstr "おっと！有効なeReaderのメールアドレスでプロフィールを更新してください。"
 
-#: cps/web.py:1315 cps/web.py:1366
+#: cps/web.py:1316 cps/web.py:1367
 msgid "Oops! Email server is not configured, please contact your administrator."
 msgstr "メールサーバーが設定されていません。管理者に連絡してください"
 
-#: cps/web.py:1352
+#: cps/web.py:1353
 msgid "Oops! Your Email is not allowed."
 msgstr "このメールアドレスは登録が許可されていません"
 
-#: cps/web.py:1355
+#: cps/web.py:1356
 msgid "Success! Confirmation Email has been sent."
 msgstr "確認メールがこのメールアドレスに送信されました。"
 
-#: cps/web.py:1400 cps/web.py:1414
-msgid "Cannot activate LDAP authentication"
-msgstr ""
+#: cps/themes/caliblur/templates/reset_password.html:4
+#: cps/themes/standard/templates/reset_password.html:7 cps/web.py:1397
+msgid "Reset Password"
+msgstr "パスワードをリセット"
 
-#: cps/web.py:1423
-#, python-format
-msgid "you are now logged in as: '%(nickname)s'"
-msgstr ""
+#: cps/web.py:1412 cps/web.py:1429
+msgid "The password reset link is invalid or has expired."
+msgstr "パスワードリセットリンクが無効か、期限が切れています。"
 
-#: cps/web.py:1430
-#, python-format
-msgid "Fallback Login as: '%(nickname)s', LDAP Server not reachable, or user not known"
-msgstr ""
+#: cps/web.py:1419
+msgid "Please enter a new password."
+msgstr "新しいパスワード"
 
-#: cps/web.py:1435
-#, python-format
-msgid "Could not login: %(message)s"
-msgstr ""
-
-#: cps/web.py:1439 cps/web.py:1464
-msgid "Wrong Username or Password"
-msgstr ""
+#: cps/web.py:1422
+msgid "Passwords do not match."
+msgstr "パスワードが一致しません"
 
 #: cps/web.py:1446
-msgid "New Password was sent to your email address"
-msgstr ""
-
-#: cps/web.py:1450
 msgid "An unknown error occurred. Please try again later."
-msgstr ""
+msgstr "不明なエラーが発生しました。後でもう一度やり直してください。"
 
-#: cps/web.py:1452
+#: cps/web.py:1449
+msgid "Your password has been updated. Please log in."
+msgstr "パスワードが更新されました。ログインしてください。"
+
+#: cps/web.py:1461 cps/web.py:1475
+msgid "Cannot activate LDAP authentication"
+msgstr "LDAP認証を有効にできません"
+
+#: cps/web.py:1484
+#, python-format
+msgid "you are now logged in as: '%(nickname)s'"
+msgstr "現在、次のユーザーとしてログインしています：「%(nickname)s」"
+
+#: cps/web.py:1491
+#, python-format
+msgid "Fallback Login as: '%(nickname)s', LDAP Server not reachable, or user not known"
+msgstr "フォールバックログイン名：「%(nickname)s」、LDAPサーバーに到達できない、またはユーザーが不明"
+
+#: cps/web.py:1496
+#, python-format
+msgid "Could not login: %(message)s"
+msgstr "ログインできませんでした：%(message)s"
+
+#: cps/web.py:1500 cps/web.py:1529
+msgid "Wrong Username or Password"
+msgstr "ユーザー名またはパスワードが違います"
+
+#: cps/web.py:1505
 msgid "Please enter valid username to reset password"
-msgstr ""
+msgstr "パスワードをリセットするには、有効なユーザー名を入力してください"
 
-#: cps/web.py:1460
+#: cps/web.py:1517
+msgid "If the username exists, you will receive an email with password reset instructions."
+msgstr "ユーザー名が存在する場合、パスワードリセットの手順が記載されたメールが届きます。"
+
+#: cps/web.py:1525
 #, python-format
 msgid "You are now logged in as: '%(nickname)s'"
-msgstr ""
+msgstr "現在、「%(nickname)s」としてログインしています"
 
-#: cps/web.py:1525 cps/web.py:1575
+#: cps/web.py:1590 cps/web.py:1640
 #, python-format
 msgid "%(name)s's Profile"
 msgstr "%(name)s のプロフィール"
 
-#: cps/web.py:1541
+#: cps/web.py:1606
 msgid "Success! Profile Updated"
-msgstr ""
+msgstr "<strong>完了しました</strong>: プロフィールは更新されました"
 
-#: cps/web.py:1545
+#: cps/web.py:1610
 msgid "Oops! An account already exists for this Email."
 msgstr "このメールアドレスで登録されたアカウントがすでに存在します"
 
@@ -1693,7 +1736,7 @@ msgstr "OAuth情報を含んだ有効なgmail.jsonファイルが見つかりま
 
 #: cps/tasks/clean.py:29
 msgid "Delete temp folder contents"
-msgstr ""
+msgstr "一時フォルダのコンテンツを削除する"
 
 #: cps/tasks/convert.py:114
 #, python-format
@@ -1717,7 +1760,7 @@ msgstr "Ebook converter が不明なエラーで失敗しました"
 #: cps/tasks/convert.py:230
 #, python-format
 msgid "Metadata export failed: %(error)s"
-msgstr ""
+msgstr "メタデータの書き出しに失敗しました：%(error)s"
 
 #: cps/tasks/convert.py:241
 #, python-format
@@ -1753,7 +1796,7 @@ msgstr "メール"
 
 #: cps/tasks/metadata_backup.py:34
 msgid "Backing up Metadata"
-msgstr ""
+msgstr "メタデータのバックアップ"
 
 #: cps/tasks/thumbnail.py:93
 #, python-format
@@ -1796,8 +1839,8 @@ msgstr "次"
 #: cps/themes/caliblur/templates/listenmp3.html:224
 #: cps/themes/caliblur/templates/search.html:24
 #: cps/themes/caliblur/templates/search.html:36
-#: cps/themes/standard/templates/detail.html:310
-#: cps/themes/standard/templates/detail.html:329
+#: cps/themes/standard/templates/detail.html:306
+#: cps/themes/standard/templates/detail.html:325
 #: cps/themes/standard/templates/layout.html:126
 #: cps/themes/standard/templates/listenmp3.html:206
 #: cps/themes/standard/templates/listenmp3.html:223
@@ -2033,7 +2076,7 @@ msgstr "Fromメールアドレス"
 #: cps/themes/caliblur/templates/admin.html:84
 #: cps/themes/standard/templates/admin.html:94
 msgid "Email Service"
-msgstr ""
+msgstr "メールサービス"
 
 #: cps/themes/caliblur/templates/admin.html:84
 #: cps/themes/standard/templates/admin.html:94
@@ -2068,9 +2111,9 @@ msgid "External Port"
 msgstr "外部ポート"
 
 #: cps/themes/caliblur/templates/admin.html:103
-#: cps/themes/caliblur/templates/config_view_edit.html:26
+#: cps/themes/caliblur/templates/config_view_edit.html:27
 #: cps/themes/standard/templates/admin.html:123
-#: cps/themes/standard/templates/config_view_edit.html:26
+#: cps/themes/standard/templates/config_view_edit.html:27
 msgid "Books per Page"
 msgstr "1ページに表示する冊数"
 
@@ -2110,24 +2153,24 @@ msgstr "リバースプロキシのヘッダー名"
 #: cps/themes/caliblur/templates/admin.html:111
 #: cps/themes/standard/templates/admin.html:131
 msgid "Reverse Proxy Trusted IPs/CIDRs"
-msgstr ""
+msgstr "リバースプロキシの信頼できるIP/CIDR"
 
 #: cps/themes/caliblur/templates/admin.html:112
 #: cps/themes/caliblur/templates/config_edit.html:187
 #: cps/themes/standard/templates/admin.html:132
 #: cps/themes/standard/templates/config_edit.html:187
 msgid "Reverse Proxy Shared Secret Header Name"
-msgstr ""
+msgstr "リバースプロキシ共有秘密鍵ヘッダー名"
 
 #: cps/themes/caliblur/templates/admin.html:113
 #: cps/themes/standard/templates/admin.html:133
 msgid "Reverse Proxy Shared Secret Header"
-msgstr ""
+msgstr "リバースプロキシ共有シークレットヘッダー"
 
 #: cps/themes/caliblur/templates/admin.html:114
 #: cps/themes/standard/templates/admin.html:134
 msgid "Reverse Proxy Shared Secret Configured"
-msgstr ""
+msgstr "リバースプロキシ共有シークレットが構成されました"
 
 #: cps/themes/caliblur/templates/admin.html:117
 #: cps/themes/standard/templates/admin.html:141
@@ -2185,7 +2228,7 @@ msgstr "Calibreライブラリに再接続"
 #: cps/themes/standard/templates/admin.html:162
 #: cps/themes/standard/templates/schedule_edit.html:41
 msgid "Generate Metadata Backup Files"
-msgstr ""
+msgstr "メタデータのバックアップファイルを作成する"
 
 #: cps/themes/caliblur/templates/admin.html:136
 #: cps/themes/standard/templates/admin.html:170
@@ -2208,14 +2251,16 @@ msgid "View Logs"
 msgstr "ログを表示"
 
 #: cps/themes/caliblur/templates/admin.html:153
+#: cps/themes/caliblur/templates/admin.html:201
 #: cps/themes/standard/templates/admin.html:192
-msgid "Restart"
-msgstr "再起動"
+#: cps/themes/standard/templates/admin.html:248
+msgid "Restart Calibre-Web"
+msgstr "Calibre-Webを再起動する"
 
 #: cps/themes/caliblur/templates/admin.html:154
 #: cps/themes/standard/templates/admin.html:195
-msgid "Shutdown"
-msgstr "シャットダウン"
+msgid "Shutdown Calibre-Web"
+msgstr "Calibre-Webをシャットダウン"
 
 #: cps/themes/caliblur/templates/admin.html:166
 #: cps/themes/standard/templates/admin.html:208
@@ -2246,11 +2291,6 @@ msgstr "アップデートを確認"
 #: cps/themes/standard/templates/admin.html:232
 msgid "Perform Update"
 msgstr "アップデートを実行"
-
-#: cps/themes/caliblur/templates/admin.html:201
-#: cps/themes/standard/templates/admin.html:248
-msgid "Restart Calibre-Web"
-msgstr ""
 
 #: cps/themes/caliblur/templates/admin.html:202
 #: cps/themes/caliblur/templates/admin.html:221
@@ -2299,7 +2339,7 @@ msgstr "OK"
 #: cps/themes/caliblur/templates/book_edit.html:222
 #: cps/themes/caliblur/templates/config_db.html:64
 #: cps/themes/caliblur/templates/config_edit.html:428
-#: cps/themes/caliblur/templates/config_view_edit.html:170
+#: cps/themes/caliblur/templates/config_view_edit.html:171
 #: cps/themes/caliblur/templates/detail.html:329
 #: cps/themes/caliblur/templates/email_edit.html:70
 #: cps/themes/caliblur/templates/modal_dialogs.html:62
@@ -2321,8 +2361,8 @@ msgstr "OK"
 #: cps/themes/standard/templates/book_table.html:329
 #: cps/themes/standard/templates/config_db.html:71
 #: cps/themes/standard/templates/config_edit.html:431
-#: cps/themes/standard/templates/config_view_edit.html:180
-#: cps/themes/standard/templates/detail.html:350
+#: cps/themes/standard/templates/config_view_edit.html:181
+#: cps/themes/standard/templates/detail.html:346
 #: cps/themes/standard/templates/modal_dialogs.html:71
 #: cps/themes/standard/templates/modal_dialogs.html:112
 #: cps/themes/standard/templates/modal_dialogs.html:136
@@ -2338,7 +2378,7 @@ msgstr "キャンセル"
 #: cps/themes/caliblur/templates/admin.html:220
 #: cps/themes/standard/templates/admin.html:273
 msgid "Stop Calibre-Web"
-msgstr ""
+msgstr "Calibre-Webを停止する"
 
 #: cps/themes/caliblur/templates/admin.html:224
 #: cps/themes/standard/templates/admin.html:277
@@ -2348,7 +2388,7 @@ msgstr "シャットダウンしてもよろしいですか？"
 #: cps/themes/caliblur/templates/admin.html:235
 #: cps/themes/standard/templates/admin.html:294
 msgid "Update Calibre-Web"
-msgstr ""
+msgstr "Calibre-Webを更新"
 
 #: cps/themes/caliblur/templates/book_edit.html:11
 #: cps/themes/caliblur/templates/modal_dialogs.html:46
@@ -2359,7 +2399,7 @@ msgstr "本を削除"
 
 #: cps/themes/caliblur/templates/book_edit.html:15
 msgid "Delete Format"
-msgstr ""
+msgstr "書式を削除"
 
 #: cps/themes/caliblur/templates/book_edit.html:26
 #: cps/themes/standard/templates/book_edit.html:28
@@ -2420,8 +2460,8 @@ msgstr "アップロード形式"
 #: cps/themes/caliblur/templates/detail.html:91
 #: cps/themes/caliblur/templates/detail.html:92
 #: cps/themes/standard/templates/book_table.html:276
-#: cps/themes/standard/templates/detail.html:347
-#: cps/themes/standard/templates/detail.html:358
+#: cps/themes/standard/templates/detail.html:343
+#: cps/themes/standard/templates/detail.html:354
 msgid "Edit Metadata"
 msgstr "メタデータを編集"
 
@@ -2572,7 +2612,7 @@ msgstr "メタデータを取得"
 #: cps/themes/caliblur/templates/book_edit.html:221
 #: cps/themes/caliblur/templates/config_db.html:65
 #: cps/themes/caliblur/templates/config_edit.html:427
-#: cps/themes/caliblur/templates/config_view_edit.html:169
+#: cps/themes/caliblur/templates/config_view_edit.html:170
 #: cps/themes/caliblur/templates/email_edit.html:71
 #: cps/themes/caliblur/templates/schedule_edit.html:44
 #: cps/themes/caliblur/templates/shelf_order.html:45
@@ -2580,7 +2620,7 @@ msgstr "メタデータを取得"
 #: cps/themes/standard/templates/book_edit.html:228
 #: cps/themes/standard/templates/config_db.html:68
 #: cps/themes/standard/templates/config_edit.html:428
-#: cps/themes/standard/templates/config_view_edit.html:177
+#: cps/themes/standard/templates/config_view_edit.html:178
 #: cps/themes/standard/templates/email_edit.html:82
 #: cps/themes/standard/templates/schedule_edit.html:46
 #: cps/themes/standard/templates/shelf_edit.html:27
@@ -2636,7 +2676,7 @@ msgstr "Calibre DBの場所"
 #: cps/themes/caliblur/templates/config_db.html:20
 #: cps/themes/standard/templates/config_db.html:22
 msgid "Separate Book Files from Library"
-msgstr ""
+msgstr "ライブラリから書籍ファイルを分離する"
 
 #: cps/themes/caliblur/templates/config_db.html:31
 #: cps/themes/standard/templates/config_db.html:35
@@ -2741,7 +2781,7 @@ msgstr "ダウンロード時にタイトルと著者名の中にある2バイ�
 #: cps/themes/caliblur/templates/config_edit.html:98
 #: cps/themes/standard/templates/config_edit.html:98
 msgid "Embed Metadata to Ebook File on Download/Conversion/e-mail (needs Calibre/Kepubify binaries)"
-msgstr ""
+msgstr "ダウンロード/変換/Eメール時に電子書籍ファイルにメタデータを埋め込む（Calibre/Kepubifyバイナリが必要）"
 
 #: cps/themes/caliblur/templates/config_edit.html:102
 #: cps/themes/standard/templates/config_edit.html:102
@@ -2811,7 +2851,7 @@ msgstr "GoodreadsのAPIキー"
 #: cps/themes/caliblur/templates/config_edit.html:161
 #: cps/themes/standard/templates/config_edit.html:161
 msgid "Google Books API Key"
-msgstr ""
+msgstr "Google ブックス API キー"
 
 #: cps/themes/caliblur/templates/config_edit.html:166
 #: cps/themes/standard/templates/config_edit.html:166
@@ -2821,27 +2861,27 @@ msgstr "リバースプロキシの認証を許可"
 #: cps/themes/caliblur/templates/config_edit.html:170
 #: cps/themes/standard/templates/config_edit.html:170
 msgid "Security Warning"
-msgstr ""
+msgstr "セキュリティ警告"
 
 #: cps/themes/caliblur/templates/config_edit.html:171
 #: cps/themes/standard/templates/config_edit.html:171
 msgid "Only enable this when Calibre-Web is reachable exclusively through a trusted reverse proxy. Never expose Calibre-Web directly to untrusted networks while reverse proxy authentication is enabled."
-msgstr ""
+msgstr "Calibre-Webが信頼できるリバースプロキシを介してのみアクセス可能な場合に限り、これを有効にしてください。リバースプロキシ認証が有効になっている間は、Calibre-Webを信頼できないネットワークに直接公開しないでください。"
 
 #: cps/themes/caliblur/templates/config_edit.html:178
 #: cps/themes/standard/templates/config_edit.html:178
 msgid "Reverse Proxy Trusted IPs/CIDRs (Comma Separated)"
-msgstr ""
+msgstr "リバースプロキシの信頼できるIP/CIDR（カンマ区切り）"
 
 #: cps/themes/caliblur/templates/config_edit.html:183
 #: cps/themes/standard/templates/config_edit.html:183
 msgid "Enable Reverse Proxy Shared Secret Header"
-msgstr ""
+msgstr "リバースプロキシ共有シークレットヘッダーを有効にする"
 
 #: cps/themes/caliblur/templates/config_edit.html:191
 #: cps/themes/standard/templates/config_edit.html:191
 msgid "Reverse Proxy Shared Secret"
-msgstr ""
+msgstr "リバースプロキシ共有シークレット"
 
 #: cps/themes/caliblur/templates/config_edit.html:192
 #: cps/themes/caliblur/templates/config_edit.html:268
@@ -3025,7 +3065,7 @@ msgstr "外部バイナリ"
 #: cps/themes/caliblur/templates/config_edit.html:341
 #: cps/themes/standard/templates/config_edit.html:341
 msgid "Path to Calibre Binaries"
-msgstr ""
+msgstr "Calibreバイナリへのパス"
 
 #: cps/themes/caliblur/templates/config_edit.html:347
 #: cps/themes/standard/templates/config_edit.html:347
@@ -3040,226 +3080,226 @@ msgstr "Kepubify E-Book Converterのパス"
 #: cps/themes/caliblur/templates/config_edit.html:356
 #: cps/themes/standard/templates/config_edit.html:356
 msgid "Location of Unrar binary"
-msgstr ""
+msgstr "Unrarバイナリの場所"
 
 #: cps/themes/caliblur/templates/config_edit.html:369
 #: cps/themes/standard/templates/config_edit.html:369
 msgid "Security Settings"
-msgstr ""
+msgstr "セキュリティ設定"
 
 #: cps/themes/caliblur/templates/config_edit.html:376
 #: cps/themes/standard/templates/config_edit.html:376
 msgid "Limit failed login attempts"
-msgstr ""
+msgstr "ログイン失敗"
 
 #: cps/themes/caliblur/templates/config_edit.html:380
 #: cps/themes/standard/templates/config_edit.html:380
 msgid "Configure Backend for Limiter"
-msgstr ""
+msgstr "リミッターのバックエンドを構成する"
 
 #: cps/themes/caliblur/templates/config_edit.html:384
 #: cps/themes/standard/templates/config_edit.html:384
 msgid "Options for Limiter Backend"
-msgstr ""
+msgstr "リミッターバックエンドのオプション"
 
 #: cps/themes/caliblur/templates/config_edit.html:390
 #: cps/themes/standard/templates/config_edit.html:390
 msgid "Check if file extensions matches file content on upload"
-msgstr ""
+msgstr "アップロード時にファイル拡張子がファイルの内容と一致するかどうかを確認する"
 
 #: cps/themes/caliblur/templates/config_edit.html:393
 #: cps/themes/standard/templates/config_edit.html:393
 msgid "Session protection"
-msgstr ""
+msgstr "セッション保護"
 
 #: cps/themes/caliblur/templates/config_edit.html:395
 #: cps/themes/standard/templates/config_edit.html:395
 msgid "Basic"
-msgstr ""
+msgstr "ベーシック"
 
 #: cps/themes/caliblur/templates/config_edit.html:396
 #: cps/themes/standard/templates/config_edit.html:396
 msgid "Strong"
-msgstr ""
+msgstr "強い"
 
 #: cps/themes/caliblur/templates/config_edit.html:401
 #: cps/themes/standard/templates/config_edit.html:401
 msgid "User Password policy"
-msgstr ""
+msgstr "パスワードポリシー"
 
 #: cps/themes/caliblur/templates/config_edit.html:405
 #: cps/themes/standard/templates/config_edit.html:405
 msgid "Minimum password length"
-msgstr ""
+msgstr "最短パスワード長"
 
 #: cps/themes/caliblur/templates/config_edit.html:409
 #: cps/themes/standard/templates/config_edit.html:409
 msgid "Enforce number"
-msgstr ""
+msgstr "番号を適用する"
 
 #: cps/themes/caliblur/templates/config_edit.html:410
 #: cps/themes/standard/templates/config_edit.html:410
 msgid "Enforce lowercase characters"
-msgstr ""
+msgstr "小文字を必須にする"
 
 #: cps/themes/caliblur/templates/config_edit.html:411
 #: cps/themes/standard/templates/config_edit.html:411
 msgid "Enforce uppercase characters"
-msgstr ""
+msgstr "大文字を必須にする"
 
 #: cps/themes/caliblur/templates/config_edit.html:412
 #: cps/themes/standard/templates/config_edit.html:412
 msgid "Enforce characters (needed For Chinese/Japanese/Korean Characters)"
-msgstr ""
+msgstr "文字を強制する（中国語/日本語/韓国語の文字に必要）"
 
 #: cps/themes/caliblur/templates/config_edit.html:413
 #: cps/themes/standard/templates/config_edit.html:413
 msgid "Enforce special characters"
-msgstr ""
+msgstr "特殊文字を必須にする"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:16
-#: cps/themes/standard/templates/config_view_edit.html:16
+#: cps/themes/caliblur/templates/config_view_edit.html:17
+#: cps/themes/standard/templates/config_view_edit.html:17
 msgid "View Configuration"
 msgstr "表示設定"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:22
+#: cps/themes/caliblur/templates/config_view_edit.html:23
 #: cps/themes/standard/templates/book_table.html:92
 #: cps/themes/standard/templates/book_table.html:282
-#: cps/themes/standard/templates/config_view_edit.html:22
+#: cps/themes/standard/templates/config_view_edit.html:23
 #: cps/themes/standard/templates/shelf_edit.html:8
 msgid "Title"
 msgstr "タイトル"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:30
-#: cps/themes/standard/templates/config_view_edit.html:30
+#: cps/themes/caliblur/templates/config_view_edit.html:31
+#: cps/themes/standard/templates/config_view_edit.html:31
 msgid "No. of Random Books to Display"
 msgstr "ランダムに表示する本の冊数"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:34
-#: cps/themes/standard/templates/config_view_edit.html:34
+#: cps/themes/caliblur/templates/config_view_edit.html:35
+#: cps/themes/standard/templates/config_view_edit.html:35
 msgid "No. of Authors to Display Before Hiding (0=Disable Hiding)"
 msgstr "非表示にする前に表示する著者数 (0=非表示にしない)"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:38
-#: cps/themes/standard/templates/config_view_edit.html:38
+#: cps/themes/caliblur/templates/config_view_edit.html:39
+#: cps/themes/standard/templates/config_view_edit.html:39
 #: cps/themes/standard/templates/readcbr.html:101
 msgid "Theme"
 msgstr "テーマ"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:46
-#: cps/themes/standard/templates/config_view_edit.html:46
+#: cps/themes/caliblur/templates/config_view_edit.html:47
+#: cps/themes/standard/templates/config_view_edit.html:47
 msgid "Regular Expression for Ignoring Columns"
 msgstr "無視するカラムの正規表現"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:50
-#: cps/themes/standard/templates/config_view_edit.html:50
+#: cps/themes/caliblur/templates/config_view_edit.html:51
+#: cps/themes/standard/templates/config_view_edit.html:51
 msgid "Link Read/Unread Status to Calibre Column"
 msgstr "既読/未読をリンクするCalibreのカラム"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:59
-#: cps/themes/standard/templates/config_view_edit.html:59
+#: cps/themes/caliblur/templates/config_view_edit.html:60
+#: cps/themes/standard/templates/config_view_edit.html:60
 msgid "View Restrictions based on Calibre column"
 msgstr "表示制限をリンクするCalibreのカラム"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:68
-#: cps/themes/standard/templates/config_view_edit.html:68
+#: cps/themes/caliblur/templates/config_view_edit.html:69
+#: cps/themes/standard/templates/config_view_edit.html:69
 msgid "Regular Expression for Title Sorting"
 msgstr "タイトルをソートするための正規表現"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:78
-#: cps/themes/standard/templates/config_view_edit.html:78
+#: cps/themes/caliblur/templates/config_view_edit.html:79
+#: cps/themes/standard/templates/config_view_edit.html:79
 msgid "Default Settings for New Users"
 msgstr "新規ユーザーのデフォルト設定"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:85
+#: cps/themes/caliblur/templates/config_view_edit.html:86
 #: cps/themes/caliblur/templates/user_edit.html:93
-#: cps/themes/standard/templates/config_view_edit.html:85
+#: cps/themes/standard/templates/config_view_edit.html:86
 #: cps/themes/standard/templates/user_edit.html:121
 msgid "Admin User"
 msgstr "管理者ユーザー"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:89
+#: cps/themes/caliblur/templates/config_view_edit.html:90
 #: cps/themes/caliblur/templates/user_edit.html:98
-#: cps/themes/standard/templates/config_view_edit.html:89
+#: cps/themes/standard/templates/config_view_edit.html:90
 #: cps/themes/standard/templates/user_edit.html:126
 msgid "Allow Downloads"
 msgstr "ダウンロードを許可"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:93
+#: cps/themes/caliblur/templates/config_view_edit.html:94
 #: cps/themes/caliblur/templates/user_edit.html:102
-#: cps/themes/standard/templates/config_view_edit.html:93
+#: cps/themes/standard/templates/config_view_edit.html:94
 #: cps/themes/standard/templates/user_edit.html:130
 msgid "Allow eBook Viewer"
 msgstr "本のビューアを許可"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:98
+#: cps/themes/caliblur/templates/config_view_edit.html:99
 #: cps/themes/caliblur/templates/user_edit.html:107
-#: cps/themes/standard/templates/config_view_edit.html:98
+#: cps/themes/standard/templates/config_view_edit.html:99
 #: cps/themes/standard/templates/user_edit.html:135
 msgid "Allow Uploads"
 msgstr "アップロードを許可"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:103
+#: cps/themes/caliblur/templates/config_view_edit.html:104
 #: cps/themes/caliblur/templates/user_edit.html:112
-#: cps/themes/standard/templates/config_view_edit.html:103
+#: cps/themes/standard/templates/config_view_edit.html:104
 #: cps/themes/standard/templates/user_edit.html:140
 msgid "Allow Edit"
 msgstr "編集を許可"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:108
+#: cps/themes/caliblur/templates/config_view_edit.html:109
 #: cps/themes/caliblur/templates/user_edit.html:117
-#: cps/themes/standard/templates/config_view_edit.html:108
+#: cps/themes/standard/templates/config_view_edit.html:109
 #: cps/themes/standard/templates/user_edit.html:145
 msgid "Allow Delete Books"
 msgstr "本の削除を許可"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:113
+#: cps/themes/caliblur/templates/config_view_edit.html:114
 #: cps/themes/caliblur/templates/user_edit.html:123
-#: cps/themes/standard/templates/config_view_edit.html:113
+#: cps/themes/standard/templates/config_view_edit.html:114
 #: cps/themes/standard/templates/user_edit.html:151
 msgid "Allow Changing Password"
 msgstr "パスワード変更を許可"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:117
+#: cps/themes/caliblur/templates/config_view_edit.html:118
 #: cps/themes/caliblur/templates/user_edit.html:127
-#: cps/themes/standard/templates/config_view_edit.html:117
+#: cps/themes/standard/templates/config_view_edit.html:118
 #: cps/themes/standard/templates/user_edit.html:155
 msgid "Allow Editing Public Shelves"
 msgstr "みんなの本棚の編集を許可"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:120
-#: cps/themes/standard/templates/config_view_edit.html:120
+#: cps/themes/caliblur/templates/config_view_edit.html:121
+#: cps/themes/standard/templates/config_view_edit.html:121
 msgid "Default Language"
 msgstr "言語設定のデフォルト"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:128
-#: cps/themes/standard/templates/config_view_edit.html:128
+#: cps/themes/caliblur/templates/config_view_edit.html:129
+#: cps/themes/standard/templates/config_view_edit.html:129
 msgid "Default Visible Language of Books"
 msgstr "表示する本の言語設定のデフォルト"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:143
-#: cps/themes/standard/templates/config_view_edit.html:143
+#: cps/themes/caliblur/templates/config_view_edit.html:144
+#: cps/themes/standard/templates/config_view_edit.html:144
 msgid "Default Visibilities for New Users"
 msgstr "新規ユーザーのデフォルト表示設定"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:158
+#: cps/themes/caliblur/templates/config_view_edit.html:159
 #: cps/themes/caliblur/templates/user_edit.html:85
 #: cps/themes/caliblur/templates/user_table.html:156
-#: cps/themes/standard/templates/config_view_edit.html:158
+#: cps/themes/standard/templates/config_view_edit.html:159
 #: cps/themes/standard/templates/user_edit.html:113
 #: cps/themes/standard/templates/user_table.html:156
 msgid "Show Random Books in Detail View"
 msgstr "詳細画面でランダムに本を表示"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:161
+#: cps/themes/caliblur/templates/config_view_edit.html:162
 #: cps/themes/caliblur/templates/user_edit.html:142
-#: cps/themes/standard/templates/config_view_edit.html:163
+#: cps/themes/standard/templates/config_view_edit.html:164
 #: cps/themes/standard/templates/user_edit.html:170
 msgid "Add Allowed/Denied Tags"
 msgstr "許可/拒否タグを追加"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:162
-#: cps/themes/standard/templates/config_view_edit.html:166
+#: cps/themes/caliblur/templates/config_view_edit.html:163
+#: cps/themes/standard/templates/config_view_edit.html:167
 msgid "Add Allowed/Denied custom column values"
 msgstr "許可/拒否カスタムカラムを追加"
 
@@ -3268,7 +3308,7 @@ msgstr "許可/拒否カスタムカラムを追加"
 #: cps/themes/caliblur/templates/listenmp3.html:197
 #: cps/themes/caliblur/templates/search.html:18
 #: cps/themes/caliblur/templates/search.html:19
-#: cps/themes/standard/templates/detail.html:298
+#: cps/themes/standard/templates/detail.html:294
 #: cps/themes/standard/templates/listenmp3.html:195
 #: cps/themes/standard/templates/search.html:16
 msgid "Add to shelf"
@@ -3285,13 +3325,13 @@ msgid "Mark As Read"
 msgstr "既読に設定"
 
 #: cps/themes/caliblur/templates/detail.html:81
-#: cps/themes/standard/templates/detail.html:260
+#: cps/themes/standard/templates/detail.html:259
 msgid "Mark Book as Read or Unread"
-msgstr ""
+msgstr "書籍を既読または未読としてマークする"
 
 #: cps/themes/caliblur/templates/detail.html:81
 #: cps/themes/caliblur/templates/listenmp3.html:166
-#: cps/themes/standard/templates/detail.html:260
+#: cps/themes/standard/templates/detail.html:259
 #: cps/themes/standard/templates/listenmp3.html:164
 msgid "Read"
 msgstr "既読"
@@ -3332,7 +3372,7 @@ msgstr "発売日"
 #: cps/themes/caliblur/templates/detail.html:319
 #: cps/themes/caliblur/templates/listenmp3.html:184
 #: cps/themes/standard/templates/basic_detail.html:76
-#: cps/themes/standard/templates/detail.html:283
+#: cps/themes/standard/templates/detail.html:279
 #: cps/themes/standard/templates/listenmp3.html:182
 msgid "Description:"
 msgstr "詳細:"
@@ -3345,17 +3385,17 @@ msgstr "サーバーの種類を選択"
 #: cps/themes/caliblur/templates/email_edit.html:16
 #: cps/themes/standard/templates/email_edit.html:17
 msgid "Standard Email Account"
-msgstr ""
+msgstr "標準メールアカウント"
 
 #: cps/themes/caliblur/templates/email_edit.html:17
 #: cps/themes/standard/templates/email_edit.html:18
 msgid "Gmail Account"
-msgstr ""
+msgstr "Gmail アカウント"
 
 #: cps/themes/caliblur/templates/email_edit.html:24
 #: cps/themes/standard/templates/email_edit.html:25
 msgid "Setup Gmail Account"
-msgstr ""
+msgstr "Gmailアカウントを設定する"
 
 #: cps/themes/caliblur/templates/email_edit.html:26
 #: cps/themes/standard/templates/email_edit.html:27
@@ -3385,7 +3425,7 @@ msgstr "添付ファイルのサイズ制限"
 #: cps/themes/caliblur/templates/email_edit.html:72
 #: cps/themes/standard/templates/email_edit.html:85
 msgid "Save and Send Test Email"
-msgstr ""
+msgstr "保存してテストメールを送信"
 
 #: cps/themes/caliblur/templates/email_edit.html:78
 #: cps/themes/standard/templates/email_edit.html:97
@@ -3438,7 +3478,7 @@ msgstr "Issueを作成"
 #: cps/themes/caliblur/templates/http_error.html:55
 #: cps/themes/standard/templates/http_error.html:54
 msgid "Return to Database config"
-msgstr ""
+msgstr "データベース構成に戻る"
 
 #: cps/themes/caliblur/templates/http_error.html:57
 #: cps/themes/standard/templates/http_error.html:56
@@ -3563,11 +3603,11 @@ msgstr "巻数が大きい順にソート"
 
 #: cps/themes/caliblur/templates/layout.html:30
 msgid "Read more"
-msgstr ""
+msgstr "詳細を読む"
 
 #: cps/themes/caliblur/templates/layout.html:30
 msgid "Read less"
-msgstr ""
+msgstr "表示を減らす"
 
 #: cps/themes/caliblur/templates/layout.html:35
 #: cps/themes/caliblur/templates/layout.html:36
@@ -3583,6 +3623,7 @@ msgid "Home"
 msgstr "ホーム"
 
 #: cps/themes/caliblur/templates/layout.html:42
+#: cps/themes/caliblur/templates/logviewer.html:46
 #: cps/themes/caliblur/templates/shelf_order.html:44
 #: cps/themes/caliblur/templates/user_table.html:177
 #: cps/themes/standard/templates/email_edit.html:88
@@ -3602,7 +3643,7 @@ msgstr "ライブラリ内を検索"
 #: cps/themes/caliblur/templates/layout.html:58
 #: cps/themes/standard/templates/layout.html:52
 msgid "Simple Theme"
-msgstr ""
+msgstr "シンプルなテーマ"
 
 #: cps/themes/caliblur/templates/layout.html:63
 msgid "Account"
@@ -3624,11 +3665,11 @@ msgstr "ログアウト"
 
 #: cps/themes/caliblur/templates/layout.html:83
 msgid "Upload Book"
-msgstr ""
+msgstr "書籍をアップロード"
 
 #: cps/themes/caliblur/templates/layout.html:93
 msgid "Manage"
-msgstr ""
+msgstr "管理する"
 
 #: cps/themes/caliblur/templates/layout.html:96
 #: cps/themes/standard/templates/read.html:87
@@ -3676,15 +3717,27 @@ msgid "Archived"
 msgstr "アーカイブ済み"
 
 #: cps/themes/caliblur/templates/login.html:16
+#: cps/themes/caliblur/templates/reset_password.html:11
+#: cps/themes/caliblur/templates/reset_password.html:12
+#: cps/themes/caliblur/templates/reset_password.html:22
+#: cps/themes/caliblur/templates/reset_password.html:23
 #: cps/themes/standard/templates/login.html:19
 #: cps/themes/standard/templates/login.html:20
+#: cps/themes/standard/templates/reset_password.html:14
+#: cps/themes/standard/templates/reset_password.html:15
+#: cps/themes/standard/templates/reset_password.html:25
+#: cps/themes/standard/templates/reset_password.html:26
 msgid "Show password"
-msgstr ""
+msgstr "パスワードを表示"
 
 #: cps/themes/caliblur/templates/login.html:16
+#: cps/themes/caliblur/templates/reset_password.html:11
+#: cps/themes/caliblur/templates/reset_password.html:22
 #: cps/themes/standard/templates/login.html:19
+#: cps/themes/standard/templates/reset_password.html:14
+#: cps/themes/standard/templates/reset_password.html:25
 msgid "Hide password"
-msgstr ""
+msgstr "パスワードを非表示"
 
 #: cps/themes/caliblur/templates/login.html:23
 #: cps/themes/standard/templates/login.html:28
@@ -3751,11 +3804,6 @@ msgstr "ユーザーの許可/拒否タグを選択"
 msgid "Select Allowed/Denied Custom Column Values of User"
 msgstr "ユーザーの許可/拒否カスタムカラムを選択"
 
-#: cps/themes/caliblur/templates/modal_dialogs.html:15
-#: cps/themes/standard/templates/modal_dialogs.html:15
-msgid "Enter Tag"
-msgstr "タグを入力"
-
 #: cps/themes/caliblur/templates/modal_dialogs.html:24
 #: cps/themes/standard/templates/modal_dialogs.html:24
 msgid "Add View Restriction"
@@ -3769,7 +3817,7 @@ msgstr "このファイル形式はDBから完全に削除されます"
 #: cps/themes/caliblur/templates/modal_dialogs.html:51
 #: cps/themes/standard/templates/modal_dialogs.html:59
 msgid "This book will be permanently erased from database and hard disk"
-msgstr ""
+msgstr "この帳簿はデータベースとハードディスクから完全に消去されます"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:55
 #: cps/themes/standard/templates/modal_dialogs.html:63
@@ -3840,33 +3888,52 @@ msgstr "この確認リンクの有効期限は10分です。"
 #: cps/themes/caliblur/templates/remote_login_verify.html:5
 #: cps/themes/standard/templates/remote_login_verify.html:5
 msgid "Approve Magic Link Login"
-msgstr ""
+msgstr "マジックリンクログインを承認する"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:6
 #: cps/themes/standard/templates/remote_login_verify.html:6
 msgid "Review the device that requested access before approving this login."
-msgstr ""
+msgstr "このログインを承認する前に、アクセスをリクエストしたデバイスを確認してください。"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:8
 #: cps/themes/standard/templates/remote_login_verify.html:8
 msgid "IP address"
-msgstr ""
+msgstr "IP アドレス"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:10
 #: cps/themes/standard/templates/remote_login_verify.html:10
 msgid "Browser"
-msgstr ""
+msgstr "ブラウザ"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:13
 #: cps/themes/standard/templates/remote_login_verify.html:13
 #, python-format
 msgid "If you approve this request, the device that started it will be logged in as %(username)s."
-msgstr ""
+msgstr "このリクエストを承認すると、リクエストを開始したデバイスが%(username)sとしてログインします。"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:15
 #: cps/themes/standard/templates/remote_login_verify.html:15
 msgid "Approve Login"
-msgstr ""
+msgstr "ログインを承認する"
+
+#: cps/themes/caliblur/templates/reset_password.html:8
+#: cps/themes/caliblur/templates/reset_password.html:10
+#: cps/themes/standard/templates/reset_password.html:11
+#: cps/themes/standard/templates/reset_password.html:13
+msgid "New Password"
+msgstr "新しいパスワード"
+
+#: cps/themes/caliblur/templates/reset_password.html:19
+#: cps/themes/caliblur/templates/reset_password.html:21
+#: cps/themes/standard/templates/reset_password.html:22
+#: cps/themes/standard/templates/reset_password.html:24
+msgid "Confirm Password"
+msgstr "パスワードの確認"
+
+#: cps/themes/caliblur/templates/reset_password.html:29
+#: cps/themes/standard/templates/reset_password.html:32
+msgid "Set Password"
+msgstr "パスワードの設定"
 
 #: cps/themes/caliblur/templates/schedule_edit.html:33
 #: cps/themes/standard/templates/schedule_edit.html:33
@@ -3892,7 +3959,7 @@ msgstr "結果:"
 #: cps/themes/caliblur/templates/search.html:31
 #: cps/themes/standard/templates/search.html:29
 msgid "Remove from shelf"
-msgstr ""
+msgstr "棚から削除"
 
 #: cps/themes/caliblur/templates/shelf.html:16
 #: cps/themes/standard/templates/shelf.html:16
@@ -3922,12 +3989,12 @@ msgstr "並び順の変更を有効にする"
 #: cps/themes/caliblur/templates/shelf.html:38
 #: cps/themes/standard/templates/shelf.html:40
 msgid "Sort according to book added to shelf, newest first"
-msgstr ""
+msgstr "本棚に追加された本で並べ替え、最新のものを最初に表示"
 
 #: cps/themes/caliblur/templates/shelf.html:39
 #: cps/themes/standard/templates/shelf.html:41
 msgid "Sort according to book added to shelf, oldest first"
-msgstr ""
+msgstr "本棚に追加された書籍の古い順に並べ替え"
 
 #: cps/themes/caliblur/templates/shelf_order.html:7
 #: cps/themes/standard/templates/shelf_order.html:5
@@ -3987,7 +4054,7 @@ msgstr "パスワードをリセット"
 #: cps/themes/caliblur/templates/user_edit.html:29
 #: cps/themes/standard/templates/user_edit.html:35
 msgid "Send to eReader Email Address. Use comma to separate emails for multiple eReaders"
-msgstr ""
+msgstr "eReaderのメールアドレスに送信します。複数のeReaderのメールアドレスを区切るには、カンマを使用してください"
 
 #: cps/themes/caliblur/templates/user_edit.html:44
 #: cps/themes/standard/templates/user_edit.html:49
@@ -4068,7 +4135,7 @@ msgstr "選択..."
 #: cps/themes/standard/templates/book_table.html:62
 #: cps/themes/standard/templates/user_table.html:125
 msgid "Clear selections"
-msgstr ""
+msgstr "選択内容のクリア"
 
 #: cps/themes/caliblur/templates/user_table.html:133
 #: cps/themes/standard/templates/user_table.html:133
@@ -4083,17 +4150,17 @@ msgstr "ユーザー名を入力してください"
 #: cps/themes/caliblur/templates/user_table.html:137
 #: cps/themes/standard/templates/user_table.html:137
 msgid "Enter Email"
-msgstr ""
+msgstr "メールアドレス"
 
 #: cps/themes/caliblur/templates/user_table.html:138
 #: cps/themes/standard/templates/user_table.html:138
 msgid "Enter eReader Email"
-msgstr ""
+msgstr "eReaderのメールアドレスを入力してください"
 
 #: cps/themes/caliblur/templates/user_table.html:138
 #: cps/themes/standard/templates/user_table.html:138
 msgid "eReader Email"
-msgstr ""
+msgstr "eリーダーのメールアドレス"
 
 #: cps/themes/caliblur/templates/user_table.html:139
 #: cps/themes/standard/templates/user_table.html:139
@@ -4168,12 +4235,12 @@ msgstr "選択した本棚をKoboと同期"
 #: cps/themes/caliblur/templates/user_table.html:158
 #: cps/themes/standard/templates/user_table.html:158
 msgid "Show Read/Unread Section"
-msgstr ""
+msgstr "既読/未読セクションを表示"
 
 #: cps/themes/simple/templates/basic_layout.html:35
 #: cps/themes/standard/templates/basic_layout.html:35
 msgid "Normal Theme"
-msgstr ""
+msgstr "通常テーマ"
 
 #: cps/themes/standard/templates/author.html:15
 msgid "via"
@@ -4193,19 +4260,19 @@ msgstr "削除する形式:"
 
 #: cps/themes/standard/templates/book_table.html:25
 msgid "Archive selected books"
-msgstr ""
+msgstr "選択した書籍をアーカイブする"
 
 #: cps/themes/standard/templates/book_table.html:28
 msgid "Unarchive selected books"
-msgstr ""
+msgstr "選択した書籍のアーカイブを解除する"
 
 #: cps/themes/standard/templates/book_table.html:34
 msgid "Mark selected books as read"
-msgstr ""
+msgstr "選択した書籍を既読にする"
 
 #: cps/themes/standard/templates/book_table.html:37
 msgid "Mark selected books as unread"
-msgstr ""
+msgstr "選択した書籍を未読にする"
 
 #: cps/themes/standard/templates/book_table.html:59
 msgid "Merge selected books"
@@ -4213,7 +4280,7 @@ msgstr "選択した本を統合"
 
 #: cps/themes/standard/templates/book_table.html:65
 msgid "Edit selected books"
-msgstr ""
+msgstr "選択した書籍を編集する"
 
 #: cps/themes/standard/templates/book_table.html:69
 msgid "Exchange author and title"
@@ -4308,7 +4375,7 @@ msgstr "入力: "
 
 #: cps/themes/standard/templates/book_table.html:131
 msgid "Delete selected books"
-msgstr ""
+msgstr "選択した書籍を削除する"
 
 #: cps/themes/standard/templates/book_table.html:152
 #: cps/themes/standard/templates/book_table.html:176
@@ -4334,59 +4401,59 @@ msgstr "統合"
 
 #: cps/themes/standard/templates/book_table.html:180
 msgid "The following books will be deleted:"
-msgstr ""
+msgstr "次の帳簿が削除されます。"
 
 #: cps/themes/standard/templates/book_table.html:200
 msgid "The following books will be archived:"
-msgstr ""
+msgstr "次の帳簿がアーカイブされます。"
 
 #: cps/themes/standard/templates/book_table.html:204
-#: cps/themes/standard/templates/detail.html:272
+#: cps/themes/standard/templates/detail.html:269
 msgid "Archive"
-msgstr ""
+msgstr "アーカイブ"
 
 #: cps/themes/standard/templates/book_table.html:220
 msgid "The following books will be unarchived:"
-msgstr ""
+msgstr "次の帳簿のアーカイブが解除されます。"
 
 #: cps/themes/standard/templates/book_table.html:224
 msgid "Unarchive"
-msgstr ""
+msgstr "アーカイブ化解除"
 
 #: cps/themes/standard/templates/book_table.html:240
 msgid "The following books will be marked read:"
-msgstr ""
+msgstr "次の書籍は既読としてマークされます。"
 
 #: cps/themes/standard/templates/book_table.html:244
 msgid "Mark as read"
-msgstr ""
+msgstr "既読にする"
 
 #: cps/themes/standard/templates/book_table.html:260
 msgid "The following books will be marked unread:"
-msgstr ""
+msgstr "次の書籍は未読としてマークされます。"
 
 #: cps/themes/standard/templates/book_table.html:264
 msgid "Mark as unread"
-msgstr ""
+msgstr "未読にする"
 
 #: cps/themes/standard/templates/book_table.html:279
 msgid "Edit the fields you want changed. Blank fields will be ignored:"
-msgstr ""
+msgstr "変更したいフィールドを編集します。空白のフィールドは無視されます。"
 
 #: cps/themes/standard/templates/book_table.html:280
 msgid "Remove clears all values from the selected books."
-msgstr ""
+msgstr "「削除」をクリックすると、選択した帳簿からすべての値が消去されます。"
 
 #: cps/themes/standard/templates/book_table.html:300
 #: cps/themes/standard/templates/book_table.html:305
 #: cps/themes/standard/templates/book_table.html:310
 #: cps/themes/standard/templates/book_table.html:315
 msgid "Remove from selected books"
-msgstr ""
+msgstr "選択した本から%sを削除"
 
-#: cps/themes/standard/templates/detail.html:272
+#: cps/themes/standard/templates/detail.html:269
 msgid "Mark Book as archived or not, to hide it in Calibre-Web and delete it from Kobo Reader"
-msgstr ""
+msgstr "書籍をアーカイブ済みまたはアーカイブなしとしてマークして、Calibre-Webで非表示にし、Koboリーダーから削除します"
 
 #: cps/themes/standard/templates/generate_kobo_auth_url.html:6
 msgid "Open the .kobo/Kobo/Kobo eReader.conf file in a text editor and add (or edit):"
@@ -4398,11 +4465,11 @@ msgstr "Koboトークン:"
 
 #: cps/themes/standard/templates/login.html:44
 msgid "Log in with GitHub"
-msgstr ""
+msgstr "GitHubでログイン"
 
 #: cps/themes/standard/templates/login.html:51
 msgid "Log in with Google"
-msgstr ""
+msgstr "Google+でログイン"
 
 #: cps/themes/standard/templates/read.html:7
 msgid "epub Reader"
@@ -4410,7 +4477,7 @@ msgstr "EPUBリーダー"
 
 #: cps/themes/standard/templates/read.html:89
 msgid "Choose a theme below:"
-msgstr ""
+msgstr "以下からテーマを選択してください。"
 
 #: cps/themes/standard/templates/read.html:93
 #: cps/themes/standard/templates/readcbr.html:104
@@ -4428,7 +4495,7 @@ msgstr "セピア"
 
 #: cps/themes/standard/templates/read.html:99
 msgid "Amber"
-msgstr ""
+msgstr "アンバー"
 
 #: cps/themes/standard/templates/read.html:101
 msgid "Black"
@@ -4440,47 +4507,47 @@ msgstr "サイドバーが開いているとき、テキストを再度流し込
 
 #: cps/themes/standard/templates/read.html:118
 msgid "Show pages count"
-msgstr ""
+msgstr "ページ数を表示"
 
 #: cps/themes/standard/templates/read.html:122
 msgid "Font Size"
-msgstr ""
+msgstr "フォントサイズ"
 
 #: cps/themes/standard/templates/read.html:130
 msgid "Font"
-msgstr ""
+msgstr "フォント"
 
 #: cps/themes/standard/templates/read.html:131
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #: cps/themes/standard/templates/read.html:132
 msgid "Yahei"
-msgstr ""
+msgstr "Yahei"
 
 #: cps/themes/standard/templates/read.html:133
 msgid "SimSun"
-msgstr ""
+msgstr "明朝体"
 
 #: cps/themes/standard/templates/read.html:134
 msgid "KaiTi"
-msgstr ""
+msgstr "カイティ"
 
 #: cps/themes/standard/templates/read.html:135
 msgid "Arial"
-msgstr ""
+msgstr "Arial"
 
 #: cps/themes/standard/templates/read.html:138
 msgid "Spread"
-msgstr ""
+msgstr "のばす"
 
 #: cps/themes/standard/templates/read.html:139
 msgid "Two columns"
-msgstr ""
+msgstr "2カラム"
 
 #: cps/themes/standard/templates/read.html:140
 msgid "One column"
-msgstr ""
+msgstr "1カラム"
 
 #: cps/themes/standard/templates/readcbr.html:8
 msgid "Comic Reader"
@@ -4501,11 +4568,11 @@ msgstr "次のページ"
 
 #: cps/themes/standard/templates/readcbr.html:80
 msgid "Single Page Display"
-msgstr ""
+msgstr "単一ページ表示"
 
 #: cps/themes/standard/templates/readcbr.html:81
 msgid "Long Strip Display"
-msgstr ""
+msgstr "ロングストリップディスプレイ"
 
 #: cps/themes/standard/templates/readcbr.html:82
 msgid "Scale to Best"
@@ -4537,15 +4604,15 @@ msgstr "画像を反転する"
 
 #: cps/themes/standard/templates/readcbr.html:110
 msgid "Display"
-msgstr ""
+msgstr "ディスプレー"
 
 #: cps/themes/standard/templates/readcbr.html:113
 msgid "Single Page"
-msgstr ""
+msgstr "個別ページ"
 
 #: cps/themes/standard/templates/readcbr.html:114
 msgid "Long Strip"
-msgstr ""
+msgstr "長いストリップ"
 
 #: cps/themes/standard/templates/readcbr.html:119
 msgid "Scale"
@@ -4597,11 +4664,11 @@ msgstr "右から左"
 
 #: cps/themes/standard/templates/readcbr.html:162
 msgid "Reset to Top"
-msgstr ""
+msgstr "一番上にリセット"
 
 #: cps/themes/standard/templates/readcbr.html:163
 msgid "Remember Position"
-msgstr ""
+msgstr "位置を記憶する"
 
 #: cps/themes/standard/templates/readcbr.html:168
 msgid "Scrollbar"
@@ -4650,12 +4717,12 @@ msgstr "発売日(〜まで)"
 #: cps/themes/standard/templates/search_form.html:44
 #: cps/themes/standard/templates/search_form.html:165
 msgid "Any"
-msgstr ""
+msgstr "任意"
 
 #: cps/themes/standard/templates/search_form.html:45
 #: cps/themes/standard/templates/search_form.html:166
 msgid "Empty"
-msgstr ""
+msgstr "空虚"
 
 #: cps/themes/standard/templates/search_form.html:60
 msgid "Exclude Tags"
@@ -4711,7 +4778,7 @@ msgstr "この本棚をKobo端末と同期"
 
 #: cps/themes/standard/templates/tasks.html:9
 msgid "No Records Found"
-msgstr ""
+msgstr "記録が見つかりません"
 
 #: cps/themes/standard/templates/tasks.html:13
 msgid "User"
@@ -4735,7 +4802,7 @@ msgstr "稼働時間"
 
 #: cps/themes/standard/templates/tasks.html:20
 msgid "Message"
-msgstr ""
+msgstr "メッセージ"
 
 #: cps/themes/standard/templates/tasks.html:22
 msgid "Actions"

@@ -44,7 +44,7 @@
         <input type="radio" class="check_head" data-set="true" data-val="1" name="{{parameter}}" data-name="{{parameter}}" disabled>{{_('Allow')}}
     </div>
     </div>
-    {{show_text}}
+    <div class="header-radio-text">{{show_text}}</div>
 </th>
 {%- endmacro %}
 
@@ -61,7 +61,7 @@
         <input type="radio" class="check_head" data-set="true" data-val="{{value.get(array_field)}}" name="options_{{array_field}}" data-name="{{parameter}}" disabled>{{_('Allow')}}
     </div>
     </div>
-    {{show_text}}
+    <div class="header-radio-text">{{show_text}}</div>
 </th>
 {%- endmacro %}
 
@@ -75,9 +75,9 @@
     data-editable-url="{{ url_for('admin.edit_list_user', param=parameter)}}"
     data-editable-source="{{url}}"
     {% if validate %}data-edit-validate="{{ _('This Field is Required') }}"{% endif %}>
-    <div>
+    <div class="mb-4">
       <select id="select_{{ parameter }}" class="header_select" disabled="">
-      <option value="none">{{ _('Select...') }}</option>
+      <option value="None">{{ _('Select...') }}</option>
       <option value="all">{{ _('Show All') }}</option>
       {% for language in languages %}
         <option value="{{language.lang_code}}">{{language.name}}</option>
@@ -98,7 +98,7 @@
     data-editable-url="{{ url_for('admin.edit_list_user', param=parameter)}}"
     data-editable-source="{{url}}"
     {% if validate %}data-edit-validate="{{ _('This Field is Required') }}"{% endif %}>
-    <div>
+    <div class="mb-4">
       <select id="select_{{ parameter }}" class="header_select" disabled="">
       <option value="None">{{_('Select...')}}</option>
       {% for translation in translations %}

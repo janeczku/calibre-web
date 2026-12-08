@@ -235,7 +235,6 @@ if ($(".edit-shelf-btn").length > 1) {
 if ($(".order-shelf-btn").length > 1) {
     $(".order-shelf-btn:first").remove();
 }
-
 // Turn off bootstrap animations
 $(function () {
     $.support.transition = false;

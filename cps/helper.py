@@ -132,7 +132,7 @@ def send_registration_mail(e_mail, user_name, default_password, resend=False, lo
         txt += _("Username: %(name)s", name=user_name) + "\r\n"
         txt += _("Password: %(password)s", password=default_password) + "\r\n"
         txt += _("Don't forget to change your password after your first login.") + "\r\n"
-        txt += _("Regards,") + "\r\n\r\n"
+        txt += _("Regards") + "\r\n\r\n"
         txt += "Calibre-Web"
         subject = _('Get Started with Calibre-Web')
     WorkerThread.add(None, TaskEmail(
@@ -142,6 +142,28 @@ def send_registration_mail(e_mail, user_name, default_password, resend=False, lo
         settings=config.get_mail_settings(),
         recipient=e_mail,
         task_message=N_("Registration Email for user: %(name)s", name=user_name),
+        text=txt
+    ))
+    return
+
+
+def send_password_reset_mail(e_mail, user_name, reset_link, locale=None):
+    with force_locale(locale or config.config_default_locale):
+        txt = _("Hi %(name)s!", name=user_name) + "\r\n"
+        txt += _("You requested a password reset for your Calibre-Web account.") + "\r\n"
+        txt += _("Use the following link to set a new password:") + "\r\n"
+        txt += reset_link + "\r\n"
+        txt += _("If you did not request this, you can ignore this email.") + "\r\n"
+        txt += _("Regards") + "\r\n\r\n"
+        txt += "Calibre-Web"
+        subject = _('Reset your Calibre-Web password')
+    WorkerThread.add(None, TaskEmail(
+        subject=subject,
+        filepath=None,
+        attachment=None,
+        settings=config.get_mail_settings(),
+        recipient=e_mail,
+        task_message=N_("Password reset email for user: %(name)s", name=user_name),
         text=txt
     ))
     return
@@ -620,6 +642,23 @@ def reset_password(user_id):
     except Exception:
         ub.session.rollback()
         return 0, None
+
+
+def create_password_reset_token(user_id, expiration_minutes=30):
+    auth_token = ub.RemoteAuthToken()
+    auth_token.user_id = user_id
+    auth_token.expiration = datetime.now() + timedelta(minutes=expiration_minutes)
+    auth_token.token_type = 2
+    try:
+        ub.session.query(ub.RemoteAuthToken).filter(ub.RemoteAuthToken.user_id == user_id).\
+            filter(ub.RemoteAuthToken.token_type == 2).delete()
+        ub.session.add(auth_token)
+        ub.session.commit()
+        return auth_token.auth_token
+    except (OperationalError, InvalidRequestError) as err:
+        ub.session.rollback()
+        log.error_or_exception(err)
+        return None
 
 
 def generate_random_password(min_length):
