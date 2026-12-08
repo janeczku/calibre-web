@@ -56,28 +56,21 @@
           <div id="second" class="col-12 col-sm-6">
         {% endif %}
         <div class="row" {% if entry[0].sort %}data-name="{{ entry[0].name }}"{% endif %} data-id="{% if entry[0].sort %}{{ entry[0].sort }}{% else %}{% if entry[0].format %}{{ entry[0].format }}{% else %}{% if entry[0].rating %}{{ entry[0].rating }}{% else %}{{ entry[0].name }}{% endif %}{% endif %}{% endif %}">
-          <div class="col-2 col-sm-2 col-md-1 text-start"><span class="badge">{{ entry[1] }}</span></div>
-          <div class="col-10 col-sm-10 col-md-11"><a id="list_{{ loop.index0 }}" href="{% if entry.format %}{{ url_for('web.books_list', data=data, sort_param='stored', book_id=entry.format) }}{% else %}{{ url_for('web.books_list', data=data, sort_param='stored', book_id=entry[0].id) }}{% endif %}">
-            {% if entry.name %}
-              <div class="rating">
-                {% for number in range(entry.name|int) %}
-                  <i class="bi bi-star-fill good"></i>
-                  {% if loop.last and loop.index < 5 %}
-                    {% for numer in range(5 - loop.index) %}
-                      <i class="bi bi-star"></i>
-                    {% endfor %}
-                  {% endif %}
-                {% endfor %}
-              </div>
-            {% else %}
-              {% if entry.format %}
+            <div class="col-2 col-sm-2 col-md-1 text-start"><span class="badge">{{ entry[1] }}</span></div>
+            <div class="col-10 col-sm-10 col-md-11"><a id="list_{{ loop.index0 }}" href="{% if custom_column is defined %}{{ url_for('web.custom_property_books', column_id=custom_column.id, book_id=entry[0].id) }}{% elif entry.format %}{{ url_for('web.books_list', data=data, sort_param='stored', book_id=entry.format) }}{% else %}{{ url_for('web.books_list', data=data, sort_param='stored', book_id=entry[0].id) }}{% endif %}">
+              {% if data == 'ratings' or (custom_column is defined and custom_column.datatype == 'rating') %}
+                {% if entry[0].rating is not none and entry[0].rating > 0 %}
+                  {{ entry[0].rating|rating_stars }}
+                {% else %}
+                  {{ entry[0].name }}
+                {% endif %}
+              {% elif entry.format %}
                 {{ entry.format }}
               {% else %}
                 {{ entry[0].name }}
               {% endif %}
-            {% endif %}
-          </a></div>
-        </div>
+            </a></div>
+          </div>
       {% endfor %}
     </div>
   </div>

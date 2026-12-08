@@ -216,10 +216,17 @@
             {% endif %}
 
             {% if c.datatype == 'rating' %}
-              <input type="number" class="rating input-lg" data-clearable="" name="{{ 'custom_column_' ~ c.id }}" id="{{ 'custom_column_' ~ c.id }}"
-                {% if book['custom_column_' ~ c.id]|length > 0 %}
-                    value="{{ (book['custom_column_' ~ c.id][0].value / 2)|int }}"
-                {% endif %}>
+              <div class="input-group">
+                <input type="number" min="0.5" max="5" step="0.5" class="form-control" name="{{ 'custom_column_' ~ c.id }}" id="{{ 'custom_column_' ~ c.id }}"
+                  {% if book['custom_column_' ~ c.id]|length > 0 %}
+                      value="{{ '%.1f' % (book['custom_column_' ~ c.id][0].value / 2) }}"
+                  {% endif %}>
+                <span class="input-group-btn">
+                  <button type="button" class="btn btn-outline-secondary custom-rating-clear" title="{{_('Clear')}}">
+                    <span class="bi bi-x-circle"></span>
+                  </button>
+                </span>
+              </div>
             {% endif %}
           </div>
         {% endfor %}
@@ -336,6 +343,10 @@
   function removeIdentifierLine(el) {
     $(el).parent().parent().remove();
   }
+
+  $(".custom-rating-clear").on("click", function() {
+    $(this).closest(".input-group").find("input[type=number]").val("");
+  });
 
 </script>
 <script src="{{ url_for('static', filename='js/libs/typeahead.bundle.js') }}"></script>

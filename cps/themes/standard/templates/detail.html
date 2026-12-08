@@ -224,16 +224,7 @@
                                     {{ c.name }}:
                                     {% for column in entry['custom_column_' ~ c.id] %}
                                         {% if c.datatype == 'rating' %}
-                                            <span class="rating">
-                                                {% for number in range((column.value / 2)|int(2)) %}
-                                                    <span class="bi bi-star-fill text-warning"></span>
-                                                    {% if loop.last and loop.index < 5 %}
-                                                        {% for numer in range(5 - loop.index) %}
-                                                            <span class="bi bi-star"></span>
-                                                        {% endfor %}
-                                                    {% endif %}
-                                                {% endfor %}
-                                            </span>
+                                            {{ column.value|rating_stars }}
                                         {% else %}
                                             {% if c.datatype == 'float' %}
                                                 {{ column.value|formatfloat(2) }}
