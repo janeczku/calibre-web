@@ -1277,28 +1277,32 @@ def download_link(book_id, book_format, anyname):
 @login_required_if_no_ano
 @download_required
 def send_to_ereader(book_id, book_format, convert):
+    def respond(result, as_list=True):
+        if request.form.get('return_to_basic') == '1':
+            flash(result['message'], category=result['type'])
+            return redirect(url_for('basic.show_book', book_id=book_id), code=303)
+        return make_response(jsonify([result] if as_list else result))
+
     book = calibre_db.get_filtered_book(book_id)
-    allowed_formats = check_send_to_ereader(book) if book else []
+    allowed_formats = (check_send_to_ereader(book) or []) if book else []
     is_allowed = any(
         option.get('format', '').lower() == book_format.lower() and int(option.get('convert', -1)) == convert
         for option in allowed_formats
     )
     if not is_allowed:
-        return make_response(jsonify(type="danger", message=_("Book format not supported")))
+        return respond({'type': 'danger', 'message': _("Book format not supported")}, as_list=False)
     if not config.get_mail_server_configured():
-        return make_response(jsonify(type="danger", message=_("Please configure the SMTP mail settings first...")))
-    elif current_user.kindle_mail:
-        result = send_mail(book_id, book_format, convert, current_user.kindle_mail, config.get_book_path(),
-                           current_user.name)
-        if result is None:
-            ub.update_download(book_id, int(current_user.id))
-            response = [{'type': "success", 'message': _("Success! Book queued for sending to %(eReadermail)s",
-                                                       eReadermail=current_user.kindle_mail)}]
-        else:
-            response = [{'type': "danger", 'message': _("Oops! There was an error sending book: %(res)s", res=result)}]
-    else:
-        response = [{'type': "danger", 'message': _("Oops! Please update your profile with a valid eReader Email.")}]
-    return make_response(jsonify(response))
+        return respond({'type': 'danger', 'message': _("Please configure the SMTP mail settings first...")},
+                       as_list=False)
+    if not current_user.kindle_mail:
+        return respond({'type': 'danger', 'message': _("Oops! Please update your profile with a valid eReader Email.")})
+
+    result = send_mail(book_id, book_format, convert, current_user.kindle_mail, config.get_book_path(), current_user.name)
+    if result is not None:
+        return respond({'type': 'danger', 'message': _("Oops! There was an error sending book: %(res)s", res=result)})
+    ub.update_download(book_id, int(current_user.id))
+    return respond({'type': 'success', 'message': _("Success! Book queued for sending to %(eReadermail)s",
+                                                    eReadermail=current_user.kindle_mail)})
 
 
 # ################################### Login Logout ##################################################################
