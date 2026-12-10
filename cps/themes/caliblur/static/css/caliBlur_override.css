@@ -505,38 +505,46 @@ body.admin .discover > form > [class*="col-"] > .col-sm-6 {
   float: left;
 }
 
-/* form actions: right-aligned, Cancel/Back before Save, 10px apart. Rows with their own container are
-   flex rows; on pages where the buttons are direct children of the form they float right (the first
-   button, Save, ends up rightmost) */
-body.blur :is(.config-actions, .col-12:has(> #db_submit), .d-flex:has(> #email_back), .d-flex:has(> #user_submit), .errorlink:has(> #back)) {
+/* standard sets action buttons in grid columns at full width (hook row > col > .btn.w-100). caliBlur keeps
+   compact buttons: the columns drop out of the layout and each button takes its own width */
+body.blur .btn.w-100,
+body.blur .btn-group.w-100 {
+  width: auto !important;
+}
+
+body.blur :is(.config-actions, .admin-actions, .modal-actions, .restrict-actions, .shelf-actions, .errorlink).row {
+  --bs-gutter-x: 0;
+  --bs-gutter-y: 0;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+body.blur :is(.config-actions, .admin-actions, .modal-actions, .restrict-actions, .shelf-actions, .errorlink).row > [class*="col"],
+body.blur .modal-footer [class*="col"]:has(> .btn.w-100:only-child) {
+  display: contents;
+}
+
+/* form actions (action rows with a submit button): right-aligned, Cancel/Back before Save, 10px apart */
+body.blur :is(:is(.config-actions, .admin-actions, .shelf-actions):has(:is([type="submit"], #config_submit, #user_submit)), .errorlink:has(#back)) {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 10px !important;
 }
 
-body.blur :is(.config-actions, .col-12:has(> #db_submit), .d-flex:has(> #email_back), .d-flex:has(> #user_submit)) > :is(a.btn-outline-secondary, #back) {
+body.blur :is(.config-actions, .admin-actions, .shelf-actions):has(:is([type="submit"], #config_submit, #user_submit)) :is(a.btn-outline-secondary, #back) {
   order: -1;
 }
 
-body.blur .schedule-form > .btn,
-body.blur:is(.shelfcreate, .shelfedit) .discover > form > .btn,
 body.blur #adv_submit {
   float: right;
   margin: 0 0 0 10px;
 }
 
-.config-actions {
+body.blur .config-actions:has(:is([type="submit"], #config_submit)) {
   clear: both;
   padding-top: 20px;
   margin-top: 0 !important;
-}
-
-/* standard's actions row is col-12; caliBlur keeps it as wide as the accordion */
-@media (min-width: 992px) {
-  body.blur .config-actions {
-    width: 66.66666667%;
-  }
 }
 
 body.admin .config-actions .btn {
@@ -689,11 +697,11 @@ body.blur.logfile #log_group {
   margin-bottom: 0 !important;
 }
 
-body.blur.logfile #log_group + .row {
+body.blur.logfile #log_group ~ .row {
   margin-bottom: 0 !important;
 }
 
-body.blur.logfile #log_group + .row > div {
+body.blur.logfile #log_group ~ .row > div {
   padding: 0 15px;
 }
 
@@ -1019,13 +1027,13 @@ body.dbconfig.admin .discover > form .input-group .btn {
 /* actions: standard keeps them inside the col-lg-6 column: at lg, stretch them to the form's right edge
    (column width + its gutters) */
 @media (min-width: 992px) {
-  body.dbconfig.admin .discover > form .col-12:has(> #db_submit) {
+  body.dbconfig.admin .discover > form .col-12:has(> .config-actions #db_submit) {
     width: auto;
     margin-right: calc(-100% - 30px);
   }
 }
 
-body.dbconfig.admin .discover > form .col-12:has(> #db_submit) > .btn {
+body.dbconfig.admin .discover > form .config-actions #db_submit {
   display: flex;
   align-items: center;
   height: 40px;
@@ -1244,7 +1252,7 @@ body.blur.mailset .user-edit-page > .row > form .mb-3 {
   margin-bottom: 15px !important;
 }
 
-body.blur.mailset .user-edit-page > .row > form .d-flex:has(> #email_back) {
+body.blur.mailset .user-edit-page > .row > form .admin-actions:has(#email_back) {
   align-items: flex-start;
   margin-top: 0 !important;
 }
@@ -1524,4 +1532,9 @@ body.blur.editbook .book-edit-layout > form {
 /* caliBlur's copy centred the Fetch Metadata title (text-center) */
 body.blur #metaModalLabel {
   text-align: center;
+}
+
+/* standard's spinners are black; caliBlur's are white */
+body.blur .spinner-border.text-black {
+  color: #fff !important;
 }
