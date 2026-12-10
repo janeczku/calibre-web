@@ -216,7 +216,7 @@ body.blur.login .login-card > .card-body {
 }
 
 /* undo standard's form spacing utilities; the button rows stack like the old flat form */
-body.blur.login .login-card > .card-body > form > .mb-3,
+body.blur.login .login-card > .card-body > form > :is(.mb-3, .mb-4),
 body.blur.login .login-card .form-check {
   margin-bottom: 0 !important;
 }

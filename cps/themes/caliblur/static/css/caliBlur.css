@@ -2101,7 +2101,7 @@ body > div.container-fluid > div > div.col-sm-10 > div.list-page > div.container
 
 .well > form > .btn,
 body.blur:is(.register, .remotelogin) .card.card-body > form > .btn,
-body.blur.login .login-card > .card-body > form > div > .btn, body.blur.login .login-card #remote_login {
+body.blur.login .login-card > .card-body > form > div > .btn, body.blur.login .login-card > .card-body > form > .btn, body.blur.login .login-card #remote_login {
     vertical-align: middle;
     -o-transition: background-color .2s, color .2s
 }
@@ -2230,7 +2230,7 @@ body.blur.login .login-card .form-check {
 
 .well > form > .btn,
 body.blur:is(.register, .remotelogin) .card.card-body > form > .btn,
-body.blur.login .login-card > .card-body > form > div > .btn, body.blur.login .login-card #remote_login {
+body.blur.login .login-card > .card-body > form > div > .btn, body.blur.login .login-card > .card-body > form > .btn, body.blur.login .login-card #remote_login {
     display: inline-block;
     overflow: hidden;
     border-radius: 4px;
@@ -2257,7 +2257,7 @@ body.blur.login .login-card > .card-body > form > div > .btn, body.blur.login .l
 
 .well > form > .btn:hover,
 body.blur:is(.register, .remotelogin) .card.card-body > form > .btn:hover,
-body.blur.login .login-card > .card-body > form > div > .btn:hover, body.blur.login .login-card #remote_login:hover {
+body.blur.login .login-card > .card-body > form > div > .btn:hover, body.blur.login .login-card > .card-body > form > .btn:hover, body.blur.login .login-card #remote_login:hover {
     background-color: var(--color-secondary-hover)
 }
 
