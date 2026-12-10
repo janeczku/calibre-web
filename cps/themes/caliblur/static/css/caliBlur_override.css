@@ -1354,38 +1354,27 @@ body.blur:is(.edituser, .newuser, .me) .user-edit-page .form-check-input {
 }
 
 /* the tag buttons form their own row below both checkbox lists, as in caliBlur's copy */
-body.blur:is(.edituser, .newuser, .me) .user-edit-page .d-flex:has(> #get_user_tags) {
-  gap: 0 4px !important;
+body.blur:is(.edituser, .newuser, .me) .user-edit-page .admin-actions:has(#get_user_tags) {
   margin-top: 0 !important;
-  margin-bottom: 20px;
+  margin-bottom: 60px;
 }
 
-/* it sits in the left checkbox column (the longer list), which is half of the fields part: widen it to
-   the form width minus the 15px column padding on both sides */
-@media (min-width: 768px) {
-  body.blur:is(.edituser, .newuser, .me) .user-edit-page .d-flex:has(> #get_user_tags) {
-    width: calc((200% + 30px) / var(--cb-fields) - 30px);
-    margin-bottom: 60px;
-  }
-}
-
-/* phones: the tag buttons go below both checkbox lists, as before */
 @media (max-width: 767px) {
-  body.blur:is(.edituser, .newuser, .me) .user-edit-page .row > div:has(> .d-flex > #get_user_tags) {
-    display: contents;
+  body.blur:is(.edituser, .newuser, .me) .user-edit-page .admin-actions:has(#get_user_tags) {
+    margin-bottom: 20px;
   }
+}
 
-  body.blur:is(.edituser, .newuser, .me) .user-edit-page .row > div:has(> .d-flex > #get_user_tags) > * {
-    width: 100%;
-  }
-
-  body.blur:is(.edituser, .newuser, .me) .user-edit-page .d-flex:has(> #get_user_tags) {
-    order: 1;
+/* the tag and Save/Cancel rows sit in the fields column: widen them to the form width minus the 15px
+   column padding on both sides */
+@media (min-width: 768px) {
+  body.blur:is(.edituser, .newuser, .me) .user-edit-page .admin-actions:has(#get_user_tags, #user_submit) {
+    width: calc((100% + 30px) / var(--cb-fields) - 30px);
   }
 }
 
 /* actions: Delete User at the far left */
-body.blur:is(.edituser, .newuser, .me) .user-edit-page .d-flex:has(> #user_submit) {
+body.blur:is(.edituser, .newuser, .me) .user-edit-page .admin-actions:has(#user_submit) {
   align-items: flex-start;
   margin-top: 0 !important;
 }

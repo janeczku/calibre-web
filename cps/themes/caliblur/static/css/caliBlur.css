@@ -4564,10 +4564,6 @@ body.blur.usertable .user-edit-page .errorlink #back:hover {
     background-color: hsla(0, 0%, 100%, .3);
 }
 
-body.edituser.admin #btndeluser, body.newuser.admin #btndeluser {
-    margin-left: 15px
-}
-
 body.blur.edituser .user-edit-page > form > .col-12:last-child {
     margin-bottom: 60px
 }
