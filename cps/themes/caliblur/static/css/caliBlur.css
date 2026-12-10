@@ -5683,9 +5683,9 @@ body.admin.modal-open .navbar {
     background-color: hsla(0, 0%, 100%, .25)
 }
 
-/* standard wraps the OK/Cancel buttons in a flex div: let them float as before */
-#RestartDialog > .modal-dialog > .modal-content > .modal-body > div:has(> #restart),
-#ShutdownDialog > .modal-dialog > .modal-content > .modal-body > div:has(> #shutdown) {
+/* standard wraps the OK/Cancel buttons in a grid row: let them float as before */
+#RestartDialog > .modal-dialog > .modal-content > .modal-body > div:has(#restart),
+#ShutdownDialog > .modal-dialog > .modal-content > .modal-body > div:has(#shutdown) {
     display: block !important
 }
 
