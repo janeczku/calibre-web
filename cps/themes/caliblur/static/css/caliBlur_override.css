@@ -1508,3 +1508,37 @@ body.blur #metaModalLabel {
 body.blur .spinner-border.text-black {
   color: #fff !important;
 }
+
+/* Status dialog: standard keeps OK in the body; caliBlur shows it in a footer strip like its other admin
+   dialogs (upstream moved it into a .modal-footer). The strip is the body's last 70px. */
+#StatusDialog > .modal-dialog > .modal-content > .modal-body:has(> #DialogFinished:not(.d-none)) {
+  padding-bottom: 110px;
+}
+
+#StatusDialog > .modal-dialog > .modal-content > .modal-body:has(> #DialogFinished:not(.d-none))::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 70px;
+  background-color: #323232;
+  border-radius: 0 0 3px 3px;
+}
+
+#StatusDialog > .modal-dialog > .modal-content > .modal-body > #DialogContent + p {
+  display: none;
+}
+
+#StatusDialog #DialogFinished {
+  position: absolute;
+  right: 19px;
+  bottom: 15px;
+  z-index: 1;
+  margin: 0;
+  background-color: var(--color-secondary);
+}
+
+#StatusDialog #DialogFinished:is(:hover, :focus, :active) {
+  background-color: var(--color-secondary-hover);
+}
