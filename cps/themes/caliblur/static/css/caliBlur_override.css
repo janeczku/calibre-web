@@ -1131,25 +1131,6 @@ body.blur.shelforder #shelf_back:is(:hover, :focus, :active) {
   color: #fff;
 }
 
-@media only screen and (max-width: 767px) {
-  body.blur.author > .container-fluid > .row-fluid > .col-sm-10 > h2 {
-    min-height: 70px;
-    float: none;
-    padding-bottom: 20px;
-    position: relative;
-    padding-left: 100px;
-  }
-
-  body.blur.author > .container-fluid > .row-fluid > .col-sm-10 > h2:after {
-    top: 50%;
-    left: 20px;
-    width: auto;
-    height: auto;
-    transform: translateY(-50%);
-    font-size: 1.5em;
-  }
-}
-
 @media only screen and (max-width: 991px) {
   body.blur #btn-book-convert,
   body.blur #delete_format {
