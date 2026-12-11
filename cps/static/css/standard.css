@@ -321,3 +321,27 @@ body .btn-primary:is(:active, .active) {
     flex-wrap: wrap;
   }
 }
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .list-filterheader {
+    display: flex !important;
+    flex-wrap: wrap;
+    column-gap: 0.5rem;
+    row-gap: 0.75rem;
+    align-items: center;
+  }
+
+  .list-filterheader .btn-group.character {
+    display: flex !important;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 0;
+  }
+
+  .list-filterheader .btn-group.character .btn {
+    flex: 0 0 auto;
+  }
+}
