@@ -881,6 +881,10 @@ def list_books():
     elif sort_param == "languages":
         order = [db.Languages.lang_code.asc()] if order == "asc" else [db.Languages.lang_code.desc()]
         join = db.books_languages_link, db.Books.id == db.books_languages_link.c.book, db.Languages
+    elif sort_param == "ratings":
+        order = [func.coalesce(db.Ratings.rating, 0).asc()] if order == "asc" \
+            else [func.coalesce(db.Ratings.rating, 0).desc()]
+        join = db.books_ratings_link, db.Books.id == db.books_ratings_link.c.book, db.Ratings
     elif order and sort_param in ["sort", "title", "authors_sort", "series_index"]:
         order = [text(sort_param + " " + order)]
     elif not state:

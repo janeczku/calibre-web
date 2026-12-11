@@ -20,6 +20,7 @@
 
 var selections = [];
 var reload = false;
+var ratingEditableFields = [];
 
 function syncTomSelects() {
     if (typeof TomSelect === "undefined") {
@@ -230,6 +231,9 @@ $(function() {
 
     $(".remove-metadata").change(function() {
         $("#" + $(this).data("field") + "_input").prop("disabled", this.checked);
+        if ($(this).data("field") === "rating") {
+            setBulkRatingEditable(!this.checked);
+        }
     });
 
     $("#edit_selected_confirm").click(function(event) {
@@ -251,6 +255,7 @@ $(function() {
                 "series": removeFields.includes("series") ? "" : $("#series_input").val(),
                 "languages": removeFields.includes("languages") ? "" : $("#languages_input").val(),
                 "publishers": removeFields.includes("publishers") ? "" : $("#publishers_input").val(),
+                "rating": $("#rating_input").val(),
                 "remove_fields": removeFields,
                 "comments": $("#comments_input").val().toString(),
                 "checkA": $('#autoupdate_authorsort').prop('checked'),
@@ -269,6 +274,12 @@ $(function() {
                 $("#series_input").val("");
                 $("#languages_input").val("");
                 $("#publishers_input").val("");
+                var ratingInput = $("#rating_input");
+                ratingInput.val("");
+                if (ratingInput.data("rating")) {
+                    ratingInput.data("rating").clear();
+                }
+                $("#rating_remove").prop("checked", false).trigger("change");
                 $("#comments_input").val("");
                 $(".remove-metadata").prop("checked", false).trigger("change");
 
@@ -491,8 +502,12 @@ $(function() {
     });
 
     var column = [];
+    ratingEditableFields = [];
     $("#books-table > thead > tr > th").each(function() {
         var element = {};
+        if ($(this).attr("data-rating-editable") === "true") {
+            ratingEditableFields.push($(this).attr("data-field"));
+        }
         if ($(this).attr("data-edit")) {
             element = {
                 editable: {
@@ -517,6 +532,11 @@ $(function() {
             if ($(this).attr("data-editable-type") === "wysihtml5") {
                 //if (this.id == "comments") {
                 element.editable.display = shorten_html;
+            }
+            if ($(this).attr("data-rating-editable") === "true") {
+                element.editable.display = function (value) {
+                    $(this).html(ratingFormatter(value));
+                };
             }
             var validateText = $(this).attr("data-edit-validate");
             if (validateText) {
@@ -555,6 +575,14 @@ $(function() {
         columns: column,
         // eslint-disable-next-line no-unused-vars
         onEditableSave: function (field, row, oldvalue, $el) {
+            if (field === "ratings" || field.startsWith("custom_column_")) {
+                $("#books-table").bootstrapTable("updateCellByUniqueId", {
+                    id: row.id,
+                    field: field,
+                    value: row[field]
+                });
+                renderEditableRatingCells();
+            }
             if ($.inArray(field, [ "title", "sort" ]) !== -1 && $('#autoupdate_titlesort').prop('checked')
                 || $.inArray(field, [ "authors", "author_sort" ]) !== -1 && $('#autoupdate_authorsort').prop('checked')) {
                 $.ajax({
@@ -573,6 +601,7 @@ $(function() {
             }
         },
         onPostBody () {
+            renderEditableRatingCells();
             // Remove all checkboxes from Headers for showing the texts in the column selector
             $('.columns [data-field]').each(function(){
                 var elText = $(this).next().text();
@@ -657,6 +686,7 @@ $(function() {
             $("input:radio.check_head:checked").each(function () {
                 $(this).prop('checked', false);
             });
+            renderEditableRatingCells();
         }
     });
 
@@ -1145,10 +1175,84 @@ function singlecheckboxFormatter(value, row){
 }
 
 function ratingFormatter(value, __) {
-    if (value === 0) {
+    var rating = normalizeRatingValue(value);
+    if (rating <= 0) {
         return "";
     }
-    return (value/2);
+    return renderRatingStars(rating);
+}
+
+function normalizeRatingValue(value) {
+    var rating = Number(value);
+    if (!Number.isFinite(rating)) {
+        return 0;
+    }
+    if (rating > 5) {
+        rating = rating / 2;
+    }
+    if (rating < 0) {
+        return 0;
+    }
+    return Math.min(rating, 5);
+}
+
+function renderRatingStars(rating) {
+    var fullStars = Math.floor(rating);
+    var hasHalf = (rating - fullStars) >= 0.5;
+    var emptyStars = 5 - fullStars - (hasHalf ? 1 : 0);
+    var stars = '<span class="rating small">';
+    for (var i = 0; i < fullStars; i++) {
+        stars += '<i class="bi bi-star-fill good"></i>';
+    }
+    if (hasHalf) {
+        stars += '<i class="bi bi-star-half good"></i>';
+    }
+    for (var j = 0; j < emptyStars; j++) {
+        stars += '<i class="bi bi-star"></i>';
+    }
+    stars += '</span>';
+    return stars;
+}
+
+function getRatingFieldNames() {
+    return ratingEditableFields;
+}
+
+function renderEditableRatingCells() {
+    var ratingFields = getRatingFieldNames();
+    ratingFields.forEach(function (field) {
+        $("#books-table a[data-name='" + field + "']").each(function () {
+            var rawValue = $(this).attr("data-value");
+            if (rawValue === undefined || rawValue === null || rawValue === "") {
+                rawValue = $(this).text();
+            }
+            var rating = normalizeRatingValue(rawValue);
+            if (rating <= 0) {
+                if ($(this).hasClass("editable-empty")) {
+                    $(this).html("<span class='bi bi-plus-lg'></span>");
+                }
+                $(this).attr("data-value", "");
+                return;
+            }
+            $(this).attr("data-value", rating);
+            $(this).html(renderRatingStars(rating));
+        });
+    });
+}
+
+function setBulkRatingEditable(enabled) {
+    var ratingInput = $("#rating_input");
+    var ratingWidget = ratingInput.prev(".rating-input");
+
+    if (!enabled) {
+        ratingInput.val("");
+        if (ratingInput.data("rating")) {
+            ratingInput.data("rating").clear();
+        }
+    }
+
+    ratingWidget.css("pointer-events", enabled ? "" : "none");
+    ratingWidget.css("opacity", enabled ? "" : "0.5");
 }
 
 function seriesIndexFormatter(value, __) {

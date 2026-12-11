@@ -526,7 +526,7 @@ class AlchemyEncoder(json.JSONEncoder):
                             if hasattr(ele, 'value'):       # converter for custom_column values
                                 el.append(str(ele.value))
                             elif ele.get:
-                                el.append(ele.get())
+                                el.append(str(ele.get()))
                             else:
                                 el.append(json.dumps(ele, cls=AlchemyEncoder))
                         if field == 'authors':
