@@ -18,10 +18,31 @@
     <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}"/>
 
     <link type="text/css" rel="stylesheet" href="{{ url_for('static', filename='css/libs/Djvu_html5.css') }}">
+    <style>
+      .reader-back-button {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        z-index: 20;
+        padding: 6px 12px;
+        border-radius: 4px;
+        background: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .reader-back-button:hover,
+      .reader-back-button:focus {
+        color: #fff;
+        text-decoration: none;
+        background: rgba(0, 0, 0, 0.85);
+      }
+    </style>
     <script src="{{ url_for('static', filename='js/libs/djvu_html5/djvu_html5/djvu_html5.nocache.js') }}"></script>
     <script src="{{ url_for('static', filename='js/reading/djvu_reader.js') }}"></script>
   </head>
   <body>
+    <a id="back-button" class="reader-back-button" href="{{ url_for('web.index') }}">{{_('Back')}}</a>
 	<div id="djvuContainer" file="{{ url_for('web.serve_book', book_id=djvufile, book_format=extension) }}"></div>
   </body>
 </html>

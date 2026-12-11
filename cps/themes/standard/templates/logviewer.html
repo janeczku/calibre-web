@@ -22,18 +22,29 @@
     {% endif %}
   </div>
   <div class="row mb-3">
-    <div class="col-12 col-md-8 d-flex flex-wrap gap-2">
+    <div class="col-12 col-md-6 d-flex flex-wrap gap-2">
       {% if log_enable %}
-      <a class="btn btn-outline-secondary" id="log_file_0" href="{{url_for('admin.download_log', logtype=0)}}">{{_('Download Calibre-Web Log')}}</a>
+      <a class="btn btn-outline-secondary w-100" id="log_file_0" href="{{url_for('admin.download_log', logtype=0)}}">{{_('Download Calibre-Web Log')}}</a>
       {% endif %}
       {% if accesslog_enable %}
-      <a class="btn btn-outline-secondary" id="log_file_1" href="{{url_for('admin.download_log', logtype=1)}}">{{_('Download Access Log')}}</a>
+      <a class="btn btn-outline-secondary w-100" id="log_file_1" href="{{url_for('admin.download_log', logtype=1)}}">{{_('Download Access Log')}}</a>
       {% endif %}
     </div>
   </div>
   <div class="row mb-3">
     <div class="col-12 col-md-6">
       <a class="btn btn-outline-secondary w-100" id="log_back" href="{{url_for('admin.admin')}}">{{_('Back')}}</a>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <div class="col-12 col-lg-6 col-md-12">
+      <div id="log_filter_group" class="btn-group w-100" role="group">
+        <button type="button" class="btn btn-outline-secondary log-filter-btn active" data-filter="all">{{_('All')}}</button>
+        <button type="button" class="btn btn-outline-secondary log-filter-btn" data-filter="debug">DEBUG</button>
+        <button type="button" class="btn btn-outline-secondary log-filter-btn" data-filter="warning">WARNING</button>
+        <button type="button" class="btn btn-outline-secondary log-filter-btn" data-filter="info">INFO</button>
+        <button type="button" class="btn btn-outline-secondary log-filter-btn" data-filter="error">ERROR</button>
+      </div>
     </div>
   </div>
   <div id="renderer" class="log rounded bg-white"></div>

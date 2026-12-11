@@ -298,6 +298,9 @@ body .btn-primary:is(:active, .active) {
   }
 
   .navbar-form[role="search"] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     width: calc(100% + 30px);
     flex: 0 0 calc(100% + 30px);
     padding: 10px 15px;
@@ -306,11 +309,33 @@ body .btn-primary:is(:active, .active) {
   }
 
   .navbar-form[role="search"] .form-group {
+    flex: 1 1 auto;
     margin-bottom: 0;
   }
 
   .navbar-form[role="search"] .form-control {
     width: 1%;
+    height: 40px;
+  }
+
+  .navbar-form[role="search"] .mobile-sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-width: 44px;
+    height: 40px;
+  }
+
+  .navbar #mobile-sidebar-nav {
+    width: calc(100% + 30px);
+    margin-left: -15px;
+    padding: 0 15px 10px;
+    border-top: 1px solid #e7e7e7;
+  }
+
+  .navbar #mobile-sidebar-nav #scnd-nav {
+    margin-bottom: 0;
   }
 
   #mainNavbar .nav-link span {
@@ -319,5 +344,29 @@ body .btn-primary:is(:active, .active) {
 
   .pagination {
     flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .list-filterheader {
+    display: flex !important;
+    flex-wrap: wrap;
+    column-gap: 0.5rem;
+    row-gap: 0.75rem;
+    align-items: center;
+  }
+
+  .list-filterheader .btn-group.character {
+    display: flex !important;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 0;
+  }
+
+  .list-filterheader .btn-group.character .btn {
+    flex: 0 0 auto;
   }
 }

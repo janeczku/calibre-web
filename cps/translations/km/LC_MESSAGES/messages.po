@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Calibre-Web\n"
 "Report-Msgid-Bugs-To: https://github.com/janeczku/Calibre-Web\n"
-"POT-Creation-Date: 2026-12-07 16:07+0100\n"
+"POT-Creation-Date: 2026-12-08 06:15+0100\n"
 "PO-Revision-Date: 2018-08-27 17:06+0700\n"
 "Last-Translator: \n"
 "Language: km_KH\n"
@@ -65,8 +65,8 @@ msgstr "ការកំណត់សាមញ្ញ"
 msgid "UI Configuration"
 msgstr "ការកំណត់ផ្ទាំងប្រើប្រាស់"
 
-#: cps/admin.py:320 cps/admin.py:1011 cps/db.py:809 cps/search.py:150
-#: cps/web.py:453 cps/web.py:767
+#: cps/admin.py:320 cps/admin.py:970 cps/admin.py:1041 cps/admin.py:1081
+#: cps/db.py:809 cps/search.py:150 cps/web.py:454 cps/web.py:768
 #, python-format
 msgid "Custom Column No.%(column)d does not exist in calibre database"
 msgstr "ជួរឈរផ្ទាល់ខ្លួនលេខ %(column)d មិនមានក្នុងមូលដ្ឋានទិន្នន័យ Calibre"
@@ -78,12 +78,14 @@ msgstr "កែប្រែអ្នកប្រើប្រាស់"
 
 #: cps/admin.py:383 cps/opds.py:571 cps/themes/caliblur/templates/grid.html:14
 #: cps/themes/caliblur/templates/list.html:38
+#: cps/themes/caliblur/templates/logviewer.html:36
 #: cps/themes/standard/templates/grid.html:15
 #: cps/themes/standard/templates/list.html:13
+#: cps/themes/standard/templates/logviewer.html:42
 msgid "All"
 msgstr "ទាំងអស់"
 
-#: cps/admin.py:406 cps/admin.py:1466
+#: cps/admin.py:406 cps/admin.py:1536
 msgid "User not found"
 msgstr "រកមិនឃើញអ្នកប្រើប្រាស់"
 
@@ -92,10 +94,10 @@ msgstr "រកមិនឃើញអ្នកប្រើប្រាស់"
 msgid "{} users deleted successfully"
 msgstr "បានលុបអ្នកប្រើប្រាស់ {} ដោយជោគជ័យ"
 
-#: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:130
+#: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:131
 #: cps/themes/caliblur/templates/user_edit.html:46
 #: cps/themes/caliblur/templates/user_table.html:81
-#: cps/themes/standard/templates/config_view_edit.html:130
+#: cps/themes/standard/templates/config_view_edit.html:131
 #: cps/themes/standard/templates/user_edit.html:51
 #: cps/themes/standard/templates/user_table.html:81
 msgid "Show All"
@@ -105,7 +107,7 @@ msgstr "បង្ហាញទាំងអស់"
 msgid "Malformed request"
 msgstr "សំណើមានទម្រង់មិនត្រឹមត្រូវ"
 
-#: cps/admin.py:482 cps/admin.py:2174
+#: cps/admin.py:482 cps/admin.py:2252
 msgid "Guest Name can't be changed"
 msgstr "មិនអាចប្តូរឈ្មោះភ្ញៀវបានទេ"
 
@@ -113,7 +115,7 @@ msgstr "មិនអាចប្តូរឈ្មោះភ្ញៀវបាន
 msgid "Guest can't have this role"
 msgstr "ភ្ញៀវមិនអាចមានតួនាទីនេះបានទេ"
 
-#: cps/admin.py:506 cps/admin.py:2128
+#: cps/admin.py:506 cps/admin.py:2206
 msgid "No admin user remaining, can't remove admin role"
 msgstr "មិនអាចដកតួនាទីអ្នកគ្រប់គ្រងបានទេ ព្រោះគ្មានអ្នកគ្រប់គ្រងផ្សេងទៀត"
 
@@ -150,87 +152,91 @@ msgstr "មិនបានផ្តល់ភាសាសៀវភៅត្រឹ
 msgid "Parameter not found"
 msgstr "រកមិនឃើញប៉ារ៉ាម៉ែត្រ"
 
-#: cps/admin.py:583
+#: cps/admin.py:584
 msgid "Invalid Read Column"
 msgstr "ជួរឈរស្ថានភាពអានមិនត្រឹមត្រូវ"
 
-#: cps/admin.py:589
+#: cps/admin.py:590
 msgid "Invalid Restricted Column"
 msgstr "ជួរឈរដាក់កម្រិតមិនត្រឹមត្រូវ"
 
-#: cps/admin.py:595
+#: cps/admin.py:596
 msgid "Invalid Theme"
 msgstr "រចនាបថមិនត្រឹមត្រូវ"
 
-#: cps/admin.py:613 cps/admin.py:1999
+#: cps/admin.py:614 cps/admin.py:2077
 msgid "Calibre-Web configuration updated"
 msgstr "បានធ្វើបច្ចុប្បន្នភាពការកំណត់ Calibre-Web"
 
-#: cps/admin.py:625
+#: cps/admin.py:616
+msgid "View restrictions may contain invalid values after changing the restricted Calibre column."
+msgstr "ការដាក់កំហិតលើការមើលអាចមានតម្លៃមិនត្រឹមត្រូវ បន្ទាប់ពីផ្លាស់ប្តូរជួរឈរ Calibre ដែលមានការដាក់កំហិត។"
+
+#: cps/admin.py:629
 msgid "Do you really want to delete the Kobo Token?"
 msgstr "តើអ្នកពិតជាចង់លុបថូខឹន Kobo មែនទេ?"
 
-#: cps/admin.py:627
+#: cps/admin.py:631
 msgid "Do you really want to delete this domain?"
 msgstr "តើអ្នកពិតជាចង់លុបដែននេះមែនទេ?"
 
-#: cps/admin.py:629
+#: cps/admin.py:633
 msgid "Do you really want to delete this user?"
 msgstr "តើអ្នកពិតជាចង់លុបអ្នកប្រើប្រាស់នេះមែនទេ?"
 
-#: cps/admin.py:631
+#: cps/admin.py:635
 msgid "Do you really want to delete this book?"
 msgstr "តើអ្នកពិតជាចង់លុបសៀវភៅនេះមែនទេ?"
 
-#: cps/admin.py:633
+#: cps/admin.py:637
 msgid "Are you sure you want to delete this shelf?"
 msgstr "តើអ្នកពិតជាចង់លុបធ្នើនេះមែនទេ?"
 
-#: cps/admin.py:635
+#: cps/admin.py:639
 msgid "Are you sure you want to change locales of selected user(s)?"
 msgstr "តើអ្នកប្រាកដថាចង់ប្តូរការកំណត់ភាសារបស់អ្នកប្រើប្រាស់ដែលបានជ្រើសមែនទេ?"
 
-#: cps/admin.py:637
+#: cps/admin.py:641
 msgid "Are you sure you want to change visible book languages for selected user(s)?"
 msgstr "តើអ្នកប្រាកដថាចង់ប្តូរភាសាសៀវភៅដែលអ្នកប្រើប្រាស់បានជ្រើសអាចមើលឃើញមែនទេ?"
 
-#: cps/admin.py:639
+#: cps/admin.py:643
 msgid "Are you sure you want to change the selected role for the selected user(s)?"
 msgstr "តើអ្នកប្រាកដថាចង់ប្តូរតួនាទីរបស់អ្នកប្រើប្រាស់ដែលបានជ្រើសមែនទេ?"
 
-#: cps/admin.py:641
+#: cps/admin.py:645
 msgid "Are you sure you want to change the archive status for the selected book(s)?"
 msgstr "តើអ្នកប្រាកដថាចង់ប្តូរស្ថានភាពបណ្ណសាររបស់សៀវភៅដែលបានជ្រើសមែនទេ?"
 
-#: cps/admin.py:643
+#: cps/admin.py:647
 msgid "Are you sure you want to change the read status for the selected book(s)?"
 msgstr "តើអ្នកប្រាកដថាចង់ប្តូរស្ថានភាពអានរបស់សៀវភៅដែលបានជ្រើសមែនទេ?"
 
-#: cps/admin.py:645
+#: cps/admin.py:649
 msgid "Are you sure you want to change the selected restrictions for the selected user(s)?"
 msgstr "តើអ្នកប្រាកដថាចង់ប្តូរការដាក់កម្រិតសម្រាប់អ្នកប្រើប្រាស់ដែលបានជ្រើសមែនទេ?"
 
-#: cps/admin.py:647
+#: cps/admin.py:651
 msgid "Are you sure you want to change the selected visibility restrictions for the selected user(s)?"
 msgstr "តើអ្នកប្រាកដថាចង់ប្តូរការដាក់កម្រិតការមើលឃើញសម្រាប់អ្នកប្រើប្រាស់ដែលបានជ្រើសមែនទេ?"
 
-#: cps/admin.py:650
+#: cps/admin.py:654
 msgid "Are you sure you want to change shelf sync behavior for the selected user(s)?"
 msgstr "តើអ្នកប្រាកដថាចង់ប្តូរការធ្វើសមកាលកម្មធ្នើសៀវភៅសម្រាប់អ្នកប្រើប្រាស់ដែលបានជ្រើសមែនទេ?"
 
-#: cps/admin.py:652
+#: cps/admin.py:656
 msgid "Are you sure you want to change Calibre library location?"
 msgstr "តើអ្នកប្រាកដថាចង់ប្តូរទីតាំងបណ្ណាល័យ Calibre មែនទេ?"
 
-#: cps/admin.py:654
+#: cps/admin.py:658
 msgid "Calibre-Web will search for updated Covers and update Cover Thumbnails, this may take a while?"
 msgstr "Calibre-Web នឹងស្វែងរកគម្របដែលបានធ្វើបច្ចុប្បន្នភាព និងធ្វើបច្ចុប្បន្នភាពរូបភាពតូចៗ។ វាអាចចំណាយពេលមួយរយៈ។"
 
-#: cps/admin.py:657
+#: cps/admin.py:661
 msgid "Are you sure you want delete Calibre-Web's sync database to force a full sync with your Kobo Reader?"
 msgstr "តើអ្នកប្រាកដថាចង់លុបមូលដ្ឋានទិន្នន័យសមកាលកម្ម Calibre-Web ដើម្បីធ្វើសមកាលកម្មពេញលេញជាមួយឧបករណ៍អាន Kobo មែនទេ?"
 
-#: cps/admin.py:900 cps/admin.py:906 cps/admin.py:916 cps/admin.py:926
+#: cps/admin.py:909 cps/admin.py:915 cps/admin.py:925 cps/admin.py:935
 #: cps/themes/caliblur/templates/modal_dialogs.html:29
 #: cps/themes/caliblur/templates/user_table.html:41
 #: cps/themes/caliblur/templates/user_table.html:58
@@ -240,7 +246,7 @@ msgstr "តើអ្នកប្រាកដថាចង់លុបមូលដ
 msgid "Deny"
 msgstr "បដិសេធ"
 
-#: cps/admin.py:902 cps/admin.py:908 cps/admin.py:918 cps/admin.py:928
+#: cps/admin.py:911 cps/admin.py:917 cps/admin.py:927 cps/admin.py:937
 #: cps/themes/caliblur/templates/modal_dialogs.html:28
 #: cps/themes/caliblur/templates/user_table.html:44
 #: cps/themes/caliblur/templates/user_table.html:61
@@ -250,355 +256,360 @@ msgstr "បដិសេធ"
 msgid "Allow"
 msgstr "អនុញ្ញាត"
 
-#: cps/admin.py:961
+#: cps/admin.py:998
 #, python-brace-format
 msgid "{} sync entries deleted"
 msgstr "បានលុបធាតុសមកាលកម្ម {}"
 
-#: cps/admin.py:1002
+#: cps/admin.py:1034 cps/admin.py:1072
 msgid "Tag not found"
 msgstr "រកមិនឃើញ Tag"
 
-#: cps/admin.py:1020
+#: cps/admin.py:1046
+msgid "Custom Column value not found"
+msgstr "រកមិនឃើញតម្លៃជួរឈរផ្ទាល់ខ្លួនទេ"
+
+#: cps/admin.py:1090
 msgid "Invalid Action"
 msgstr "សកម្មភាពមិនត្រឹមត្រូវ"
 
-#: cps/admin.py:1143
+#: cps/admin.py:1213
 #, python-format
 msgid "Invalid reverse proxy trusted IP/CIDR entry: %(entry)s"
 msgstr "IP/CIDR ដែលទុកចិត្តសម្រាប់ប្រូកស៊ីបញ្ច្រាសមិនត្រឹមត្រូវ៖ %(entry)s"
 
-#: cps/admin.py:1154
+#: cps/admin.py:1224
 #, python-format
 msgid "Invalid %(label)s: %(value)s"
 msgstr "%(label)s មិនត្រឹមត្រូវ៖ %(value)s"
 
-#: cps/admin.py:1172
+#: cps/admin.py:1242
 msgid "client_secrets.json Is Not Configured For Web Application"
 msgstr "client_secrets.json មិនត្រូវបានកំណត់សម្រាប់កម្មវិធីវេប"
 
-#: cps/admin.py:1217
+#: cps/admin.py:1287
 msgid "Logfile Location is not Valid, Please Enter Correct Path"
 msgstr "ទីតាំងឯកសារកំណត់ហេតុមិនត្រឹមត្រូវ សូមបញ្ចូលផ្លូវត្រឹមត្រូវ"
 
-#: cps/admin.py:1223
+#: cps/admin.py:1293
 msgid "Access Logfile Location is not Valid, Please Enter Correct Path"
 msgstr "ទីតាំងឯកសារកំណត់ហេតុចូលប្រើមិនត្រឹមត្រូវ សូមបញ្ចូលផ្លូវត្រឹមត្រូវ"
 
-#: cps/admin.py:1257
+#: cps/admin.py:1327
 msgid "Please Enter a LDAP Provider, Port, DN and User Object Identifier"
 msgstr "សូមបញ្ចូលអ្នកផ្តល់ LDAP ច្រក DN និងលេខសម្គាល់វត្ថុអ្នកប្រើប្រាស់"
 
-#: cps/admin.py:1263
+#: cps/admin.py:1333
 msgid "Please Enter a LDAP Service Account and Password"
 msgstr "សូមបញ្ចូលគណនីសេវា LDAP និងលេខសម្ងាត់"
 
-#: cps/admin.py:1266
+#: cps/admin.py:1336
 msgid "Please Enter a LDAP Service Account"
 msgstr "សូមបញ្ចូលគណនីសេវា LDAP"
 
-#: cps/admin.py:1271
+#: cps/admin.py:1341
 #, python-format
 msgid "LDAP Group Object Filter Needs to Have One \"%s\" Format Identifier"
 msgstr "តម្រងវត្ថុក្រុម LDAP ត្រូវមានទម្រង់ \"%s\" មួយ"
 
-#: cps/admin.py:1273
+#: cps/admin.py:1343
 msgid "LDAP Group Object Filter Has Unmatched Parenthesis"
 msgstr "តម្រងវត្ថុក្រុម LDAP មានវង់ក្រចកមិនត្រូវគ្នា"
 
-#: cps/admin.py:1277
+#: cps/admin.py:1347
 #, python-format
 msgid "LDAP User Object Filter needs to Have One \"%s\" Format Identifier"
 msgstr "តម្រងវត្ថុអ្នកប្រើប្រាស់ LDAP ត្រូវមានទម្រង់ \"%s\" មួយ"
 
-#: cps/admin.py:1279
+#: cps/admin.py:1349
 msgid "LDAP User Object Filter Has Unmatched Parenthesis"
 msgstr "តម្រងវត្ថុអ្នកប្រើប្រាស់ LDAP មានវង់ក្រចកមិនត្រូវគ្នា"
 
-#: cps/admin.py:1286
+#: cps/admin.py:1356
 #, python-format
 msgid "LDAP Member User Filter needs to Have One \"%s\" Format Identifier"
 msgstr "តម្រងអ្នកប្រើប្រាស់ជាសមាជិក LDAP ត្រូវមានទម្រង់ \"%s\" មួយ"
 
-#: cps/admin.py:1288
+#: cps/admin.py:1358
 msgid "LDAP Member User Filter Has Unmatched Parenthesis"
 msgstr "តម្រងអ្នកប្រើប្រាស់ជាសមាជិក LDAP មានវង់ក្រចកមិនត្រូវគ្នា"
 
-#: cps/admin.py:1295
+#: cps/admin.py:1365
 msgid "LDAP CACertificate, Certificate or Key Location is not Valid, Please Enter Correct Path"
 msgstr "ទីតាំងវិញ្ញាបនបត្រ CA វិញ្ញាបនបត្រ ឬសោ LDAP មិនត្រឹមត្រូវ សូមបញ្ចូលផ្លូវត្រឹមត្រូវ"
 
-#: cps/admin.py:1326 cps/themes/caliblur/templates/admin.html:65
+#: cps/admin.py:1396 cps/themes/caliblur/templates/admin.html:65
 #: cps/themes/standard/templates/admin.html:71
 msgid "Add New User"
 msgstr "បន្ថែមអ្នកប្រើប្រាស់ថ្មី"
 
-#: cps/admin.py:1335 cps/themes/caliblur/templates/admin.html:89
+#: cps/admin.py:1405 cps/themes/caliblur/templates/admin.html:89
 #: cps/themes/standard/templates/admin.html:101
 msgid "Edit Email Server Settings"
 msgstr "ប្តូរការកំណត់ SMTP"
 
-#: cps/admin.py:1354
+#: cps/admin.py:1424
 msgid "Success! Gmail Account Verified."
 msgstr "បានផ្ទៀងផ្ទាត់គណនី Gmail ដោយជោគជ័យ។"
 
-#: cps/admin.py:1374 cps/admin.py:1377 cps/admin.py:1762 cps/admin.py:1983
-#: cps/admin.py:2081 cps/admin.py:2202 cps/editbooks.py:170
+#: cps/admin.py:1444 cps/admin.py:1447 cps/admin.py:1840 cps/admin.py:2061
+#: cps/admin.py:2159 cps/admin.py:2280 cps/editbooks.py:170
 #: cps/editbooks.py:787 cps/editbooks.py:1555 cps/shelf.py:90 cps/shelf.py:144
 #: cps/shelf.py:194 cps/shelf.py:237 cps/shelf.py:287 cps/shelf.py:327
-#: cps/shelf.py:401 cps/shelf.py:519 cps/tasks/convert.py:162 cps/web.py:1550
+#: cps/shelf.py:401 cps/shelf.py:519 cps/tasks/convert.py:162 cps/web.py:1615
 #, python-format
 msgid "Oops! Database Error: %(error)s."
 msgstr "កំហុសមូលដ្ឋានទិន្នន័យ៖ %(error)s។"
 
-#: cps/admin.py:1384
+#: cps/admin.py:1454
 #, python-format
 msgid "Test e-mail queued for sending to %(email)s, please check Tasks for result"
 msgstr "អ៊ីមែលសាកល្បងត្រូវបានដាក់ក្នុងជួររង់ចាំផ្ញើទៅ %(email)s សូមពិនិត្យលទ្ធផលក្នុងកិច្ចការនានា"
 
-#: cps/admin.py:1387
+#: cps/admin.py:1457
 #, python-format
 msgid "There was an error sending the Test e-mail: %(res)s"
 msgstr "មានកំហុសក្នុងការផ្ញើអ៊ីមែលសាកល្បង៖ %(res)s"
 
-#: cps/admin.py:1389
+#: cps/admin.py:1459
 msgid "Please configure your e-mail address first..."
 msgstr "សូមកំណត់អាសយដ្ឋានអ៊ីមែលរបស់អ្នកជាមុន..."
 
-#: cps/admin.py:1391
+#: cps/admin.py:1461
 msgid "Email Server Settings updated"
 msgstr "បានធ្វើបច្ចុប្បន្នភាពការកំណត់ម៉ាស៊ីនមេអ៊ីមែល"
 
-#: cps/admin.py:1414 cps/themes/caliblur/templates/admin.html:134
+#: cps/admin.py:1484 cps/themes/caliblur/templates/admin.html:134
 #: cps/themes/standard/templates/admin.html:166
 msgid "Edit Scheduled Tasks Settings"
 msgstr "កែប្រែការកំណត់កិច្ចការតាមកាលវិភាគ"
 
-#: cps/admin.py:1426
+#: cps/admin.py:1496
 msgid "Invalid start time for task specified"
 msgstr "ម៉ោងចាប់ផ្តើមកិច្ចការមិនត្រឹមត្រូវ"
 
-#: cps/admin.py:1431
+#: cps/admin.py:1501
 msgid "Invalid duration for task specified"
 msgstr "រយៈពេលកិច្ចការមិនត្រឹមត្រូវ"
 
-#: cps/admin.py:1441
+#: cps/admin.py:1511
 msgid "Scheduled tasks settings updated"
 msgstr "បានធ្វើបច្ចុប្បន្នភាពការកំណត់កិច្ចការតាមកាលវិភាគ"
 
-#: cps/admin.py:1451 cps/admin.py:1500 cps/admin.py:2198 cps/web.py:1349
+#: cps/admin.py:1521 cps/admin.py:1567 cps/admin.py:1575 cps/admin.py:2276
+#: cps/web.py:1350
 msgid "Oops! An unknown error occurred. Please try again later."
 msgstr "មានកំហុសមិនស្គាល់មួយកើតឡើង។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។"
 
-#: cps/admin.py:1455
+#: cps/admin.py:1525
 msgid "Settings DB is not Writeable"
 msgstr "មិនអាចសរសេរទៅមូលដ្ឋានទិន្នន័យការកំណត់បានទេ"
 
-#: cps/admin.py:1485 cps/admin.py:2190
+#: cps/admin.py:1555 cps/admin.py:2268
 #, python-format
 msgid "Edit User %(nick)s"
 msgstr "កែប្រែអ្នកប្រើប្រាស់ %(nick)s"
 
-#: cps/admin.py:1497
-#, python-format
-msgid "Success! Password for user %(user)s reset"
-msgstr "បានកំណត់លេខសម្ងាត់របស់អ្នកប្រើប្រាស់ %(user)s ឡើងវិញ"
-
-#: cps/admin.py:1503
+#: cps/admin.py:1570
 msgid "Oops! Please configure the SMTP mail settings."
 msgstr "សូមកំណត់ការផ្ញើអ៊ីមែល SMTP។"
 
-#: cps/admin.py:1514
+#: cps/admin.py:1580
+#, python-format
+msgid "Success! Password reset instructions sent to %(user)s"
+msgstr "ជោគជ័យ! បានផ្ញើការណែនាំអំពីការកំណត់ពាក្យសម្ងាត់ឡើងវិញទៅកាន់ %(user)s"
+
+#: cps/admin.py:1592
 msgid "Logfile viewer"
 msgstr "កម្មវិធីមើលកំណត់ហេតុ"
 
-#: cps/admin.py:1580
+#: cps/admin.py:1658
 msgid "Requesting update package"
 msgstr "កំពុងស្នើសុំឯកសារបច្ចុប្បន្នភាព"
 
-#: cps/admin.py:1581
+#: cps/admin.py:1659
 msgid "Downloading update package"
 msgstr "កំពុងទាញយកឯកសារបច្ចុប្បន្នភាព"
 
-#: cps/admin.py:1582
+#: cps/admin.py:1660
 msgid "Unzipping update package"
 msgstr "កំពុងពន្លាឯកសារបច្ចុប្បន្នភាព"
 
-#: cps/admin.py:1583
+#: cps/admin.py:1661
 msgid "Replacing files"
 msgstr "កំពុងជំនួសឯកសារ"
 
-#: cps/admin.py:1584
+#: cps/admin.py:1662
 msgid "Database connections are closed"
 msgstr "ទំនាក់ទំនងទៅមូលដ្ឋានទិន្នន័យត្រូវបានផ្តាច់"
 
-#: cps/admin.py:1585
+#: cps/admin.py:1663
 msgid "Stopping server"
 msgstr "កំពុងបញ្ឈប់ម៉ាស៊ីនមេ"
 
-#: cps/admin.py:1586
+#: cps/admin.py:1664
 msgid "Update finished, please press okay and reload page"
 msgstr "ការធ្វើបច្ចុប្បន្នភាពបានបញ្ចប់ សូមចុច okay រួចបើកទំព័រជាថ្មី"
 
-#: cps/admin.py:1587 cps/admin.py:1588 cps/admin.py:1589 cps/admin.py:1590
-#: cps/admin.py:1591 cps/admin.py:1592
+#: cps/admin.py:1665 cps/admin.py:1666 cps/admin.py:1667 cps/admin.py:1668
+#: cps/admin.py:1669 cps/admin.py:1670
 msgid "Update failed:"
 msgstr "ការធ្វើបច្ចុប្បន្នភាពបានបរាជ័យ៖"
 
-#: cps/admin.py:1587 cps/updater.py:391 cps/updater.py:626 cps/updater.py:628
+#: cps/admin.py:1665 cps/updater.py:391 cps/updater.py:626 cps/updater.py:628
 msgid "HTTP Error"
 msgstr "កំហុស HTTP"
 
-#: cps/admin.py:1588 cps/updater.py:393 cps/updater.py:630
+#: cps/admin.py:1666 cps/updater.py:393 cps/updater.py:630
 msgid "Connection error"
 msgstr "កំហុសការតភ្ជាប់"
 
-#: cps/admin.py:1589 cps/updater.py:395 cps/updater.py:632
+#: cps/admin.py:1667 cps/updater.py:395 cps/updater.py:632
 msgid "Timeout while establishing connection"
 msgstr "អស់ពេលក្នុងការតភ្ជាប់"
 
-#: cps/admin.py:1590 cps/updater.py:397 cps/updater.py:634
+#: cps/admin.py:1668 cps/updater.py:397 cps/updater.py:634
 msgid "General error"
 msgstr "កំហុសទូទៅ"
 
-#: cps/admin.py:1591
+#: cps/admin.py:1669
 msgid "Update file could not be saved in temp dir"
 msgstr "មិនអាចរក្សាទុកឯកសារធ្វើបច្ចុប្បន្នភាពក្នុងថតបណ្តោះអាសន្នបានទេ"
 
-#: cps/admin.py:1592
+#: cps/admin.py:1670
 msgid "Files could not be replaced during update"
 msgstr "មិនអាចជំនួសឯកសារក្នុងពេលធ្វើបច្ចុប្បន្នភាពបានទេ"
 
-#: cps/admin.py:1616
+#: cps/admin.py:1694
 msgid "Failed to extract at least One LDAP User"
 msgstr "មិនអាចទាញយកអ្នកប្រើប្រាស់ LDAP យ៉ាងហោចណាស់ម្នាក់"
 
-#: cps/admin.py:1661
+#: cps/admin.py:1739
 msgid "Failed to Create at Least One LDAP User"
 msgstr "មិនអាចបង្កើតអ្នកប្រើប្រាស់ LDAP យ៉ាងហោចណាស់ម្នាក់"
 
-#: cps/admin.py:1674
+#: cps/admin.py:1752
 #, python-format
 msgid "Error: %(ldaperror)s"
 msgstr "កំហុស៖ %(ldaperror)s"
 
-#: cps/admin.py:1678
+#: cps/admin.py:1756
 msgid "Error: No user returned in response of LDAP server"
 msgstr "កំហុស៖ ម៉ាស៊ីនមេ LDAP មិនបានផ្តល់អ្នកប្រើប្រាស់មកវិញ"
 
-#: cps/admin.py:1714
+#: cps/admin.py:1792
 msgid "At Least One LDAP User Not Found in Database"
 msgstr "រកមិនឃើញអ្នកប្រើប្រាស់ LDAP យ៉ាងហោចណាស់ម្នាក់ក្នុងមូលដ្ឋានទិន្នន័យ"
 
-#: cps/admin.py:1716
+#: cps/admin.py:1794
 #, python-brace-format
 msgid "{} User Successfully Imported"
 msgstr "បាននាំចូលអ្នកប្រើប្រាស់ {} ដោយជោគជ័យ"
 
-#: cps/admin.py:1774
+#: cps/admin.py:1852
 msgid "Books path not valid"
 msgstr "ផ្លូវសៀវភៅមិនត្រឹមត្រូវ"
 
-#: cps/admin.py:1780
+#: cps/admin.py:1858
 msgid "DB Location is not Valid, Please Enter Correct Path"
 msgstr "ទីតាំងមូលដ្ឋានទិន្នន័យមិនត្រឹមត្រូវ សូមបញ្ចូលផ្លូវត្រឹមត្រូវ"
 
-#: cps/admin.py:1808
+#: cps/admin.py:1886
 msgid "DB is not Writeable"
 msgstr "មិនអាចសរសេរទៅមូលដ្ឋានទិន្នន័យបានទេ"
 
-#: cps/admin.py:1822
+#: cps/admin.py:1900
 msgid "Keyfile Location is not Valid, Please Enter Correct Path"
 msgstr "ទីតាំងឯកសារសោមិនត្រឹមត្រូវ សូមបញ្ចូលផ្លូវត្រឹមត្រូវ"
 
-#: cps/admin.py:1826
+#: cps/admin.py:1904
 msgid "Certfile Location is not Valid, Please Enter Correct Path"
 msgstr "ទីតាំងឯកសារវិញ្ញាបនបត្រមិនត្រឹមត្រូវ សូមបញ្ចូលផ្លូវត្រឹមត្រូវ"
 
-#: cps/admin.py:1842 cps/admin.py:1847
+#: cps/admin.py:1920 cps/admin.py:1925
 #, python-format
 msgid "Kobo sync batch size has to be between 1 and %(max)d"
 msgstr "ទំហំកញ្ចប់សមកាលកម្ម Kobo ត្រូវតែនៅចន្លោះ 1 និង %(max)d"
 
-#: cps/admin.py:1863
+#: cps/admin.py:1941
 msgid "Kepubify binary not found"
 msgstr "រកមិនឃើញកម្មវិធី Kepubify"
 
-#: cps/admin.py:1912
+#: cps/admin.py:1990
 msgid "reverse proxy login header name"
 msgstr "ឈ្មោះបឋមកថាចូលរបស់ប្រូកស៊ីបញ្ច្រាស"
 
-#: cps/admin.py:1922
+#: cps/admin.py:2000
 msgid "reverse proxy shared secret header name"
 msgstr "ឈ្មោះបឋមកថាសម្ងាត់រួមរបស់ប្រូកស៊ីបញ្ច្រាស"
 
-#: cps/admin.py:1931
+#: cps/admin.py:2009
 msgid "Please configure both reverse proxy shared secret header name and secret"
 msgstr "សូមកំណត់ទាំងឈ្មោះបឋមកថា និងសម្ងាត់រួមរបស់ប្រូកស៊ីបញ្ច្រាស"
 
-#: cps/admin.py:1935
+#: cps/admin.py:2013
 msgid "Please configure reverse proxy shared secret header name and secret or disable the feature"
 msgstr "សូមកំណត់ឈ្មោះបឋមកថា និងសម្ងាត់រួមរបស់ប្រូកស៊ីបញ្ច្រាស ឬបិទមុខងារនេះ"
 
-#: cps/admin.py:1940
+#: cps/admin.py:2018
 msgid "Please configure at least one trusted reverse proxy IP or CIDR"
 msgstr "សូមកំណត់ IP ឬ CIDR ដែលទុកចិត្តសម្រាប់ប្រូកស៊ីបញ្ច្រាសយ៉ាងហោចណាស់មួយ"
 
-#: cps/admin.py:1964
+#: cps/admin.py:2042
 msgid "Password length has to be between 1 and 40"
 msgstr "លេខសម្ងាត់ត្រូវមានប្រវែងចន្លោះពី 1 ដល់ 40 តួអក្សរ"
 
-#: cps/admin.py:1975 cps/helper.py:1034
+#: cps/admin.py:2053 cps/helper.py:1073
 msgid "Please specify a valid UnRar directory"
 msgstr "សូមបញ្ជាក់ថត UnRar ដែលត្រឹមត្រូវ"
 
-#: cps/admin.py:2022
+#: cps/admin.py:2100
 msgid "Database Settings updated"
 msgstr "បានធ្វើបច្ចុប្បន្នភាពការកំណត់មូលដ្ឋានទិន្នន័យ"
 
-#: cps/admin.py:2030
+#: cps/admin.py:2108
 msgid "Database Configuration"
 msgstr "ការកំណត់មូលដ្ឋានទិន្នន័យ"
 
-#: cps/admin.py:2045 cps/web.py:1319
+#: cps/admin.py:2123 cps/web.py:1320
 msgid "Oops! Please complete all fields."
 msgstr "សូមបំពេញចន្លោះទាំងអស់!"
 
-#: cps/admin.py:2054
+#: cps/admin.py:2132
 msgid "E-mail is not from valid domain"
 msgstr "អ៊ីមែលមិនមែនមកពីដែនដែលត្រឹមត្រូវទេ"
 
-#: cps/admin.py:2060
+#: cps/admin.py:2138
 msgid "Add new user"
 msgstr "បន្ថែមអ្នកប្រើប្រាស់ថ្មី"
 
-#: cps/admin.py:2071
+#: cps/admin.py:2149
 #, python-format
 msgid "User '%(user)s' created"
 msgstr "បានបង្កើតអ្នកប្រើប្រាស់ ‘%(user)s’"
 
-#: cps/admin.py:2077
+#: cps/admin.py:2155
 msgid "Oops! An account already exists for this Email. or name."
 msgstr "មានគណនីប្រើអ៊ីមែល ឬឈ្មោះនេះរួចហើយ។"
 
-#: cps/admin.py:2107
+#: cps/admin.py:2185
 #, python-format
 msgid "User '%(nick)s' deleted"
 msgstr "អ្នកប្រើប្រាស់ ‘%(nick)s’ ត្រូវបានលុប"
 
-#: cps/admin.py:2110
+#: cps/admin.py:2188
 msgid "Can't delete Guest User"
 msgstr "មិនអាចលុបអ្នកប្រើប្រាស់ភ្ញៀវបានទេ"
 
-#: cps/admin.py:2113
+#: cps/admin.py:2191
 msgid "No admin user remaining, can't delete user"
 msgstr "មិនអាចលុបអ្នកប្រើប្រាស់បានទេ ព្រោះគ្មានអ្នកគ្រប់គ្រងផ្សេងទៀត"
 
-#: cps/admin.py:2168 cps/web.py:1499
+#: cps/admin.py:2246 cps/web.py:1564
 msgid "Email can't be empty and has to be a valid Email"
 msgstr "អ៊ីមែលមិនអាចទទេ ហើយត្រូវជាអាសយដ្ឋានត្រឹមត្រូវ"
 
-#: cps/admin.py:2194
+#: cps/admin.py:2272
 #, python-format
 msgid "User '%(nick)s' updated"
 msgstr "អ្នកប្រើប្រាស់ ‘%(nick)s’ ត្រូវបានកែប្រែ"
@@ -625,13 +636,13 @@ msgid "Execution permissions missing"
 msgstr "ខ្វះសិទ្ធិដំណើរការ"
 
 #: cps/db.py:1136 cps/themes/caliblur/templates/config_edit.html:223
-#: cps/themes/caliblur/templates/config_view_edit.html:61
+#: cps/themes/caliblur/templates/config_view_edit.html:62
 #: cps/themes/caliblur/templates/email_edit.html:43
 #: cps/themes/standard/templates/config_edit.html:223
-#: cps/themes/standard/templates/config_view_edit.html:61
-#: cps/themes/standard/templates/email_edit.html:49 cps/web.py:582
-#: cps/web.py:616 cps/web.py:661 cps/web.py:701 cps/web.py:728 cps/web.py:1014
-#: cps/web.py:1044 cps/web.py:1089 cps/web.py:1117 cps/web.py:1156
+#: cps/themes/standard/templates/config_view_edit.html:62
+#: cps/themes/standard/templates/email_edit.html:49 cps/web.py:583
+#: cps/web.py:617 cps/web.py:662 cps/web.py:702 cps/web.py:729 cps/web.py:1015
+#: cps/web.py:1045 cps/web.py:1090 cps/web.py:1118 cps/web.py:1157
 msgid "None"
 msgstr "គ្មាន"
 
@@ -675,8 +686,8 @@ msgid "Value is missing on request"
 msgstr "សំណើខ្វះតម្លៃ"
 
 #: cps/editbooks.py:342 cps/editbooks.py:349 cps/editbooks.py:656
-#: cps/editbooks.py:1197 cps/web.py:549 cps/web.py:1591 cps/web.py:1637
-#: cps/web.py:1687
+#: cps/editbooks.py:1197 cps/web.py:550 cps/web.py:1656 cps/web.py:1702
+#: cps/web.py:1752
 msgid "Oops! Selected book is unavailable. File does not exist or is not accessible"
 msgstr "សៀវភៅដែលបានជ្រើសមិនអាចប្រើបានទេ។ ឯកសារមិនមាន ឬមិនអាចចូលប្រើបាន"
 
@@ -786,9 +797,9 @@ msgstr "សូមរង់ចាំមួយនាទីមុនចុះឈ្
 #: cps/error_handler.py:108 cps/themes/caliblur/templates/layout.html:71
 #: cps/themes/caliblur/templates/login.html:31
 #: cps/themes/standard/templates/layout.html:82
-#: cps/themes/standard/templates/register.html:17 cps/web.py:1316
-#: cps/web.py:1320 cps/web.py:1326 cps/web.py:1350 cps/web.py:1354
-#: cps/web.py:1367 cps/web.py:1370
+#: cps/themes/standard/templates/register.html:17 cps/web.py:1317
+#: cps/web.py:1321 cps/web.py:1327 cps/web.py:1351 cps/web.py:1355
+#: cps/web.py:1368 cps/web.py:1371
 msgid "Register"
 msgstr "ចុះឈ្មោះ"
 
@@ -819,14 +830,14 @@ msgstr "រកមិនឃើញ %(format)s នៅលើ Google Drive៖ %(fn)s"
 msgid "%(format)s not found: %(fn)s"
 msgstr "រកមិនឃើញ %(format)s៖ %(fn)s"
 
-#: cps/helper.py:100 cps/helper.py:231
+#: cps/helper.py:100 cps/helper.py:253
 #: cps/themes/caliblur/templates/detail.html:125
 #: cps/themes/caliblur/templates/detail.html:126
 #: cps/themes/standard/templates/detail.html:66
 msgid "Send to eReader"
 msgstr "ផ្ញើទៅឧបករណ៍អានសៀវភៅ"
 
-#: cps/helper.py:101 cps/helper.py:121 cps/helper.py:233
+#: cps/helper.py:101 cps/helper.py:121 cps/helper.py:255
 msgid "This Email has been sent via Calibre-Web."
 msgstr "អ៊ីមែលនេះត្រូវបានផ្ញើតាម Calibre-Web។"
 
@@ -838,7 +849,7 @@ msgstr "អ៊ីមែលសាកល្បង Calibre-Web"
 msgid "Test Email"
 msgstr "អ៊ីមែលសាកល្បង"
 
-#: cps/helper.py:128
+#: cps/helper.py:128 cps/helper.py:152
 #, python-format
 msgid "Hi %(name)s!"
 msgstr "សួស្តី %(name)s!"
@@ -865,9 +876,9 @@ msgstr "លេខសម្ងាត់៖ %(password)s"
 msgid "Don't forget to change your password after your first login."
 msgstr "សូមកុំភ្លេចប្តូរលេខសម្ងាត់បន្ទាប់ពីចូលលើកដំបូង។"
 
-#: cps/helper.py:135
-msgid "Regards,"
-msgstr "ដោយក្តីគោរព,"
+#: cps/helper.py:135 cps/helper.py:157
+msgid "Regards"
+msgstr "ដោយក្តីគោរព"
 
 #: cps/helper.py:137
 msgid "Get Started with Calibre-Web"
@@ -878,157 +889,178 @@ msgstr "ចាប់ផ្តើមប្រើ Calibre-Web"
 msgid "Registration Email for user: %(name)s"
 msgstr "អ៊ីមែលចុះឈ្មោះសម្រាប់អ្នកប្រើប្រាស់៖ %(name)s"
 
-#: cps/helper.py:155 cps/helper.py:161
+#: cps/helper.py:153
+msgid "You requested a password reset for your Calibre-Web account."
+msgstr "អ្នកបានស្នើសុំការកំណត់ពាក្យសម្ងាត់ឡើងវិញសម្រាប់គណនី Calibre-Web របស់អ្នក។"
+
+#: cps/helper.py:154
+msgid "Use the following link to set a new password:"
+msgstr "ប្រើតំណខាងក្រោមដើម្បីកំណត់ពាក្យសម្ងាត់ថ្មី៖"
+
+#: cps/helper.py:156
+msgid "If you did not request this, you can ignore this email."
+msgstr "ប្រសិនបើអ្នកមិនបានស្នើសុំនេះទេ អ្នកអាចមិនអើពើនឹងអ៊ីមែលនេះបាន។"
+
+#: cps/helper.py:159
+msgid "Reset your Calibre-Web password"
+msgstr "កំណត់ពាក្យសម្ងាត់ Calibre-Web របស់អ្នកឡើងវិញ"
+
+#: cps/helper.py:166
+#, python-format
+msgid "Password reset email for user: %(name)s"
+msgstr "អ៊ីមែលកំណត់ពាក្យសម្ងាត់ឡើងវិញសម្រាប់អ្នកប្រើ៖ %(name)s"
+
+#: cps/helper.py:177 cps/helper.py:183
 #, python-format
 msgid "Convert %(orig)s to %(format)s and send to eReader"
 msgstr "បម្លែង %(orig)s ទៅជា %(format)s ហើយផ្ញើទៅឧបករណ៍អានសៀវភៅ"
 
-#: cps/helper.py:180 cps/helper.py:184 cps/helper.py:188
+#: cps/helper.py:202 cps/helper.py:206 cps/helper.py:210
 #, python-format
 msgid "Send %(format)s to eReader"
 msgstr "ផ្ញើ %(format)s ទៅឧបករណ៍អានសៀវភៅ"
 
-#: cps/helper.py:228
+#: cps/helper.py:250
 #, python-format
 msgid "%(book)s send to eReader"
 msgstr "ផ្ញើ %(book)s ទៅឧបករណ៍អានសៀវភៅ"
 
-#: cps/helper.py:235
+#: cps/helper.py:257
 msgid "The requested file could not be read. Maybe wrong permissions?"
 msgstr "ឯកសារដែលបានស្នើសុំមិនអាចបើកបានទេ។ អាចនឹងខុសសិទ្ធិប្រើប្រាស់ទេដឹង?"
 
-#: cps/helper.py:348
+#: cps/helper.py:370
 #, python-brace-format
 msgid "Read status could not set: {}"
 msgstr "មិនអាចកំណត់ស្ថានភាពអានបានទេ៖ {}"
 
-#: cps/helper.py:371
+#: cps/helper.py:393
 #, python-format
 msgid "Deleting bookfolder for book %(id)s failed, path has subfolders: %(path)s"
 msgstr "មិនអាចលុបថតសៀវភៅ %(id)s បានទេ ព្រោះផ្លូវមានថតរង៖ %(path)s"
 
-#: cps/helper.py:377
+#: cps/helper.py:399
 #, python-format
 msgid "Deleting book %(id)s failed: %(message)s"
 msgstr "មិនអាចលុបសៀវភៅ %(id)s៖ %(message)s"
 
-#: cps/helper.py:388
+#: cps/helper.py:410
 #, python-format
 msgid "Deleting book %(id)s from database only, book path in database not valid: %(path)s"
 msgstr "លុបសៀវភៅ %(id)s ចេញពីមូលដ្ឋានទិន្នន័យតែប៉ុណ្ណោះ ព្រោះផ្លូវសៀវភៅមិនត្រឹមត្រូវ៖ %(path)s"
 
-#: cps/helper.py:402
+#: cps/helper.py:424
 #, python-format
 msgid "Moving book path of Book %(book_id)s to: '%(src)s' failed with error: %(error)s"
 msgstr "មិនអាចផ្លាស់ទីផ្លូវសៀវភៅ %(book_id)s ទៅ '%(src)s'៖ %(error)s"
 
-#: cps/helper.py:461
+#: cps/helper.py:483
 #, python-format
 msgid "Rename author from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
 msgstr "មិនអាចប្តូរឈ្មោះអ្នកនិពន្ធពី '%(src)s' ទៅ '%(dest)s'៖ %(error)s"
 
-#: cps/helper.py:531 cps/helper.py:540
+#: cps/helper.py:553 cps/helper.py:562
 #, python-format
 msgid "File %(file)s not found on Google Drive"
 msgstr "ឯកសារ %(file)s រកមិនឃើញក្នុង Google Drive"
 
-#: cps/helper.py:584
+#: cps/helper.py:606
 #, python-format
 msgid "Rename title from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
 msgstr "ប្តូរចំណងជើងពី “%(src)s” ទៅជា “%(dest)s” បរាជ័យដោយបញ្ហា: %(error)s"
 
-#: cps/helper.py:603
+#: cps/helper.py:625
 #, python-format
 msgid "Book path %(path)s not found on Google Drive"
 msgstr "ទីតាំងសៀវភៅ %(path)s រកមិនឃើញក្នុង Google Drive"
 
-#: cps/helper.py:663
+#: cps/helper.py:702
 msgid "Found an existing account for this Email address"
 msgstr "មានគណនីសម្រាប់អាសយដ្ឋានអ៊ីមែលនេះរួចហើយ"
 
-#: cps/helper.py:671
+#: cps/helper.py:710
 msgid "This username is already taken"
 msgstr "ឈ្មោះអ្នកប្រើប្រាស់នេះត្រូវបានប្រើរួចហើយ"
 
-#: cps/helper.py:685
+#: cps/helper.py:724
 msgid "Invalid Email address format"
 msgstr "ទម្រង់អាសយដ្ឋានអ៊ីមែលមិនត្រឹមត្រូវ"
 
-#: cps/helper.py:707
+#: cps/helper.py:746
 msgid "Password doesn't comply with password validation rules"
 msgstr "លេខសម្ងាត់មិនស្របតាមច្បាប់កំណត់លេខសម្ងាត់ទេ"
 
-#: cps/helper.py:853
+#: cps/helper.py:892
 msgid "Python module 'advocate' is not installed but is needed for cover uploads"
 msgstr "ម៉ូឌុល Python 'advocate' មិនទាន់បានដំឡើង ប៉ុន្តែត្រូវការសម្រាប់ផ្ទុកគម្របឡើង"
 
-#: cps/helper.py:863
+#: cps/helper.py:902
 msgid "Error Downloading Cover"
 msgstr "កំហុសក្នុងការទាញយកគម្រប"
 
-#: cps/helper.py:866
+#: cps/helper.py:905
 msgid "Cover Format Error"
 msgstr "កំហុសទម្រង់គម្រប"
 
-#: cps/helper.py:869
+#: cps/helper.py:908
 msgid "You are not allowed to access localhost or the local network for cover uploads"
 msgstr "អ្នកមិនមានសិទ្ធិចូលប្រើ localhost ឬបណ្តាញមូលដ្ឋានសម្រាប់ផ្ទុកគម្របឡើងទេ"
 
-#: cps/helper.py:879
+#: cps/helper.py:918
 msgid "Failed to create path for cover"
 msgstr "មិនអាចបង្កើតផ្លូវសម្រាប់គម្រប"
 
-#: cps/helper.py:895
+#: cps/helper.py:934
 msgid "Cover-file is not a valid image file, or could not be stored"
 msgstr "ឯកសារគម្របមិនមែនជារូបភាពត្រឹមត្រូវ ឬមិនអាចរក្សាទុកបាន"
 
-#: cps/helper.py:906
+#: cps/helper.py:945
 msgid "Only jpg/jpeg/png/webp/bmp files are supported as coverfile"
 msgstr "គាំទ្រតែឯកសារ jpg/jpeg/png/webp/bmp សម្រាប់គម្របប៉ុណ្ណោះ"
 
-#: cps/helper.py:918
+#: cps/helper.py:957
 msgid "Invalid cover file content"
 msgstr "មាតិកាឯកសារគម្របមិនត្រឹមត្រូវ"
 
-#: cps/helper.py:922
+#: cps/helper.py:961
 msgid "Only jpg/jpeg files are supported as coverfile"
 msgstr "គាំទ្រតែឯកសារ jpg/jpeg សម្រាប់គម្របប៉ុណ្ណោះ"
 
-#: cps/helper.py:1016 cps/helper.py:1179
+#: cps/helper.py:1055 cps/helper.py:1218
 msgid "Cover"
 msgstr "គម្រប"
 
-#: cps/helper.py:1044
+#: cps/helper.py:1083
 msgid "Error executing UnRar"
 msgstr "កំហុសពេលដំណើរការ UnRar"
 
-#: cps/helper.py:1052
+#: cps/helper.py:1091
 msgid "Could not find the specified directory"
 msgstr "រកមិនឃើញថតដែលបានបញ្ជាក់"
 
-#: cps/helper.py:1055
+#: cps/helper.py:1094
 msgid "Please specify a directory, not a file"
 msgstr "សូមបញ្ជាក់ថត មិនមែនឯកសារទេ"
 
-#: cps/helper.py:1069
+#: cps/helper.py:1108
 msgid "Calibre binaries not viable"
 msgstr "កម្មវិធី Calibre មិនអាចប្រើបាន"
 
-#: cps/helper.py:1078
+#: cps/helper.py:1117
 #, python-format
 msgid "Missing calibre binaries: %(missing)s"
 msgstr "ខ្វះកម្មវិធី Calibre៖ %(missing)s"
 
-#: cps/helper.py:1080
+#: cps/helper.py:1119
 #, python-format
 msgid "Missing executable permissions: %(missing)s"
 msgstr "ខ្វះសិទ្ធិដំណើរការ៖ %(missing)s"
 
-#: cps/helper.py:1085
+#: cps/helper.py:1124
 msgid "Error executing Calibre"
 msgstr "កំហុសពេលដំណើរការ Calibre"
 
-#: cps/helper.py:1181 cps/themes/caliblur/templates/admin.html:158
+#: cps/helper.py:1220 cps/themes/caliblur/templates/admin.html:158
 #: cps/themes/standard/templates/admin.html:199
 msgid "Queue all books for metadata backup"
 msgstr "ដាក់សៀវភៅទាំងអស់ក្នុងជួររង់ចាំបម្រុងទុកទិន្នន័យមេតា"
@@ -1046,73 +1078,63 @@ msgstr "ការកំណត់ Kobo"
 msgid "Register with %(provider)s"
 msgstr "ចុះឈ្មោះជាមួយ %(provider)s"
 
-#: cps/oauth_bb.py:140
+#: cps/oauth_bb.py:145
 #, python-format
 msgid "This %(oauth)s account is already linked to a different user"
 msgstr "គណនី %(oauth)s នេះត្រូវបានភ្ជាប់ជាមួយអ្នកប្រើប្រាស់ផ្សេងរួចហើយ"
 
-#: cps/oauth_bb.py:147 cps/remotelogin.py:150
+#: cps/oauth_bb.py:152 cps/remotelogin.py:150
 #, python-format
 msgid "Success! You are now logged in as: %(nickname)s"
 msgstr "ឥឡូវអ្នកបានចូលដោយមានឈ្មោះថា៖ ‘%(nickname)s’"
 
-#: cps/oauth_bb.py:157
+#: cps/oauth_bb.py:162
 #, python-format
 msgid "Link to %(oauth)s Succeeded"
 msgstr "បានភ្ជាប់ទៅ %(oauth)s ដោយជោគជ័យ"
 
-#: cps/oauth_bb.py:164
+#: cps/oauth_bb.py:169
 msgid "Login failed, No User Linked With OAuth Account"
 msgstr "ការចូលបានបរាជ័យ គ្មានអ្នកប្រើប្រាស់ភ្ជាប់ជាមួយគណនី OAuth"
 
-#: cps/oauth_bb.py:206
+#: cps/oauth_bb.py:211
 #, python-format
 msgid "Unlink to %(oauth)s Succeeded"
 msgstr "បានផ្តាច់ការភ្ជាប់ទៅ %(oauth)s ដោយជោគជ័យ"
 
-#: cps/oauth_bb.py:211
+#: cps/oauth_bb.py:216
 #, python-format
 msgid "Unlink to %(oauth)s Failed"
 msgstr "មិនអាចផ្តាច់ការភ្ជាប់ទៅ %(oauth)s"
 
-#: cps/oauth_bb.py:214
+#: cps/oauth_bb.py:219
 #, python-format
 msgid "Not Linked to %(oauth)s"
 msgstr "មិនបានភ្ជាប់ទៅ %(oauth)s"
 
-#: cps/oauth_bb.py:271
+#: cps/oauth_bb.py:276
 msgid "Failed to log in with GitHub."
 msgstr "មិនអាចចូលដោយប្រើ GitHub។"
 
-#: cps/oauth_bb.py:277
+#: cps/oauth_bb.py:282
 msgid "Failed to fetch user info from GitHub."
 msgstr "មិនអាចទាញយកព័ត៌មានអ្នកប្រើប្រាស់ពី GitHub។"
 
-#: cps/oauth_bb.py:289
+#: cps/oauth_bb.py:294
 msgid "Failed to log in with Google."
 msgstr "មិនអាចចូលដោយប្រើ Google។"
 
-#: cps/oauth_bb.py:295
+#: cps/oauth_bb.py:300
 msgid "Failed to fetch user info from Google."
 msgstr "មិនអាចទាញយកព័ត៌មានអ្នកប្រើប្រាស់ពី Google។"
 
-#: cps/oauth_bb.py:343
+#: cps/oauth_bb.py:351
 msgid "GitHub Oauth error, please retry later."
 msgstr "កំហុស GitHub OAuth សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។"
 
-#: cps/oauth_bb.py:346
-#, python-brace-format
-msgid "GitHub Oauth error: {}"
-msgstr "កំហុស GitHub OAuth៖ {}"
-
-#: cps/oauth_bb.py:367
+#: cps/oauth_bb.py:379
 msgid "Google Oauth error, please retry later."
 msgstr "កំហុស Google OAuth សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។"
-
-#: cps/oauth_bb.py:370
-#, python-brace-format
-msgid "Google Oauth error: {}"
-msgstr "កំហុស Google OAuth៖ {}"
 
 #: cps/opds.py:309
 #, python-brace-format
@@ -1133,7 +1155,7 @@ msgstr "ថូខឹនបានផុតកំណត់"
 #: cps/themes/caliblur/templates/login.html:26
 #: cps/themes/standard/templates/layout.html:81
 #: cps/themes/standard/templates/login.html:7
-#: cps/themes/standard/templates/login.html:31 cps/web.py:1385
+#: cps/themes/standard/templates/login.html:31 cps/web.py:1386
 msgid "Login"
 msgstr "ចូលប្រើប្រាស់"
 
@@ -1145,7 +1167,7 @@ msgstr "ថូខឹនត្រូវបានអនុម័តរួចហើ
 msgid "Success! Please return to your device"
 msgstr "ជោគជ័យ! សូមវិលមកឧបករណ៍អ្នកវិញ"
 
-#: cps/render_template.py:60 cps/web.py:423
+#: cps/render_template.py:60 cps/web.py:424
 msgid "Books"
 msgstr "សៀវភៅ"
 
@@ -1171,7 +1193,7 @@ msgstr "សៀវភៅដែលបានទាញយក"
 msgid "Show Downloaded Books"
 msgstr "បង្ហាញសៀវភៅដែលបានទាញយក"
 
-#: cps/render_template.py:77 cps/templates/index.xml:36 cps/web.py:438
+#: cps/render_template.py:77 cps/templates/index.xml:36 cps/web.py:439
 msgid "Top Rated Books"
 msgstr "សៀវភៅដែលមានការវាយតម្លៃល្អជាងគេ"
 
@@ -1181,7 +1203,7 @@ msgid "Show Top Rated Books"
 msgstr "បង្ហាញសៀវភៅដែលមានការវាយតម្លៃល្អជាងគេ"
 
 #: cps/render_template.py:80 cps/templates/index.xml:63
-#: cps/templates/index.xml:67 cps/web.py:786
+#: cps/templates/index.xml:67 cps/web.py:787
 msgid "Read Books"
 msgstr "សៀវភៅដែលបានអានរួច"
 
@@ -1190,7 +1212,7 @@ msgid "Show Read and Unread"
 msgstr "បង្ហាញសៀវភៅដែលបានអាន និងមិនទាន់អាន"
 
 #: cps/render_template.py:84 cps/templates/index.xml:70
-#: cps/templates/index.xml:74 cps/web.py:789
+#: cps/templates/index.xml:74 cps/web.py:790
 msgid "Unread Books"
 msgstr "សៀវភៅដែលមិនទាន់បានអាន"
 
@@ -1212,7 +1234,7 @@ msgstr "បង្ហាញសៀវភៅចៃដន្យ"
 
 #: cps/render_template.py:90 cps/templates/index.xml:97
 #: cps/themes/standard/templates/book_table.html:96
-#: cps/themes/standard/templates/book_table.html:298 cps/web.py:1160
+#: cps/themes/standard/templates/book_table.html:298 cps/web.py:1161
 msgid "Categories"
 msgstr "ប្រភេទនានា"
 
@@ -1226,8 +1248,8 @@ msgstr "បង្ហាញផ្នែកប្រភេទ"
 #: cps/themes/standard/templates/book_edit.html:89
 #: cps/themes/standard/templates/book_table.html:97
 #: cps/themes/standard/templates/book_table.html:303
-#: cps/themes/standard/templates/search_form.html:70 cps/web.py:1050
-#: cps/web.py:1062
+#: cps/themes/standard/templates/search_form.html:70 cps/web.py:1051
+#: cps/web.py:1063
 msgid "Series"
 msgstr "ស៊េរី"
 
@@ -1249,7 +1271,7 @@ msgstr "បង្ហាញផ្នែកអ្នកនិពន្ធ"
 
 #: cps/render_template.py:100 cps/templates/index.xml:88
 #: cps/themes/standard/templates/book_table.html:101
-#: cps/themes/standard/templates/book_table.html:313 cps/web.py:1018
+#: cps/themes/standard/templates/book_table.html:313 cps/web.py:1019
 msgid "Publishers"
 msgstr "អ្នកបោះពុម្ភ"
 
@@ -1261,7 +1283,7 @@ msgstr "បង្ហាញផ្នែកអ្នកបោះពុម្ភ"
 #: cps/render_template.py:103 cps/templates/index.xml:115
 #: cps/themes/standard/templates/book_table.html:99
 #: cps/themes/standard/templates/book_table.html:308
-#: cps/themes/standard/templates/search_form.html:108 cps/web.py:1132
+#: cps/themes/standard/templates/search_form.html:108 cps/web.py:1133
 msgid "Languages"
 msgstr "ភាសានានា"
 
@@ -1288,7 +1310,7 @@ msgstr "ទម្រង់ឯកសារ"
 msgid "Show File Formats Section"
 msgstr "បង្ហាញផ្នែកទម្រង់ឯកសារ"
 
-#: cps/render_template.py:114 cps/web.py:812
+#: cps/render_template.py:114 cps/web.py:813
 msgid "Archived Books"
 msgstr "សៀវភៅដែលបានរក្សាទុកក្នុងបណ្ណសារ"
 
@@ -1297,7 +1319,7 @@ msgstr "សៀវភៅដែលបានរក្សាទុកក្នុង
 msgid "Show Archived Books"
 msgstr "បង្ហាញសៀវភៅក្នុងបណ្ណសារ"
 
-#: cps/render_template.py:119 cps/web.py:848
+#: cps/render_template.py:119 cps/web.py:849
 msgid "Books List"
 msgstr "បញ្ជីសៀវភៅ"
 
@@ -1536,155 +1558,176 @@ msgid "No release information available"
 msgstr "គ្មានព័ត៌មានកំណែចេញផ្សាយ"
 
 #: cps/themes/caliblur/templates/index.html:6
-#: cps/themes/standard/templates/index.html:6 cps/web.py:465
+#: cps/themes/standard/templates/index.html:6 cps/web.py:466
 msgid "Discover (Random Books)"
 msgstr "ស្រាវជ្រាវ (សៀវភៅចៃដន្យ)"
 
-#: cps/web.py:501
+#: cps/web.py:502
 msgid "Hot Books (Most Downloaded)"
 msgstr "សៀវភៅដែលត្រូវបានទាញយកច្រើនជាងគេ"
 
-#: cps/web.py:532
+#: cps/web.py:533
 #, python-format
 msgid "Downloaded books by %(user)s"
 msgstr "សៀវភៅដែល %(user)s បានទាញយក"
 
-#: cps/web.py:565
+#: cps/web.py:566
 #, python-format
 msgid "Author: %(name)s"
 msgstr "អ្នកនិពន្ធ៖ %(name)s"
 
-#: cps/web.py:601
+#: cps/web.py:602
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "អ្នកបោះពុម្ភ៖ %(name)s"
 
-#: cps/web.py:629
+#: cps/web.py:630
 #, python-format
 msgid "Series: %(serie)s"
 msgstr "ស៊េរី៖ %(serie)s"
 
-#: cps/web.py:643
+#: cps/web.py:644
 msgid "Rating: None"
 msgstr "ការវាយតម្លៃ៖ គ្មាន"
 
-#: cps/web.py:652
+#: cps/web.py:653
 #, python-format
 msgid "Rating: %(rating)s stars"
 msgstr "ការវាយតម្លៃ៖ %(rating)s ផ្កាយ"
 
-#: cps/web.py:683
+#: cps/web.py:684
 #, python-format
 msgid "File format: %(format)s"
 msgstr "ទម្រង់ឯកសារ៖ %(format)s"
 
-#: cps/web.py:718
+#: cps/web.py:719
 #, python-format
 msgid "Category: %(name)s"
 msgstr "ប្រភេទ៖ %(name)s"
 
-#: cps/web.py:747
+#: cps/web.py:748
 #, python-format
 msgid "Language: %(name)s"
 msgstr "ភាសា៖ %(name)s"
 
 #: cps/themes/caliblur/templates/admin.html:24
-#: cps/themes/standard/templates/admin.html:26 cps/web.py:990
+#: cps/themes/standard/templates/admin.html:26 cps/web.py:991
 msgid "Downloads"
 msgstr "ការទាញយក"
 
-#: cps/web.py:1092
+#: cps/web.py:1093
 msgid "Ratings list"
 msgstr "បញ្ជីការវាយតម្លៃ"
 
-#: cps/web.py:1119
+#: cps/web.py:1120
 msgid "File formats list"
 msgstr "បញ្ជីទម្រង់ឯកសារ"
 
-#: cps/web.py:1286
+#: cps/web.py:1287
 msgid "Book format not supported"
 msgstr "មិនគាំទ្រទម្រង់សៀវភៅនេះទេ"
 
-#: cps/web.py:1288
+#: cps/web.py:1289
 msgid "Please configure the SMTP mail settings first..."
 msgstr "សូមកំណត់អ៊ីមែល SMTP ជាមុន..."
 
-#: cps/web.py:1294
+#: cps/web.py:1295
 #, python-format
 msgid "Success! Book queued for sending to %(eReadermail)s"
 msgstr "សៀវភៅបានចូលជួរសម្រាប់ផ្ញើទៅ %(eReadermail)s ដោយជោគជ័យ"
 
-#: cps/web.py:1297
+#: cps/web.py:1298
 #, python-format
 msgid "Oops! There was an error sending book: %(res)s"
 msgstr "មានបញ្ហានៅពេលផ្ញើសៀវភៅនេះ៖ %(res)s"
 
-#: cps/web.py:1299
+#: cps/web.py:1300
 msgid "Oops! Please update your profile with a valid eReader Email."
 msgstr "សូមកែប្រែប្រវត្តិរូបដោយបញ្ចូលអ៊ីមែលឧបករណ៍អានសៀវភៅដែលត្រឹមត្រូវ។"
 
-#: cps/web.py:1315 cps/web.py:1366
+#: cps/web.py:1316 cps/web.py:1367
 msgid "Oops! Email server is not configured, please contact your administrator."
 msgstr "ម៉ាស៊ីនមេអ៊ីមែលមិនទាន់បានកំណត់ទេ សូមទាក់ទងអ្នកគ្រប់គ្រង។"
 
-#: cps/web.py:1352
+#: cps/web.py:1353
 msgid "Oops! Your Email is not allowed."
 msgstr "អ៊ីមែលរបស់អ្នកមិនត្រូវបានអនុញ្ញាតទេ។"
 
-#: cps/web.py:1355
+#: cps/web.py:1356
 msgid "Success! Confirmation Email has been sent."
 msgstr "បានផ្ញើអ៊ីមែលបញ្ជាក់រួចហើយ។"
 
-#: cps/web.py:1400 cps/web.py:1414
+#: cps/themes/caliblur/templates/reset_password.html:4
+#: cps/themes/standard/templates/reset_password.html:7 cps/web.py:1397
+msgid "Reset Password"
+msgstr "បង្កើតពាក្យសម្ងាត់ឡើងវិញ"
+
+#: cps/web.py:1412 cps/web.py:1429
+msgid "The password reset link is invalid or has expired."
+msgstr "តំណកំណត់ពាក្យសម្ងាត់ឡើងវិញមិនត្រឹមត្រូវ ឬផុតកំណត់ហើយ។"
+
+#: cps/web.py:1419
+msgid "Please enter a new password."
+msgstr "សូមបញ្ចូលពាក្យសំងាត់ថ្មីមួយ។"
+
+#: cps/web.py:1422
+msgid "Passwords do not match."
+msgstr "ពាក្យសម្ងាត់​មិនផ្គូផ្គង​ទេ។"
+
+#: cps/web.py:1446
+msgid "An unknown error occurred. Please try again later."
+msgstr "មានកំហុសមិនស្គាល់មួយកើតឡើង។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។"
+
+#: cps/web.py:1449
+msgid "Your password has been updated. Please log in."
+msgstr "ពាក្យសម្ងាត់របស់អ្នកត្រូវបានធ្វើបច្ចុប្បន្នភាព។ សូមឡុកចូល។"
+
+#: cps/web.py:1461 cps/web.py:1475
 msgid "Cannot activate LDAP authentication"
 msgstr "មិនអាចបើកការផ្ទៀងផ្ទាត់ LDAP"
 
-#: cps/web.py:1423
+#: cps/web.py:1484
 #, python-format
 msgid "you are now logged in as: '%(nickname)s'"
 msgstr "អ្នកបានចូលជា៖ '%(nickname)s'"
 
-#: cps/web.py:1430
+#: cps/web.py:1491
 #, python-format
 msgid "Fallback Login as: '%(nickname)s', LDAP Server not reachable, or user not known"
 msgstr "ការចូលបម្រុងជា៖ '%(nickname)s'។ មិនអាចភ្ជាប់ម៉ាស៊ីនមេ LDAP ឬមិនស្គាល់អ្នកប្រើប្រាស់"
 
-#: cps/web.py:1435
+#: cps/web.py:1496
 #, python-format
 msgid "Could not login: %(message)s"
 msgstr "មិនអាចចូលបានទេ៖ %(message)s"
 
-#: cps/web.py:1439 cps/web.py:1464
+#: cps/web.py:1500 cps/web.py:1529
 msgid "Wrong Username or Password"
 msgstr "ឈ្មោះអ្នកប្រើប្រាស់ ឬលេខសម្ងាត់មិនត្រឹមត្រូវ"
 
-#: cps/web.py:1446
-msgid "New Password was sent to your email address"
-msgstr "បានផ្ញើលេខសម្ងាត់ថ្មីទៅអាសយដ្ឋានអ៊ីមែលរបស់អ្នក"
-
-#: cps/web.py:1450
-msgid "An unknown error occurred. Please try again later."
-msgstr "មានកំហុសមិនស្គាល់មួយកើតឡើង។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។"
-
-#: cps/web.py:1452
+#: cps/web.py:1505
 msgid "Please enter valid username to reset password"
 msgstr "សូមបញ្ចូលឈ្មោះអ្នកប្រើប្រាស់ត្រឹមត្រូវដើម្បីកំណត់លេខសម្ងាត់ឡើងវិញ"
 
-#: cps/web.py:1460
+#: cps/web.py:1517
+msgid "If the username exists, you will receive an email with password reset instructions."
+msgstr "ប្រសិនបើឈ្មោះអ្នកប្រើមានស្រាប់ អ្នកនឹងទទួលបានអ៊ីមែលដែលមានការណែនាំអំពីការកំណត់ពាក្យសម្ងាត់ឡើងវិញ។"
+
+#: cps/web.py:1525
 #, python-format
 msgid "You are now logged in as: '%(nickname)s'"
 msgstr "អ្នកបានចូលជា៖ '%(nickname)s'"
 
-#: cps/web.py:1525 cps/web.py:1575
+#: cps/web.py:1590 cps/web.py:1640
 #, python-format
 msgid "%(name)s's Profile"
 msgstr "ព័ត៌មានសង្ខេបរបស់ %(name)s"
 
-#: cps/web.py:1541
+#: cps/web.py:1606
 msgid "Success! Profile Updated"
 msgstr "បានធ្វើបច្ចុប្បន្នភាពប្រវត្តិរូប"
 
-#: cps/web.py:1545
+#: cps/web.py:1610
 msgid "Oops! An account already exists for this Email."
 msgstr "មានគណនីសម្រាប់អ៊ីមែលនេះរួចហើយ។"
 
@@ -1797,8 +1840,8 @@ msgstr "បន្ទាប់"
 #: cps/themes/caliblur/templates/listenmp3.html:224
 #: cps/themes/caliblur/templates/search.html:24
 #: cps/themes/caliblur/templates/search.html:36
-#: cps/themes/standard/templates/detail.html:310
-#: cps/themes/standard/templates/detail.html:329
+#: cps/themes/standard/templates/detail.html:306
+#: cps/themes/standard/templates/detail.html:325
 #: cps/themes/standard/templates/layout.html:126
 #: cps/themes/standard/templates/listenmp3.html:206
 #: cps/themes/standard/templates/listenmp3.html:223
@@ -2069,9 +2112,9 @@ msgid "External Port"
 msgstr "ច្រកខាងក្រៅ"
 
 #: cps/themes/caliblur/templates/admin.html:103
-#: cps/themes/caliblur/templates/config_view_edit.html:26
+#: cps/themes/caliblur/templates/config_view_edit.html:27
 #: cps/themes/standard/templates/admin.html:123
-#: cps/themes/standard/templates/config_view_edit.html:26
+#: cps/themes/standard/templates/config_view_edit.html:27
 msgid "Books per Page"
 msgstr "ចំនួនសៀវភៅក្នុងមួយទំព័រ"
 
@@ -2209,14 +2252,16 @@ msgid "View Logs"
 msgstr "មើលកំណត់ហេតុ"
 
 #: cps/themes/caliblur/templates/admin.html:153
+#: cps/themes/caliblur/templates/admin.html:201
 #: cps/themes/standard/templates/admin.html:192
-msgid "Restart"
-msgstr "ចាប់ផ្តើមឡើងវិញ"
+#: cps/themes/standard/templates/admin.html:248
+msgid "Restart Calibre-Web"
+msgstr "ចាប់ផ្តើម Calibre-Web ឡើងវិញ"
 
 #: cps/themes/caliblur/templates/admin.html:154
 #: cps/themes/standard/templates/admin.html:195
-msgid "Shutdown"
-msgstr "បិទ"
+msgid "Shutdown Calibre-Web"
+msgstr "បិទ Calibre-Web"
 
 #: cps/themes/caliblur/templates/admin.html:166
 #: cps/themes/standard/templates/admin.html:208
@@ -2247,11 +2292,6 @@ msgstr "រកមើលបច្ចុប្បន្នភាព"
 #: cps/themes/standard/templates/admin.html:232
 msgid "Perform Update"
 msgstr "ធ្វើបច្ចុប្បន្នភាព"
-
-#: cps/themes/caliblur/templates/admin.html:201
-#: cps/themes/standard/templates/admin.html:248
-msgid "Restart Calibre-Web"
-msgstr "ចាប់ផ្តើម Calibre-Web ឡើងវិញ"
 
 #: cps/themes/caliblur/templates/admin.html:202
 #: cps/themes/caliblur/templates/admin.html:221
@@ -2300,7 +2340,7 @@ msgstr "យល់ព្រម"
 #: cps/themes/caliblur/templates/book_edit.html:222
 #: cps/themes/caliblur/templates/config_db.html:64
 #: cps/themes/caliblur/templates/config_edit.html:428
-#: cps/themes/caliblur/templates/config_view_edit.html:170
+#: cps/themes/caliblur/templates/config_view_edit.html:171
 #: cps/themes/caliblur/templates/detail.html:329
 #: cps/themes/caliblur/templates/email_edit.html:70
 #: cps/themes/caliblur/templates/modal_dialogs.html:62
@@ -2322,8 +2362,8 @@ msgstr "យល់ព្រម"
 #: cps/themes/standard/templates/book_table.html:329
 #: cps/themes/standard/templates/config_db.html:71
 #: cps/themes/standard/templates/config_edit.html:431
-#: cps/themes/standard/templates/config_view_edit.html:180
-#: cps/themes/standard/templates/detail.html:350
+#: cps/themes/standard/templates/config_view_edit.html:181
+#: cps/themes/standard/templates/detail.html:346
 #: cps/themes/standard/templates/modal_dialogs.html:71
 #: cps/themes/standard/templates/modal_dialogs.html:112
 #: cps/themes/standard/templates/modal_dialogs.html:136
@@ -2421,8 +2461,8 @@ msgstr "ទម្រង់អាប់ឡូដ"
 #: cps/themes/caliblur/templates/detail.html:91
 #: cps/themes/caliblur/templates/detail.html:92
 #: cps/themes/standard/templates/book_table.html:276
-#: cps/themes/standard/templates/detail.html:347
-#: cps/themes/standard/templates/detail.html:358
+#: cps/themes/standard/templates/detail.html:343
+#: cps/themes/standard/templates/detail.html:354
 msgid "Edit Metadata"
 msgstr "កែប្រែទិន្នន័យមេតា"
 
@@ -2573,7 +2613,7 @@ msgstr "ទាញយកទិន្នន័យមេតា"
 #: cps/themes/caliblur/templates/book_edit.html:221
 #: cps/themes/caliblur/templates/config_db.html:65
 #: cps/themes/caliblur/templates/config_edit.html:427
-#: cps/themes/caliblur/templates/config_view_edit.html:169
+#: cps/themes/caliblur/templates/config_view_edit.html:170
 #: cps/themes/caliblur/templates/email_edit.html:71
 #: cps/themes/caliblur/templates/schedule_edit.html:44
 #: cps/themes/caliblur/templates/shelf_order.html:45
@@ -2581,7 +2621,7 @@ msgstr "ទាញយកទិន្នន័យមេតា"
 #: cps/themes/standard/templates/book_edit.html:228
 #: cps/themes/standard/templates/config_db.html:68
 #: cps/themes/standard/templates/config_edit.html:428
-#: cps/themes/standard/templates/config_view_edit.html:177
+#: cps/themes/standard/templates/config_view_edit.html:178
 #: cps/themes/standard/templates/email_edit.html:82
 #: cps/themes/standard/templates/schedule_edit.html:46
 #: cps/themes/standard/templates/shelf_edit.html:27
@@ -3118,149 +3158,149 @@ msgstr "តម្រូវឱ្យមានអក្សរ (ត្រូវក�
 msgid "Enforce special characters"
 msgstr "តម្រូវឱ្យមានតួអក្សរពិសេស"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:16
-#: cps/themes/standard/templates/config_view_edit.html:16
+#: cps/themes/caliblur/templates/config_view_edit.html:17
+#: cps/themes/standard/templates/config_view_edit.html:17
 msgid "View Configuration"
 msgstr "ការកំណត់ទិដ្ឋភាព"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:22
+#: cps/themes/caliblur/templates/config_view_edit.html:23
 #: cps/themes/standard/templates/book_table.html:92
 #: cps/themes/standard/templates/book_table.html:282
-#: cps/themes/standard/templates/config_view_edit.html:22
+#: cps/themes/standard/templates/config_view_edit.html:23
 #: cps/themes/standard/templates/shelf_edit.html:8
 msgid "Title"
 msgstr "ចំណងជើង"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:30
-#: cps/themes/standard/templates/config_view_edit.html:30
+#: cps/themes/caliblur/templates/config_view_edit.html:31
+#: cps/themes/standard/templates/config_view_edit.html:31
 msgid "No. of Random Books to Display"
 msgstr "ចំនួនសៀវភៅចៃដន្យដើម្បីបង្ហាញ"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:34
-#: cps/themes/standard/templates/config_view_edit.html:34
+#: cps/themes/caliblur/templates/config_view_edit.html:35
+#: cps/themes/standard/templates/config_view_edit.html:35
 msgid "No. of Authors to Display Before Hiding (0=Disable Hiding)"
 msgstr "ចំនួនអ្នកនិពន្ធដែលបង្ហាញមុនលាក់អ្នកដែលនៅសល់ (0 = មិនលាក់)"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:38
-#: cps/themes/standard/templates/config_view_edit.html:38
+#: cps/themes/caliblur/templates/config_view_edit.html:39
+#: cps/themes/standard/templates/config_view_edit.html:39
 #: cps/themes/standard/templates/readcbr.html:101
 msgid "Theme"
 msgstr "រចនាបថ"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:46
-#: cps/themes/standard/templates/config_view_edit.html:46
+#: cps/themes/caliblur/templates/config_view_edit.html:47
+#: cps/themes/standard/templates/config_view_edit.html:47
 msgid "Regular Expression for Ignoring Columns"
 msgstr "Regular expression សម្រាប់រំលងជួរឈរ"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:50
-#: cps/themes/standard/templates/config_view_edit.html:50
+#: cps/themes/caliblur/templates/config_view_edit.html:51
+#: cps/themes/standard/templates/config_view_edit.html:51
 msgid "Link Read/Unread Status to Calibre Column"
 msgstr "ភ្ជាប់ស្ថានភាពបានអាន/មិនទាន់បានអានទៅជួរឈររបស់ Calibre"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:59
-#: cps/themes/standard/templates/config_view_edit.html:59
+#: cps/themes/caliblur/templates/config_view_edit.html:60
+#: cps/themes/standard/templates/config_view_edit.html:60
 msgid "View Restrictions based on Calibre column"
 msgstr "កម្រិតការមើលឃើញផ្អែកលើជួរឈរ Calibre"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:68
-#: cps/themes/standard/templates/config_view_edit.html:68
+#: cps/themes/caliblur/templates/config_view_edit.html:69
+#: cps/themes/standard/templates/config_view_edit.html:69
 msgid "Regular Expression for Title Sorting"
 msgstr "Regular expression ដើម្បីរៀបចំណងជើងតាមលំដាប់"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:78
-#: cps/themes/standard/templates/config_view_edit.html:78
+#: cps/themes/caliblur/templates/config_view_edit.html:79
+#: cps/themes/standard/templates/config_view_edit.html:79
 msgid "Default Settings for New Users"
 msgstr "ការកំណត់មកស្រាប់សម្រាប់អ្នកប្រើប្រាស់ថ្មី"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:85
+#: cps/themes/caliblur/templates/config_view_edit.html:86
 #: cps/themes/caliblur/templates/user_edit.html:93
-#: cps/themes/standard/templates/config_view_edit.html:85
+#: cps/themes/standard/templates/config_view_edit.html:86
 #: cps/themes/standard/templates/user_edit.html:121
 msgid "Admin User"
 msgstr "អ្នកប្រើប្រាស់រដ្ឋបាល"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:89
+#: cps/themes/caliblur/templates/config_view_edit.html:90
 #: cps/themes/caliblur/templates/user_edit.html:98
-#: cps/themes/standard/templates/config_view_edit.html:89
+#: cps/themes/standard/templates/config_view_edit.html:90
 #: cps/themes/standard/templates/user_edit.html:126
 msgid "Allow Downloads"
 msgstr "អនុញ្ញាតឲទាញយក"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:93
+#: cps/themes/caliblur/templates/config_view_edit.html:94
 #: cps/themes/caliblur/templates/user_edit.html:102
-#: cps/themes/standard/templates/config_view_edit.html:93
+#: cps/themes/standard/templates/config_view_edit.html:94
 #: cps/themes/standard/templates/user_edit.html:130
 msgid "Allow eBook Viewer"
 msgstr "អនុញ្ញាតកម្មវិធីអានសៀវភៅអេឡិចត្រូនិក"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:98
+#: cps/themes/caliblur/templates/config_view_edit.html:99
 #: cps/themes/caliblur/templates/user_edit.html:107
-#: cps/themes/standard/templates/config_view_edit.html:98
+#: cps/themes/standard/templates/config_view_edit.html:99
 #: cps/themes/standard/templates/user_edit.html:135
 msgid "Allow Uploads"
 msgstr "អនុញ្ញាតឱ្យអាប់ឡូដ"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:103
+#: cps/themes/caliblur/templates/config_view_edit.html:104
 #: cps/themes/caliblur/templates/user_edit.html:112
-#: cps/themes/standard/templates/config_view_edit.html:103
+#: cps/themes/standard/templates/config_view_edit.html:104
 #: cps/themes/standard/templates/user_edit.html:140
 msgid "Allow Edit"
 msgstr "អនុញ្ញាតឲកែប្រែ"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:108
+#: cps/themes/caliblur/templates/config_view_edit.html:109
 #: cps/themes/caliblur/templates/user_edit.html:117
-#: cps/themes/standard/templates/config_view_edit.html:108
+#: cps/themes/standard/templates/config_view_edit.html:109
 #: cps/themes/standard/templates/user_edit.html:145
 msgid "Allow Delete Books"
 msgstr "អនុញ្ញាតឲលុបសៀវភៅ"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:113
+#: cps/themes/caliblur/templates/config_view_edit.html:114
 #: cps/themes/caliblur/templates/user_edit.html:123
-#: cps/themes/standard/templates/config_view_edit.html:113
+#: cps/themes/standard/templates/config_view_edit.html:114
 #: cps/themes/standard/templates/user_edit.html:151
 msgid "Allow Changing Password"
 msgstr "អនុញ្ញាតឲប្តូរលេខសម្ងាត់"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:117
+#: cps/themes/caliblur/templates/config_view_edit.html:118
 #: cps/themes/caliblur/templates/user_edit.html:127
-#: cps/themes/standard/templates/config_view_edit.html:117
+#: cps/themes/standard/templates/config_view_edit.html:118
 #: cps/themes/standard/templates/user_edit.html:155
 msgid "Allow Editing Public Shelves"
 msgstr "អនុញ្ញាតឲកែប្រែធ្នើសាធារណៈ"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:120
-#: cps/themes/standard/templates/config_view_edit.html:120
+#: cps/themes/caliblur/templates/config_view_edit.html:121
+#: cps/themes/standard/templates/config_view_edit.html:121
 msgid "Default Language"
 msgstr "ភាសាលំនាំដើម"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:128
-#: cps/themes/standard/templates/config_view_edit.html:128
+#: cps/themes/caliblur/templates/config_view_edit.html:129
+#: cps/themes/standard/templates/config_view_edit.html:129
 msgid "Default Visible Language of Books"
 msgstr "ភាសាសៀវភៅដែលមើលឃើញតាមលំនាំដើម"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:143
-#: cps/themes/standard/templates/config_view_edit.html:143
+#: cps/themes/caliblur/templates/config_view_edit.html:144
+#: cps/themes/standard/templates/config_view_edit.html:144
 msgid "Default Visibilities for New Users"
 msgstr "ភាពមើលឃើញដែលមកស្រាប់សម្រាប់អ្នកប្រើប្រាស់ថ្មី"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:158
+#: cps/themes/caliblur/templates/config_view_edit.html:159
 #: cps/themes/caliblur/templates/user_edit.html:85
 #: cps/themes/caliblur/templates/user_table.html:156
-#: cps/themes/standard/templates/config_view_edit.html:158
+#: cps/themes/standard/templates/config_view_edit.html:159
 #: cps/themes/standard/templates/user_edit.html:113
 #: cps/themes/standard/templates/user_table.html:156
 msgid "Show Random Books in Detail View"
 msgstr "បង្ហាញសៀវភៅចៃដន្យក្នុងការបង្ហាញជាពិស្តារ"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:161
+#: cps/themes/caliblur/templates/config_view_edit.html:162
 #: cps/themes/caliblur/templates/user_edit.html:142
-#: cps/themes/standard/templates/config_view_edit.html:163
+#: cps/themes/standard/templates/config_view_edit.html:164
 #: cps/themes/standard/templates/user_edit.html:170
 msgid "Add Allowed/Denied Tags"
 msgstr "បន្ថែម Tag ដែលអនុញ្ញាត ឬបដិសេធ"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:162
-#: cps/themes/standard/templates/config_view_edit.html:166
+#: cps/themes/caliblur/templates/config_view_edit.html:163
+#: cps/themes/standard/templates/config_view_edit.html:167
 msgid "Add Allowed/Denied custom column values"
 msgstr "បន្ថែមតម្លៃជួរឈរផ្ទាល់ខ្លួនដែលអនុញ្ញាត ឬបដិសេធ"
 
@@ -3269,7 +3309,7 @@ msgstr "បន្ថែមតម្លៃជួរឈរផ្ទាល់ខ្
 #: cps/themes/caliblur/templates/listenmp3.html:197
 #: cps/themes/caliblur/templates/search.html:18
 #: cps/themes/caliblur/templates/search.html:19
-#: cps/themes/standard/templates/detail.html:298
+#: cps/themes/standard/templates/detail.html:294
 #: cps/themes/standard/templates/listenmp3.html:195
 #: cps/themes/standard/templates/search.html:16
 msgid "Add to shelf"
@@ -3286,13 +3326,13 @@ msgid "Mark As Read"
 msgstr "សម្គាល់ថាបានអានរួច"
 
 #: cps/themes/caliblur/templates/detail.html:81
-#: cps/themes/standard/templates/detail.html:260
+#: cps/themes/standard/templates/detail.html:259
 msgid "Mark Book as Read or Unread"
 msgstr "សម្គាល់សៀវភៅថាបានអាន ឬមិនទាន់អាន"
 
 #: cps/themes/caliblur/templates/detail.html:81
 #: cps/themes/caliblur/templates/listenmp3.html:166
-#: cps/themes/standard/templates/detail.html:260
+#: cps/themes/standard/templates/detail.html:259
 #: cps/themes/standard/templates/listenmp3.html:164
 msgid "Read"
 msgstr "បានអានរួច"
@@ -3333,7 +3373,7 @@ msgstr "បានបោះពុម្ព"
 #: cps/themes/caliblur/templates/detail.html:319
 #: cps/themes/caliblur/templates/listenmp3.html:184
 #: cps/themes/standard/templates/basic_detail.html:76
-#: cps/themes/standard/templates/detail.html:283
+#: cps/themes/standard/templates/detail.html:279
 #: cps/themes/standard/templates/listenmp3.html:182
 msgid "Description:"
 msgstr "ការពិពណ៌នា៖"
@@ -3584,6 +3624,7 @@ msgid "Home"
 msgstr "ទំព័រដើម"
 
 #: cps/themes/caliblur/templates/layout.html:42
+#: cps/themes/caliblur/templates/logviewer.html:46
 #: cps/themes/caliblur/templates/shelf_order.html:44
 #: cps/themes/caliblur/templates/user_table.html:177
 #: cps/themes/standard/templates/email_edit.html:88
@@ -3677,13 +3718,25 @@ msgid "Archived"
 msgstr "បានដាក់ក្នុងបណ្ណសារ"
 
 #: cps/themes/caliblur/templates/login.html:16
+#: cps/themes/caliblur/templates/reset_password.html:11
+#: cps/themes/caliblur/templates/reset_password.html:12
+#: cps/themes/caliblur/templates/reset_password.html:22
+#: cps/themes/caliblur/templates/reset_password.html:23
 #: cps/themes/standard/templates/login.html:19
 #: cps/themes/standard/templates/login.html:20
+#: cps/themes/standard/templates/reset_password.html:14
+#: cps/themes/standard/templates/reset_password.html:15
+#: cps/themes/standard/templates/reset_password.html:25
+#: cps/themes/standard/templates/reset_password.html:26
 msgid "Show password"
 msgstr "បង្ហាញលេខសម្ងាត់"
 
 #: cps/themes/caliblur/templates/login.html:16
+#: cps/themes/caliblur/templates/reset_password.html:11
+#: cps/themes/caliblur/templates/reset_password.html:22
 #: cps/themes/standard/templates/login.html:19
+#: cps/themes/standard/templates/reset_password.html:14
+#: cps/themes/standard/templates/reset_password.html:25
 msgid "Hide password"
 msgstr "លាក់លេខសម្ងាត់"
 
@@ -3751,11 +3804,6 @@ msgstr "ជ្រើស Tag របស់អ្នកប្រើប្រាស�
 #: cps/themes/standard/templates/modal_dialogs.html:9
 msgid "Select Allowed/Denied Custom Column Values of User"
 msgstr "ជ្រើសតម្លៃជួរឈរផ្ទាល់ខ្លួនរបស់អ្នកប្រើប្រាស់ដែលអនុញ្ញាត ឬបដិសេធ"
-
-#: cps/themes/caliblur/templates/modal_dialogs.html:15
-#: cps/themes/standard/templates/modal_dialogs.html:15
-msgid "Enter Tag"
-msgstr "បញ្ចូល Tag"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:24
 #: cps/themes/standard/templates/modal_dialogs.html:24
@@ -3868,6 +3916,25 @@ msgstr "ប្រសិនបើអ្នកអនុម័តសំណើនេ
 #: cps/themes/standard/templates/remote_login_verify.html:15
 msgid "Approve Login"
 msgstr "អនុម័តការចូល"
+
+#: cps/themes/caliblur/templates/reset_password.html:8
+#: cps/themes/caliblur/templates/reset_password.html:10
+#: cps/themes/standard/templates/reset_password.html:11
+#: cps/themes/standard/templates/reset_password.html:13
+msgid "New Password"
+msgstr "ពាក្យសម្ងាត់ថ្មី"
+
+#: cps/themes/caliblur/templates/reset_password.html:19
+#: cps/themes/caliblur/templates/reset_password.html:21
+#: cps/themes/standard/templates/reset_password.html:22
+#: cps/themes/standard/templates/reset_password.html:24
+msgid "Confirm Password"
+msgstr "បញ្ជាក់ពាក្យសម្ងាត់"
+
+#: cps/themes/caliblur/templates/reset_password.html:29
+#: cps/themes/standard/templates/reset_password.html:32
+msgid "Set Password"
+msgstr "កំណត់​ពាក្យ​សម្ងាត់"
 
 #: cps/themes/caliblur/templates/schedule_edit.html:33
 #: cps/themes/standard/templates/schedule_edit.html:33
@@ -4342,7 +4409,7 @@ msgid "The following books will be archived:"
 msgstr "សៀវភៅខាងក្រោមនឹងត្រូវដាក់ក្នុងបណ្ណសារ៖"
 
 #: cps/themes/standard/templates/book_table.html:204
-#: cps/themes/standard/templates/detail.html:272
+#: cps/themes/standard/templates/detail.html:269
 msgid "Archive"
 msgstr "ដាក់ក្នុងបណ្ណសារ"
 
@@ -4385,7 +4452,7 @@ msgstr "ការដកចេញនឹងសម្អាតតម្លៃទា
 msgid "Remove from selected books"
 msgstr "ដកចេញពីសៀវភៅដែលបានជ្រើស"
 
-#: cps/themes/standard/templates/detail.html:272
+#: cps/themes/standard/templates/detail.html:269
 msgid "Mark Book as archived or not, to hide it in Calibre-Web and delete it from Kobo Reader"
 msgstr "ប្តូរស្ថានភាពបណ្ណសាររបស់សៀវភៅ ដើម្បីលាក់វានៅក្នុង Calibre-Web និងលុបចេញពីឧបករណ៍អាន Kobo"
 

@@ -40,6 +40,13 @@ logging.addLevelName(logging.WARNING, "WARN")
 logging.addLevelName(logging.CRITICAL, "CRIT")
 
 
+class _SingleLineWarningFilter(logging.Filter):
+    def filter(self, record):
+        if isinstance(record.msg, str):
+            record.msg = record.msg.splitlines()[0].rstrip()
+        return True
+
+
 class _Logger(logging.Logger):
 
     def error_or_exception(self, message, stacklevel=1, *args, **kwargs):
@@ -157,6 +164,9 @@ def setup(log_file, log_level=None):
         h.close()
     r.addHandler(file_handler)
     logging.captureWarnings(True)
+    warning_logger = logging.getLogger("py.warnings")
+    warning_logger.filters = [f for f in warning_logger.filters if not isinstance(f, _SingleLineWarningFilter)]
+    warning_logger.addFilter(_SingleLineWarningFilter())
     return "" if log_file == DEFAULT_LOG_FILE else log_file
 
 

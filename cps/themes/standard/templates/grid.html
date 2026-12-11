@@ -4,22 +4,22 @@
 <div class="discover">
 <h1 class="{{page}}">{{_(title)}}</h1>
 
-    <div class="filterheader d-none d-md-block mb-3">
+    <div class="filterheader list-filterheader d-block mb-3">
       {% if entries.__len__() and data == 'author' %}
         <div id="sort_name" class="btn btn-primary btn-sm"><b>B,A <-> A B</b></div>
       {% endif %}
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <div id="asc" data-id="series" data-order="{{ order }}" class="btn btn-primary btn-sm{% if order == 1 %} active{% endif%}"><i class="bi bi-sort-alpha-down"></i></div>
       <div id="desc" data-id="series" class="btn btn-primary btn-sm{% if order == 0 %} active{% endif%}"><i class="bi bi-sort-alpha-down-alt"></i></div>
+      <div class="update-view btn btn-primary btn-sm" data-bs-target="series_view" id="list-button" data-view="list">{{_('List')}}</div>
       {% if charlist|length %}
-      <div id="all" class="active btn btn-primary btn-sm {% if charlist|length > 9 %}d-none d-md-inline-block{% endif %}">{{_('All')}}</div>
+      <div id="all" class="active btn btn-primary btn-sm d-none d-md-inline-block">{{_('All')}}</div>
       {% endif %}
-      <div class="btn-group character {% if charlist|length > 9 %}d-none d-md-inline-flex{% endif %}" role="group">
+      <div class="btn-group character d-none d-md-inline-flex" role="group">
         {% for char in charlist%}
         <div class="btn btn-primary btn-sm char">{{char.char}}</div>
         {% endfor %}
       </div>
-        <div class="update-view btn btn-primary btn-sm" data-bs-target="series_view" id="list-button" data-view="list">{{_('List')}}</div>
     </div>
 
     {% if entries[0] %}

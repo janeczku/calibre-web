@@ -30,6 +30,22 @@
       {% endif %}
     </div>
   </div>
+  <div class="row">
+    <div class="col-6 col-sm-7">
+      <div id="log_filter_group" class="btn-group" role="group">
+        <button type="button" class="btn btn-outline-secondary log-filter-btn active" data-filter="all">{{_('All')}}</button>
+        <button type="button" class="btn btn-outline-secondary log-filter-btn" data-filter="debug">DEBUG</button>
+        <button type="button" class="btn btn-outline-secondary log-filter-btn" data-filter="warning">WARNING</button>
+        <button type="button" class="btn btn-outline-secondary log-filter-btn" data-filter="info">INFO</button>
+        <button type="button" class="btn btn-outline-secondary log-filter-btn" data-filter="error">ERROR</button>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-6 col-sm-7">
+      <a class="btn btn-outline-secondary" id="log_back" href="{{url_for('admin.admin')}}">{{_('Back')}}</a>
+    </div>
+  </div>
   <div id="renderer" class="log"></div>
 {% endblock %}
 {% block js %}

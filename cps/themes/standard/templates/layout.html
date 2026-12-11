@@ -39,12 +39,16 @@
         </div>
         {% if current_user.is_authenticated or g.allow_anonymous %}
           <form class="navbar-form navbar-left d-flex me-auto" role="search" action="{{url_for('search.simple_search')}}" method="GET">
+            <button type="button" class="btn btn-outline-secondary d-md-none mobile-sidebar-toggle" data-bs-toggle="collapse" data-bs-target="#mobile-sidebar-nav" aria-controls="mobile-sidebar-nav" aria-expanded="false">
+              <i class="bi bi-caret-right-fill mobile-sidebar-toggle-icon" aria-hidden="true"></i>
+            </button>
             <div class="form-group input-group input-group-sm flex-nowrap">
               <label for="query" class="visually-hidden">{{_('Search')}}</label>
               <input type="text" class="form-control" id="query" name="query" placeholder="{{_('Search Library')}}" value="{{searchterm}}">
               <button type="submit" id="query_submit" class="btn btn-outline-secondary">{{_('Search')}}</button>
             </div>
           </form>
+          <div class="collapse d-md-none w-100" id="mobile-sidebar-nav"></div>
         {% endif %}
         <div class="navbar-collapse collapse" id="mainNavbar">
           {% if current_user.is_authenticated or g.allow_anonymous %}

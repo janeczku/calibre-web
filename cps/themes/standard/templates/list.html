@@ -2,25 +2,24 @@
 {% block body %}
 <h1 class="{{page}}">{{_(title)}}</h1>
 
-    <div class="filterheader d-none d-md-block mb-3">
+    <div class="filterheader list-filterheader d-block mb-3">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       {% if entries.__len__() and data == 'author' %}
         <div id="sort_name" class="btn btn-primary btn-sm"><b>B,A <-> A B</b></div>
       {% endif %}
       <div id="asc" data-order="{{ order }}" data-id="{{ data }}" class="btn btn-primary btn-sm {% if order == 1 %} active{% endif%}"><i class="bi bi-sort-alpha-down"></i></div>
       <div id="desc" data-id="{{ data }}" class="btn btn-primary btn-sm{% if order == 0 %} active{% endif%}"><i class="bi bi-sort-alpha-down-alt"></i></div>
-      {% if charlist|length %}
-      <div id="all" class="active btn btn-primary btn-sm {% if charlist|length > 9 %}d-none d-md-inline-block{% endif %}">{{_('All')}}</div>
+      {% if data == "series" %}
+      <button class="update-view btn btn-primary btn-sm" data-bs-target="series_view" id="grid-button" data-view="grid">{{_('Grid')}}</button>
       {% endif %}
-      <div class="btn-group character {% if charlist|length > 9 %}d-none d-md-inline-flex{% endif %}" role="group">
+      {% if charlist|length %}
+      <div id="all" class="active btn btn-primary btn-sm d-none d-md-inline-block">{{_('All')}}</div>
+      {% endif %}
+      <div class="btn-group character d-none d-md-inline-flex" role="group">
         {% for char in charlist%}
         <div class="btn btn-primary btn-sm char">{{char[0]}}</div>
         {% endfor %}
       </div>
-
-      {% if data == "series" %}
-      <button class="update-view btn btn-primary btn-sm" data-bs-target="series_view" id="grid-button" data-view="grid">{{_('Grid')}}</button>
-      {% endif %}
     </div>
   <div class="container-fluid px-0">
     <div class="row">

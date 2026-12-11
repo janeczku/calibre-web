@@ -391,6 +391,26 @@ table .bg-dark-danger a { color: #fff; }
   margin-bottom: 0;
 }
 
+body.usertable .bootstrap-table .fixed-table-container .table thead .th-inner .form-check {
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+body.usertable .bootstrap-table .fixed-table-container .table thead th .form-check {
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+body.usertable .bootstrap-table .fixed-table-container .table thead .th-inner .header-radio-text,
+body.usertable .bootstrap-table .fixed-table-container .table thead th .header-radio-text {
+  margin-top: 0.75rem;
+}
+
+body.usertable .bootstrap-table .fixed-table-container .table thead .th-inner .form-check .check_head,
+body.usertable .bootstrap-table .fixed-table-container .table thead th .form-check .check_head {
+  margin-right: 0.5rem;
+}
+
 .more-stuff {
   margin-top: 20px;
   padding-top: 20px;
@@ -592,6 +612,39 @@ input.pill:not(:checked) + label .bi { display: none; }
 .errorlink { margin-top: 20px; }
 .emailconfig { margin-top: 10px; }
 
+body.user_table .bootstrap-table .editable-input .form-control.form-control-sm,
+body.usertable .bootstrap-table .editable-input .form-control.form-control-sm,
+body.book_table .bootstrap-table .editable-input .form-control.form-control-sm {
+  min-height: calc(1.5em + 0.75rem + 2px);
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+body.user_table .bootstrap-table .editable-buttons .btn.btn-sm,
+body.usertable .bootstrap-table .editable-buttons .btn.btn-sm,
+body.book_table .bootstrap-table .editable-buttons .btn.btn-sm {
+  min-height: calc(1.5em + 0.75rem + 2px);
+  min-width: calc(1.5em + 0.75rem + 2px);
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.editable-buttons .fa {
+  display: inline-block;
+  font-style: normal;
+  line-height: 1;
+}
+
+.editable-buttons .fa-check::before {
+  content: "\2713";
+}
+
+.editable-buttons .fa-times::before {
+  content: "\00d7";
+}
+
 .modal-body .comments {
   max-height: 300px;
   overflow-y: auto;
@@ -636,6 +689,12 @@ div.log {
 .error-list {
     margin-top: 5px;
   }
+
+.input-group > ul.error-list {
+  flex: 0 0 100%;
+  order: 10;
+  width: 100%;
+}
 
 body > div.container-fluid > div.row-fluid > div.col-sm-10 {
   max-height: calc(100vh - 111px);

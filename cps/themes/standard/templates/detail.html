@@ -248,32 +248,31 @@
                 {% endif %}
             {% endif %}
             <div class="custom_columns">
-                {% if cc|length > 0 %}
-                    {% for c in cc %}
-                        {% if c.datatype == 'bool' %}
-                            <p>
-                            {% if current_user.role_edit() %}
-                                <form id="toggle_cc_{{ c.id }}" action="{{ url_for('edit-book.toggle_cc', book_id=entry.id, column_id=c.id) }}" method="POST">
-                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    {% if cc|length > 0 %}
+                        {% for c in cc %}
+                            {% if c.datatype == 'bool' %}
+                                <p>
+                                {% if current_user.role_edit() %}
+                                    <form id="toggle_cc_{{ c.id }}" action="{{ url_for('edit-book.toggle_cc', book_id=entry.id, column_id=c.id) }}" method="POST">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <label class="block-label">
+                                            <input class="toggle_cc_cb" type="checkbox"
+                                                   {% if entry['custom_column_' ~ c.id]|length > 0 and entry['custom_column_' ~ c.id][0].value == true %}checked{% endif %}>
+                                            <span>{{ c.name }}</span>
+                                        </label>
+                                    </form>
+                                {% else %}
                                     <label class="block-label">
-                                        <input class="toggle_cc_cb" type="checkbox"
+                                        <input type="checkbox" disabled="disabled"
                                                {% if entry['custom_column_' ~ c.id]|length > 0 and entry['custom_column_' ~ c.id][0].value == true %}checked{% endif %}>
                                         <span>{{ c.name }}</span>
                                     </label>
-                                </form>
-                            {% else %}
-                                <label class="block-label">
-                                    <input type="checkbox" disabled="disabled"
-                                           {% if entry['custom_column_' ~ c.id]|length > 0 and entry['custom_column_' ~ c.id][0].value == true %}checked{% endif %}>
-                                    <span>{{ c.name }}</span>
-                                </label>
+                                {% endif %}
+                                </p>
                             {% endif %}
-                            </p>
-                        {% endif %}
-                    {% endfor %}
-                {% endif %}
-            {% if not current_user.is_anonymous %}
-                    <p>
+                        {% endfor %}
+                    {% endif %}
+                {% if not current_user.is_anonymous %}
                     <form id="have_read_form" action="{{ url_for('web.toggle_read', book_id=entry.id) }}"
                           method="POST">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -283,9 +282,7 @@
                             <span data-bs-toggle="tooltip" title="{{_('Mark Book as Read or Unread')}}">{{ _('Read') }}</span>
                         </label>
                     </form>
-                    </p>
                     {% if current_user.check_visibility(32768) %}
-                        <p>
                         <form id="archived_form" action="{{ url_for('web.toggle_archived', book_id=entry.id) }}"
                               method="POST">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -295,7 +292,6 @@
                                 <span data-bs-toggle="tooltip" title="{{_('Mark Book as archived or not, to hide it in Calibre-Web and delete it from Kobo Reader')}}">{{ _('Archive') }}</span>
                             </label>
                         </form>
-                        </p>
                     {% endif %}
                 {% endif %}
             </div>

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Calibre-Web (GPLV3)\n"
 "Report-Msgid-Bugs-To: https://github.com/janeczku/Calibre-Web\n"
-"POT-Creation-Date: 2026-12-07 16:07+0100\n"
+"POT-Creation-Date: 2026-12-08 06:15+0100\n"
 "PO-Revision-Date: 2023-12-20 22:00+0100\n"
 "Last-Translator: Michiel Cornelissen <michiel.cornelissen+gitbhun at proton.me>\n"
 "Language: nl\n"
@@ -25,11 +25,11 @@ msgstr "Statistieken"
 
 #: cps/admin.py:156
 msgid "Server restarted, please reload page."
-msgstr ""
+msgstr "Server opnieuw opgestart, laad de pagina opnieuw."
 
 #: cps/admin.py:158
 msgid "Performing Server shutdown, please close window."
-msgstr ""
+msgstr "Server wordt uitgeschakeld. Sluit het venster."
 
 #: cps/admin.py:166
 msgid "Success! Database Reconnected"
@@ -41,7 +41,7 @@ msgstr "Onbekende opdracht"
 
 #: cps/admin.py:180
 msgid "Success! Books queued for Metadata Backup, please check Tasks for result"
-msgstr ""
+msgstr "Gelukt! Boeken staan in de wachtrij voor back-up van metadata. Controleer Taken voor het resultaat."
 
 #: cps/admin.py:213 cps/editbooks.py:846 cps/editbooks.py:900
 #: cps/editbooks.py:1601
@@ -65,25 +65,27 @@ msgstr "Basisconfiguratie"
 msgid "UI Configuration"
 msgstr "Uiterlijk aanpassen"
 
-#: cps/admin.py:320 cps/admin.py:1011 cps/db.py:809 cps/search.py:150
-#: cps/web.py:453 cps/web.py:767
+#: cps/admin.py:320 cps/admin.py:970 cps/admin.py:1041 cps/admin.py:1081
+#: cps/db.py:809 cps/search.py:150 cps/web.py:454 cps/web.py:768
 #, python-format
 msgid "Custom Column No.%(column)d does not exist in calibre database"
-msgstr ""
+msgstr "Aangepaste kolom nr. %(column)d bestaat niet in de calibre-database"
 
 #: cps/admin.py:338 cps/themes/caliblur/templates/admin.html:63
 #: cps/themes/standard/templates/admin.html:67
 msgid "Edit Users"
-msgstr ""
+msgstr "Gebruikers bewerken"
 
 #: cps/admin.py:383 cps/opds.py:571 cps/themes/caliblur/templates/grid.html:14
 #: cps/themes/caliblur/templates/list.html:38
+#: cps/themes/caliblur/templates/logviewer.html:36
 #: cps/themes/standard/templates/grid.html:15
 #: cps/themes/standard/templates/list.html:13
+#: cps/themes/standard/templates/logviewer.html:42
 msgid "All"
 msgstr "Alles"
 
-#: cps/admin.py:406 cps/admin.py:1466
+#: cps/admin.py:406 cps/admin.py:1536
 msgid "User not found"
 msgstr "Gebruiker niet gevonden"
 
@@ -92,10 +94,10 @@ msgstr "Gebruiker niet gevonden"
 msgid "{} users deleted successfully"
 msgstr "{} gebruikers succesvol verwijderd"
 
-#: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:130
+#: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:131
 #: cps/themes/caliblur/templates/user_edit.html:46
 #: cps/themes/caliblur/templates/user_table.html:81
-#: cps/themes/standard/templates/config_view_edit.html:130
+#: cps/themes/standard/templates/config_view_edit.html:131
 #: cps/themes/standard/templates/user_edit.html:51
 #: cps/themes/standard/templates/user_table.html:81
 msgid "Show All"
@@ -105,7 +107,7 @@ msgstr "Alle talen"
 msgid "Malformed request"
 msgstr "Misvormd verzoek"
 
-#: cps/admin.py:482 cps/admin.py:2174
+#: cps/admin.py:482 cps/admin.py:2252
 msgid "Guest Name can't be changed"
 msgstr "Gast naam kan niet worden veranderd"
 
@@ -113,7 +115,7 @@ msgstr "Gast naam kan niet worden veranderd"
 msgid "Guest can't have this role"
 msgstr "Gast kan deze rol niet hebben"
 
-#: cps/admin.py:506 cps/admin.py:2128
+#: cps/admin.py:506 cps/admin.py:2206
 msgid "No admin user remaining, can't remove admin role"
 msgstr "Kan systeembeheerder rol niet verwijderen van de laatste systeembeheerder"
 
@@ -150,87 +152,91 @@ msgstr "Geen geldige boek taal is opgegeven"
 msgid "Parameter not found"
 msgstr "Parameter is niet gevonden"
 
-#: cps/admin.py:583
+#: cps/admin.py:584
 msgid "Invalid Read Column"
 msgstr "Ongeldige gelezen kolom"
 
-#: cps/admin.py:589
+#: cps/admin.py:590
 msgid "Invalid Restricted Column"
 msgstr "Ongeldige beperkte kolom"
 
-#: cps/admin.py:595
+#: cps/admin.py:596
 msgid "Invalid Theme"
-msgstr ""
+msgstr "Ongeldige items."
 
-#: cps/admin.py:613 cps/admin.py:1999
+#: cps/admin.py:614 cps/admin.py:2077
 msgid "Calibre-Web configuration updated"
 msgstr "Calibre-Web-configuratie bijgewerkt"
 
-#: cps/admin.py:625
+#: cps/admin.py:616
+msgid "View restrictions may contain invalid values after changing the restricted Calibre column."
+msgstr "Weergavebeperkingen kunnen ongeldige waarden bevatten na het wijzigen van de beperkte Calibre-kolom."
+
+#: cps/admin.py:629
 msgid "Do you really want to delete the Kobo Token?"
 msgstr "Wil je je Kobo Token echt verwijderen?"
 
-#: cps/admin.py:627
+#: cps/admin.py:631
 msgid "Do you really want to delete this domain?"
 msgstr "Wil je dit domein echt verwijderen?"
 
-#: cps/admin.py:629
+#: cps/admin.py:633
 msgid "Do you really want to delete this user?"
 msgstr "Wil je deze gebruiker echt verwijderen?"
 
-#: cps/admin.py:631
+#: cps/admin.py:635
 msgid "Do you really want to delete this book?"
-msgstr ""
+msgstr "Wilt u deze lijst echt verwijderen?"
 
-#: cps/admin.py:633
+#: cps/admin.py:637
 msgid "Are you sure you want to delete this shelf?"
 msgstr "Weet je zeker dat je deze boekenplank wilt verwijderen?"
 
-#: cps/admin.py:635
+#: cps/admin.py:639
 msgid "Are you sure you want to change locales of selected user(s)?"
-msgstr ""
+msgstr "Weet je zeker dat je de landinstellingen van de geselecteerde gebruiker(s) wilt wijzigen?"
 
-#: cps/admin.py:637
+#: cps/admin.py:641
 msgid "Are you sure you want to change visible book languages for selected user(s)?"
 msgstr "Weet je zeker dat je de zichtbare talen voor de geselecteerde gebruiker(s) wil veranderen?"
 
-#: cps/admin.py:639
+#: cps/admin.py:643
 msgid "Are you sure you want to change the selected role for the selected user(s)?"
 msgstr "Weet je zeker dat je de geselecteerde rol van de geselecteerde gebruiker(s) wil veranderen?"
 
-#: cps/admin.py:641
-msgid "Are you sure you want to change the archive status for the selected book(s)?"
-msgstr ""
-
-#: cps/admin.py:643
-msgid "Are you sure you want to change the read status for the selected book(s)?"
-msgstr ""
-
 #: cps/admin.py:645
-msgid "Are you sure you want to change the selected restrictions for the selected user(s)?"
-msgstr ""
+msgid "Are you sure you want to change the archive status for the selected book(s)?"
+msgstr "Weet je zeker dat je de archiefstatus voor het/de geselecteerde boek(en) wilt wijzigen?"
 
 #: cps/admin.py:647
+msgid "Are you sure you want to change the read status for the selected book(s)?"
+msgstr "Weet je zeker dat je de leesstatus voor het/de geselecteerde boek(en) wilt wijzigen?"
+
+#: cps/admin.py:649
+msgid "Are you sure you want to change the selected restrictions for the selected user(s)?"
+msgstr "Weet je zeker dat je de geselecteerde beperkingen voor de geselecteerde gebruiker(s) wilt wijzigen?"
+
+#: cps/admin.py:651
 msgid "Are you sure you want to change the selected visibility restrictions for the selected user(s)?"
 msgstr "Weet je zeker dat je de geselecteerde zichtbaarheidsbeperkingen voor de geselecteerde gebruiker(s) wil veranderen?"
 
-#: cps/admin.py:650
-msgid "Are you sure you want to change shelf sync behavior for the selected user(s)?"
-msgstr ""
-
-#: cps/admin.py:652
-msgid "Are you sure you want to change Calibre library location?"
-msgstr ""
-
 #: cps/admin.py:654
+msgid "Are you sure you want to change shelf sync behavior for the selected user(s)?"
+msgstr "Are you sure you want to change shelf sync behavior for the selected user(s)?"
+
+#: cps/admin.py:656
+msgid "Are you sure you want to change Calibre library location?"
+msgstr "Are you sure you want to change Calibre library location?"
+
+#: cps/admin.py:658
 msgid "Calibre-Web will search for updated Covers and update Cover Thumbnails, this may take a while?"
 msgstr "Calibre-web gaat zoeken naar bijgewerkte omslagen en miniaturen bijwerken, dit kan even duren?"
 
-#: cps/admin.py:657
+#: cps/admin.py:661
 msgid "Are you sure you want delete Calibre-Web's sync database to force a full sync with your Kobo Reader?"
 msgstr "Weet u zeker dat u de volledige Calibre-Web synchronisatiedatabase wilt verwijderen om een volledige synchronisatie met uw Kobo Reader te forceren?"
 
-#: cps/admin.py:900 cps/admin.py:906 cps/admin.py:916 cps/admin.py:926
+#: cps/admin.py:909 cps/admin.py:915 cps/admin.py:925 cps/admin.py:935
 #: cps/themes/caliblur/templates/modal_dialogs.html:29
 #: cps/themes/caliblur/templates/user_table.html:41
 #: cps/themes/caliblur/templates/user_table.html:58
@@ -240,7 +246,7 @@ msgstr "Weet u zeker dat u de volledige Calibre-Web synchronisatiedatabase wilt 
 msgid "Deny"
 msgstr "Weigeren"
 
-#: cps/admin.py:902 cps/admin.py:908 cps/admin.py:918 cps/admin.py:928
+#: cps/admin.py:911 cps/admin.py:917 cps/admin.py:927 cps/admin.py:937
 #: cps/themes/caliblur/templates/modal_dialogs.html:28
 #: cps/themes/caliblur/templates/user_table.html:44
 #: cps/themes/caliblur/templates/user_table.html:61
@@ -250,355 +256,360 @@ msgstr "Weigeren"
 msgid "Allow"
 msgstr "Toestaan"
 
-#: cps/admin.py:961
+#: cps/admin.py:998
 #, python-brace-format
 msgid "{} sync entries deleted"
 msgstr "{} synchronisatie objecten verwijderd"
 
-#: cps/admin.py:1002
+#: cps/admin.py:1034 cps/admin.py:1072
 msgid "Tag not found"
 msgstr "Tag niet gevonden"
 
-#: cps/admin.py:1020
+#: cps/admin.py:1046
+msgid "Custom Column value not found"
+msgstr "Custom Column value not found"
+
+#: cps/admin.py:1090
 msgid "Invalid Action"
 msgstr "Ongeldige actie"
 
-#: cps/admin.py:1143
+#: cps/admin.py:1213
 #, python-format
 msgid "Invalid reverse proxy trusted IP/CIDR entry: %(entry)s"
-msgstr ""
+msgstr "Invalid reverse proxy trusted IP/CIDR entry: %(entry)s"
 
-#: cps/admin.py:1154
+#: cps/admin.py:1224
 #, python-format
 msgid "Invalid %(label)s: %(value)s"
-msgstr ""
+msgstr "Invalid %(label)s: %(value)s"
 
-#: cps/admin.py:1172
+#: cps/admin.py:1242
 msgid "client_secrets.json Is Not Configured For Web Application"
 msgstr "client_secrets.json is niet geconfigureerd voor webapplicatie"
 
-#: cps/admin.py:1217
+#: cps/admin.py:1287
 msgid "Logfile Location is not Valid, Please Enter Correct Path"
 msgstr "De locatie van het logbestand is onjuist, voer een geldige locatie in"
 
-#: cps/admin.py:1223
+#: cps/admin.py:1293
 msgid "Access Logfile Location is not Valid, Please Enter Correct Path"
 msgstr "De locatie vam het toegangslog is onjuist, voer een geldige locatie in"
 
-#: cps/admin.py:1257
+#: cps/admin.py:1327
 msgid "Please Enter a LDAP Provider, Port, DN and User Object Identifier"
 msgstr "Voer alsjeblieft een LDAP Provider, Port, DN en User Object Identifier in"
 
-#: cps/admin.py:1263
+#: cps/admin.py:1333
 msgid "Please Enter a LDAP Service Account and Password"
 msgstr "Voer een geldig LDAP Service Account en wachtwoord in"
 
-#: cps/admin.py:1266
+#: cps/admin.py:1336
 msgid "Please Enter a LDAP Service Account"
 msgstr "Voer een LDAP Service Account in"
 
-#: cps/admin.py:1271
+#: cps/admin.py:1341
 #, python-format
 msgid "LDAP Group Object Filter Needs to Have One \"%s\" Format Identifier"
 msgstr "LDAP Groep Object Filter Moet Een \"%s\" Formaat Identificiatie hebben"
 
-#: cps/admin.py:1273
+#: cps/admin.py:1343
 msgid "LDAP Group Object Filter Has Unmatched Parenthesis"
 msgstr "LDAP Groep Object Filter heeft een niet-gebalanceerd haakje"
 
-#: cps/admin.py:1277
+#: cps/admin.py:1347
 #, python-format
 msgid "LDAP User Object Filter needs to Have One \"%s\" Format Identifier"
 msgstr "LDAP Gebruiker Object Filter moet \"%s\" Formaat Identificatie hebben"
 
-#: cps/admin.py:1279
+#: cps/admin.py:1349
 msgid "LDAP User Object Filter Has Unmatched Parenthesis"
 msgstr "LDAP Gebruiker Filter heeft een niet-gebalanceerd haakje"
 
-#: cps/admin.py:1286
+#: cps/admin.py:1356
 #, python-format
 msgid "LDAP Member User Filter needs to Have One \"%s\" Format Identifier"
 msgstr "LDAP Lid Gebruiker Filter moet een \"%s\" Formaat Identificatie hebben"
 
-#: cps/admin.py:1288
+#: cps/admin.py:1358
 msgid "LDAP Member User Filter Has Unmatched Parenthesis"
 msgstr "LDAP Lid Gebruiker Filter heeft een niet-gebalanceerd haakje"
 
-#: cps/admin.py:1295
+#: cps/admin.py:1365
 msgid "LDAP CACertificate, Certificate or Key Location is not Valid, Please Enter Correct Path"
 msgstr "LDAP CACertficaat, Certificaat of Sleutel Locatie is ongeldig. Voer alsjeblieft een geldig pad in."
 
-#: cps/admin.py:1326 cps/themes/caliblur/templates/admin.html:65
+#: cps/admin.py:1396 cps/themes/caliblur/templates/admin.html:65
 #: cps/themes/standard/templates/admin.html:71
 msgid "Add New User"
 msgstr "Gebruiker toevoegen"
 
-#: cps/admin.py:1335 cps/themes/caliblur/templates/admin.html:89
+#: cps/admin.py:1405 cps/themes/caliblur/templates/admin.html:89
 #: cps/themes/standard/templates/admin.html:101
 msgid "Edit Email Server Settings"
 msgstr "SMTP-instellingen bewerken"
 
-#: cps/admin.py:1354
+#: cps/admin.py:1424
 msgid "Success! Gmail Account Verified."
 msgstr "Gelukt! Gmail account geverifieerd."
 
-#: cps/admin.py:1374 cps/admin.py:1377 cps/admin.py:1762 cps/admin.py:1983
-#: cps/admin.py:2081 cps/admin.py:2202 cps/editbooks.py:170
+#: cps/admin.py:1444 cps/admin.py:1447 cps/admin.py:1840 cps/admin.py:2061
+#: cps/admin.py:2159 cps/admin.py:2280 cps/editbooks.py:170
 #: cps/editbooks.py:787 cps/editbooks.py:1555 cps/shelf.py:90 cps/shelf.py:144
 #: cps/shelf.py:194 cps/shelf.py:237 cps/shelf.py:287 cps/shelf.py:327
-#: cps/shelf.py:401 cps/shelf.py:519 cps/tasks/convert.py:162 cps/web.py:1550
+#: cps/shelf.py:401 cps/shelf.py:519 cps/tasks/convert.py:162 cps/web.py:1615
 #, python-format
 msgid "Oops! Database Error: %(error)s."
 msgstr "Database fout: %(error)s."
 
-#: cps/admin.py:1384
+#: cps/admin.py:1454
 #, python-format
 msgid "Test e-mail queued for sending to %(email)s, please check Tasks for result"
 msgstr "Test E-Mail wordt verzonden naar %(email)s, controleer de taken voor het resultaat"
 
-#: cps/admin.py:1387
+#: cps/admin.py:1457
 #, python-format
 msgid "There was an error sending the Test e-mail: %(res)s"
 msgstr "Fout opgetreden bij het versturen van de test-e-mail: %(res)s"
 
-#: cps/admin.py:1389
+#: cps/admin.py:1459
 msgid "Please configure your e-mail address first..."
 msgstr "Gelieve eerst je e-mail adres configureren..."
 
-#: cps/admin.py:1391
+#: cps/admin.py:1461
 msgid "Email Server Settings updated"
 msgstr "E-mailserver-instellingen bijgewerkt"
 
-#: cps/admin.py:1414 cps/themes/caliblur/templates/admin.html:134
+#: cps/admin.py:1484 cps/themes/caliblur/templates/admin.html:134
 #: cps/themes/standard/templates/admin.html:166
 msgid "Edit Scheduled Tasks Settings"
 msgstr "Bewerk instellingen van geplande taken"
 
-#: cps/admin.py:1426
+#: cps/admin.py:1496
 msgid "Invalid start time for task specified"
 msgstr "De starttijd van de taak is ongeldig"
 
-#: cps/admin.py:1431
+#: cps/admin.py:1501
 msgid "Invalid duration for task specified"
 msgstr "De duur van de taak is ongeldig"
 
-#: cps/admin.py:1441
+#: cps/admin.py:1511
 msgid "Scheduled tasks settings updated"
 msgstr "Instellingen van geplande taken bijgewerkt"
 
-#: cps/admin.py:1451 cps/admin.py:1500 cps/admin.py:2198 cps/web.py:1349
+#: cps/admin.py:1521 cps/admin.py:1567 cps/admin.py:1575 cps/admin.py:2276
+#: cps/web.py:1350
 msgid "Oops! An unknown error occurred. Please try again later."
 msgstr "Onbekende fout opgetreden. Probeer het later nog eens."
 
-#: cps/admin.py:1455
+#: cps/admin.py:1525
 msgid "Settings DB is not Writeable"
 msgstr "Instellingen database is niet schrijfbaar."
 
-#: cps/admin.py:1485 cps/admin.py:2190
+#: cps/admin.py:1555 cps/admin.py:2268
 #, python-format
 msgid "Edit User %(nick)s"
 msgstr "Gebruiker '%(nick)s' bewerken"
 
-#: cps/admin.py:1497
-#, python-format
-msgid "Success! Password for user %(user)s reset"
-msgstr ""
-
-#: cps/admin.py:1503
+#: cps/admin.py:1570
 msgid "Oops! Please configure the SMTP mail settings."
-msgstr ""
+msgstr "Oops! Please configure the SMTP mail settings."
 
-#: cps/admin.py:1514
+#: cps/admin.py:1580
+#, python-format
+msgid "Success! Password reset instructions sent to %(user)s"
+msgstr "Success! Password reset instructions sent to %(user)s"
+
+#: cps/admin.py:1592
 msgid "Logfile viewer"
 msgstr "Logbestand lezer"
 
-#: cps/admin.py:1580
+#: cps/admin.py:1658
 msgid "Requesting update package"
 msgstr "Update opvragen"
 
-#: cps/admin.py:1581
+#: cps/admin.py:1659
 msgid "Downloading update package"
 msgstr "Update downloaden"
 
-#: cps/admin.py:1582
+#: cps/admin.py:1660
 msgid "Unzipping update package"
 msgstr "Update uitpakken"
 
-#: cps/admin.py:1583
+#: cps/admin.py:1661
 msgid "Replacing files"
 msgstr "Update toepassen"
 
-#: cps/admin.py:1584
+#: cps/admin.py:1662
 msgid "Database connections are closed"
 msgstr "Databaseverbindingen zijn gesloten"
 
-#: cps/admin.py:1585
+#: cps/admin.py:1663
 msgid "Stopping server"
 msgstr "Bezig met stoppen van Calibre-Web"
 
-#: cps/admin.py:1586
+#: cps/admin.py:1664
 msgid "Update finished, please press okay and reload page"
 msgstr "Update voltooid, klik op 'Oké' en vernieuw de pagina"
 
-#: cps/admin.py:1587 cps/admin.py:1588 cps/admin.py:1589 cps/admin.py:1590
-#: cps/admin.py:1591 cps/admin.py:1592
+#: cps/admin.py:1665 cps/admin.py:1666 cps/admin.py:1667 cps/admin.py:1668
+#: cps/admin.py:1669 cps/admin.py:1670
 msgid "Update failed:"
 msgstr "Update mislukt:"
 
-#: cps/admin.py:1587 cps/updater.py:391 cps/updater.py:626 cps/updater.py:628
+#: cps/admin.py:1665 cps/updater.py:391 cps/updater.py:626 cps/updater.py:628
 msgid "HTTP Error"
 msgstr "HTTP-fout"
 
-#: cps/admin.py:1588 cps/updater.py:393 cps/updater.py:630
+#: cps/admin.py:1666 cps/updater.py:393 cps/updater.py:630
 msgid "Connection error"
 msgstr "Verbindingsfout"
 
-#: cps/admin.py:1589 cps/updater.py:395 cps/updater.py:632
+#: cps/admin.py:1667 cps/updater.py:395 cps/updater.py:632
 msgid "Timeout while establishing connection"
 msgstr "Time-out tijdens maken van verbinding"
 
-#: cps/admin.py:1590 cps/updater.py:397 cps/updater.py:634
+#: cps/admin.py:1668 cps/updater.py:397 cps/updater.py:634
 msgid "General error"
 msgstr "Algemene fout"
 
-#: cps/admin.py:1591
+#: cps/admin.py:1669
 msgid "Update file could not be saved in temp dir"
-msgstr ""
+msgstr "Update file could not be saved in temp dir"
 
-#: cps/admin.py:1592
+#: cps/admin.py:1670
 msgid "Files could not be replaced during update"
 msgstr "Bestanden kunnen niet vervangen worden tijdens een update"
 
-#: cps/admin.py:1616
+#: cps/admin.py:1694
 msgid "Failed to extract at least One LDAP User"
-msgstr ""
+msgstr "Failed to extract at least One LDAP User"
 
-#: cps/admin.py:1661
+#: cps/admin.py:1739
 msgid "Failed to Create at Least One LDAP User"
 msgstr "Het is niet gelukt tenminste een LDAP gebruiker aan te maken"
 
-#: cps/admin.py:1674
+#: cps/admin.py:1752
 #, python-format
 msgid "Error: %(ldaperror)s"
 msgstr "Fout: %(ldaperror)s"
 
-#: cps/admin.py:1678
+#: cps/admin.py:1756
 msgid "Error: No user returned in response of LDAP server"
 msgstr "Fout: No user returned in response of LDAP server"
 
-#: cps/admin.py:1714
+#: cps/admin.py:1792
 msgid "At Least One LDAP User Not Found in Database"
 msgstr "Minstens een LDAP Gebruiker is niet gevonden in de Database"
 
-#: cps/admin.py:1716
+#: cps/admin.py:1794
 #, python-brace-format
 msgid "{} User Successfully Imported"
 msgstr "{} Gebruiker succesvol geïmporteerd"
 
-#: cps/admin.py:1774
+#: cps/admin.py:1852
 msgid "Books path not valid"
 msgstr "Boekpad is ongeldig"
 
-#: cps/admin.py:1780
+#: cps/admin.py:1858
 msgid "DB Location is not Valid, Please Enter Correct Path"
 msgstr "Database niet gevonden, voer de juiste locatie in"
 
-#: cps/admin.py:1808
+#: cps/admin.py:1886
 msgid "DB is not Writeable"
 msgstr "Kan niet schrijven naar database"
 
-#: cps/admin.py:1822
+#: cps/admin.py:1900
 msgid "Keyfile Location is not Valid, Please Enter Correct Path"
 msgstr "SSL-sleutellocatie is niet geldig, voer een geldig pad in"
 
-#: cps/admin.py:1826
+#: cps/admin.py:1904
 msgid "Certfile Location is not Valid, Please Enter Correct Path"
 msgstr "SSL-certificaatlocatie is niet geldig, voer een geldig pad in"
 
-#: cps/admin.py:1842 cps/admin.py:1847
+#: cps/admin.py:1920 cps/admin.py:1925
 #, python-format
 msgid "Kobo sync batch size has to be between 1 and %(max)d"
 msgstr "De batchgrootte voor Kobo-synchronisatie moet tussen 1 en %(max)d liggen"
 
-#: cps/admin.py:1863
+#: cps/admin.py:1941
 msgid "Kepubify binary not found"
-msgstr ""
+msgstr "Kepubify binary not found"
 
-#: cps/admin.py:1912
+#: cps/admin.py:1990
 msgid "reverse proxy login header name"
-msgstr ""
+msgstr "reverse proxy login header name"
 
-#: cps/admin.py:1922
+#: cps/admin.py:2000
 msgid "reverse proxy shared secret header name"
-msgstr ""
+msgstr "reverse proxy shared secret header name"
 
-#: cps/admin.py:1931
+#: cps/admin.py:2009
 msgid "Please configure both reverse proxy shared secret header name and secret"
-msgstr ""
+msgstr "Please configure both reverse proxy shared secret header name and secret"
 
-#: cps/admin.py:1935
+#: cps/admin.py:2013
 msgid "Please configure reverse proxy shared secret header name and secret or disable the feature"
-msgstr ""
+msgstr "Please configure reverse proxy shared secret header name and secret or disable the feature"
 
-#: cps/admin.py:1940
+#: cps/admin.py:2018
 msgid "Please configure at least one trusted reverse proxy IP or CIDR"
-msgstr ""
+msgstr "Please configure at least one trusted reverse proxy IP or CIDR"
 
-#: cps/admin.py:1964
+#: cps/admin.py:2042
 msgid "Password length has to be between 1 and 40"
 msgstr "Het wachtwoord moet tussen de 1 en 40 tekens lang zijn"
 
-#: cps/admin.py:1975 cps/helper.py:1034
+#: cps/admin.py:2053 cps/helper.py:1073
 msgid "Please specify a valid UnRar directory"
-msgstr ""
+msgstr "Please specify a valid UnRar directory"
 
-#: cps/admin.py:2022
+#: cps/admin.py:2100
 msgid "Database Settings updated"
-msgstr ""
+msgstr "Database Settings updated"
 
-#: cps/admin.py:2030
+#: cps/admin.py:2108
 msgid "Database Configuration"
-msgstr ""
+msgstr "Database Configuration"
 
-#: cps/admin.py:2045 cps/web.py:1319
+#: cps/admin.py:2123 cps/web.py:1320
 msgid "Oops! Please complete all fields."
 msgstr "Vul alle velden in!"
 
-#: cps/admin.py:2054
+#: cps/admin.py:2132
 msgid "E-mail is not from valid domain"
 msgstr "Het e-mailadres bevat geen geldige domeinnaam"
 
-#: cps/admin.py:2060
+#: cps/admin.py:2138
 msgid "Add new user"
 msgstr "Gebruiker toevoegen"
 
-#: cps/admin.py:2071
+#: cps/admin.py:2149
 #, python-format
 msgid "User '%(user)s' created"
 msgstr "Gebruiker '%(user)s' aangemaakt"
 
-#: cps/admin.py:2077
+#: cps/admin.py:2155
 msgid "Oops! An account already exists for this Email. or name."
-msgstr ""
+msgstr "Oops! An account already exists for this Email. or name."
 
-#: cps/admin.py:2107
+#: cps/admin.py:2185
 #, python-format
 msgid "User '%(nick)s' deleted"
 msgstr "Gebruiker '%(nick)s' verwijderd"
 
-#: cps/admin.py:2110
+#: cps/admin.py:2188
 msgid "Can't delete Guest User"
 msgstr "Kan Gast gebruiker niet verwijderen"
 
-#: cps/admin.py:2113
+#: cps/admin.py:2191
 msgid "No admin user remaining, can't delete user"
 msgstr "Kan laatste systeembeheerder niet verwijderen"
 
-#: cps/admin.py:2168 cps/web.py:1499
+#: cps/admin.py:2246 cps/web.py:1564
 msgid "Email can't be empty and has to be a valid Email"
 msgstr "E-mail kan niet leeg zijn en moet geldig zijn"
 
-#: cps/admin.py:2194
+#: cps/admin.py:2272
 #, python-format
 msgid "User '%(nick)s' updated"
 msgstr "Gebruiker '%(nick)s' bijgewerkt"
@@ -625,13 +636,13 @@ msgid "Execution permissions missing"
 msgstr "Kan programma niet uitvoeren"
 
 #: cps/db.py:1136 cps/themes/caliblur/templates/config_edit.html:223
-#: cps/themes/caliblur/templates/config_view_edit.html:61
+#: cps/themes/caliblur/templates/config_view_edit.html:62
 #: cps/themes/caliblur/templates/email_edit.html:43
 #: cps/themes/standard/templates/config_edit.html:223
-#: cps/themes/standard/templates/config_view_edit.html:61
-#: cps/themes/standard/templates/email_edit.html:49 cps/web.py:582
-#: cps/web.py:616 cps/web.py:661 cps/web.py:701 cps/web.py:728 cps/web.py:1014
-#: cps/web.py:1044 cps/web.py:1089 cps/web.py:1117 cps/web.py:1156
+#: cps/themes/standard/templates/config_view_edit.html:62
+#: cps/themes/standard/templates/email_edit.html:49 cps/web.py:583
+#: cps/web.py:617 cps/web.py:662 cps/web.py:702 cps/web.py:729 cps/web.py:1015
+#: cps/web.py:1045 cps/web.py:1090 cps/web.py:1118 cps/web.py:1157
 msgid "None"
 msgstr "Geen"
 
@@ -646,11 +657,11 @@ msgstr "Bron- of doelformaat ontbreekt voor conversie"
 
 #: cps/editbooks.py:189 cps/editbooks.py:197
 msgid "Source format for conversion not supported"
-msgstr ""
+msgstr "Source format for conversion not supported"
 
 #: cps/editbooks.py:201
 msgid "Destination format for conversion not supported"
-msgstr ""
+msgstr "Destination format for conversion not supported"
 
 #: cps/editbooks.py:209
 #, python-format
@@ -664,19 +675,19 @@ msgstr "Er is een fout opgetreden bij het converteren van dit boek: %(res)s"
 
 #: cps/editbooks.py:262
 msgid "Invalid request"
-msgstr ""
+msgstr "Invalid request"
 
 #: cps/editbooks.py:320
 msgid "Changes successfully applied"
-msgstr ""
+msgstr "Changes successfully applied"
 
 #: cps/editbooks.py:340
 msgid "Value is missing on request"
-msgstr ""
+msgstr "Value is missing on request"
 
 #: cps/editbooks.py:342 cps/editbooks.py:349 cps/editbooks.py:656
-#: cps/editbooks.py:1197 cps/web.py:549 cps/web.py:1591 cps/web.py:1637
-#: cps/web.py:1687
+#: cps/editbooks.py:1197 cps/web.py:550 cps/web.py:1656 cps/web.py:1702
+#: cps/web.py:1752
 msgid "Oops! Selected book is unavailable. File does not exist or is not accessible"
 msgstr "Oeps! Geselecteerd boek is niet beschikbaar. Bestand bestaat niet of is niet toegankelijk"
 
@@ -691,7 +702,7 @@ msgstr "Identificatoren zijn niet hoofdlettergevoelig, overschrijf huidige ident
 #: cps/editbooks.py:741 cps/editbooks.py:960 cps/editbooks.py:1333
 #, python-format
 msgid "'%(langname)s' is not a valid language"
-msgstr ""
+msgstr "'%(langname)s' is not a valid language"
 
 #: cps/editbooks.py:769
 msgid "Metadata successfully updated"
@@ -708,7 +719,7 @@ msgstr "Geüpload boek staat mogelijk al in de bibliotheek, controleer alvorens 
 
 #: cps/editbooks.py:998 cps/editbooks.py:1491
 msgid "File type isn't allowed to be uploaded to this server"
-msgstr ""
+msgstr "File type isn't allowed to be uploaded to this server"
 
 #: cps/editbooks.py:1004 cps/editbooks.py:1502
 #, python-format
@@ -744,7 +755,7 @@ msgstr "U mist rechten om boeken te verwijderen"
 #: cps/editbooks.py:1190
 #, python-brace-format
 msgid "Book with id \"{}\" could not be deleted: not found"
-msgstr ""
+msgstr "Book with id \"{}\" could not be deleted: not found"
 
 #: cps/editbooks.py:1232
 msgid "edit metadata"
@@ -753,7 +764,7 @@ msgstr "metagegevens bewerken"
 #: cps/editbooks.py:1294
 #, python-format
 msgid "Seriesindex: %(seriesindex)s is not a valid number, skipping"
-msgstr ""
+msgstr "Seriesindex: %(seriesindex)s is not a valid number, skipping"
 
 #: cps/editbooks.py:1496
 msgid "User has no rights to upload additional file formats"
@@ -786,9 +797,9 @@ msgstr "Wacht alstublieft één minuut voor het registreren van de volgende gebr
 #: cps/error_handler.py:108 cps/themes/caliblur/templates/layout.html:71
 #: cps/themes/caliblur/templates/login.html:31
 #: cps/themes/standard/templates/layout.html:82
-#: cps/themes/standard/templates/register.html:17 cps/web.py:1316
-#: cps/web.py:1320 cps/web.py:1326 cps/web.py:1350 cps/web.py:1354
-#: cps/web.py:1367 cps/web.py:1370
+#: cps/themes/standard/templates/register.html:17 cps/web.py:1317
+#: cps/web.py:1321 cps/web.py:1327 cps/web.py:1351 cps/web.py:1355
+#: cps/web.py:1368 cps/web.py:1371
 msgid "Register"
 msgstr "Registreren"
 
@@ -819,55 +830,55 @@ msgstr "%(format)s niet aangetroffen op Google Drive: %(fn)s"
 msgid "%(format)s not found: %(fn)s"
 msgstr "%(format)s niet gevonden %(fn)s"
 
-#: cps/helper.py:100 cps/helper.py:231
+#: cps/helper.py:100 cps/helper.py:253
 #: cps/themes/caliblur/templates/detail.html:125
 #: cps/themes/caliblur/templates/detail.html:126
 #: cps/themes/standard/templates/detail.html:66
 msgid "Send to eReader"
-msgstr ""
+msgstr "Send to eReader"
 
-#: cps/helper.py:101 cps/helper.py:121 cps/helper.py:233
+#: cps/helper.py:101 cps/helper.py:121 cps/helper.py:255
 msgid "This Email has been sent via Calibre-Web."
-msgstr ""
+msgstr "This Email has been sent via Calibre-Web."
 
 #: cps/helper.py:119
 msgid "Calibre-Web Test Email"
-msgstr ""
+msgstr "Calibre-Web Test Email"
 
 #: cps/helper.py:120
 msgid "Test Email"
-msgstr ""
+msgstr "Test Email"
 
-#: cps/helper.py:128
+#: cps/helper.py:128 cps/helper.py:152
 #, python-format
 msgid "Hi %(name)s!"
-msgstr ""
+msgstr "Hi %(name)s!"
 
 #: cps/helper.py:130
 msgid "Your account at Calibre-Web has been created."
-msgstr ""
+msgstr "Your account at Calibre-Web has been created."
 
 #: cps/helper.py:131
 msgid "Please log in using the following information:"
-msgstr ""
+msgstr "Please log in using the following information:"
 
 #: cps/helper.py:132
 #, python-format
 msgid "Username: %(name)s"
-msgstr ""
+msgstr "Username: %(name)s"
 
 #: cps/helper.py:133
 #, python-format
 msgid "Password: %(password)s"
-msgstr ""
+msgstr "Password: %(password)s"
 
 #: cps/helper.py:134
 msgid "Don't forget to change your password after your first login."
-msgstr ""
+msgstr "Don't forget to change your password after your first login."
 
-#: cps/helper.py:135
-msgid "Regards,"
-msgstr ""
+#: cps/helper.py:135 cps/helper.py:157
+msgid "Regards"
+msgstr "Regards"
 
 #: cps/helper.py:137
 msgid "Get Started with Calibre-Web"
@@ -876,166 +887,187 @@ msgstr "Aan de slag met Calibre-Web"
 #: cps/helper.py:144
 #, python-format
 msgid "Registration Email for user: %(name)s"
-msgstr ""
+msgstr "Registration Email for user: %(name)s"
 
-#: cps/helper.py:155 cps/helper.py:161
+#: cps/helper.py:153
+msgid "You requested a password reset for your Calibre-Web account."
+msgstr "You requested a password reset for your Calibre-Web account."
+
+#: cps/helper.py:154
+msgid "Use the following link to set a new password:"
+msgstr "Use the following link to set a new password:"
+
+#: cps/helper.py:156
+msgid "If you did not request this, you can ignore this email."
+msgstr "If you did not request this, you can ignore this email."
+
+#: cps/helper.py:159
+msgid "Reset your Calibre-Web password"
+msgstr "Reset your Calibre-Web password"
+
+#: cps/helper.py:166
+#, python-format
+msgid "Password reset email for user: %(name)s"
+msgstr "Password reset email for user: %(name)s"
+
+#: cps/helper.py:177 cps/helper.py:183
 #, python-format
 msgid "Convert %(orig)s to %(format)s and send to eReader"
-msgstr ""
+msgstr "Convert %(orig)s to %(format)s and send to eReader"
 
-#: cps/helper.py:180 cps/helper.py:184 cps/helper.py:188
+#: cps/helper.py:202 cps/helper.py:206 cps/helper.py:210
 #, python-format
 msgid "Send %(format)s to eReader"
-msgstr ""
+msgstr "Send %(format)s to eReader"
 
-#: cps/helper.py:228
+#: cps/helper.py:250
 #, python-format
 msgid "%(book)s send to eReader"
-msgstr ""
+msgstr "%(book)s send to eReader"
 
-#: cps/helper.py:235
+#: cps/helper.py:257
 msgid "The requested file could not be read. Maybe wrong permissions?"
 msgstr "Het opgevraagde bestand kan niet worden gelezen. Ben je hiertoe gemachtigd?"
 
-#: cps/helper.py:348
+#: cps/helper.py:370
 #, python-brace-format
 msgid "Read status could not set: {}"
 msgstr "Gelezen/ongelezen status kan niet aangepast worden: {}"
 
-#: cps/helper.py:371
+#: cps/helper.py:393
 #, python-format
 msgid "Deleting bookfolder for book %(id)s failed, path has subfolders: %(path)s"
 msgstr "Het verwijderen van de boekenmap voor boek %(id)s is mislukt, het pad heeft submappen: %(path)s"
 
-#: cps/helper.py:377
+#: cps/helper.py:399
 #, python-format
 msgid "Deleting book %(id)s failed: %(message)s"
 msgstr "Verwijderen van boek %(id)s mislukt: %(message)s"
 
-#: cps/helper.py:388
+#: cps/helper.py:410
 #, python-format
 msgid "Deleting book %(id)s from database only, book path in database not valid: %(path)s"
-msgstr ""
+msgstr "Deleting book %(id)s from database only, book path in database not valid: %(path)s"
 
-#: cps/helper.py:402
+#: cps/helper.py:424
 #, python-format
 msgid "Moving book path of Book %(book_id)s to: '%(src)s' failed with error: %(error)s"
-msgstr ""
+msgstr "Moving book path of Book %(book_id)s to: '%(src)s' failed with error: %(error)s"
 
-#: cps/helper.py:461
+#: cps/helper.py:483
 #, python-format
 msgid "Rename author from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
-msgstr ""
+msgstr "Rename author from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
 
-#: cps/helper.py:531 cps/helper.py:540
+#: cps/helper.py:553 cps/helper.py:562
 #, python-format
 msgid "File %(file)s not found on Google Drive"
 msgstr "Bestand '%(file)s' niet aangetroffen op Google Drive"
 
-#: cps/helper.py:584
+#: cps/helper.py:606
 #, python-format
 msgid "Rename title from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
 msgstr "Kan de titel '%(src)s' niet wijzigen in '%(dest)s': %(error)s"
 
-#: cps/helper.py:603
+#: cps/helper.py:625
 #, python-format
 msgid "Book path %(path)s not found on Google Drive"
 msgstr "Boeken locatie '%(path)s' niet aangetroffen op Google Drive"
 
-#: cps/helper.py:663
+#: cps/helper.py:702
 msgid "Found an existing account for this Email address"
 msgstr "Bestaand account gevondne met dit e-mailadres"
 
-#: cps/helper.py:671
+#: cps/helper.py:710
 msgid "This username is already taken"
 msgstr "Deze gebruikersnaam is al in gebruik"
 
-#: cps/helper.py:685
+#: cps/helper.py:724
 msgid "Invalid Email address format"
-msgstr ""
+msgstr "Invalid Email address format"
 
-#: cps/helper.py:707
+#: cps/helper.py:746
 msgid "Password doesn't comply with password validation rules"
 msgstr "Het wachtwoord voldoet niet aan de validatieregels"
 
-#: cps/helper.py:853
+#: cps/helper.py:892
 msgid "Python module 'advocate' is not installed but is needed for cover uploads"
 msgstr "Pythonmodule 'advocate' is niet geïnstalleerd maar is nodig omslag uploads"
 
-#: cps/helper.py:863
+#: cps/helper.py:902
 msgid "Error Downloading Cover"
 msgstr "Fout bij downloaden omslag"
 
-#: cps/helper.py:866
+#: cps/helper.py:905
 msgid "Cover Format Error"
 msgstr "Onjuist omslagformaat"
 
-#: cps/helper.py:869
+#: cps/helper.py:908
 msgid "You are not allowed to access localhost or the local network for cover uploads"
 msgstr "Toegang tot localhost of het lokale netwerk niet toegestaant voor omslag uploaden"
 
-#: cps/helper.py:879
+#: cps/helper.py:918
 msgid "Failed to create path for cover"
 msgstr "Locatie aanmaken voor omslag mislukt"
 
-#: cps/helper.py:895
+#: cps/helper.py:934
 msgid "Cover-file is not a valid image file, or could not be stored"
 msgstr "Omslag-bestand is geen afbeelding of kon niet opgeslagen worden"
 
-#: cps/helper.py:906
+#: cps/helper.py:945
 msgid "Only jpg/jpeg/png/webp/bmp files are supported as coverfile"
 msgstr "Alleen jpg/jpeg/png/webp/bmp bestanden worden ondersteund als omslag"
 
-#: cps/helper.py:918
+#: cps/helper.py:957
 msgid "Invalid cover file content"
 msgstr "Ongeldig omslagbestand"
 
-#: cps/helper.py:922
+#: cps/helper.py:961
 msgid "Only jpg/jpeg files are supported as coverfile"
 msgstr "Alleen jpg/jpeg bestanden zijn toegestaan als omslag"
 
-#: cps/helper.py:1016 cps/helper.py:1179
+#: cps/helper.py:1055 cps/helper.py:1218
 msgid "Cover"
-msgstr ""
+msgstr "Cover"
 
-#: cps/helper.py:1044
+#: cps/helper.py:1083
 msgid "Error executing UnRar"
-msgstr ""
+msgstr "Error executing UnRar"
 
-#: cps/helper.py:1052
+#: cps/helper.py:1091
 msgid "Could not find the specified directory"
 msgstr "Opgegeven map kon niet worden gevonden"
 
-#: cps/helper.py:1055
+#: cps/helper.py:1094
 msgid "Please specify a directory, not a file"
 msgstr "Geef een map op, geen bestand"
 
-#: cps/helper.py:1069
+#: cps/helper.py:1108
 msgid "Calibre binaries not viable"
-msgstr ""
+msgstr "Calibre binaries not viable"
 
-#: cps/helper.py:1078
+#: cps/helper.py:1117
 #, python-format
 msgid "Missing calibre binaries: %(missing)s"
 msgstr "Ontbrekende calibre-programmabestanden: %(missing)s"
 
-#: cps/helper.py:1080
+#: cps/helper.py:1119
 #, python-format
 msgid "Missing executable permissions: %(missing)s"
-msgstr ""
+msgstr "Missing executable permissions: %(missing)s"
 
-#: cps/helper.py:1085
+#: cps/helper.py:1124
 msgid "Error executing Calibre"
-msgstr ""
+msgstr "Error executing Calibre"
 
-#: cps/helper.py:1181 cps/themes/caliblur/templates/admin.html:158
+#: cps/helper.py:1220 cps/themes/caliblur/templates/admin.html:158
 #: cps/themes/standard/templates/admin.html:199
 msgid "Queue all books for metadata backup"
 msgstr "Voeg alle boeken toe aan de wachtrij voor het maken van een metagegevens backup"
 
 #: cps/kobo_auth.py:93
 msgid "Please access Calibre-Web from non localhost to get valid api_endpoint for kobo device"
-msgstr ""
+msgstr "Please access Calibre-Web from non localhost to get valid api_endpoint for kobo device"
 
 #: cps/kobo_auth.py:119
 msgid "Kobo Setup"
@@ -1046,73 +1078,63 @@ msgstr "Kobo Instellen"
 msgid "Register with %(provider)s"
 msgstr "Aanmelden bij %(provider)s"
 
-#: cps/oauth_bb.py:140
+#: cps/oauth_bb.py:145
 #, python-format
 msgid "This %(oauth)s account is already linked to a different user"
-msgstr ""
+msgstr "This %(oauth)s account is already linked to a different user"
 
-#: cps/oauth_bb.py:147 cps/remotelogin.py:150
+#: cps/oauth_bb.py:152 cps/remotelogin.py:150
 #, python-format
 msgid "Success! You are now logged in as: %(nickname)s"
 msgstr "je bent ingelogd als: '%(nickname)s'"
 
-#: cps/oauth_bb.py:157
+#: cps/oauth_bb.py:162
 #, python-format
 msgid "Link to %(oauth)s Succeeded"
 msgstr "Koppeling gemaakt met %(oauth)s"
 
-#: cps/oauth_bb.py:164
+#: cps/oauth_bb.py:169
 msgid "Login failed, No User Linked With OAuth Account"
 msgstr "Inloggen mislukt, geen gebruiker gekoppeld aan OAuth account"
 
-#: cps/oauth_bb.py:206
+#: cps/oauth_bb.py:211
 #, python-format
 msgid "Unlink to %(oauth)s Succeeded"
 msgstr "Koppeling met %(oauth)s verbroken"
 
-#: cps/oauth_bb.py:211
+#: cps/oauth_bb.py:216
 #, python-format
 msgid "Unlink to %(oauth)s Failed"
 msgstr "Ontkoppelen van %(oauth)s mislukt"
 
-#: cps/oauth_bb.py:214
+#: cps/oauth_bb.py:219
 #, python-format
 msgid "Not Linked to %(oauth)s"
 msgstr "Niet gelinkt aan %(oauth)s"
 
-#: cps/oauth_bb.py:271
+#: cps/oauth_bb.py:276
 msgid "Failed to log in with GitHub."
 msgstr "Inloggen bij GitHub mislukt."
 
-#: cps/oauth_bb.py:277
+#: cps/oauth_bb.py:282
 msgid "Failed to fetch user info from GitHub."
 msgstr "Opvragen gebruikersinfo bij GitHub mislukt."
 
-#: cps/oauth_bb.py:289
+#: cps/oauth_bb.py:294
 msgid "Failed to log in with Google."
 msgstr "Inloggen bij Google mislukt."
 
-#: cps/oauth_bb.py:295
+#: cps/oauth_bb.py:300
 msgid "Failed to fetch user info from Google."
 msgstr "Opvragen gebruikersinfo bij Google mislukt."
 
-#: cps/oauth_bb.py:343
+#: cps/oauth_bb.py:351
 msgid "GitHub Oauth error, please retry later."
 msgstr "GitHub OAuth fout, probeer het later nog eens."
 
-#: cps/oauth_bb.py:346
-#, python-brace-format
-msgid "GitHub Oauth error: {}"
-msgstr "Github OAuth foutmelding: {}"
-
-#: cps/oauth_bb.py:367
+#: cps/oauth_bb.py:379
 msgid "Google Oauth error, please retry later."
 msgstr "Google OAuth fout, probeer het later nog eens."
-
-#: cps/oauth_bb.py:370
-#, python-brace-format
-msgid "Google Oauth error: {}"
-msgstr "Google OAuth foutmelding: {}"
 
 #: cps/opds.py:309
 #, python-brace-format
@@ -1133,19 +1155,19 @@ msgstr "Toegangssleutel is verlopen"
 #: cps/themes/caliblur/templates/login.html:26
 #: cps/themes/standard/templates/layout.html:81
 #: cps/themes/standard/templates/login.html:7
-#: cps/themes/standard/templates/login.html:31 cps/web.py:1385
+#: cps/themes/standard/templates/login.html:31 cps/web.py:1386
 msgid "Login"
 msgstr "Inloggen"
 
 #: cps/remotelogin.py:100
 msgid "Token already approved"
-msgstr ""
+msgstr "Token already approved"
 
 #: cps/remotelogin.py:108
 msgid "Success! Please return to your device"
 msgstr "Gelukt! Ga terug naar je apparaat"
 
-#: cps/render_template.py:60 cps/web.py:423
+#: cps/render_template.py:60 cps/web.py:424
 msgid "Books"
 msgstr "Boeken"
 
@@ -1171,7 +1193,7 @@ msgstr "Gedownloade boeken"
 msgid "Show Downloaded Books"
 msgstr "Gedownloade boeken tonen"
 
-#: cps/render_template.py:77 cps/templates/index.xml:36 cps/web.py:438
+#: cps/render_template.py:77 cps/templates/index.xml:36 cps/web.py:439
 msgid "Top Rated Books"
 msgstr "Best beoordeelde boeken"
 
@@ -1181,16 +1203,16 @@ msgid "Show Top Rated Books"
 msgstr "Best beoordeelde boeken tonen"
 
 #: cps/render_template.py:80 cps/templates/index.xml:63
-#: cps/templates/index.xml:67 cps/web.py:786
+#: cps/templates/index.xml:67 cps/web.py:787
 msgid "Read Books"
 msgstr "Gelezen boeken"
 
 #: cps/render_template.py:82
 msgid "Show Read and Unread"
-msgstr ""
+msgstr "Show Read and Unread"
 
 #: cps/render_template.py:84 cps/templates/index.xml:70
-#: cps/templates/index.xml:74 cps/web.py:789
+#: cps/templates/index.xml:74 cps/web.py:790
 msgid "Unread Books"
 msgstr "Ongelezen boeken"
 
@@ -1212,29 +1234,29 @@ msgstr "Willekeurige boeken tonen"
 
 #: cps/render_template.py:90 cps/templates/index.xml:97
 #: cps/themes/standard/templates/book_table.html:96
-#: cps/themes/standard/templates/book_table.html:298 cps/web.py:1160
+#: cps/themes/standard/templates/book_table.html:298 cps/web.py:1161
 msgid "Categories"
 msgstr "Categorieën"
 
 #: cps/render_template.py:92 cps/themes/caliblur/templates/user_table.html:160
 #: cps/themes/standard/templates/user_table.html:160
 msgid "Show Category Section"
-msgstr ""
+msgstr "Show Category Section"
 
 #: cps/render_template.py:93 cps/templates/index.xml:106
 #: cps/themes/caliblur/templates/book_edit.html:88
 #: cps/themes/standard/templates/book_edit.html:89
 #: cps/themes/standard/templates/book_table.html:97
 #: cps/themes/standard/templates/book_table.html:303
-#: cps/themes/standard/templates/search_form.html:70 cps/web.py:1050
-#: cps/web.py:1062
+#: cps/themes/standard/templates/search_form.html:70 cps/web.py:1051
+#: cps/web.py:1063
 msgid "Series"
 msgstr "Boekenreeksen"
 
 #: cps/render_template.py:95 cps/themes/caliblur/templates/user_table.html:159
 #: cps/themes/standard/templates/user_table.html:159
 msgid "Show Series Section"
-msgstr ""
+msgstr "Show Series Section"
 
 #: cps/render_template.py:96 cps/templates/index.xml:79
 #: cps/themes/standard/templates/book_table.html:95
@@ -1245,30 +1267,30 @@ msgstr "Auteurs"
 #: cps/render_template.py:98 cps/themes/caliblur/templates/user_table.html:162
 #: cps/themes/standard/templates/user_table.html:162
 msgid "Show Author Section"
-msgstr ""
+msgstr "Show Author Section"
 
 #: cps/render_template.py:100 cps/templates/index.xml:88
 #: cps/themes/standard/templates/book_table.html:101
-#: cps/themes/standard/templates/book_table.html:313 cps/web.py:1018
+#: cps/themes/standard/templates/book_table.html:313 cps/web.py:1019
 msgid "Publishers"
 msgstr "Uitgevers"
 
 #: cps/render_template.py:102 cps/themes/caliblur/templates/user_table.html:165
 #: cps/themes/standard/templates/user_table.html:165
 msgid "Show Publisher Section"
-msgstr ""
+msgstr "Show Publisher Section"
 
 #: cps/render_template.py:103 cps/templates/index.xml:115
 #: cps/themes/standard/templates/book_table.html:99
 #: cps/themes/standard/templates/book_table.html:308
-#: cps/themes/standard/templates/search_form.html:108 cps/web.py:1132
+#: cps/themes/standard/templates/search_form.html:108 cps/web.py:1133
 msgid "Languages"
 msgstr "Talen"
 
 #: cps/render_template.py:106 cps/themes/caliblur/templates/user_table.html:157
 #: cps/themes/standard/templates/user_table.html:157
 msgid "Show Language Section"
-msgstr ""
+msgstr "Show Language Section"
 
 #: cps/render_template.py:107 cps/templates/index.xml:124
 msgid "Ratings"
@@ -1277,7 +1299,7 @@ msgstr "Beoordelingen"
 #: cps/render_template.py:109 cps/themes/caliblur/templates/user_table.html:166
 #: cps/themes/standard/templates/user_table.html:166
 msgid "Show Ratings Section"
-msgstr ""
+msgstr "Show Ratings Section"
 
 #: cps/render_template.py:110 cps/templates/index.xml:133
 msgid "File formats"
@@ -1286,18 +1308,18 @@ msgstr "Bestandsformaten"
 #: cps/render_template.py:112 cps/themes/caliblur/templates/user_table.html:167
 #: cps/themes/standard/templates/user_table.html:167
 msgid "Show File Formats Section"
-msgstr ""
+msgstr "Show File Formats Section"
 
-#: cps/render_template.py:114 cps/web.py:812
+#: cps/render_template.py:114 cps/web.py:813
 msgid "Archived Books"
 msgstr "Gearchiveerde boeken"
 
 #: cps/render_template.py:116 cps/themes/caliblur/templates/user_table.html:168
 #: cps/themes/standard/templates/user_table.html:168
 msgid "Show Archived Books"
-msgstr ""
+msgstr "Show Archived Books"
 
-#: cps/render_template.py:119 cps/web.py:848
+#: cps/render_template.py:119 cps/web.py:849
 msgid "Books List"
 msgstr "Boekenlijst"
 
@@ -1327,7 +1349,7 @@ msgstr "Beoordeling >= %(rating)s"
 #: cps/search.py:247
 #, python-format
 msgid "Read Status = '%(status)s'"
-msgstr ""
+msgstr "Read Status = '%(status)s'"
 
 #: cps/search.py:365
 msgid "Error on search for custom columns, please restart Calibre-Web"
@@ -1345,7 +1367,7 @@ msgstr "Ongeldige boekenplank opgegeven"
 
 #: cps/shelf.py:55
 msgid "Sorry you are not allowed to add a book to that shelf"
-msgstr ""
+msgstr "Sorry you are not allowed to add a book to that shelf"
 
 #: cps/shelf.py:64
 #, python-format
@@ -1364,22 +1386,22 @@ msgstr "Het boek is toegevoegd aan boekenplank: %(sname)s"
 
 #: cps/shelf.py:116
 msgid "You are not allowed to remove a book from the shelf"
-msgstr ""
+msgstr "You are not allowed to remove a book from the shelf"
 
 #: cps/shelf.py:129
 #, python-format
 msgid "No Books are part of the shelf: %(name)s"
-msgstr ""
+msgstr "No Books are part of the shelf: %(name)s"
 
 #: cps/shelf.py:140
 #, python-format
 msgid "Books have been removed from shelf: %(sname)s"
-msgstr ""
+msgstr "Books have been removed from shelf: %(sname)s"
 
 #: cps/shelf.py:147
 #, python-format
 msgid "Could not remove books from shelf: %(sname)s"
-msgstr ""
+msgstr "Could not remove books from shelf: %(sname)s"
 
 #: cps/shelf.py:162
 msgid "You are not allowed to add a book to the shelf"
@@ -1416,7 +1438,7 @@ msgstr "Boekenplank maken"
 
 #: cps/shelf.py:270 cps/shelf.py:312 cps/shelf.py:492
 msgid "Sorry you are not allowed to edit this shelf"
-msgstr ""
+msgstr "Sorry you are not allowed to edit this shelf"
 
 #: cps/shelf.py:272
 msgid "Edit a shelf"
@@ -1428,7 +1450,7 @@ msgstr "Fout bij verwijderen boekenplank!"
 
 #: cps/shelf.py:283
 msgid "Shelf successfully deleted"
-msgstr ""
+msgstr "Shelf successfully deleted"
 
 #: cps/shelf.py:336
 #, python-format
@@ -1536,157 +1558,178 @@ msgid "No release information available"
 msgstr "Geen update-informatie beschikbaar"
 
 #: cps/themes/caliblur/templates/index.html:6
-#: cps/themes/standard/templates/index.html:6 cps/web.py:465
+#: cps/themes/standard/templates/index.html:6 cps/web.py:466
 msgid "Discover (Random Books)"
 msgstr "Verkennen (willekeurige boeken)"
 
-#: cps/web.py:501
+#: cps/web.py:502
 msgid "Hot Books (Most Downloaded)"
 msgstr "Populaire boeken (meest gedownload)"
 
-#: cps/web.py:532
+#: cps/web.py:533
 #, python-format
 msgid "Downloaded books by %(user)s"
 msgstr "Gedownloade boeken door %(user)s"
 
-#: cps/web.py:565
+#: cps/web.py:566
 #, python-format
 msgid "Author: %(name)s"
 msgstr "Auteur: %(name)s"
 
-#: cps/web.py:601
+#: cps/web.py:602
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "Uitgever: %(name)s"
 
-#: cps/web.py:629
+#: cps/web.py:630
 #, python-format
 msgid "Series: %(serie)s"
 msgstr "Reeks: %(serie)s"
 
-#: cps/web.py:643
+#: cps/web.py:644
 msgid "Rating: None"
 msgstr "Beoordeling: geen"
 
-#: cps/web.py:652
+#: cps/web.py:653
 #, python-format
 msgid "Rating: %(rating)s stars"
 msgstr "Beoordeling: %(rating)s sterren"
 
-#: cps/web.py:683
+#: cps/web.py:684
 #, python-format
 msgid "File format: %(format)s"
 msgstr "Bestandsformaat: %(format)s"
 
-#: cps/web.py:718
+#: cps/web.py:719
 #, python-format
 msgid "Category: %(name)s"
 msgstr "Categorie: %(name)s"
 
-#: cps/web.py:747
+#: cps/web.py:748
 #, python-format
 msgid "Language: %(name)s"
 msgstr "Taal: %(name)s"
 
 #: cps/themes/caliblur/templates/admin.html:24
-#: cps/themes/standard/templates/admin.html:26 cps/web.py:990
+#: cps/themes/standard/templates/admin.html:26 cps/web.py:991
 msgid "Downloads"
 msgstr "Downloads"
 
-#: cps/web.py:1092
+#: cps/web.py:1093
 msgid "Ratings list"
 msgstr "Beoordelingen"
 
-#: cps/web.py:1119
+#: cps/web.py:1120
 msgid "File formats list"
 msgstr "Alle bestandsformaten"
 
-#: cps/web.py:1286
+#: cps/web.py:1287
 msgid "Book format not supported"
-msgstr ""
+msgstr "Book format not supported"
 
-#: cps/web.py:1288
+#: cps/web.py:1289
 msgid "Please configure the SMTP mail settings first..."
-msgstr ""
+msgstr "Please configure the SMTP mail settings first..."
 
-#: cps/web.py:1294
+#: cps/web.py:1295
 #, python-format
 msgid "Success! Book queued for sending to %(eReadermail)s"
 msgstr "Het boek is in de wachtrij geplaatst om te worden verstuurd aan %(eReadermail)s"
 
-#: cps/web.py:1297
+#: cps/web.py:1298
 #, python-format
 msgid "Oops! There was an error sending book: %(res)s"
 msgstr "Fout opgetreden bij het versturen van dit boek: %(res)s"
 
-#: cps/web.py:1299
+#: cps/web.py:1300
 msgid "Oops! Please update your profile with a valid eReader Email."
-msgstr ""
+msgstr "Oops! Please update your profile with a valid eReader Email."
 
-#: cps/web.py:1315 cps/web.py:1366
+#: cps/web.py:1316 cps/web.py:1367
 msgid "Oops! Email server is not configured, please contact your administrator."
 msgstr "E-mailserver is niet geconfigureerd, neem contact op met de beheerder!"
 
-#: cps/web.py:1352
+#: cps/web.py:1353
 msgid "Oops! Your Email is not allowed."
 msgstr "Dit e-mailadres mag niet worden gebruikt voor registratie"
 
-#: cps/web.py:1355
+#: cps/web.py:1356
 msgid "Success! Confirmation Email has been sent."
 msgstr "Er is een bevestigings-e-mail verstuurd naar je e-mailadres."
 
-#: cps/web.py:1400 cps/web.py:1414
-msgid "Cannot activate LDAP authentication"
-msgstr ""
+#: cps/themes/caliblur/templates/reset_password.html:4
+#: cps/themes/standard/templates/reset_password.html:7 cps/web.py:1397
+msgid "Reset Password"
+msgstr "Reset Password"
 
-#: cps/web.py:1423
-#, python-format
-msgid "you are now logged in as: '%(nickname)s'"
-msgstr ""
+#: cps/web.py:1412 cps/web.py:1429
+msgid "The password reset link is invalid or has expired."
+msgstr "The password reset link is invalid or has expired."
 
-#: cps/web.py:1430
-#, python-format
-msgid "Fallback Login as: '%(nickname)s', LDAP Server not reachable, or user not known"
-msgstr ""
+#: cps/web.py:1419
+msgid "Please enter a new password."
+msgstr "Please enter a new password."
 
-#: cps/web.py:1435
-#, python-format
-msgid "Could not login: %(message)s"
-msgstr ""
-
-#: cps/web.py:1439 cps/web.py:1464
-msgid "Wrong Username or Password"
-msgstr ""
+#: cps/web.py:1422
+msgid "Passwords do not match."
+msgstr "Passwords do not match."
 
 #: cps/web.py:1446
-msgid "New Password was sent to your email address"
-msgstr ""
-
-#: cps/web.py:1450
 msgid "An unknown error occurred. Please try again later."
-msgstr ""
+msgstr "An unknown error occurred. Please try again later."
 
-#: cps/web.py:1452
+#: cps/web.py:1449
+msgid "Your password has been updated. Please log in."
+msgstr "Your password has been updated. Please log in."
+
+#: cps/web.py:1461 cps/web.py:1475
+msgid "Cannot activate LDAP authentication"
+msgstr "Cannot activate LDAP authentication"
+
+#: cps/web.py:1484
+#, python-format
+msgid "you are now logged in as: '%(nickname)s'"
+msgstr "you are now logged in as: '%(nickname)s'"
+
+#: cps/web.py:1491
+#, python-format
+msgid "Fallback Login as: '%(nickname)s', LDAP Server not reachable, or user not known"
+msgstr "Fallback Login as: '%(nickname)s', LDAP Server not reachable, or user not known"
+
+#: cps/web.py:1496
+#, python-format
+msgid "Could not login: %(message)s"
+msgstr "Could not login: %(message)s"
+
+#: cps/web.py:1500 cps/web.py:1529
+msgid "Wrong Username or Password"
+msgstr "Wrong Username or Password"
+
+#: cps/web.py:1505
 msgid "Please enter valid username to reset password"
-msgstr ""
+msgstr "Please enter valid username to reset password"
 
-#: cps/web.py:1460
+#: cps/web.py:1517
+msgid "If the username exists, you will receive an email with password reset instructions."
+msgstr "If the username exists, you will receive an email with password reset instructions."
+
+#: cps/web.py:1525
 #, python-format
 msgid "You are now logged in as: '%(nickname)s'"
-msgstr ""
+msgstr "You are now logged in as: '%(nickname)s'"
 
-#: cps/web.py:1525 cps/web.py:1575
+#: cps/web.py:1590 cps/web.py:1640
 #, python-format
 msgid "%(name)s's Profile"
 msgstr "%(name)ss profiel"
 
-#: cps/web.py:1541
+#: cps/web.py:1606
 msgid "Success! Profile Updated"
-msgstr ""
+msgstr "Success! Profile Updated"
 
-#: cps/web.py:1545
+#: cps/web.py:1610
 msgid "Oops! An account already exists for this Email."
-msgstr ""
+msgstr "Oops! An account already exists for this Email."
 
 #: cps/services/gmail.py:59
 msgid "Found no valid gmail.json file with OAuth information"
@@ -1699,7 +1742,7 @@ msgstr "Inhoud van tijdelijke map verwijderen"
 #: cps/tasks/convert.py:114
 #, python-format
 msgid "%(book)s send to E-Reader"
-msgstr ""
+msgstr "%(book)s send to E-Reader"
 
 #: cps/tasks/convert.py:181
 #, python-format
@@ -1718,7 +1761,7 @@ msgstr "E-Book converter mislukt met een onbekende foutmelding"
 #: cps/tasks/convert.py:230
 #, python-format
 msgid "Metadata export failed: %(error)s"
-msgstr ""
+msgstr "Metadata export failed: %(error)s"
 
 #: cps/tasks/convert.py:241
 #, python-format
@@ -1754,12 +1797,12 @@ msgstr "E-mail"
 
 #: cps/tasks/metadata_backup.py:34
 msgid "Backing up Metadata"
-msgstr ""
+msgstr "Backing up Metadata"
 
 #: cps/tasks/thumbnail.py:93
 #, python-format
 msgid "Generated %(count)s cover thumbnails"
-msgstr "%{count}s omslagminiaturen gegenereerd"
+msgstr "%(count)s omslagminiaturen gegenereerd"
 
 #: cps/tasks/thumbnail.py:229 cps/tasks/thumbnail.py:444
 #: cps/tasks/thumbnail.py:514
@@ -1797,8 +1840,8 @@ msgstr "Volgende"
 #: cps/themes/caliblur/templates/listenmp3.html:224
 #: cps/themes/caliblur/templates/search.html:24
 #: cps/themes/caliblur/templates/search.html:36
-#: cps/themes/standard/templates/detail.html:310
-#: cps/themes/standard/templates/detail.html:329
+#: cps/themes/standard/templates/detail.html:306
+#: cps/themes/standard/templates/detail.html:325
 #: cps/themes/standard/templates/layout.html:126
 #: cps/themes/standard/templates/listenmp3.html:206
 #: cps/themes/standard/templates/listenmp3.html:223
@@ -1913,7 +1956,7 @@ msgstr "E-mailadres"
 #: cps/themes/caliblur/templates/admin.html:23
 #: cps/themes/standard/templates/admin.html:25
 msgid "Send to eReader Email"
-msgstr ""
+msgstr "Send to eReader Email"
 
 #: cps/themes/caliblur/templates/admin.html:25
 #: cps/themes/caliblur/templates/layout.html:96
@@ -2034,7 +2077,7 @@ msgstr "Van e-mail"
 #: cps/themes/caliblur/templates/admin.html:84
 #: cps/themes/standard/templates/admin.html:94
 msgid "Email Service"
-msgstr ""
+msgstr "Email Service"
 
 #: cps/themes/caliblur/templates/admin.html:84
 #: cps/themes/standard/templates/admin.html:94
@@ -2069,9 +2112,9 @@ msgid "External Port"
 msgstr "Externe poort"
 
 #: cps/themes/caliblur/templates/admin.html:103
-#: cps/themes/caliblur/templates/config_view_edit.html:26
+#: cps/themes/caliblur/templates/config_view_edit.html:27
 #: cps/themes/standard/templates/admin.html:123
-#: cps/themes/standard/templates/config_view_edit.html:26
+#: cps/themes/standard/templates/config_view_edit.html:27
 msgid "Books per Page"
 msgstr "Aantal boeken per pagina"
 
@@ -2111,29 +2154,29 @@ msgstr "Reverse proxy header naam"
 #: cps/themes/caliblur/templates/admin.html:111
 #: cps/themes/standard/templates/admin.html:131
 msgid "Reverse Proxy Trusted IPs/CIDRs"
-msgstr ""
+msgstr "Reverse Proxy Trusted IPs/CIDRs"
 
 #: cps/themes/caliblur/templates/admin.html:112
 #: cps/themes/caliblur/templates/config_edit.html:187
 #: cps/themes/standard/templates/admin.html:132
 #: cps/themes/standard/templates/config_edit.html:187
 msgid "Reverse Proxy Shared Secret Header Name"
-msgstr ""
+msgstr "Reverse Proxy Shared Secret Header Name"
 
 #: cps/themes/caliblur/templates/admin.html:113
 #: cps/themes/standard/templates/admin.html:133
 msgid "Reverse Proxy Shared Secret Header"
-msgstr ""
+msgstr "Reverse Proxy Shared Secret Header"
 
 #: cps/themes/caliblur/templates/admin.html:114
 #: cps/themes/standard/templates/admin.html:134
 msgid "Reverse Proxy Shared Secret Configured"
-msgstr ""
+msgstr "Reverse Proxy Shared Secret Configured"
 
 #: cps/themes/caliblur/templates/admin.html:117
 #: cps/themes/standard/templates/admin.html:141
 msgid "Edit Calibre Database Configuration"
-msgstr ""
+msgstr "Edit Calibre Database Configuration"
 
 #: cps/themes/caliblur/templates/admin.html:118
 #: cps/themes/standard/templates/admin.html:144
@@ -2209,14 +2252,16 @@ msgid "View Logs"
 msgstr "Logboeken bekijken"
 
 #: cps/themes/caliblur/templates/admin.html:153
+#: cps/themes/caliblur/templates/admin.html:201
 #: cps/themes/standard/templates/admin.html:192
-msgid "Restart"
-msgstr "Calibre-Web herstarten"
+#: cps/themes/standard/templates/admin.html:248
+msgid "Restart Calibre-Web"
+msgstr "Restart Calibre-Web"
 
 #: cps/themes/caliblur/templates/admin.html:154
 #: cps/themes/standard/templates/admin.html:195
-msgid "Shutdown"
-msgstr "Calibre-Web stoppen"
+msgid "Shutdown Calibre-Web"
+msgstr "Shutdown Calibre-Web"
 
 #: cps/themes/caliblur/templates/admin.html:166
 #: cps/themes/standard/templates/admin.html:208
@@ -2247,11 +2292,6 @@ msgstr "Controleren op updates"
 #: cps/themes/standard/templates/admin.html:232
 msgid "Perform Update"
 msgstr "Update uitvoeren"
-
-#: cps/themes/caliblur/templates/admin.html:201
-#: cps/themes/standard/templates/admin.html:248
-msgid "Restart Calibre-Web"
-msgstr ""
 
 #: cps/themes/caliblur/templates/admin.html:202
 #: cps/themes/caliblur/templates/admin.html:221
@@ -2300,7 +2340,7 @@ msgstr "Oké"
 #: cps/themes/caliblur/templates/book_edit.html:222
 #: cps/themes/caliblur/templates/config_db.html:64
 #: cps/themes/caliblur/templates/config_edit.html:428
-#: cps/themes/caliblur/templates/config_view_edit.html:170
+#: cps/themes/caliblur/templates/config_view_edit.html:171
 #: cps/themes/caliblur/templates/detail.html:329
 #: cps/themes/caliblur/templates/email_edit.html:70
 #: cps/themes/caliblur/templates/modal_dialogs.html:62
@@ -2322,8 +2362,8 @@ msgstr "Oké"
 #: cps/themes/standard/templates/book_table.html:329
 #: cps/themes/standard/templates/config_db.html:71
 #: cps/themes/standard/templates/config_edit.html:431
-#: cps/themes/standard/templates/config_view_edit.html:180
-#: cps/themes/standard/templates/detail.html:350
+#: cps/themes/standard/templates/config_view_edit.html:181
+#: cps/themes/standard/templates/detail.html:346
 #: cps/themes/standard/templates/modal_dialogs.html:71
 #: cps/themes/standard/templates/modal_dialogs.html:112
 #: cps/themes/standard/templates/modal_dialogs.html:136
@@ -2339,7 +2379,7 @@ msgstr "Annuleren"
 #: cps/themes/caliblur/templates/admin.html:220
 #: cps/themes/standard/templates/admin.html:273
 msgid "Stop Calibre-Web"
-msgstr ""
+msgstr "Stop Calibre-Web"
 
 #: cps/themes/caliblur/templates/admin.html:224
 #: cps/themes/standard/templates/admin.html:277
@@ -2349,7 +2389,7 @@ msgstr "Weet je zeker dat je Calibre-Web wilt stoppen?"
 #: cps/themes/caliblur/templates/admin.html:235
 #: cps/themes/standard/templates/admin.html:294
 msgid "Update Calibre-Web"
-msgstr ""
+msgstr "Update Calibre-Web"
 
 #: cps/themes/caliblur/templates/book_edit.html:11
 #: cps/themes/caliblur/templates/modal_dialogs.html:46
@@ -2360,7 +2400,7 @@ msgstr "Boek verwijderen"
 
 #: cps/themes/caliblur/templates/book_edit.html:15
 msgid "Delete Format"
-msgstr ""
+msgstr "Delete Format"
 
 #: cps/themes/caliblur/templates/book_edit.html:26
 #: cps/themes/standard/templates/book_edit.html:28
@@ -2421,8 +2461,8 @@ msgstr "Uploadformaat"
 #: cps/themes/caliblur/templates/detail.html:91
 #: cps/themes/caliblur/templates/detail.html:92
 #: cps/themes/standard/templates/book_table.html:276
-#: cps/themes/standard/templates/detail.html:347
-#: cps/themes/standard/templates/detail.html:358
+#: cps/themes/standard/templates/detail.html:343
+#: cps/themes/standard/templates/detail.html:354
 msgid "Edit Metadata"
 msgstr "Metagegevens bewerken"
 
@@ -2573,7 +2613,7 @@ msgstr "Metagegevens ophalen"
 #: cps/themes/caliblur/templates/book_edit.html:221
 #: cps/themes/caliblur/templates/config_db.html:65
 #: cps/themes/caliblur/templates/config_edit.html:427
-#: cps/themes/caliblur/templates/config_view_edit.html:169
+#: cps/themes/caliblur/templates/config_view_edit.html:170
 #: cps/themes/caliblur/templates/email_edit.html:71
 #: cps/themes/caliblur/templates/schedule_edit.html:44
 #: cps/themes/caliblur/templates/shelf_order.html:45
@@ -2581,7 +2621,7 @@ msgstr "Metagegevens ophalen"
 #: cps/themes/standard/templates/book_edit.html:228
 #: cps/themes/standard/templates/config_db.html:68
 #: cps/themes/standard/templates/config_edit.html:428
-#: cps/themes/standard/templates/config_view_edit.html:177
+#: cps/themes/standard/templates/config_view_edit.html:178
 #: cps/themes/standard/templates/email_edit.html:82
 #: cps/themes/standard/templates/schedule_edit.html:46
 #: cps/themes/standard/templates/shelf_edit.html:27
@@ -2598,7 +2638,7 @@ msgstr "Trefwoord"
 #: cps/themes/caliblur/templates/book_edit.html:244
 #: cps/themes/standard/templates/book_edit.html:256
 msgid "Search keyword"
-msgstr ""
+msgstr "Search keyword"
 
 #: cps/themes/caliblur/templates/book_edit.html:248
 #: cps/themes/standard/templates/book_edit.html:260
@@ -2667,7 +2707,7 @@ msgstr "Intrekken"
 #: cps/themes/caliblur/templates/config_db.html:80
 #: cps/themes/standard/templates/config_db.html:87
 msgid "New db location is invalid, please enter valid path"
-msgstr ""
+msgstr "New db location is invalid, please enter valid path"
 
 #: cps/themes/caliblur/templates/config_edit.html:17
 #: cps/themes/standard/templates/config_edit.html:17
@@ -2812,7 +2852,7 @@ msgstr "Goodreads API-sleutel"
 #: cps/themes/caliblur/templates/config_edit.html:161
 #: cps/themes/standard/templates/config_edit.html:161
 msgid "Google Books API Key"
-msgstr ""
+msgstr "Google Books API Key"
 
 #: cps/themes/caliblur/templates/config_edit.html:166
 #: cps/themes/standard/templates/config_edit.html:166
@@ -2822,27 +2862,27 @@ msgstr "Reverse Proxy authenticatie toestaan"
 #: cps/themes/caliblur/templates/config_edit.html:170
 #: cps/themes/standard/templates/config_edit.html:170
 msgid "Security Warning"
-msgstr ""
+msgstr "Security Warning"
 
 #: cps/themes/caliblur/templates/config_edit.html:171
 #: cps/themes/standard/templates/config_edit.html:171
 msgid "Only enable this when Calibre-Web is reachable exclusively through a trusted reverse proxy. Never expose Calibre-Web directly to untrusted networks while reverse proxy authentication is enabled."
-msgstr ""
+msgstr "Only enable this when Calibre-Web is reachable exclusively through a trusted reverse proxy. Never expose Calibre-Web directly to untrusted networks while reverse proxy authentication is enabled."
 
 #: cps/themes/caliblur/templates/config_edit.html:178
 #: cps/themes/standard/templates/config_edit.html:178
 msgid "Reverse Proxy Trusted IPs/CIDRs (Comma Separated)"
-msgstr ""
+msgstr "Reverse Proxy Trusted IPs/CIDRs (Comma Separated)"
 
 #: cps/themes/caliblur/templates/config_edit.html:183
 #: cps/themes/standard/templates/config_edit.html:183
 msgid "Enable Reverse Proxy Shared Secret Header"
-msgstr ""
+msgstr "Enable Reverse Proxy Shared Secret Header"
 
 #: cps/themes/caliblur/templates/config_edit.html:191
 #: cps/themes/standard/templates/config_edit.html:191
 msgid "Reverse Proxy Shared Secret"
-msgstr ""
+msgstr "Reverse Proxy Shared Secret"
 
 #: cps/themes/caliblur/templates/config_edit.html:192
 #: cps/themes/caliblur/templates/config_edit.html:268
@@ -3026,7 +3066,7 @@ msgstr "Externe programma's"
 #: cps/themes/caliblur/templates/config_edit.html:341
 #: cps/themes/standard/templates/config_edit.html:341
 msgid "Path to Calibre Binaries"
-msgstr ""
+msgstr "Path to Calibre Binaries"
 
 #: cps/themes/caliblur/templates/config_edit.html:347
 #: cps/themes/standard/templates/config_edit.html:347
@@ -3041,12 +3081,12 @@ msgstr "Pad naar Kepubify E-book Converteerder"
 #: cps/themes/caliblur/templates/config_edit.html:356
 #: cps/themes/standard/templates/config_edit.html:356
 msgid "Location of Unrar binary"
-msgstr ""
+msgstr "Location of Unrar binary"
 
 #: cps/themes/caliblur/templates/config_edit.html:369
 #: cps/themes/standard/templates/config_edit.html:369
 msgid "Security Settings"
-msgstr ""
+msgstr "Security Settings"
 
 #: cps/themes/caliblur/templates/config_edit.html:376
 #: cps/themes/standard/templates/config_edit.html:376
@@ -3086,7 +3126,7 @@ msgstr "Sterk"
 #: cps/themes/caliblur/templates/config_edit.html:401
 #: cps/themes/standard/templates/config_edit.html:401
 msgid "User Password policy"
-msgstr ""
+msgstr "User Password policy"
 
 #: cps/themes/caliblur/templates/config_edit.html:405
 #: cps/themes/standard/templates/config_edit.html:405
@@ -3118,149 +3158,149 @@ msgstr "Forceer tekens (vereist voor Chinese/Japanse/Koreaanse tekens)"
 msgid "Enforce special characters"
 msgstr "Forceer speciaal teken"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:16
-#: cps/themes/standard/templates/config_view_edit.html:16
+#: cps/themes/caliblur/templates/config_view_edit.html:17
+#: cps/themes/standard/templates/config_view_edit.html:17
 msgid "View Configuration"
 msgstr "Instellingen bekijken"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:22
+#: cps/themes/caliblur/templates/config_view_edit.html:23
 #: cps/themes/standard/templates/book_table.html:92
 #: cps/themes/standard/templates/book_table.html:282
-#: cps/themes/standard/templates/config_view_edit.html:22
+#: cps/themes/standard/templates/config_view_edit.html:23
 #: cps/themes/standard/templates/shelf_edit.html:8
 msgid "Title"
 msgstr "Titel"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:30
-#: cps/themes/standard/templates/config_view_edit.html:30
+#: cps/themes/caliblur/templates/config_view_edit.html:31
+#: cps/themes/standard/templates/config_view_edit.html:31
 msgid "No. of Random Books to Display"
 msgstr "Aantal te tonen willekeurige boeken"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:34
-#: cps/themes/standard/templates/config_view_edit.html:34
+#: cps/themes/caliblur/templates/config_view_edit.html:35
+#: cps/themes/standard/templates/config_view_edit.html:35
 msgid "No. of Authors to Display Before Hiding (0=Disable Hiding)"
 msgstr "Aantal te tonen auteurs alvorens te verbergen (0=nooit verbergen)"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:38
-#: cps/themes/standard/templates/config_view_edit.html:38
+#: cps/themes/caliblur/templates/config_view_edit.html:39
+#: cps/themes/standard/templates/config_view_edit.html:39
 #: cps/themes/standard/templates/readcbr.html:101
 msgid "Theme"
 msgstr "Thema"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:46
-#: cps/themes/standard/templates/config_view_edit.html:46
+#: cps/themes/caliblur/templates/config_view_edit.html:47
+#: cps/themes/standard/templates/config_view_edit.html:47
 msgid "Regular Expression for Ignoring Columns"
 msgstr "Reguliere expressie om kolommen te negeren"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:50
-#: cps/themes/standard/templates/config_view_edit.html:50
+#: cps/themes/caliblur/templates/config_view_edit.html:51
+#: cps/themes/standard/templates/config_view_edit.html:51
 msgid "Link Read/Unread Status to Calibre Column"
 msgstr "Gelezen/ongelezen-status koppelen aan Calibre-kolom"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:59
-#: cps/themes/standard/templates/config_view_edit.html:59
+#: cps/themes/caliblur/templates/config_view_edit.html:60
+#: cps/themes/standard/templates/config_view_edit.html:60
 msgid "View Restrictions based on Calibre column"
 msgstr "Bekijk restricties gebaseerd op Calibre kolommen"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:68
-#: cps/themes/standard/templates/config_view_edit.html:68
+#: cps/themes/caliblur/templates/config_view_edit.html:69
+#: cps/themes/standard/templates/config_view_edit.html:69
 msgid "Regular Expression for Title Sorting"
 msgstr "Reguliere expressie voor het sorteren op titel"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:78
-#: cps/themes/standard/templates/config_view_edit.html:78
+#: cps/themes/caliblur/templates/config_view_edit.html:79
+#: cps/themes/standard/templates/config_view_edit.html:79
 msgid "Default Settings for New Users"
 msgstr "Standaardinstellingen voor nieuwe gebruikers"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:85
+#: cps/themes/caliblur/templates/config_view_edit.html:86
 #: cps/themes/caliblur/templates/user_edit.html:93
-#: cps/themes/standard/templates/config_view_edit.html:85
+#: cps/themes/standard/templates/config_view_edit.html:86
 #: cps/themes/standard/templates/user_edit.html:121
 msgid "Admin User"
 msgstr "Systeembeheerder"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:89
+#: cps/themes/caliblur/templates/config_view_edit.html:90
 #: cps/themes/caliblur/templates/user_edit.html:98
-#: cps/themes/standard/templates/config_view_edit.html:89
+#: cps/themes/standard/templates/config_view_edit.html:90
 #: cps/themes/standard/templates/user_edit.html:126
 msgid "Allow Downloads"
 msgstr "Downloads toestaan"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:93
+#: cps/themes/caliblur/templates/config_view_edit.html:94
 #: cps/themes/caliblur/templates/user_edit.html:102
-#: cps/themes/standard/templates/config_view_edit.html:93
+#: cps/themes/standard/templates/config_view_edit.html:94
 #: cps/themes/standard/templates/user_edit.html:130
 msgid "Allow eBook Viewer"
 msgstr "Boeken lezen toestaan"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:98
+#: cps/themes/caliblur/templates/config_view_edit.html:99
 #: cps/themes/caliblur/templates/user_edit.html:107
-#: cps/themes/standard/templates/config_view_edit.html:98
+#: cps/themes/standard/templates/config_view_edit.html:99
 #: cps/themes/standard/templates/user_edit.html:135
 msgid "Allow Uploads"
 msgstr "Uploads toestaan"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:103
+#: cps/themes/caliblur/templates/config_view_edit.html:104
 #: cps/themes/caliblur/templates/user_edit.html:112
-#: cps/themes/standard/templates/config_view_edit.html:103
+#: cps/themes/standard/templates/config_view_edit.html:104
 #: cps/themes/standard/templates/user_edit.html:140
 msgid "Allow Edit"
 msgstr "Bewerken toestaan"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:108
+#: cps/themes/caliblur/templates/config_view_edit.html:109
 #: cps/themes/caliblur/templates/user_edit.html:117
-#: cps/themes/standard/templates/config_view_edit.html:108
+#: cps/themes/standard/templates/config_view_edit.html:109
 #: cps/themes/standard/templates/user_edit.html:145
 msgid "Allow Delete Books"
 msgstr "Verwijderen van boeken toestaan"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:113
+#: cps/themes/caliblur/templates/config_view_edit.html:114
 #: cps/themes/caliblur/templates/user_edit.html:123
-#: cps/themes/standard/templates/config_view_edit.html:113
+#: cps/themes/standard/templates/config_view_edit.html:114
 #: cps/themes/standard/templates/user_edit.html:151
 msgid "Allow Changing Password"
 msgstr "Wachtwoord wijzigen toestaan"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:117
+#: cps/themes/caliblur/templates/config_view_edit.html:118
 #: cps/themes/caliblur/templates/user_edit.html:127
-#: cps/themes/standard/templates/config_view_edit.html:117
+#: cps/themes/standard/templates/config_view_edit.html:118
 #: cps/themes/standard/templates/user_edit.html:155
 msgid "Allow Editing Public Shelves"
 msgstr "Bewerken van openbare boekenplanken toestaan"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:120
-#: cps/themes/standard/templates/config_view_edit.html:120
+#: cps/themes/caliblur/templates/config_view_edit.html:121
+#: cps/themes/standard/templates/config_view_edit.html:121
 msgid "Default Language"
-msgstr ""
+msgstr "Default Language"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:128
-#: cps/themes/standard/templates/config_view_edit.html:128
+#: cps/themes/caliblur/templates/config_view_edit.html:129
+#: cps/themes/standard/templates/config_view_edit.html:129
 msgid "Default Visible Language of Books"
-msgstr ""
+msgstr "Default Visible Language of Books"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:143
-#: cps/themes/standard/templates/config_view_edit.html:143
+#: cps/themes/caliblur/templates/config_view_edit.html:144
+#: cps/themes/standard/templates/config_view_edit.html:144
 msgid "Default Visibilities for New Users"
 msgstr "Standaard zichtbaar voor nieuwe gebruikers"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:158
+#: cps/themes/caliblur/templates/config_view_edit.html:159
 #: cps/themes/caliblur/templates/user_edit.html:85
 #: cps/themes/caliblur/templates/user_table.html:156
-#: cps/themes/standard/templates/config_view_edit.html:158
+#: cps/themes/standard/templates/config_view_edit.html:159
 #: cps/themes/standard/templates/user_edit.html:113
 #: cps/themes/standard/templates/user_table.html:156
 msgid "Show Random Books in Detail View"
 msgstr "Willekeurige boeken tonen in gedetailleerde weergave"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:161
+#: cps/themes/caliblur/templates/config_view_edit.html:162
 #: cps/themes/caliblur/templates/user_edit.html:142
-#: cps/themes/standard/templates/config_view_edit.html:163
+#: cps/themes/standard/templates/config_view_edit.html:164
 #: cps/themes/standard/templates/user_edit.html:170
 msgid "Add Allowed/Denied Tags"
 msgstr "Voeg toegestane/geweigerde tags toe"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:162
-#: cps/themes/standard/templates/config_view_edit.html:166
+#: cps/themes/caliblur/templates/config_view_edit.html:163
+#: cps/themes/standard/templates/config_view_edit.html:167
 msgid "Add Allowed/Denied custom column values"
 msgstr "Voeg toegestane/geweigerde aangepaste kolomwaarden toe"
 
@@ -3269,7 +3309,7 @@ msgstr "Voeg toegestane/geweigerde aangepaste kolomwaarden toe"
 #: cps/themes/caliblur/templates/listenmp3.html:197
 #: cps/themes/caliblur/templates/search.html:18
 #: cps/themes/caliblur/templates/search.html:19
-#: cps/themes/standard/templates/detail.html:298
+#: cps/themes/standard/templates/detail.html:294
 #: cps/themes/standard/templates/listenmp3.html:195
 #: cps/themes/standard/templates/search.html:16
 msgid "Add to shelf"
@@ -3286,13 +3326,13 @@ msgid "Mark As Read"
 msgstr "Markeren als gelezen"
 
 #: cps/themes/caliblur/templates/detail.html:81
-#: cps/themes/standard/templates/detail.html:260
+#: cps/themes/standard/templates/detail.html:259
 msgid "Mark Book as Read or Unread"
-msgstr ""
+msgstr "Mark Book as Read or Unread"
 
 #: cps/themes/caliblur/templates/detail.html:81
 #: cps/themes/caliblur/templates/listenmp3.html:166
-#: cps/themes/standard/templates/detail.html:260
+#: cps/themes/standard/templates/detail.html:259
 #: cps/themes/standard/templates/listenmp3.html:164
 msgid "Read"
 msgstr "Gelezen"
@@ -3320,7 +3360,7 @@ msgstr "Luisteren in webbrowser"
 #: cps/themes/standard/templates/listenmp3.html:62
 #, python-format
 msgid "Book %(index)s of %(range)s"
-msgstr ""
+msgstr "Book %(index)s of %(range)s"
 
 #: cps/themes/caliblur/templates/detail.html:262
 #: cps/themes/caliblur/templates/listenmp3.html:118
@@ -3333,7 +3373,7 @@ msgstr "Gepubliceerd"
 #: cps/themes/caliblur/templates/detail.html:319
 #: cps/themes/caliblur/templates/listenmp3.html:184
 #: cps/themes/standard/templates/basic_detail.html:76
-#: cps/themes/standard/templates/detail.html:283
+#: cps/themes/standard/templates/detail.html:279
 #: cps/themes/standard/templates/listenmp3.html:182
 msgid "Description:"
 msgstr "Beschrijving:"
@@ -3346,12 +3386,12 @@ msgstr "Kies Server Type"
 #: cps/themes/caliblur/templates/email_edit.html:16
 #: cps/themes/standard/templates/email_edit.html:17
 msgid "Standard Email Account"
-msgstr ""
+msgstr "Standard Email Account"
 
 #: cps/themes/caliblur/templates/email_edit.html:17
 #: cps/themes/standard/templates/email_edit.html:18
 msgid "Gmail Account"
-msgstr ""
+msgstr "Gmail Account"
 
 #: cps/themes/caliblur/templates/email_edit.html:24
 #: cps/themes/standard/templates/email_edit.html:25
@@ -3386,7 +3426,7 @@ msgstr "Bijlage bestandsgrootte limiet"
 #: cps/themes/caliblur/templates/email_edit.html:72
 #: cps/themes/standard/templates/email_edit.html:85
 msgid "Save and Send Test Email"
-msgstr ""
+msgstr "Save and Send Test Email"
 
 #: cps/themes/caliblur/templates/email_edit.html:78
 #: cps/themes/standard/templates/email_edit.html:97
@@ -3429,7 +3469,7 @@ msgstr "Lijst"
 #: cps/themes/caliblur/templates/http_error.html:37
 #: cps/themes/standard/templates/http_error.html:36
 msgid "Calibre-Web Instance is unconfigured, please contact your administrator"
-msgstr ""
+msgstr "Calibre-Web Instance is unconfigured, please contact your administrator"
 
 #: cps/themes/caliblur/templates/http_error.html:47
 #: cps/themes/standard/templates/http_error.html:46
@@ -3439,7 +3479,7 @@ msgstr "Probleem melden"
 #: cps/themes/caliblur/templates/http_error.html:55
 #: cps/themes/standard/templates/http_error.html:54
 msgid "Return to Database config"
-msgstr ""
+msgstr "Return to Database config"
 
 #: cps/themes/caliblur/templates/http_error.html:57
 #: cps/themes/standard/templates/http_error.html:56
@@ -3564,11 +3604,11 @@ msgstr "Sorteer aflopend volgens de serie index"
 
 #: cps/themes/caliblur/templates/layout.html:30
 msgid "Read more"
-msgstr ""
+msgstr "Read more"
 
 #: cps/themes/caliblur/templates/layout.html:30
 msgid "Read less"
-msgstr ""
+msgstr "Read less"
 
 #: cps/themes/caliblur/templates/layout.html:35
 #: cps/themes/caliblur/templates/layout.html:36
@@ -3584,6 +3624,7 @@ msgid "Home"
 msgstr "Startpagina"
 
 #: cps/themes/caliblur/templates/layout.html:42
+#: cps/themes/caliblur/templates/logviewer.html:46
 #: cps/themes/caliblur/templates/shelf_order.html:44
 #: cps/themes/caliblur/templates/user_table.html:177
 #: cps/themes/standard/templates/email_edit.html:88
@@ -3603,7 +3644,7 @@ msgstr "Zoek in bibliotheek"
 #: cps/themes/caliblur/templates/layout.html:58
 #: cps/themes/standard/templates/layout.html:52
 msgid "Simple Theme"
-msgstr ""
+msgstr "Simple Theme"
 
 #: cps/themes/caliblur/templates/layout.html:63
 msgid "Account"
@@ -3625,11 +3666,11 @@ msgstr "Afmelden"
 
 #: cps/themes/caliblur/templates/layout.html:83
 msgid "Upload Book"
-msgstr ""
+msgstr "Upload Book"
 
 #: cps/themes/caliblur/templates/layout.html:93
 msgid "Manage"
-msgstr ""
+msgstr "Manage"
 
 #: cps/themes/caliblur/templates/layout.html:96
 #: cps/themes/standard/templates/read.html:87
@@ -3677,15 +3718,27 @@ msgid "Archived"
 msgstr "Gearchiveerd"
 
 #: cps/themes/caliblur/templates/login.html:16
+#: cps/themes/caliblur/templates/reset_password.html:11
+#: cps/themes/caliblur/templates/reset_password.html:12
+#: cps/themes/caliblur/templates/reset_password.html:22
+#: cps/themes/caliblur/templates/reset_password.html:23
 #: cps/themes/standard/templates/login.html:19
 #: cps/themes/standard/templates/login.html:20
+#: cps/themes/standard/templates/reset_password.html:14
+#: cps/themes/standard/templates/reset_password.html:15
+#: cps/themes/standard/templates/reset_password.html:25
+#: cps/themes/standard/templates/reset_password.html:26
 msgid "Show password"
-msgstr ""
+msgstr "Show password"
 
 #: cps/themes/caliblur/templates/login.html:16
+#: cps/themes/caliblur/templates/reset_password.html:11
+#: cps/themes/caliblur/templates/reset_password.html:22
 #: cps/themes/standard/templates/login.html:19
+#: cps/themes/standard/templates/reset_password.html:14
+#: cps/themes/standard/templates/reset_password.html:25
 msgid "Hide password"
-msgstr ""
+msgstr "Hide password"
 
 #: cps/themes/caliblur/templates/login.html:23
 #: cps/themes/standard/templates/login.html:28
@@ -3752,11 +3805,6 @@ msgstr "Selecteer toegestane/geweigerde tags van gebruikers"
 msgid "Select Allowed/Denied Custom Column Values of User"
 msgstr "Selecteer toegestane/geweigerde aangepaste kolom waarden van gebruikers"
 
-#: cps/themes/caliblur/templates/modal_dialogs.html:15
-#: cps/themes/standard/templates/modal_dialogs.html:15
-msgid "Enter Tag"
-msgstr "Voer Tag in"
-
 #: cps/themes/caliblur/templates/modal_dialogs.html:24
 #: cps/themes/standard/templates/modal_dialogs.html:24
 msgid "Add View Restriction"
@@ -3770,7 +3818,7 @@ msgstr "Het boekformaat wordt permanent gewist uit de database"
 #: cps/themes/caliblur/templates/modal_dialogs.html:51
 #: cps/themes/standard/templates/modal_dialogs.html:59
 msgid "This book will be permanently erased from database and hard disk"
-msgstr ""
+msgstr "This book will be permanently erased from database and hard disk"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:55
 #: cps/themes/standard/templates/modal_dialogs.html:63
@@ -3816,7 +3864,7 @@ msgstr "Selecteer"
 #: cps/themes/standard/templates/modal_dialogs.html:157
 #: cps/themes/standard/templates/tasks.html:49
 msgid "Ok"
-msgstr ""
+msgstr "Ok"
 
 #: cps/themes/caliblur/templates/remote_login.html:5
 #: cps/themes/standard/templates/remote_login.html:5
@@ -3841,33 +3889,52 @@ msgstr "De link vervalt na 10 minuten."
 #: cps/themes/caliblur/templates/remote_login_verify.html:5
 #: cps/themes/standard/templates/remote_login_verify.html:5
 msgid "Approve Magic Link Login"
-msgstr ""
+msgstr "Approve Magic Link Login"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:6
 #: cps/themes/standard/templates/remote_login_verify.html:6
 msgid "Review the device that requested access before approving this login."
-msgstr ""
+msgstr "Review the device that requested access before approving this login."
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:8
 #: cps/themes/standard/templates/remote_login_verify.html:8
 msgid "IP address"
-msgstr ""
+msgstr "IP address"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:10
 #: cps/themes/standard/templates/remote_login_verify.html:10
 msgid "Browser"
-msgstr ""
+msgstr "Browser"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:13
 #: cps/themes/standard/templates/remote_login_verify.html:13
 #, python-format
 msgid "If you approve this request, the device that started it will be logged in as %(username)s."
-msgstr ""
+msgstr "If you approve this request, the device that started it will be logged in as %(username)s."
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:15
 #: cps/themes/standard/templates/remote_login_verify.html:15
 msgid "Approve Login"
-msgstr ""
+msgstr "Approve Login"
+
+#: cps/themes/caliblur/templates/reset_password.html:8
+#: cps/themes/caliblur/templates/reset_password.html:10
+#: cps/themes/standard/templates/reset_password.html:11
+#: cps/themes/standard/templates/reset_password.html:13
+msgid "New Password"
+msgstr "New Password"
+
+#: cps/themes/caliblur/templates/reset_password.html:19
+#: cps/themes/caliblur/templates/reset_password.html:21
+#: cps/themes/standard/templates/reset_password.html:22
+#: cps/themes/standard/templates/reset_password.html:24
+msgid "Confirm Password"
+msgstr "Confirm Password"
+
+#: cps/themes/caliblur/templates/reset_password.html:29
+#: cps/themes/standard/templates/reset_password.html:32
+msgid "Set Password"
+msgstr "Set Password"
 
 #: cps/themes/caliblur/templates/schedule_edit.html:33
 #: cps/themes/standard/templates/schedule_edit.html:33
@@ -3893,7 +3960,7 @@ msgstr "Resultaten voor:"
 #: cps/themes/caliblur/templates/search.html:31
 #: cps/themes/standard/templates/search.html:29
 msgid "Remove from shelf"
-msgstr ""
+msgstr "Remove from shelf"
 
 #: cps/themes/caliblur/templates/shelf.html:16
 #: cps/themes/standard/templates/shelf.html:16
@@ -3923,12 +3990,12 @@ msgstr "Schakel verandering van de volgorde in"
 #: cps/themes/caliblur/templates/shelf.html:38
 #: cps/themes/standard/templates/shelf.html:40
 msgid "Sort according to book added to shelf, newest first"
-msgstr ""
+msgstr "Sort according to book added to shelf, newest first"
 
 #: cps/themes/caliblur/templates/shelf.html:39
 #: cps/themes/standard/templates/shelf.html:41
 msgid "Sort according to book added to shelf, oldest first"
-msgstr ""
+msgstr "Sort according to book added to shelf, oldest first"
 
 #: cps/themes/caliblur/templates/shelf_order.html:7
 #: cps/themes/standard/templates/shelf_order.html:5
@@ -4069,7 +4136,7 @@ msgstr "Selecteer..."
 #: cps/themes/standard/templates/book_table.html:62
 #: cps/themes/standard/templates/user_table.html:125
 msgid "Clear selections"
-msgstr ""
+msgstr "Clear selections"
 
 #: cps/themes/caliblur/templates/user_table.html:133
 #: cps/themes/standard/templates/user_table.html:133
@@ -4084,17 +4151,17 @@ msgstr "Voer gebruikersnaam in"
 #: cps/themes/caliblur/templates/user_table.html:137
 #: cps/themes/standard/templates/user_table.html:137
 msgid "Enter Email"
-msgstr ""
+msgstr "Enter Email"
 
 #: cps/themes/caliblur/templates/user_table.html:138
 #: cps/themes/standard/templates/user_table.html:138
 msgid "Enter eReader Email"
-msgstr ""
+msgstr "Enter eReader Email"
 
 #: cps/themes/caliblur/templates/user_table.html:138
 #: cps/themes/standard/templates/user_table.html:138
 msgid "eReader Email"
-msgstr ""
+msgstr "eReader Email"
 
 #: cps/themes/caliblur/templates/user_table.html:139
 #: cps/themes/standard/templates/user_table.html:139
@@ -4139,17 +4206,17 @@ msgstr "Toegestane kolomwaarden"
 #: cps/themes/caliblur/templates/user_table.html:144
 #: cps/themes/standard/templates/user_table.html:144
 msgid "Edit Denied Column Values"
-msgstr ""
+msgstr "Edit Denied Column Values"
 
 #: cps/themes/caliblur/templates/user_table.html:144
 #: cps/themes/standard/templates/user_table.html:144
 msgid "Denied Column Values"
-msgstr ""
+msgstr "Denied Column Values"
 
 #: cps/themes/caliblur/templates/user_table.html:146
 #: cps/themes/standard/templates/user_table.html:146
 msgid "Change Password"
-msgstr ""
+msgstr "Change Password"
 
 #: cps/themes/caliblur/templates/user_table.html:149
 #: cps/themes/standard/templates/user_table.html:149
@@ -4169,7 +4236,7 @@ msgstr "Synchroniseer geselecteerde boekenplanken met Kobo"
 #: cps/themes/caliblur/templates/user_table.html:158
 #: cps/themes/standard/templates/user_table.html:158
 msgid "Show Read/Unread Section"
-msgstr ""
+msgstr "Show Read/Unread Section"
 
 #: cps/themes/simple/templates/basic_layout.html:35
 #: cps/themes/standard/templates/basic_layout.html:35
@@ -4194,19 +4261,19 @@ msgstr "Formaten verwijderen:"
 
 #: cps/themes/standard/templates/book_table.html:25
 msgid "Archive selected books"
-msgstr ""
+msgstr "Archive selected books"
 
 #: cps/themes/standard/templates/book_table.html:28
 msgid "Unarchive selected books"
-msgstr ""
+msgstr "Unarchive selected books"
 
 #: cps/themes/standard/templates/book_table.html:34
 msgid "Mark selected books as read"
-msgstr ""
+msgstr "Mark selected books as read"
 
 #: cps/themes/standard/templates/book_table.html:37
 msgid "Mark selected books as unread"
-msgstr ""
+msgstr "Mark selected books as unread"
 
 #: cps/themes/standard/templates/book_table.html:59
 msgid "Merge selected books"
@@ -4214,7 +4281,7 @@ msgstr "Geselecteerde boeken samenvoegen"
 
 #: cps/themes/standard/templates/book_table.html:65
 msgid "Edit selected books"
-msgstr ""
+msgstr "Edit selected books"
 
 #: cps/themes/standard/templates/book_table.html:69
 msgid "Exchange author and title"
@@ -4281,7 +4348,7 @@ msgstr "Voer uitgevers in"
 
 #: cps/themes/standard/templates/book_table.html:102
 msgid "Enter comments"
-msgstr ""
+msgstr "Enter comments"
 
 #: cps/themes/standard/templates/book_table.html:102
 #: cps/themes/standard/templates/book_table.html:318
@@ -4305,11 +4372,11 @@ msgstr "Lees Status"
 #: cps/themes/standard/templates/book_table.html:121
 #: cps/themes/standard/templates/book_table.html:125
 msgid "Enter "
-msgstr ""
+msgstr "Enter "
 
 #: cps/themes/standard/templates/book_table.html:131
 msgid "Delete selected books"
-msgstr ""
+msgstr "Delete selected books"
 
 #: cps/themes/standard/templates/book_table.html:152
 #: cps/themes/standard/templates/book_table.html:176
@@ -4335,57 +4402,57 @@ msgstr "Samenvoegen"
 
 #: cps/themes/standard/templates/book_table.html:180
 msgid "The following books will be deleted:"
-msgstr ""
+msgstr "The following books will be deleted:"
 
 #: cps/themes/standard/templates/book_table.html:200
 msgid "The following books will be archived:"
-msgstr ""
+msgstr "The following books will be archived:"
 
 #: cps/themes/standard/templates/book_table.html:204
-#: cps/themes/standard/templates/detail.html:272
+#: cps/themes/standard/templates/detail.html:269
 msgid "Archive"
-msgstr ""
+msgstr "Archive"
 
 #: cps/themes/standard/templates/book_table.html:220
 msgid "The following books will be unarchived:"
-msgstr ""
+msgstr "The following books will be unarchived:"
 
 #: cps/themes/standard/templates/book_table.html:224
 msgid "Unarchive"
-msgstr ""
+msgstr "Unarchive"
 
 #: cps/themes/standard/templates/book_table.html:240
 msgid "The following books will be marked read:"
-msgstr ""
+msgstr "The following books will be marked read:"
 
 #: cps/themes/standard/templates/book_table.html:244
 msgid "Mark as read"
-msgstr ""
+msgstr "Mark as read"
 
 #: cps/themes/standard/templates/book_table.html:260
 msgid "The following books will be marked unread:"
-msgstr ""
+msgstr "The following books will be marked unread:"
 
 #: cps/themes/standard/templates/book_table.html:264
 msgid "Mark as unread"
-msgstr ""
+msgstr "Mark as unread"
 
 #: cps/themes/standard/templates/book_table.html:279
 msgid "Edit the fields you want changed. Blank fields will be ignored:"
-msgstr ""
+msgstr "Edit the fields you want changed. Blank fields will be ignored:"
 
 #: cps/themes/standard/templates/book_table.html:280
 msgid "Remove clears all values from the selected books."
-msgstr ""
+msgstr "Remove clears all values from the selected books."
 
 #: cps/themes/standard/templates/book_table.html:300
 #: cps/themes/standard/templates/book_table.html:305
 #: cps/themes/standard/templates/book_table.html:310
 #: cps/themes/standard/templates/book_table.html:315
 msgid "Remove from selected books"
-msgstr ""
+msgstr "Remove from selected books"
 
-#: cps/themes/standard/templates/detail.html:272
+#: cps/themes/standard/templates/detail.html:269
 msgid "Mark Book as archived or not, to hide it in Calibre-Web and delete it from Kobo Reader"
 msgstr "Markeer het boek als gearchiveerd of niet. Om het te verbergen in Calibre-Web en van de Kobo Reader te verwijderen"
 
@@ -4395,23 +4462,23 @@ msgstr "Open het .kobo/Kobo/Kobo eReader.conf bestand in een teksteditor en voeg
 
 #: cps/themes/standard/templates/generate_kobo_auth_url.html:11
 msgid "Kobo Token:"
-msgstr ""
+msgstr "Kobo Token:"
 
 #: cps/themes/standard/templates/login.html:44
 msgid "Log in with GitHub"
-msgstr ""
+msgstr "Log in with GitHub"
 
 #: cps/themes/standard/templates/login.html:51
 msgid "Log in with Google"
-msgstr ""
+msgstr "Log in with Google"
 
 #: cps/themes/standard/templates/read.html:7
 msgid "epub Reader"
-msgstr ""
+msgstr "epub Reader"
 
 #: cps/themes/standard/templates/read.html:89
 msgid "Choose a theme below:"
-msgstr ""
+msgstr "Choose a theme below:"
 
 #: cps/themes/standard/templates/read.html:93
 #: cps/themes/standard/templates/readcbr.html:104
@@ -4429,11 +4496,11 @@ msgstr "Sepia"
 
 #: cps/themes/standard/templates/read.html:99
 msgid "Amber"
-msgstr ""
+msgstr "Amber"
 
 #: cps/themes/standard/templates/read.html:101
 msgid "Black"
-msgstr ""
+msgstr "Black"
 
 #: cps/themes/standard/templates/read.html:113
 msgid "Reflow text when sidebars are open."
@@ -4441,11 +4508,11 @@ msgstr "Tekstindeling automatisch aanpassen als het zijpaneel geopend is."
 
 #: cps/themes/standard/templates/read.html:118
 msgid "Show pages count"
-msgstr ""
+msgstr "Show pages count"
 
 #: cps/themes/standard/templates/read.html:122
 msgid "Font Size"
-msgstr ""
+msgstr "Font Size"
 
 #: cps/themes/standard/templates/read.html:130
 msgid "Font"
@@ -4453,27 +4520,27 @@ msgstr "Lettertype"
 
 #: cps/themes/standard/templates/read.html:131
 msgid "Default"
-msgstr ""
+msgstr "Default"
 
 #: cps/themes/standard/templates/read.html:132
 msgid "Yahei"
-msgstr ""
+msgstr "Yahei"
 
 #: cps/themes/standard/templates/read.html:133
 msgid "SimSun"
-msgstr ""
+msgstr "SimSun"
 
 #: cps/themes/standard/templates/read.html:134
 msgid "KaiTi"
-msgstr ""
+msgstr "KaiTi"
 
 #: cps/themes/standard/templates/read.html:135
 msgid "Arial"
-msgstr ""
+msgstr "Arial"
 
 #: cps/themes/standard/templates/read.html:138
 msgid "Spread"
-msgstr ""
+msgstr "Spread"
 
 #: cps/themes/standard/templates/read.html:139
 msgid "Two columns"
@@ -4481,11 +4548,11 @@ msgstr "Twee kolommen"
 
 #: cps/themes/standard/templates/read.html:140
 msgid "One column"
-msgstr ""
+msgstr "One column"
 
 #: cps/themes/standard/templates/readcbr.html:8
 msgid "Comic Reader"
-msgstr ""
+msgstr "Comic Reader"
 
 #: cps/themes/standard/templates/readcbr.html:75
 msgid "Keyboard Shortcuts"
@@ -4506,7 +4573,7 @@ msgstr "Weergave van één pagina"
 
 #: cps/themes/standard/templates/readcbr.html:81
 msgid "Long Strip Display"
-msgstr ""
+msgstr "Long Strip Display"
 
 #: cps/themes/standard/templates/readcbr.html:82
 msgid "Scale to Best"
@@ -4542,11 +4609,11 @@ msgstr "Weergeven"
 
 #: cps/themes/standard/templates/readcbr.html:113
 msgid "Single Page"
-msgstr ""
+msgstr "Single Page"
 
 #: cps/themes/standard/templates/readcbr.html:114
 msgid "Long Strip"
-msgstr ""
+msgstr "Long Strip"
 
 #: cps/themes/standard/templates/readcbr.html:119
 msgid "Scale"
@@ -4618,15 +4685,15 @@ msgstr "Verberg"
 
 #: cps/themes/standard/templates/readdjvu.html:5
 msgid "DJVU Reader"
-msgstr ""
+msgstr "DJVU Reader"
 
 #: cps/themes/standard/templates/readpdf.html:31
 msgid "PDF Reader"
-msgstr ""
+msgstr "PDF Reader"
 
 #: cps/themes/standard/templates/readtxt.html:6
 msgid "txt Reader"
-msgstr ""
+msgstr "txt Reader"
 
 #: cps/themes/standard/templates/register.html:5
 msgid "Register New Account"
@@ -4668,7 +4735,7 @@ msgstr "Boekenreeksen uitsluiten"
 
 #: cps/themes/standard/templates/search_form.html:96
 msgid "Exclude Shelves"
-msgstr ""
+msgstr "Exclude Shelves"
 
 #: cps/themes/standard/templates/search_form.html:116
 msgid "Exclude Languages"
@@ -4712,7 +4779,7 @@ msgstr "Synchroniseer deze boekenplank met een Kobo-apparaat"
 
 #: cps/themes/standard/templates/tasks.html:9
 msgid "No Records Found"
-msgstr ""
+msgstr "No Records Found"
 
 #: cps/themes/standard/templates/tasks.html:13
 msgid "User"
@@ -4736,7 +4803,7 @@ msgstr "Looptijd"
 
 #: cps/themes/standard/templates/tasks.html:20
 msgid "Message"
-msgstr ""
+msgstr "Message"
 
 #: cps/themes/standard/templates/tasks.html:22
 msgid "Actions"

@@ -635,6 +635,8 @@ body.book_table .page-list .dropdown-toggle > .caret {
 
 .book-meta #add-to-shelves,
 .caliblur-download > .dropdown-menu,
+.book-meta .readBtn > .dropdown-menu,
+.book-meta .listenBtn > .dropdown-menu,
 .caliblur-user-table .columns .dropdown-menu,
 body.book_table .columns .dropdown-menu,
 .caliblur-user-table .page-list .dropdown-menu,
@@ -917,4 +919,31 @@ body.blur #fileModal #file_abort:active {
   background-color: hsla(0, 0%, 100%, .3);
   border-color: hsla(0, 0%, 100%, .3);
   color: #fff;
+}
+
+@media only screen and (max-width: 767px) {
+  body.blur.author > .container-fluid > .row-fluid > .col-sm-10 > h2 {
+    min-height: 70px;
+    float: none;
+    padding-bottom: 20px;
+    position: relative;
+    padding-left: 100px;
+  }
+
+  body.blur.author > .container-fluid > .row-fluid > .col-sm-10 > h2:after {
+    top: 50%;
+    left: 20px;
+    width: auto;
+    height: auto;
+    transform: translateY(-50%);
+    font-size: 1.5em;
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  body.blur #btn-book-convert,
+  body.blur #delete_format {
+    width: 100%;
+    overflow: hidden;
+  }
 }
