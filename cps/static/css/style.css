@@ -680,6 +680,19 @@ div.log {
 .badge-sm{
     font-size: 70%;
 }
+.cover-fullscreen {
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.cover-fullscreen:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
 #detailcover { cursor:zoom-in; }
 #detailcover:-webkit-full-screen { cursor:zoom-out; border: 0; }
 #detailcover:-moz-full-screen { cursor:zoom-out; border: 0; }
