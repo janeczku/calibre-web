@@ -218,13 +218,50 @@ def convert_bookformat(book_id):
 @user_login_required
 def table_get_custom_enum(c_id):
     ret = list()
-    cc = (calibre_db.session.query(db.CustomColumns)
-          .filter(db.CustomColumns.id == c_id)
-          .filter(db.CustomColumns.datatype.notin_(db.cc_exceptions)).one_or_none())
+    cc = next((column for column in calibre_db.get_all_cc_columns() if column.id == c_id), None)
+    if not cc:
+        abort(404)
     ret.append({'value': "", 'text': ""})
     for idx, en in enumerate(cc.get_display_dict()['enum_values']):
         ret.append({'value': en, 'text': en})
     return make_response(jsonify(ret))
+
+
+@editbook.route("/ajax/toggle_cc/<int:book_id>/<int:column_id>", methods=['POST'])
+@login_required_if_no_ano
+@edit_required
+def toggle_cc(book_id, column_id):
+    book = calibre_db.get_filtered_book(book_id, allow_show_archived=True)
+    if not book:
+        return "Book not found", 404
+
+    cc = next((column for column in calibre_db.get_all_cc_columns() if column.id == column_id), None)
+    if not cc or cc.datatype != 'bool':
+        return "Invalid column", 400
+    if column_id not in db.cc_classes:
+        # A column created by another worker process is not available until reload
+        return "Custom column is not loaded, please reload Calibre-Web", 409
+
+    cc_string = "custom_column_" + str(column_id)
+    current_value = False
+    if len(getattr(book, cc_string)) > 0:
+        current_value = bool(getattr(book, cc_string)[0].value)
+
+    to_save = {cc_string: 'False' if current_value else 'True'}
+    try:
+        # Updating the books row fires Calibre's books_update_trg, which needs title_sort().
+        calibre_db.create_functions(config)
+        edit_single_cc_data(book_id, book, column_id, to_save)
+        book.last_modified = datetime.now(timezone.utc)
+        calibre_db.set_metadata_dirty(book.id)
+        kobo_sync_status.remove_synced_book(book_id, all=True)
+        calibre_db.session.commit()
+    except Exception as ex:
+        calibre_db.session.rollback()
+        log.error_or_exception(ex)
+        return "Error", 400
+
+    return ""
 
 
 @editbook.route("/ajax/editbooks/<param>", methods=['POST'])
@@ -1054,8 +1091,7 @@ def delete_whole_book(book_id, book):
     modify_database_object([u''], book.languages, db.Languages, calibre_db.session, 'languages')
     modify_database_object([u''], book.publishers, db.Publishers, calibre_db.session, 'publishers')
 
-    cc = calibre_db.session.query(db.CustomColumns). \
-        filter(db.CustomColumns.datatype.notin_(db.cc_exceptions)).all()
+    cc = calibre_db.get_all_cc_columns()
     for c in cc:
         cc_string = "custom_column_" + str(c.id)
         if not c.is_multiple:
@@ -1191,7 +1227,7 @@ def delete_book_from_table(book_id):
 
 
 def render_edit_book(book_id):
-    cc = calibre_db.session.query(db.CustomColumns).filter(db.CustomColumns.datatype.notin_(db.cc_exceptions)).all()
+    cc = calibre_db.get_all_cc_columns()
     book = calibre_db.get_filtered_book(book_id, allow_show_archived=True)
     if not book:
         flash(_("Oops! Selected book is unavailable. File does not exist or is not accessible"),
@@ -1394,8 +1430,11 @@ def edit_cc_data_value(book_id, book, c, to_save, cc_db_value, cc_string):
 def edit_cc_data_string(book, c, to_save, cc_db_value, cc_string):
     changed = False
     if c.datatype == 'rating':
-        to_save[cc_string] = str(int(float(to_save[cc_string]) * 2))
-    if strip_whitespaces(to_save[cc_string]) != cc_db_value:
+        to_save[cc_string] = int(float(to_save[cc_string]) * 2)
+        compare_value = to_save[cc_string]
+    else:
+        compare_value = strip_whitespaces(to_save[cc_string])
+    if compare_value != cc_db_value:
         if cc_db_value is not None:
             # remove old cc_val
             del_cc = getattr(book, cc_string)[0]
@@ -1405,31 +1444,27 @@ def edit_cc_data_string(book, c, to_save, cc_db_value, cc_string):
                 changed = True
         cc_class = db.cc_classes[c.id]
         new_cc = calibre_db.session.query(cc_class).filter(
-            cc_class.value == strip_whitespaces(to_save[cc_string])).first()
+            cc_class.value == compare_value).first()
         # if no cc val is found add it
         if new_cc is None:
-            new_cc = cc_class(value=strip_whitespaces(to_save[cc_string]))
+            new_cc = cc_class(value=compare_value)
             calibre_db.session.add(new_cc)
             changed = True
             calibre_db.session.flush()
             new_cc = calibre_db.session.query(cc_class).filter(
-                cc_class.value == strip_whitespaces(to_save[cc_string])).first()
+                cc_class.value == compare_value).first()
         # add cc value to book
         getattr(book, cc_string).append(new_cc)
     return changed, to_save
 
 
 def edit_single_cc_data(book_id, book, column_id, to_save):
-    cc = (calibre_db.session.query(db.CustomColumns)
-          .filter(db.CustomColumns.datatype.notin_(db.cc_exceptions))
-          .filter(db.CustomColumns.id == column_id)
-          .all())
+    cc = [column for column in calibre_db.get_all_cc_columns() if column.id == column_id]
     return edit_cc_data(book_id, book, to_save, cc)
 
 
 def edit_all_cc_data(book_id, book, to_save):
-    cc = calibre_db.session.query(db.CustomColumns).filter(db.CustomColumns.datatype.notin_(db.cc_exceptions)).all()
-    return edit_cc_data(book_id, book, to_save, cc)
+    return edit_cc_data(book_id, book, to_save, calibre_db.get_all_cc_columns())
 
 
 def edit_cc_data(book_id, book, to_save, cc):

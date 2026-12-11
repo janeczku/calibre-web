@@ -144,6 +144,16 @@
         <input id="btn-upload-cover" name="btn-upload-cover" type="file" accept=".jpg, .jpeg, .png, .webp">
       </div>
     {% endif %}
+      <hr>
+      <div class="form-group">
+        <h3>{{_('Custom Properties')}}</h3>
+        <p class="help-block">
+          {{_('Custom properties are library-specific metadata fields backed by Calibre custom columns. Use them for metadata such as participants, location, or production notes.')}}
+          {% if current_user.role_admin() %}
+          <a href="{{ url_for('admin.custom_properties') }}">{{_('Manage property definitions')}}</a>.
+          {% endif %}
+        </p>
+      </div>
       {% if cc|length > 0 %}
         {% for c in cc %}
           <div class="form-group">
@@ -169,7 +179,7 @@
             {% if c.datatype == 'series' %}
               <input type="text" class="form-control" name="{{ 'custom_column_' ~ c.id }}" id="{{ 'custom_column_' ~ c.id }}"
               {% if book['custom_column_' ~ c.id]|length > 0 %}
-                value="{% for column in book['custom_column_' ~ c.id] %} {{ '%s [%s]' % (book['custom_column_' ~ c.id][0].value, book['custom_column_' ~ c.id][0].extra|formatfloat(2)) }}{% if not loop.last %}, {% endif %}{% endfor %}"
+                value="{% for column in book['custom_column_' ~ c.id] %}{{ '%s [%s]' % (column.value, column.extra|formatfloat(2)) }}{% if not loop.last %}, {% endif %}{% endfor %}"
               {% endif %}>
             {% endif %}
 
@@ -206,13 +216,22 @@
             {% endif %}
 
             {% if c.datatype == 'rating' %}
-              <input type="number" min="1" max="5" step="0.5" class="form-control" name="{{ 'custom_column_' ~ c.id }}" id="{{ 'custom_column_' ~ c.id }}"
-                {% if book['custom_column_' ~ c.id]|length > 0 %}
-                    value="{{ '%.1f' %  (book['custom_column_' ~ c.id][0].value / 2) }}"
-                {% endif %}>
+              <div class="input-group">
+                <input type="number" min="0.5" max="5" step="0.5" class="form-control" name="{{ 'custom_column_' ~ c.id }}" id="{{ 'custom_column_' ~ c.id }}"
+                  {% if book['custom_column_' ~ c.id]|length > 0 %}
+                      value="{{ '%.1f' % (book['custom_column_' ~ c.id][0].value / 2) }}"
+                  {% endif %}>
+                <span class="input-group-btn">
+                  <button type="button" class="btn btn-outline-secondary custom-rating-clear" title="{{_('Clear')}}">
+                    <span class="bi bi-x-circle"></span>
+                  </button>
+                </span>
+              </div>
             {% endif %}
           </div>
         {% endfor %}
+      {% else %}
+      <p class="help-block">{{_('No custom properties are defined for this library yet.')}}</p>
       {% endif %}
 
     <div class="checkbox">
@@ -324,6 +343,10 @@
   function removeIdentifierLine(el) {
     $(el).parent().parent().remove();
   }
+
+  $(".custom-rating-clear").on("click", function() {
+    $(this).closest(".input-group").find("input[type=number]").val("");
+  });
 
 </script>
 <script src="{{ url_for('static', filename='js/libs/typeahead.bundle.js') }}"></script>

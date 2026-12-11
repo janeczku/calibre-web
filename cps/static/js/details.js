@@ -89,6 +89,14 @@ $("#archived_cb").on("change", function() {
     $(this).closest("form").submit();
 });
 
+$(function() {
+    $("form[id^='toggle_cc_']").ajaxForm();
+});
+
+$(".toggle_cc_cb").on("change", function() {
+    $(this).closest("form").submit();
+});
+
 $(document).on("click", ".downloadBtn > #btnGroupDrop1", function (e) {
     var $button = $(this);
     var $group = $button.closest(".downloadBtn");
