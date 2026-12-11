@@ -54,19 +54,25 @@
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <div class="row">
       <div class="col-12 col-md-6">
-        <div class="d-flex flex-wrap gap-1 form-group">
-          <div class="btn btn-outline-secondary disabled" id="merge_books" aria-disabled="true">
-            {{_('Merge selected books')}}
+        <div class="row g-2 form-group">
+          <div class="col-12 col-md-6">
+            <div class="btn btn-outline-secondary disabled w-100" id="merge_books" aria-disabled="true">
+              {{_('Merge selected books')}}
+            </div>
           </div>
-          <div class="btn btn-outline-secondary disabled mass_selection" id="book_delete_selection" aria-disabled="true">
-            {{_('Clear selections')}}
+          <div class="col-12 col-md-6">
+            <div class="btn btn-outline-secondary disabled mass_selection w-100" id="book_delete_selection" aria-disabled="true">
+              {{_('Clear selections')}}
+            </div>
           </div>
-          <div class="btn btn-outline-secondary disabled" id="edit_selected_books" aria-disabled="true">
-            {{_('Edit selected books')}}
+          <div class="col-12 col-lg-6 col-md-12">
+            <div class="btn btn-outline-secondary disabled w-100" id="edit_selected_books" aria-disabled="true">
+              {{_('Edit selected books')}}
+            </div>
           </div>
-        </div>
-        <div class="form-group">
-            <div class="btn btn-outline-secondary disabled" id="table_xchange" ><span class="bi bi-arrow-up"></span><span class="bi bi-arrow-down"></span>{{_('Exchange author and title')}}</div>
+          <div class="col-12 col-lg-6 col-md-12">
+            <div class="btn btn-outline-secondary disabled w-100" id="table_xchange"><span class="bi bi-arrow-up"></span><span class="bi bi-arrow-down"></span>{{_('Exchange author and title')}}</div>
+          </div>
         </div>
       </div>
      <div class="filterheader col-12 col-md-6">
