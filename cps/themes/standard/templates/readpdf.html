@@ -41,6 +41,26 @@ See https://github.com/adobe-type-tools/cmap-resources
     <script src="{{ url_for('static', filename='js/libs/pdf.js') }}" type="module"></script>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/libs/viewer.css') }}" />
+    <style>
+      .pdf-back-button {
+        display: inline-flex;
+        align-items: center;
+        height: 100%;
+        padding: 0 10px;
+        margin-right: 6px;
+        color: var(--main-color);
+        text-decoration: none;
+        border-radius: 2px;
+      }
+
+      .pdf-back-button:hover,
+      .pdf-back-button:focus {
+        color: var(--main-color);
+        text-decoration: none;
+        background-color: var(--button-hover-color);
+        outline: var(--toolbar-outline);
+      }
+    </style>
 
     <script src="{{ url_for('static', filename='js/libs/viewer.js') }}" type="module"></script>
     <script type="text/javascript">
@@ -107,6 +127,7 @@ See https://github.com/adobe-type-tools/cmap-resources
           <div id="toolbarContainer">
             <div id="toolbarViewer" class="toolbarHorizontalGroup">
               <div id="toolbarViewerLeft" class="toolbarHorizontalGroup">
+                <a id="back-button" class="pdf-back-button" href="{{ url_for('web.index') }}" title="{{_('Back')}}">{{_('Back')}}</a>
                 <button
                   id="viewsManagerToggleButton"
                   class="toolbarButton"
