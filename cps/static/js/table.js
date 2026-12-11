@@ -1145,7 +1145,7 @@ function singlecheckboxFormatter(value, row){
 }
 
 function ratingFormatter(value, __) {
-    if (value === 0) {
+    if (Number(value) === 0) {
         return "";
     }
     return (value/2);
