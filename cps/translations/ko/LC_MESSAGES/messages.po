@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Calibre-Web\n"
 "Report-Msgid-Bugs-To: https://github.com/janeczku/calibre-web\n"
-"POT-Creation-Date: 2026-12-06 09:04+0100\n"
+"POT-Creation-Date: 2026-12-08 06:15+0100\n"
 "PO-Revision-Date: 2024-11-01 17:50+0900\n"
 "Last-Translator: limeade23 <admin@limeade.me>\n"
 "Language: ko\n"
@@ -42,8 +42,8 @@ msgstr "알 수 없는 명령입니다."
 msgid "Success! Books queued for Metadata Backup, please check Tasks for result"
 msgstr "메타데이터 백업이 작업에 추가되었습니다. 작업 결과를 확인해주세요."
 
-#: cps/admin.py:213 cps/editbooks.py:838 cps/editbooks.py:892
-#: cps/editbooks.py:1583
+#: cps/admin.py:213 cps/editbooks.py:846 cps/editbooks.py:900
+#: cps/editbooks.py:1601
 #: cps/themes/caliblur/templates/remote_login_verify.html:9
 #: cps/themes/caliblur/templates/remote_login_verify.html:11
 #: cps/themes/standard/templates/remote_login_verify.html:9
@@ -64,8 +64,8 @@ msgstr "기본 설정"
 msgid "UI Configuration"
 msgstr "UI 설정"
 
-#: cps/admin.py:320 cps/admin.py:1011 cps/db.py:809 cps/search.py:150
-#: cps/web.py:454 cps/web.py:768
+#: cps/admin.py:320 cps/admin.py:970 cps/admin.py:1041 cps/admin.py:1081
+#: cps/db.py:809 cps/search.py:150 cps/web.py:454 cps/web.py:768
 #, python-format
 msgid "Custom Column No.%(column)d does not exist in calibre database"
 msgstr "사용자 정의 항목 %(column)d이(가) calibre 데이터베이스에 없습니다."
@@ -77,12 +77,14 @@ msgstr "사용자 관리"
 
 #: cps/admin.py:383 cps/opds.py:571 cps/themes/caliblur/templates/grid.html:14
 #: cps/themes/caliblur/templates/list.html:38
+#: cps/themes/caliblur/templates/logviewer.html:36
 #: cps/themes/standard/templates/grid.html:15
 #: cps/themes/standard/templates/list.html:13
+#: cps/themes/standard/templates/logviewer.html:42
 msgid "All"
 msgstr "모두"
 
-#: cps/admin.py:406 cps/admin.py:1466
+#: cps/admin.py:406 cps/admin.py:1536
 msgid "User not found"
 msgstr "사용자를 찾을 수 없습니다."
 
@@ -91,10 +93,10 @@ msgstr "사용자를 찾을 수 없습니다."
 msgid "{} users deleted successfully"
 msgstr "{} 사용자를 삭제했습니다."
 
-#: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:130
+#: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:131
 #: cps/themes/caliblur/templates/user_edit.html:46
 #: cps/themes/caliblur/templates/user_table.html:81
-#: cps/themes/standard/templates/config_view_edit.html:130
+#: cps/themes/standard/templates/config_view_edit.html:131
 #: cps/themes/standard/templates/user_edit.html:51
 #: cps/themes/standard/templates/user_table.html:81
 msgid "Show All"
@@ -104,7 +106,7 @@ msgstr "모두 보기"
 msgid "Malformed request"
 msgstr "잘못된 요청입니다."
 
-#: cps/admin.py:482 cps/admin.py:2169
+#: cps/admin.py:482 cps/admin.py:2252
 msgid "Guest Name can't be changed"
 msgstr "게스트 이름은 변경할 수 없습니다."
 
@@ -112,7 +114,7 @@ msgstr "게스트 이름은 변경할 수 없습니다."
 msgid "Guest can't have this role"
 msgstr "게스트는 가질 수 없는 권한입니다."
 
-#: cps/admin.py:506 cps/admin.py:2123
+#: cps/admin.py:506 cps/admin.py:2206
 msgid "No admin user remaining, can't remove admin role"
 msgstr "남아있는 관리자가 없어 권한을 삭제할 수 없습니다."
 
@@ -149,87 +151,91 @@ msgstr "제공된 책의 언어가 올바르지 않습니다."
 msgid "Parameter not found"
 msgstr "매개변수를 찾을 수 없습니다."
 
-#: cps/admin.py:583
+#: cps/admin.py:584
 msgid "Invalid Read Column"
 msgstr "읽음 상태가 올바르지 않습니다."
 
-#: cps/admin.py:589
+#: cps/admin.py:590
 msgid "Invalid Restricted Column"
 msgstr "표시 제한이 올바르지 않습니다."
 
-#: cps/admin.py:595
+#: cps/admin.py:596
 msgid "Invalid Theme"
-msgstr ""
+msgstr "잘못된 테마입니다."
 
-#: cps/admin.py:613 cps/admin.py:1994
+#: cps/admin.py:614 cps/admin.py:2077
 msgid "Calibre-Web configuration updated"
 msgstr "Calibre-Web 설정이 변경되었습니다."
 
-#: cps/admin.py:625
+#: cps/admin.py:616
+msgid "View restrictions may contain invalid values after changing the restricted Calibre column."
+msgstr "제한된 Calibre 열을 변경한 후 보기 제한 사항에 유효하지 않은 값이 포함될 수 있습니다."
+
+#: cps/admin.py:629
 msgid "Do you really want to delete the Kobo Token?"
 msgstr "Kobo 토큰을 삭제하시겠습니까?"
 
-#: cps/admin.py:627
+#: cps/admin.py:631
 msgid "Do you really want to delete this domain?"
 msgstr "이 도메인을 삭제하시겠습니까?"
 
-#: cps/admin.py:629
+#: cps/admin.py:633
 msgid "Do you really want to delete this user?"
 msgstr "이 사용자를 삭제하시겠습니까?"
 
-#: cps/admin.py:631
+#: cps/admin.py:635
 msgid "Do you really want to delete this book?"
 msgstr "이 책을 삭제하시겠습니까?"
 
-#: cps/admin.py:633
+#: cps/admin.py:637
 msgid "Are you sure you want to delete this shelf?"
 msgstr "이 서재를 삭제하시겠습니까?"
 
-#: cps/admin.py:635
+#: cps/admin.py:639
 msgid "Are you sure you want to change locales of selected user(s)?"
 msgstr "선택한 사용자의 언어를 변경하시겠습니까?"
 
-#: cps/admin.py:637
+#: cps/admin.py:641
 msgid "Are you sure you want to change visible book languages for selected user(s)?"
 msgstr "선택한 사용자에 대해 표시되는 책 언어를 변경하시겠습니까?"
 
-#: cps/admin.py:639
+#: cps/admin.py:643
 msgid "Are you sure you want to change the selected role for the selected user(s)?"
 msgstr "선택한 사용자의 권한을 변경하시겠습니까?"
 
-#: cps/admin.py:641
+#: cps/admin.py:645
 msgid "Are you sure you want to change the archive status for the selected book(s)?"
 msgstr "선택한 책의 숨김 상태를 변경하시겠습니까?"
 
-#: cps/admin.py:643
+#: cps/admin.py:647
 msgid "Are you sure you want to change the read status for the selected book(s)?"
 msgstr "선택한 책의 읽음 상태를 변경하시겠습니까?"
 
-#: cps/admin.py:645
+#: cps/admin.py:649
 msgid "Are you sure you want to change the selected restrictions for the selected user(s)?"
 msgstr "선택한 사용자의 제한을 변경하시겠습니까?"
 
-#: cps/admin.py:647
+#: cps/admin.py:651
 msgid "Are you sure you want to change the selected visibility restrictions for the selected user(s)?"
 msgstr "선택한 사용자의 표시 제한을 변경하시겠습니까?"
 
-#: cps/admin.py:650
+#: cps/admin.py:654
 msgid "Are you sure you want to change shelf sync behavior for the selected user(s)?"
 msgstr "선택한 사용자의 서재 동기화 설정을 변경하시겠습니까?"
 
-#: cps/admin.py:652
+#: cps/admin.py:656
 msgid "Are you sure you want to change Calibre library location?"
 msgstr "Calibre 라이브러리 경로를 변경하시겠습니까?"
 
-#: cps/admin.py:654
+#: cps/admin.py:658
 msgid "Calibre-Web will search for updated Covers and update Cover Thumbnails, this may take a while?"
 msgstr "Calibre-Web이 새로운 썸네일로 갱신합니다. 시간이 걸릴 수 있습니다."
 
-#: cps/admin.py:657
+#: cps/admin.py:661
 msgid "Are you sure you want delete Calibre-Web's sync database to force a full sync with your Kobo Reader?"
 msgstr "Kobo Reader와 전체 동기화를 강제하기 위해 Calibre-Web의 동기화 데이터베이스를 삭제하시겠습니까?"
 
-#: cps/admin.py:900 cps/admin.py:906 cps/admin.py:916 cps/admin.py:926
+#: cps/admin.py:909 cps/admin.py:915 cps/admin.py:925 cps/admin.py:935
 #: cps/themes/caliblur/templates/modal_dialogs.html:29
 #: cps/themes/caliblur/templates/user_table.html:41
 #: cps/themes/caliblur/templates/user_table.html:58
@@ -239,7 +245,7 @@ msgstr "Kobo Reader와 전체 동기화를 강제하기 위해 Calibre-Web의 �
 msgid "Deny"
 msgstr "거부"
 
-#: cps/admin.py:902 cps/admin.py:908 cps/admin.py:918 cps/admin.py:928
+#: cps/admin.py:911 cps/admin.py:917 cps/admin.py:927 cps/admin.py:937
 #: cps/themes/caliblur/templates/modal_dialogs.html:28
 #: cps/themes/caliblur/templates/user_table.html:44
 #: cps/themes/caliblur/templates/user_table.html:61
@@ -249,351 +255,360 @@ msgstr "거부"
 msgid "Allow"
 msgstr "허용"
 
-#: cps/admin.py:961
+#: cps/admin.py:998
 #, python-brace-format
 msgid "{} sync entries deleted"
 msgstr "{} 동기화 항목이 삭제되었습니다."
 
-#: cps/admin.py:1002
+#: cps/admin.py:1034 cps/admin.py:1072
 msgid "Tag not found"
 msgstr "태그를 찾을 수 없습니다."
 
-#: cps/admin.py:1020
+#: cps/admin.py:1046
+msgid "Custom Column value not found"
+msgstr "사용자 지정 열 값을 찾을 수 없습니다."
+
+#: cps/admin.py:1090
 msgid "Invalid Action"
 msgstr "잘못된 작업입니다."
 
-#: cps/admin.py:1143
+#: cps/admin.py:1213
 #, python-format
 msgid "Invalid reverse proxy trusted IP/CIDR entry: %(entry)s"
-msgstr ""
+msgstr "신뢰할 수 있는 리버스 프록시 IP/CIDR 항목이 올바르지 않습니다: %(entry)s"
 
-#: cps/admin.py:1154
+#: cps/admin.py:1224
 #, python-format
 msgid "Invalid %(label)s: %(value)s"
-msgstr ""
+msgstr "%(label)s이(가) 올바르지 않습니다: %(value)s"
 
-#: cps/admin.py:1172
+#: cps/admin.py:1242
 msgid "client_secrets.json Is Not Configured For Web Application"
 msgstr "client_secrets.json이 웹 애플리케이션용으로 설정되지 않았습니다."
 
-#: cps/admin.py:1217
+#: cps/admin.py:1287
 msgid "Logfile Location is not Valid, Please Enter Correct Path"
 msgstr "로그 파일의 경로를 확인해주세요."
 
-#: cps/admin.py:1223
+#: cps/admin.py:1293
 msgid "Access Logfile Location is not Valid, Please Enter Correct Path"
 msgstr "액세스 로그 파일의 경로를 확인해주세요."
 
-#: cps/admin.py:1257
+#: cps/admin.py:1327
 msgid "Please Enter a LDAP Provider, Port, DN and User Object Identifier"
 msgstr "LDAP 공급자, 포트, DN 및 사용자 개체 식별자를 입력해주세요."
 
-#: cps/admin.py:1263
+#: cps/admin.py:1333
 msgid "Please Enter a LDAP Service Account and Password"
 msgstr "LDAP 서비스 계정과 비밀번호를 입력해주세요."
 
-#: cps/admin.py:1266
+#: cps/admin.py:1336
 msgid "Please Enter a LDAP Service Account"
 msgstr "LDAP 서비스 계정을 입력해주세요."
 
-#: cps/admin.py:1271
+#: cps/admin.py:1341
 #, python-format
 msgid "LDAP Group Object Filter Needs to Have One \"%s\" Format Identifier"
 msgstr "LDAP 그룹 개체 필터에는 하나의 \"%s\" 형식 식별자가 필요합니다."
 
-#: cps/admin.py:1273
+#: cps/admin.py:1343
 msgid "LDAP Group Object Filter Has Unmatched Parenthesis"
 msgstr "LDAP 그룹 개체 필터에 맞지 않는 괄호가 있습니다."
 
-#: cps/admin.py:1277
+#: cps/admin.py:1347
 #, python-format
 msgid "LDAP User Object Filter needs to Have One \"%s\" Format Identifier"
 msgstr "LDAP 사용자 개체 필터에는 하나의 \"%s\" 형식 식별자가 필요합니다."
 
-#: cps/admin.py:1279
+#: cps/admin.py:1349
 msgid "LDAP User Object Filter Has Unmatched Parenthesis"
 msgstr "LDAP 사용자 개체 필터에 맞지 않는 괄호가 있습니다."
 
-#: cps/admin.py:1286
+#: cps/admin.py:1356
 #, python-format
 msgid "LDAP Member User Filter needs to Have One \"%s\" Format Identifier"
 msgstr "LDAP 구성원 사용자 필터에는 하나의 \"%s\" 형식 식별자가 필요합니다."
 
-#: cps/admin.py:1288
+#: cps/admin.py:1358
 msgid "LDAP Member User Filter Has Unmatched Parenthesis"
 msgstr "LDAP 구성원 사용자 필터에 맞지 않는 괄호가 있습니다."
 
-#: cps/admin.py:1295
+#: cps/admin.py:1365
 msgid "LDAP CACertificate, Certificate or Key Location is not Valid, Please Enter Correct Path"
 msgstr "LDAP CA인증서, 인증서 또는 키 경로가 유효하지 않습니다."
 
-#: cps/admin.py:1326 cps/themes/caliblur/templates/admin.html:65
+#: cps/admin.py:1396 cps/themes/caliblur/templates/admin.html:65
 #: cps/themes/standard/templates/admin.html:71
 msgid "Add New User"
 msgstr "사용자 생성"
 
-#: cps/admin.py:1335 cps/themes/caliblur/templates/admin.html:89
+#: cps/admin.py:1405 cps/themes/caliblur/templates/admin.html:89
 #: cps/themes/standard/templates/admin.html:101
 msgid "Edit Email Server Settings"
 msgstr "이메일 서버 설정"
 
-#: cps/admin.py:1354
+#: cps/admin.py:1424
 msgid "Success! Gmail Account Verified."
 msgstr "Gmail 계정 인증에 성공했습니다."
 
-#: cps/admin.py:1374 cps/admin.py:1377 cps/admin.py:1770 cps/admin.py:1978
-#: cps/admin.py:2076 cps/admin.py:2197 cps/editbooks.py:170
-#: cps/editbooks.py:785 cps/editbooks.py:1537 cps/shelf.py:90 cps/shelf.py:144
+#: cps/admin.py:1444 cps/admin.py:1447 cps/admin.py:1840 cps/admin.py:2061
+#: cps/admin.py:2159 cps/admin.py:2280 cps/editbooks.py:170
+#: cps/editbooks.py:787 cps/editbooks.py:1555 cps/shelf.py:90 cps/shelf.py:144
 #: cps/shelf.py:194 cps/shelf.py:237 cps/shelf.py:287 cps/shelf.py:327
-#: cps/shelf.py:401 cps/shelf.py:519 cps/tasks/convert.py:162 cps/web.py:1611
+#: cps/shelf.py:401 cps/shelf.py:519 cps/tasks/convert.py:162 cps/web.py:1615
 #, python-format
 msgid "Oops! Database Error: %(error)s."
 msgstr "데이터베이스 오류가 발생했습니다: %(error)s."
 
-#: cps/admin.py:1384
+#: cps/admin.py:1454
 #, python-format
 msgid "Test e-mail queued for sending to %(email)s, please check Tasks for result"
 msgstr "%(email)s로 테스트 이메일을 전송했습니다."
 
-#: cps/admin.py:1387
+#: cps/admin.py:1457
 #, python-format
 msgid "There was an error sending the Test e-mail: %(res)s"
 msgstr "테스트 이메일 전송 중 오류가 발생했습니다: %(res)s"
 
-#: cps/admin.py:1389
+#: cps/admin.py:1459
 msgid "Please configure your e-mail address first..."
 msgstr "이메일 주소를 설정해주세요."
 
-#: cps/admin.py:1391
+#: cps/admin.py:1461
 msgid "Email Server Settings updated"
 msgstr "이메일 서버 설정이 변경되었습니다."
 
-#: cps/admin.py:1414 cps/themes/caliblur/templates/admin.html:134
+#: cps/admin.py:1484 cps/themes/caliblur/templates/admin.html:134
 #: cps/themes/standard/templates/admin.html:166
 msgid "Edit Scheduled Tasks Settings"
 msgstr "예약 작업 설정"
 
-#: cps/admin.py:1426
+#: cps/admin.py:1496
 msgid "Invalid start time for task specified"
 msgstr "작업 시작 시간이 올바르지 않습니다."
 
-#: cps/admin.py:1431
+#: cps/admin.py:1501
 msgid "Invalid duration for task specified"
 msgstr "작업 실행 시간이 올바르지 않습니다."
 
-#: cps/admin.py:1441
+#: cps/admin.py:1511
 msgid "Scheduled tasks settings updated"
 msgstr "예약 작업 설정이 변경되었습니다."
 
-#: cps/admin.py:1451 cps/admin.py:1497 cps/admin.py:1505 cps/admin.py:2193
+#: cps/admin.py:1521 cps/admin.py:1567 cps/admin.py:1575 cps/admin.py:2276
 #: cps/web.py:1350
 msgid "Oops! An unknown error occurred. Please try again later."
 msgstr "알 수 없는 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."
 
-#: cps/admin.py:1455
+#: cps/admin.py:1525
 msgid "Settings DB is not Writeable"
 msgstr "설정 데이터베이스에 반영할 수 없습니다."
 
-#: cps/admin.py:1485 cps/admin.py:2185
+#: cps/admin.py:1555 cps/admin.py:2268
 #, python-format
 msgid "Edit User %(nick)s"
 msgstr "사용자 %(nick)s 수정"
 
-#: cps/admin.py:1500
+#: cps/admin.py:1570
 msgid "Oops! Please configure the SMTP mail settings."
 msgstr "SMTP를 설정해주세요."
 
-#: cps/admin.py:1510
+#: cps/admin.py:1580
 #, python-format
 msgid "Success! Password reset instructions sent to %(user)s"
-msgstr ""
+msgstr "성공! 비밀번호 재설정 안내가 %(user)s(으)로 전송되었습니다."
 
-#: cps/admin.py:1522
+#: cps/admin.py:1592
 msgid "Logfile viewer"
 msgstr "로그 파일 보기"
 
-#: cps/admin.py:1588
+#: cps/admin.py:1658
 msgid "Requesting update package"
 msgstr "업데이트 패키지 요청 중"
 
-#: cps/admin.py:1589
+#: cps/admin.py:1659
 msgid "Downloading update package"
 msgstr "업데이트 패키지 다운로드 중"
 
-#: cps/admin.py:1590
+#: cps/admin.py:1660
 msgid "Unzipping update package"
 msgstr "업데이트 패키지 압축 해제 중"
 
-#: cps/admin.py:1591
+#: cps/admin.py:1661
 msgid "Replacing files"
 msgstr "파일 반영 중"
 
-#: cps/admin.py:1592
+#: cps/admin.py:1662
 msgid "Database connections are closed"
 msgstr "데이터베이스 연결이 종료됩니다."
 
-#: cps/admin.py:1593
+#: cps/admin.py:1663
 msgid "Stopping server"
 msgstr "서버를 중지하고 있습니다."
 
-#: cps/admin.py:1594
+#: cps/admin.py:1664
 msgid "Update finished, please press okay and reload page"
 msgstr "업데이트가 완료되었습니다. 확인을 누르고 페이지를 새로고침해주세요."
 
-#: cps/admin.py:1595 cps/admin.py:1596 cps/admin.py:1597 cps/admin.py:1598
-#: cps/admin.py:1599 cps/admin.py:1600
+#: cps/admin.py:1665 cps/admin.py:1666 cps/admin.py:1667 cps/admin.py:1668
+#: cps/admin.py:1669 cps/admin.py:1670
 msgid "Update failed:"
 msgstr "업데이트 실패: "
 
-#: cps/admin.py:1595 cps/updater.py:391 cps/updater.py:626 cps/updater.py:628
+#: cps/admin.py:1665 cps/updater.py:391 cps/updater.py:626 cps/updater.py:628
 msgid "HTTP Error"
 msgstr "HTTP 오류가 발생했습니다."
 
-#: cps/admin.py:1596 cps/updater.py:393 cps/updater.py:630
+#: cps/admin.py:1666 cps/updater.py:393 cps/updater.py:630
 msgid "Connection error"
 msgstr "연결 오류가 발생했습니다."
 
-#: cps/admin.py:1597 cps/updater.py:395 cps/updater.py:632
+#: cps/admin.py:1667 cps/updater.py:395 cps/updater.py:632
 msgid "Timeout while establishing connection"
 msgstr "연결 시도 중 시간이 초과되었습니다."
 
-#: cps/admin.py:1598 cps/updater.py:397 cps/updater.py:634
+#: cps/admin.py:1668 cps/updater.py:397 cps/updater.py:634
 msgid "General error"
 msgstr "오류가 발생했습니다."
 
-#: cps/admin.py:1599
+#: cps/admin.py:1669
 msgid "Update file could not be saved in temp dir"
 msgstr "임시 폴더에 업데이트 파일을 저장할 수 없습니다."
 
-#: cps/admin.py:1600
+#: cps/admin.py:1670
 msgid "Files could not be replaced during update"
 msgstr "업데이트 중 파일을 변경할 수 없습니다."
 
-#: cps/admin.py:1624
+#: cps/admin.py:1694
 msgid "Failed to extract at least One LDAP User"
 msgstr "최소 한 명의 LDAP 사용자 정보를 가져오지 못했습니다."
 
-#: cps/admin.py:1669
+#: cps/admin.py:1739
 msgid "Failed to Create at Least One LDAP User"
 msgstr "최소 한 명의 LDAP 사용자 정보를 생성하지 못했습니다."
 
-#: cps/admin.py:1682
+#: cps/admin.py:1752
 #, python-format
 msgid "Error: %(ldaperror)s"
 msgstr "오류: %(ldaperror)s"
 
-#: cps/admin.py:1686
+#: cps/admin.py:1756
 msgid "Error: No user returned in response of LDAP server"
 msgstr "오류: LDAP 서버에서 반환된 사용자가 없습니다."
 
-#: cps/admin.py:1722
+#: cps/admin.py:1792
 msgid "At Least One LDAP User Not Found in Database"
 msgstr "데이터베이스에서 찾을 수 없는 LDAP 사용자가 있습니다."
 
-#: cps/admin.py:1724
+#: cps/admin.py:1794
 #, python-brace-format
 msgid "{} User Successfully Imported"
 msgstr "{} 명의 사용자를 가져왔습니다."
 
-#: cps/admin.py:1782
+#: cps/admin.py:1852
 msgid "Books path not valid"
 msgstr "책 경로가 유효하지 않습니다."
 
-#: cps/admin.py:1788
+#: cps/admin.py:1858
 msgid "DB Location is not Valid, Please Enter Correct Path"
 msgstr "데이터베이스 경로가 유효하지 않습니다."
 
-#: cps/admin.py:1816
+#: cps/admin.py:1886
 msgid "DB is not Writeable"
 msgstr "데이터베이스에 쓰기 권한이 없습니다."
 
-#: cps/admin.py:1830
+#: cps/admin.py:1900
 msgid "Keyfile Location is not Valid, Please Enter Correct Path"
 msgstr "키 파일 경로가 유효하지 않습니다."
 
-#: cps/admin.py:1834
+#: cps/admin.py:1904
 msgid "Certfile Location is not Valid, Please Enter Correct Path"
 msgstr "인증서 파일 경로가 유효하지 않습니다."
 
-#: cps/admin.py:1858
+#: cps/admin.py:1920 cps/admin.py:1925
+#, python-format
+msgid "Kobo sync batch size has to be between 1 and %(max)d"
+msgstr "Kobo 동기화 배치 크기는 1에서 %(max)d 사이여야 합니다"
+
+#: cps/admin.py:1941
 msgid "Kepubify binary not found"
-msgstr ""
+msgstr "Kepubify 실행 파일을 찾을 수 없습니다."
 
-#: cps/admin.py:1907
+#: cps/admin.py:1990
 msgid "reverse proxy login header name"
-msgstr ""
+msgstr "리버스 프록시 로그인 헤더 이름"
 
-#: cps/admin.py:1917
+#: cps/admin.py:2000
 msgid "reverse proxy shared secret header name"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 헤더 이름"
 
-#: cps/admin.py:1926
+#: cps/admin.py:2009
 msgid "Please configure both reverse proxy shared secret header name and secret"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 헤더 이름과 비밀키를 모두 설정하세요."
 
-#: cps/admin.py:1930
+#: cps/admin.py:2013
 msgid "Please configure reverse proxy shared secret header name and secret or disable the feature"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 헤더 이름과 비밀키를 설정하거나 이 기능을 끄세요."
 
-#: cps/admin.py:1935
+#: cps/admin.py:2018
 msgid "Please configure at least one trusted reverse proxy IP or CIDR"
-msgstr ""
+msgstr "신뢰할 수 있는 리버스 프록시 IP 또는 CIDR을 하나 이상 설정하세요."
 
-#: cps/admin.py:1959
+#: cps/admin.py:2042
 msgid "Password length has to be between 1 and 40"
 msgstr "비밀번호는 1~40자 사이로 입력해주세요."
 
-#: cps/admin.py:1970 cps/helper.py:1073
+#: cps/admin.py:2053 cps/helper.py:1073
 msgid "Please specify a valid UnRar directory"
-msgstr ""
+msgstr "올바른 UnRar 폴더를 지정하세요."
 
-#: cps/admin.py:2017
+#: cps/admin.py:2100
 msgid "Database Settings updated"
 msgstr "데이터베이스 설정이 변경되었습니다."
 
-#: cps/admin.py:2025
+#: cps/admin.py:2108
 msgid "Database Configuration"
 msgstr "데이터베이스 설정"
 
-#: cps/admin.py:2040 cps/web.py:1320
+#: cps/admin.py:2123 cps/web.py:1320
 msgid "Oops! Please complete all fields."
 msgstr "모든 항목을 입력해주세요."
 
-#: cps/admin.py:2049
+#: cps/admin.py:2132
 msgid "E-mail is not from valid domain"
 msgstr "이메일 주소가 올바르지 않습니다."
 
-#: cps/admin.py:2055
+#: cps/admin.py:2138
 msgid "Add new user"
 msgstr "새 사용자 생성"
 
-#: cps/admin.py:2066
+#: cps/admin.py:2149
 #, python-format
 msgid "User '%(user)s' created"
 msgstr "사용자 '%(user)s'이(가) 생성되었습니다."
 
-#: cps/admin.py:2072
+#: cps/admin.py:2155
 msgid "Oops! An account already exists for this Email. or name."
 msgstr "이미 등록된 이메일 주소 또는 이름입니다."
 
-#: cps/admin.py:2102
+#: cps/admin.py:2185
 #, python-format
 msgid "User '%(nick)s' deleted"
 msgstr "사용자 '%(nick)s'이(가) 삭제되었습니다."
 
-#: cps/admin.py:2105
+#: cps/admin.py:2188
 msgid "Can't delete Guest User"
 msgstr "게스트 사용자는 삭제할 수 없습니다."
 
-#: cps/admin.py:2108
+#: cps/admin.py:2191
 msgid "No admin user remaining, can't delete user"
 msgstr "남은 관리자가 없어 사용자를 삭제할 수 없습니다."
 
-#: cps/admin.py:2163 cps/web.py:1560
+#: cps/admin.py:2246 cps/web.py:1564
 msgid "Email can't be empty and has to be a valid Email"
 msgstr "이메일 주소는 비워둘 수 없고, 올바른 형식이어야 합니다."
 
-#: cps/admin.py:2189
+#: cps/admin.py:2272
 #, python-format
 msgid "User '%(nick)s' updated"
 msgstr "사용자 '%(nick)s'의 정보를 수정했습니다."
@@ -619,11 +634,11 @@ msgstr "설치되지 않았습니다."
 msgid "Execution permissions missing"
 msgstr "실행 권한이 없습니다."
 
-#: cps/db.py:1136 cps/themes/caliblur/templates/config_edit.html:219
-#: cps/themes/caliblur/templates/config_view_edit.html:61
+#: cps/db.py:1136 cps/themes/caliblur/templates/config_edit.html:223
+#: cps/themes/caliblur/templates/config_view_edit.html:62
 #: cps/themes/caliblur/templates/email_edit.html:43
-#: cps/themes/standard/templates/config_edit.html:219
-#: cps/themes/standard/templates/config_view_edit.html:61
+#: cps/themes/standard/templates/config_edit.html:223
+#: cps/themes/standard/templates/config_view_edit.html:62
 #: cps/themes/standard/templates/email_edit.html:49 cps/web.py:583
 #: cps/web.py:617 cps/web.py:662 cps/web.py:702 cps/web.py:729 cps/web.py:1015
 #: cps/web.py:1045 cps/web.py:1090 cps/web.py:1118 cps/web.py:1157
@@ -641,11 +656,11 @@ msgstr "변환할 원본 또는 대상 파일 형식이 지정되지 않았습�
 
 #: cps/editbooks.py:189 cps/editbooks.py:197
 msgid "Source format for conversion not supported"
-msgstr ""
+msgstr "변환을 지원하지 않는 원본 파일 형식입니다."
 
 #: cps/editbooks.py:201
 msgid "Destination format for conversion not supported"
-msgstr ""
+msgstr "변환을 지원하지 않는 대상 파일 형식입니다."
 
 #: cps/editbooks.py:209
 #, python-format
@@ -659,7 +674,7 @@ msgstr "책 변환 중 오류가 발생했습니다: %(res)s"
 
 #: cps/editbooks.py:262
 msgid "Invalid request"
-msgstr ""
+msgstr "잘못된 요청입니다."
 
 #: cps/editbooks.py:320
 msgid "Changes successfully applied"
@@ -670,101 +685,106 @@ msgid "Value is missing on request"
 msgstr "요청에서 누락된 값이 있습니다."
 
 #: cps/editbooks.py:342 cps/editbooks.py:349 cps/editbooks.py:656
-#: cps/editbooks.py:1189 cps/web.py:550 cps/web.py:1652 cps/web.py:1698
-#: cps/web.py:1748
+#: cps/editbooks.py:1197 cps/web.py:550 cps/web.py:1656 cps/web.py:1702
+#: cps/web.py:1752
 msgid "Oops! Selected book is unavailable. File does not exist or is not accessible"
 msgstr "선택한 책을 사용할 수 없습니다. 파일이 없거나 접근할 수 없습니다."
 
-#: cps/editbooks.py:703 cps/editbooks.py:1566
+#: cps/editbooks.py:703 cps/editbooks.py:1584
 msgid "User has no rights to upload cover"
 msgstr "표지 업로드 권한이 없습니다."
 
-#: cps/editbooks.py:724 cps/editbooks.py:978
+#: cps/editbooks.py:726 cps/editbooks.py:986
 msgid "Identifiers are not Case Sensitive, Overwriting Old Identifier"
 msgstr "식별자는 대소문자 구분 없이 덮어씁니다."
 
-#: cps/editbooks.py:739 cps/editbooks.py:952 cps/editbooks.py:1325
+#: cps/editbooks.py:741 cps/editbooks.py:960 cps/editbooks.py:1333
 #, python-format
 msgid "'%(langname)s' is not a valid language"
 msgstr "'%(langname)s'은(는) 올바른 언어가 아닙니다."
 
-#: cps/editbooks.py:767
+#: cps/editbooks.py:769
 msgid "Metadata successfully updated"
 msgstr "메타데이터가 업데이트되었습니다."
 
-#: cps/editbooks.py:790
+#: cps/editbooks.py:792
 #, python-brace-format
 msgid "Error editing book: {}"
 msgstr "책 편집 중 오류가 발생했습니다: {}"
 
-#: cps/editbooks.py:896
+#: cps/editbooks.py:904
 msgid "Uploaded book probably exists in the library, consider to change before upload new: "
 msgstr "업로드된 책이 이미 존재하는 것 같습니다. 확인이 필요합니다: "
 
-#: cps/editbooks.py:990 cps/editbooks.py:1483
+#: cps/editbooks.py:998 cps/editbooks.py:1491
 msgid "File type isn't allowed to be uploaded to this server"
 msgstr "업로드할 수 없는 파일 형식입니다."
 
-#: cps/editbooks.py:996 cps/editbooks.py:1494
+#: cps/editbooks.py:1004 cps/editbooks.py:1502
 #, python-format
 msgid "File extension '%(ext)s' is not allowed to be uploaded to this server"
 msgstr "파일 확장자 '%(ext)s'은(는) 서버에 업로드할 수 없습니다"
 
-#: cps/editbooks.py:1000 cps/editbooks.py:1499
+#: cps/editbooks.py:1008 cps/editbooks.py:1507
 msgid "File to be uploaded must have an extension"
 msgstr "확장자가 없는 파일은 업로드할 수 없습니다."
 
-#: cps/editbooks.py:1009
+#: cps/editbooks.py:1017
 #, python-format
 msgid "File %(filename)s could not saved to temp dir"
 msgstr "파일 %(filename)s을(를) 임시 폴더에 저장할 수 없습니다."
 
-#: cps/editbooks.py:1029
+#: cps/editbooks.py:1037
 #, python-format
 msgid "Failed to Move Cover File %(file)s: %(error)s"
 msgstr "표지 파일 %(file)s을(를) 이동하지 못했습니다 :%(error)s"
 
-#: cps/editbooks.py:1084
+#: cps/editbooks.py:1092
 msgid "Book Format Successfully Deleted"
 msgstr "해당 파일 형식이 삭제되었습니다."
 
-#: cps/editbooks.py:1087 cps/editbooks.py:1104
+#: cps/editbooks.py:1095 cps/editbooks.py:1112
 msgid "Book Successfully Deleted"
 msgstr "책이 삭제되었습니다."
 
-#: cps/editbooks.py:1108
+#: cps/editbooks.py:1116
 msgid "You are missing permissions to delete books"
 msgstr "삭제 권한이 없습니다."
 
-#: cps/editbooks.py:1182
+#: cps/editbooks.py:1190
 #, python-brace-format
 msgid "Book with id \"{}\" could not be deleted: not found"
 msgstr "책 (\"{}\")을 찾을 수 없습니다."
 
-#: cps/editbooks.py:1224
+#: cps/editbooks.py:1232
 msgid "edit metadata"
 msgstr "메타데이터 편집"
 
-#: cps/editbooks.py:1286
+#: cps/editbooks.py:1294
 #, python-format
 msgid "Seriesindex: %(seriesindex)s is not a valid number, skipping"
 msgstr "시리즈 순서 %(seriesindex)s은(는) 올바르지 않아 건너뜁니다."
 
-#: cps/editbooks.py:1488
+#: cps/editbooks.py:1496
 msgid "User has no rights to upload additional file formats"
 msgstr "추가 파일 형식을 업로드할 권한이 없습니다."
 
-#: cps/editbooks.py:1512
+#: cps/editbooks.py:1515
+#, python-format
+msgid "Format %(ext)s already exists for this book, delete it before uploading a new one"
+msgstr "이 책에는 %(ext)s 형식이 이미 있습니다. 새 형식을 업로드하기 전에 삭제하세요"
+
+#: cps/editbooks.py:1534
 #, python-format
 msgid "Failed to create path %(path)s (Permission denied)."
 msgstr "쓰기 권한이 없어 %(path)s 경로 생성에 실패했습니다."
 
-#: cps/editbooks.py:1519
+#: cps/editbooks.py:1541
 #, python-format
 msgid "Failed to store file %(file)s."
 msgstr "%(file)s 파일 저장에 실패했습니다."
 
-#: cps/editbooks.py:1544
+#: cps/editbooks.py:1562
 #, python-format
 msgid "File format %(ext)s added to %(book)s"
 msgstr "파일 형식 %(ext)s이(가) %(book)s에 추가되었습니다"
@@ -831,33 +851,33 @@ msgstr "테스트 이메일"
 #: cps/helper.py:128 cps/helper.py:152
 #, python-format
 msgid "Hi %(name)s!"
-msgstr ""
+msgstr "%(name)s님, 안녕하세요!"
 
 #: cps/helper.py:130
 msgid "Your account at Calibre-Web has been created."
-msgstr ""
+msgstr "Calibre-Web 계정이 만들어졌습니다."
 
 #: cps/helper.py:131
 msgid "Please log in using the following information:"
-msgstr ""
+msgstr "아래 정보로 로그인하세요:"
 
 #: cps/helper.py:132
 #, python-format
 msgid "Username: %(name)s"
-msgstr ""
+msgstr "사용자 이름: %(name)s"
 
 #: cps/helper.py:133
 #, python-format
 msgid "Password: %(password)s"
-msgstr ""
+msgstr "비밀번호: %(password)s"
 
 #: cps/helper.py:134
 msgid "Don't forget to change your password after your first login."
-msgstr ""
+msgstr "처음 로그인한 뒤에는 꼭 비밀번호를 변경하세요."
 
 #: cps/helper.py:135 cps/helper.py:157
 msgid "Regards"
-msgstr ""
+msgstr "안부 전합니다"
 
 #: cps/helper.py:137
 msgid "Get Started with Calibre-Web"
@@ -870,24 +890,24 @@ msgstr "사용자 %(name)s 가입 안내 이메일"
 
 #: cps/helper.py:153
 msgid "You requested a password reset for your Calibre-Web account."
-msgstr ""
+msgstr "Calibre-Web 계정의 비밀번호 재설정을 요청하셨습니다."
 
 #: cps/helper.py:154
 msgid "Use the following link to set a new password:"
-msgstr ""
+msgstr "다음 링크를 사용하여 새 비밀번호를 설정하세요."
 
 #: cps/helper.py:156
 msgid "If you did not request this, you can ignore this email."
-msgstr ""
+msgstr "이 요청을 하신 적이 없다면 이 이메일을 무시하셔도 됩니다."
 
 #: cps/helper.py:159
 msgid "Reset your Calibre-Web password"
-msgstr ""
+msgstr "Calibre-Web 비밀번호 재설정"
 
 #: cps/helper.py:166
 #, python-format
 msgid "Password reset email for user: %(name)s"
-msgstr ""
+msgstr "사용자 비밀번호 재설정 이메일: %(name)s"
 
 #: cps/helper.py:177 cps/helper.py:183
 #, python-format
@@ -1057,73 +1077,63 @@ msgstr "Kobo 설정"
 msgid "Register with %(provider)s"
 msgstr "%(provider)s로 가입"
 
-#: cps/oauth_bb.py:140
+#: cps/oauth_bb.py:145
 #, python-format
 msgid "This %(oauth)s account is already linked to a different user"
-msgstr ""
+msgstr "이 %(oauth)s 계정은 이미 다른 사용자와 연결되어 있습니다."
 
-#: cps/oauth_bb.py:147 cps/remotelogin.py:150
+#: cps/oauth_bb.py:152 cps/remotelogin.py:150
 #, python-format
 msgid "Success! You are now logged in as: %(nickname)s"
 msgstr "%(nickname)s로 로그인했습니다."
 
-#: cps/oauth_bb.py:157
+#: cps/oauth_bb.py:162
 #, python-format
 msgid "Link to %(oauth)s Succeeded"
 msgstr "%(oauth)s에 성공적으로 연결되었습니다."
 
-#: cps/oauth_bb.py:164
+#: cps/oauth_bb.py:169
 msgid "Login failed, No User Linked With OAuth Account"
 msgstr "로그인에 실패했습니다. OAuth 계정과 연결된 사용자가 없습니다."
 
-#: cps/oauth_bb.py:206
+#: cps/oauth_bb.py:211
 #, python-format
 msgid "Unlink to %(oauth)s Succeeded"
 msgstr "%(oauth)s에 연결 해제에 성공했습니다."
 
-#: cps/oauth_bb.py:211
+#: cps/oauth_bb.py:216
 #, python-format
 msgid "Unlink to %(oauth)s Failed"
 msgstr "%(oauth)s에 연결 해제에 실패했습니다."
 
-#: cps/oauth_bb.py:214
+#: cps/oauth_bb.py:219
 #, python-format
 msgid "Not Linked to %(oauth)s"
 msgstr "%(oauth)s에 연결되지 않았습니다."
 
-#: cps/oauth_bb.py:271
+#: cps/oauth_bb.py:276
 msgid "Failed to log in with GitHub."
 msgstr "GitHub 로그인에 실패했습니다."
 
-#: cps/oauth_bb.py:277
+#: cps/oauth_bb.py:282
 msgid "Failed to fetch user info from GitHub."
 msgstr "GitHub에서 사용자 정보를 가져오지 못했습니다."
 
-#: cps/oauth_bb.py:289
+#: cps/oauth_bb.py:294
 msgid "Failed to log in with Google."
 msgstr "Google 로그인에 실패했습니다."
 
-#: cps/oauth_bb.py:295
+#: cps/oauth_bb.py:300
 msgid "Failed to fetch user info from Google."
 msgstr "Google에서 사용자 정보를 가져오지 못했습니다."
 
-#: cps/oauth_bb.py:343
+#: cps/oauth_bb.py:351
 msgid "GitHub Oauth error, please retry later."
 msgstr "GitHub OAuth 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."
 
-#: cps/oauth_bb.py:346
-#, python-brace-format
-msgid "GitHub Oauth error: {}"
-msgstr "GitHub OAuth 오류가 발생했습니다: {}"
-
-#: cps/oauth_bb.py:367
+#: cps/oauth_bb.py:379
 msgid "Google Oauth error, please retry later."
 msgstr "Google OAuth 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."
-
-#: cps/oauth_bb.py:370
-#, python-brace-format
-msgid "Google Oauth error: {}"
-msgstr "Google OAuth 오류가 발생했습니다: {}"
 
 #: cps/opds.py:309
 #, python-brace-format
@@ -1150,7 +1160,7 @@ msgstr "로그인"
 
 #: cps/remotelogin.py:100
 msgid "Token already approved"
-msgstr ""
+msgstr "이미 승인된 토큰입니다."
 
 #: cps/remotelogin.py:108
 msgid "Success! Please return to your device"
@@ -1420,7 +1430,7 @@ msgstr "서재에서 제거되었습니다: %(sname)s"
 msgid "Sorry you are not allowed to remove a book from this shelf"
 msgstr "제거할 권한이 없습니다."
 
-#: cps/shelf.py:262 cps/themes/caliblur/templates/layout.html:150
+#: cps/shelf.py:262 cps/themes/caliblur/templates/layout.html:159
 #: cps/themes/standard/templates/layout.html:129
 msgid "Create a Shelf"
 msgstr "서재 생성"
@@ -1614,7 +1624,7 @@ msgstr "파일 형식 목록"
 
 #: cps/web.py:1287
 msgid "Book format not supported"
-msgstr ""
+msgstr "지원하지 않는 파일 형식입니다."
 
 #: cps/web.py:1289
 msgid "Please configure the SMTP mail settings first..."
@@ -1649,19 +1659,19 @@ msgstr "인증 이메일을 발송했습니다."
 #: cps/themes/caliblur/templates/reset_password.html:4
 #: cps/themes/standard/templates/reset_password.html:7 cps/web.py:1397
 msgid "Reset Password"
-msgstr ""
+msgstr "비밀번호 변경"
 
 #: cps/web.py:1412 cps/web.py:1429
 msgid "The password reset link is invalid or has expired."
-msgstr ""
+msgstr "비밀번호 재설정 링크가 유효하지 않거나 만료되었습니다."
 
 #: cps/web.py:1419
 msgid "Please enter a new password."
-msgstr ""
+msgstr "새 비밀번호를 입력하십시오. "
 
 #: cps/web.py:1422
 msgid "Passwords do not match."
-msgstr ""
+msgstr "비밀번호가 일치하지 않습니다."
 
 #: cps/web.py:1446
 msgid "An unknown error occurred. Please try again later."
@@ -1669,7 +1679,7 @@ msgstr "알 수 없는 오류가 발생했습니다. 나중에 다시 시도해 
 
 #: cps/web.py:1449
 msgid "Your password has been updated. Please log in."
-msgstr ""
+msgstr "비밀번호가 업데이트되었습니다. 로그인하세요."
 
 #: cps/web.py:1461 cps/web.py:1475
 msgid "Cannot activate LDAP authentication"
@@ -1690,29 +1700,33 @@ msgstr "'%(nickname)s'(으)로 대체 로그인했습니다. LDAP 서버에 연�
 msgid "Could not login: %(message)s"
 msgstr "로그인할 수 없습니다: %(message)s"
 
-#: cps/web.py:1500 cps/web.py:1525
+#: cps/web.py:1500 cps/web.py:1529
 msgid "Wrong Username or Password"
 msgstr "사용자 이름 또는 비밀번호가 올바르지 않습니다."
 
-#: cps/web.py:1513
-msgid "If the username exists, you will receive an email with password reset instructions."
-msgstr ""
+#: cps/web.py:1505
+msgid "Please enter valid username to reset password"
+msgstr "비밀번호를 재설정하려면 올바른 사용자 이름을 입력하세요."
 
-#: cps/web.py:1521
+#: cps/web.py:1517
+msgid "If the username exists, you will receive an email with password reset instructions."
+msgstr "사용자 이름이 존재하는 경우, 비밀번호 재설정 안내가 담긴 이메일을 받게 됩니다."
+
+#: cps/web.py:1525
 #, python-format
 msgid "You are now logged in as: '%(nickname)s'"
 msgstr "'%(nickname)s'로 로그인했습니다."
 
-#: cps/web.py:1586 cps/web.py:1636
+#: cps/web.py:1590 cps/web.py:1640
 #, python-format
 msgid "%(name)s's Profile"
 msgstr "%(name)s 프로필"
 
-#: cps/web.py:1602
+#: cps/web.py:1606
 msgid "Success! Profile Updated"
 msgstr "프로필이 업데이트되었습니다."
 
-#: cps/web.py:1606
+#: cps/web.py:1610
 msgid "Oops! An account already exists for this Email."
 msgstr "이미 등록된 이메일 주소입니다."
 
@@ -1746,7 +1760,7 @@ msgstr "알 수 없는 오류로 변환에 실패했습니다."
 #: cps/tasks/convert.py:230
 #, python-format
 msgid "Metadata export failed: %(error)s"
-msgstr ""
+msgstr "메타데이터 내보내기에 실패했습니다: %(error)s"
 
 #: cps/tasks/convert.py:241
 #, python-format
@@ -1813,7 +1827,7 @@ msgstr "표지 썸네일 캐시를 삭제합니다."
 msgid "Upload"
 msgstr "업로드"
 
-#: cps/templates/feed.xml:22 cps/themes/caliblur/templates/layout.html:177
+#: cps/templates/feed.xml:22 cps/themes/caliblur/templates/layout.html:186
 #: cps/themes/standard/templates/basic_index.html:12
 #: cps/themes/standard/templates/layout.html:157
 msgid "Next"
@@ -1821,13 +1835,12 @@ msgstr "다음"
 
 #: cps/templates/feed.xml:131 cps/themes/caliblur/templates/detail.html:43
 #: cps/themes/caliblur/templates/detail.html:62
-#: cps/themes/caliblur/templates/layout.html:147
 #: cps/themes/caliblur/templates/listenmp3.html:207
 #: cps/themes/caliblur/templates/listenmp3.html:224
 #: cps/themes/caliblur/templates/search.html:24
 #: cps/themes/caliblur/templates/search.html:36
-#: cps/themes/standard/templates/detail.html:310
-#: cps/themes/standard/templates/detail.html:329
+#: cps/themes/standard/templates/detail.html:306
+#: cps/themes/standard/templates/detail.html:325
 #: cps/themes/standard/templates/layout.html:126
 #: cps/themes/standard/templates/listenmp3.html:206
 #: cps/themes/standard/templates/listenmp3.html:223
@@ -2098,9 +2111,9 @@ msgid "External Port"
 msgstr "외부 포트"
 
 #: cps/themes/caliblur/templates/admin.html:103
-#: cps/themes/caliblur/templates/config_view_edit.html:26
+#: cps/themes/caliblur/templates/config_view_edit.html:27
 #: cps/themes/standard/templates/admin.html:123
-#: cps/themes/standard/templates/config_view_edit.html:26
+#: cps/themes/standard/templates/config_view_edit.html:27
 msgid "Books per Page"
 msgstr "페이지당 표시 개수"
 
@@ -2131,33 +2144,33 @@ msgid "Reverse Proxy Login"
 msgstr "리버스 프록시 로그인"
 
 #: cps/themes/caliblur/templates/admin.html:110
-#: cps/themes/caliblur/templates/config_edit.html:170
+#: cps/themes/caliblur/templates/config_edit.html:174
 #: cps/themes/standard/templates/admin.html:130
-#: cps/themes/standard/templates/config_edit.html:170
+#: cps/themes/standard/templates/config_edit.html:174
 msgid "Reverse Proxy Header Name"
 msgstr "리버스 프록시 헤더 이름"
 
 #: cps/themes/caliblur/templates/admin.html:111
 #: cps/themes/standard/templates/admin.html:131
 msgid "Reverse Proxy Trusted IPs/CIDRs"
-msgstr ""
+msgstr "신뢰할 수 있는 리버스 프록시 IP/CIDR"
 
 #: cps/themes/caliblur/templates/admin.html:112
-#: cps/themes/caliblur/templates/config_edit.html:183
+#: cps/themes/caliblur/templates/config_edit.html:187
 #: cps/themes/standard/templates/admin.html:132
-#: cps/themes/standard/templates/config_edit.html:183
+#: cps/themes/standard/templates/config_edit.html:187
 msgid "Reverse Proxy Shared Secret Header Name"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 헤더 이름"
 
 #: cps/themes/caliblur/templates/admin.html:113
 #: cps/themes/standard/templates/admin.html:133
 msgid "Reverse Proxy Shared Secret Header"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 헤더"
 
 #: cps/themes/caliblur/templates/admin.html:114
 #: cps/themes/standard/templates/admin.html:134
 msgid "Reverse Proxy Shared Secret Configured"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 설정 여부"
 
 #: cps/themes/caliblur/templates/admin.html:117
 #: cps/themes/standard/templates/admin.html:141
@@ -2238,14 +2251,16 @@ msgid "View Logs"
 msgstr "로그 보기"
 
 #: cps/themes/caliblur/templates/admin.html:153
+#: cps/themes/caliblur/templates/admin.html:201
 #: cps/themes/standard/templates/admin.html:192
-msgid "Restart"
-msgstr "재시작"
+#: cps/themes/standard/templates/admin.html:248
+msgid "Restart Calibre-Web"
+msgstr "Calibre-Web 재시작"
 
 #: cps/themes/caliblur/templates/admin.html:154
 #: cps/themes/standard/templates/admin.html:195
-msgid "Shutdown"
-msgstr "종료"
+msgid "Shutdown Calibre-Web"
+msgstr "Calibre-Web 종료"
 
 #: cps/themes/caliblur/templates/admin.html:166
 #: cps/themes/standard/templates/admin.html:208
@@ -2273,14 +2288,9 @@ msgid "Check for Update"
 msgstr "업데이트 확인"
 
 #: cps/themes/caliblur/templates/admin.html:188
-#: cps/themes/standard/templates/admin.html:234
+#: cps/themes/standard/templates/admin.html:232
 msgid "Perform Update"
 msgstr "업데이트 실행"
-
-#: cps/themes/caliblur/templates/admin.html:201
-#: cps/themes/standard/templates/admin.html:250
-msgid "Restart Calibre-Web"
-msgstr ""
 
 #: cps/themes/caliblur/templates/admin.html:202
 #: cps/themes/caliblur/templates/admin.html:221
@@ -2288,13 +2298,13 @@ msgstr ""
 #: cps/themes/caliblur/templates/book_edit.html:238
 #: cps/themes/caliblur/templates/book_edit.html:257
 #: cps/themes/caliblur/templates/layout.html:80
-#: cps/themes/caliblur/templates/layout.html:189
-#: cps/themes/caliblur/templates/layout.html:193
+#: cps/themes/caliblur/templates/layout.html:198
+#: cps/themes/caliblur/templates/layout.html:202
 #: cps/themes/caliblur/templates/modal_dialogs.html:34
 #: cps/themes/caliblur/templates/user_edit.html:167
 #: cps/themes/caliblur/templates/user_edit.html:171
-#: cps/themes/standard/templates/admin.html:251
-#: cps/themes/standard/templates/admin.html:276
+#: cps/themes/standard/templates/admin.html:249
+#: cps/themes/standard/templates/admin.html:274
 #: cps/themes/standard/templates/book_edit.html:56
 #: cps/themes/standard/templates/book_edit.html:250
 #: cps/themes/standard/templates/book_edit.html:269
@@ -2309,17 +2319,17 @@ msgid "Close"
 msgstr "닫기"
 
 #: cps/themes/caliblur/templates/admin.html:205
-#: cps/themes/standard/templates/admin.html:254
+#: cps/themes/standard/templates/admin.html:252
 msgid "Are you sure you want to restart?"
 msgstr "재시작하시겠습니까?"
 
 #: cps/themes/caliblur/templates/admin.html:210
 #: cps/themes/caliblur/templates/admin.html:225
-#: cps/themes/caliblur/templates/admin.html:244
+#: cps/themes/caliblur/templates/admin.html:245
 #: cps/themes/caliblur/templates/config_db.html:82
-#: cps/themes/standard/templates/admin.html:261
-#: cps/themes/standard/templates/admin.html:282
-#: cps/themes/standard/templates/admin.html:305
+#: cps/themes/standard/templates/admin.html:259
+#: cps/themes/standard/templates/admin.html:280
+#: cps/themes/standard/templates/admin.html:303
 #: cps/themes/standard/templates/config_db.html:89
 msgid "OK"
 msgstr "예"
@@ -2328,8 +2338,8 @@ msgstr "예"
 #: cps/themes/caliblur/templates/admin.html:226
 #: cps/themes/caliblur/templates/book_edit.html:222
 #: cps/themes/caliblur/templates/config_db.html:64
-#: cps/themes/caliblur/templates/config_edit.html:424
-#: cps/themes/caliblur/templates/config_view_edit.html:170
+#: cps/themes/caliblur/templates/config_edit.html:428
+#: cps/themes/caliblur/templates/config_view_edit.html:171
 #: cps/themes/caliblur/templates/detail.html:329
 #: cps/themes/caliblur/templates/email_edit.html:70
 #: cps/themes/caliblur/templates/modal_dialogs.html:62
@@ -2339,8 +2349,8 @@ msgstr "예"
 #: cps/themes/caliblur/templates/remote_login_verify.html:16
 #: cps/themes/caliblur/templates/schedule_edit.html:45
 #: cps/themes/caliblur/templates/user_edit.html:154
-#: cps/themes/standard/templates/admin.html:264
-#: cps/themes/standard/templates/admin.html:285
+#: cps/themes/standard/templates/admin.html:262
+#: cps/themes/standard/templates/admin.html:283
 #: cps/themes/standard/templates/book_edit.html:231
 #: cps/themes/standard/templates/book_table.html:166
 #: cps/themes/standard/templates/book_table.html:185
@@ -2350,9 +2360,9 @@ msgstr "예"
 #: cps/themes/standard/templates/book_table.html:265
 #: cps/themes/standard/templates/book_table.html:329
 #: cps/themes/standard/templates/config_db.html:71
-#: cps/themes/standard/templates/config_edit.html:427
-#: cps/themes/standard/templates/config_view_edit.html:180
-#: cps/themes/standard/templates/detail.html:350
+#: cps/themes/standard/templates/config_edit.html:431
+#: cps/themes/standard/templates/config_view_edit.html:181
+#: cps/themes/standard/templates/detail.html:346
 #: cps/themes/standard/templates/modal_dialogs.html:71
 #: cps/themes/standard/templates/modal_dialogs.html:112
 #: cps/themes/standard/templates/modal_dialogs.html:136
@@ -2366,19 +2376,19 @@ msgid "Cancel"
 msgstr "취소"
 
 #: cps/themes/caliblur/templates/admin.html:220
-#: cps/themes/standard/templates/admin.html:275
+#: cps/themes/standard/templates/admin.html:273
 msgid "Stop Calibre-Web"
-msgstr ""
+msgstr "Calibre-Web 종료"
 
 #: cps/themes/caliblur/templates/admin.html:224
-#: cps/themes/standard/templates/admin.html:279
+#: cps/themes/standard/templates/admin.html:277
 msgid "Are you sure you want to shutdown?"
 msgstr "종료하시겠습니까?"
 
 #: cps/themes/caliblur/templates/admin.html:235
-#: cps/themes/standard/templates/admin.html:296
+#: cps/themes/standard/templates/admin.html:294
 msgid "Update Calibre-Web"
-msgstr ""
+msgstr "Calibre-Web 업데이트"
 
 #: cps/themes/caliblur/templates/book_edit.html:11
 #: cps/themes/caliblur/templates/modal_dialogs.html:46
@@ -2389,7 +2399,7 @@ msgstr "책 삭제"
 
 #: cps/themes/caliblur/templates/book_edit.html:15
 msgid "Delete Format"
-msgstr ""
+msgstr "파일 형식 삭제"
 
 #: cps/themes/caliblur/templates/book_edit.html:26
 #: cps/themes/standard/templates/book_edit.html:28
@@ -2450,8 +2460,8 @@ msgstr "다른 파일 형식 업로드"
 #: cps/themes/caliblur/templates/detail.html:91
 #: cps/themes/caliblur/templates/detail.html:92
 #: cps/themes/standard/templates/book_table.html:276
-#: cps/themes/standard/templates/detail.html:347
-#: cps/themes/standard/templates/detail.html:358
+#: cps/themes/standard/templates/detail.html:343
+#: cps/themes/standard/templates/detail.html:354
 msgid "Edit Metadata"
 msgstr "메타데이터 편집"
 
@@ -2601,16 +2611,16 @@ msgstr "메타데이터 가져오기"
 
 #: cps/themes/caliblur/templates/book_edit.html:221
 #: cps/themes/caliblur/templates/config_db.html:65
-#: cps/themes/caliblur/templates/config_edit.html:423
-#: cps/themes/caliblur/templates/config_view_edit.html:169
+#: cps/themes/caliblur/templates/config_edit.html:427
+#: cps/themes/caliblur/templates/config_view_edit.html:170
 #: cps/themes/caliblur/templates/email_edit.html:71
 #: cps/themes/caliblur/templates/schedule_edit.html:44
 #: cps/themes/caliblur/templates/shelf_order.html:45
 #: cps/themes/caliblur/templates/user_edit.html:156
 #: cps/themes/standard/templates/book_edit.html:228
 #: cps/themes/standard/templates/config_db.html:68
-#: cps/themes/standard/templates/config_edit.html:424
-#: cps/themes/standard/templates/config_view_edit.html:177
+#: cps/themes/standard/templates/config_edit.html:428
+#: cps/themes/standard/templates/config_view_edit.html:178
 #: cps/themes/standard/templates/email_edit.html:82
 #: cps/themes/standard/templates/schedule_edit.html:46
 #: cps/themes/standard/templates/shelf_edit.html:27
@@ -2823,468 +2833,473 @@ msgstr "알 수 없는 요청을 Kobo 스토어로 프록시 전달"
 msgid "Server External Port (for port forwarded API calls)"
 msgstr "서버 외부 포트 (포트 포워딩 API 호출용)"
 
-#: cps/themes/caliblur/templates/config_edit.html:147
-#: cps/themes/standard/templates/config_edit.html:147
-msgid "Use Goodreads"
-msgstr "Goodreads 사용"
+#: cps/themes/caliblur/templates/config_edit.html:143
+#: cps/themes/standard/templates/config_edit.html:143
+msgid "Number of items to sync at once (lower this if experiencing sync issues)"
+msgstr "한 번에 동기화할 항목 수(동기화 문제가 발생하면 이 값을 낮추세요)"
 
 #: cps/themes/caliblur/templates/config_edit.html:151
 #: cps/themes/standard/templates/config_edit.html:151
+msgid "Use Goodreads"
+msgstr "Goodreads 사용"
+
+#: cps/themes/caliblur/templates/config_edit.html:155
+#: cps/themes/standard/templates/config_edit.html:155
 msgid "Goodreads API Key"
 msgstr "Goodreads API 키"
 
-#: cps/themes/caliblur/templates/config_edit.html:157
-#: cps/themes/standard/templates/config_edit.html:157
+#: cps/themes/caliblur/templates/config_edit.html:161
+#: cps/themes/standard/templates/config_edit.html:161
 msgid "Google Books API Key"
 msgstr "Google Books API 키"
 
-#: cps/themes/caliblur/templates/config_edit.html:162
-#: cps/themes/standard/templates/config_edit.html:162
+#: cps/themes/caliblur/templates/config_edit.html:166
+#: cps/themes/standard/templates/config_edit.html:166
 msgid "Allow Reverse Proxy Authentication"
 msgstr "리버스 프록시 인증 허용"
 
-#: cps/themes/caliblur/templates/config_edit.html:166
-#: cps/themes/standard/templates/config_edit.html:166
+#: cps/themes/caliblur/templates/config_edit.html:170
+#: cps/themes/standard/templates/config_edit.html:170
 msgid "Security Warning"
-msgstr ""
+msgstr "보안 경고"
 
-#: cps/themes/caliblur/templates/config_edit.html:167
-#: cps/themes/standard/templates/config_edit.html:167
+#: cps/themes/caliblur/templates/config_edit.html:171
+#: cps/themes/standard/templates/config_edit.html:171
 msgid "Only enable this when Calibre-Web is reachable exclusively through a trusted reverse proxy. Never expose Calibre-Web directly to untrusted networks while reverse proxy authentication is enabled."
-msgstr ""
+msgstr "신뢰할 수 있는 리버스 프록시를 통해서만 Calibre-Web에 접속할 수 있을 때만 사용하세요. 리버스 프록시 인증을 사용하는 동안에는 Calibre-Web을 신뢰할 수 없는 네트워크에 직접 노출하지 마세요."
 
-#: cps/themes/caliblur/templates/config_edit.html:174
-#: cps/themes/standard/templates/config_edit.html:174
+#: cps/themes/caliblur/templates/config_edit.html:178
+#: cps/themes/standard/templates/config_edit.html:178
 msgid "Reverse Proxy Trusted IPs/CIDRs (Comma Separated)"
-msgstr ""
+msgstr "신뢰할 수 있는 리버스 프록시 IP/CIDR (쉼표로 구분)"
 
-#: cps/themes/caliblur/templates/config_edit.html:179
-#: cps/themes/standard/templates/config_edit.html:179
+#: cps/themes/caliblur/templates/config_edit.html:183
+#: cps/themes/standard/templates/config_edit.html:183
 msgid "Enable Reverse Proxy Shared Secret Header"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키 헤더 사용"
 
-#: cps/themes/caliblur/templates/config_edit.html:187
-#: cps/themes/standard/templates/config_edit.html:187
+#: cps/themes/caliblur/templates/config_edit.html:191
+#: cps/themes/standard/templates/config_edit.html:191
 msgid "Reverse Proxy Shared Secret"
-msgstr ""
+msgstr "리버스 프록시 공유 비밀키"
 
-#: cps/themes/caliblur/templates/config_edit.html:188
-#: cps/themes/caliblur/templates/config_edit.html:264
+#: cps/themes/caliblur/templates/config_edit.html:192
+#: cps/themes/caliblur/templates/config_edit.html:268
 #: cps/themes/caliblur/templates/email_edit.html:54
 #: cps/themes/caliblur/templates/user_edit.html:25
-#: cps/themes/standard/templates/config_edit.html:188
-#: cps/themes/standard/templates/config_edit.html:264
+#: cps/themes/standard/templates/config_edit.html:192
+#: cps/themes/standard/templates/config_edit.html:268
 #: cps/themes/standard/templates/email_edit.html:64
 #: cps/themes/standard/templates/user_edit.html:31
 msgid "Leave this field empty to keep the current password."
 msgstr "현재 비밀번호를 유지하려면 이 필드를 비워 두세요."
 
-#: cps/themes/caliblur/templates/config_edit.html:195
-#: cps/themes/standard/templates/config_edit.html:195
+#: cps/themes/caliblur/templates/config_edit.html:199
+#: cps/themes/standard/templates/config_edit.html:199
 msgid "Login type"
 msgstr "로그인 방식"
 
-#: cps/themes/caliblur/templates/config_edit.html:197
-#: cps/themes/standard/templates/config_edit.html:197
+#: cps/themes/caliblur/templates/config_edit.html:201
+#: cps/themes/standard/templates/config_edit.html:201
 msgid "Use Standard Authentication"
 msgstr "일반 인증 사용"
 
-#: cps/themes/caliblur/templates/config_edit.html:199
-#: cps/themes/standard/templates/config_edit.html:199
+#: cps/themes/caliblur/templates/config_edit.html:203
+#: cps/themes/standard/templates/config_edit.html:203
 msgid "Use LDAP Authentication"
 msgstr "LDAP 인증 사용"
 
-#: cps/themes/caliblur/templates/config_edit.html:202
-#: cps/themes/standard/templates/config_edit.html:202
+#: cps/themes/caliblur/templates/config_edit.html:206
+#: cps/themes/standard/templates/config_edit.html:206
 msgid "Use OAuth"
 msgstr "OAuth 사용"
 
-#: cps/themes/caliblur/templates/config_edit.html:209
-#: cps/themes/standard/templates/config_edit.html:209
+#: cps/themes/caliblur/templates/config_edit.html:213
+#: cps/themes/standard/templates/config_edit.html:213
 msgid "LDAP Server Host Name or IP Address"
 msgstr "LDAP 서버 호스트 이름 또는 IP 주소"
 
-#: cps/themes/caliblur/templates/config_edit.html:213
-#: cps/themes/standard/templates/config_edit.html:213
+#: cps/themes/caliblur/templates/config_edit.html:217
+#: cps/themes/standard/templates/config_edit.html:217
 msgid "LDAP Server Port"
 msgstr "LDAP 서버 포트"
 
-#: cps/themes/caliblur/templates/config_edit.html:217
-#: cps/themes/standard/templates/config_edit.html:217
+#: cps/themes/caliblur/templates/config_edit.html:221
+#: cps/themes/standard/templates/config_edit.html:221
 msgid "LDAP Encryption"
 msgstr "LDAP 암호화"
 
-#: cps/themes/caliblur/templates/config_edit.html:220
-#: cps/themes/standard/templates/config_edit.html:220
+#: cps/themes/caliblur/templates/config_edit.html:224
+#: cps/themes/standard/templates/config_edit.html:224
 msgid "TLS"
 msgstr "TLS"
 
-#: cps/themes/caliblur/templates/config_edit.html:221
-#: cps/themes/standard/templates/config_edit.html:221
+#: cps/themes/caliblur/templates/config_edit.html:225
+#: cps/themes/standard/templates/config_edit.html:225
 msgid "SSL"
 msgstr "SSL"
 
-#: cps/themes/caliblur/templates/config_edit.html:225
-#: cps/themes/standard/templates/config_edit.html:225
+#: cps/themes/caliblur/templates/config_edit.html:229
+#: cps/themes/standard/templates/config_edit.html:229
 msgid "LDAP CACertificate Path (Only needed for Client Certificate Authentication)"
 msgstr "LDAP CA 인증서 경로 (클라이언트 인증서 인증 시에만 필요)"
 
-#: cps/themes/caliblur/templates/config_edit.html:232
-#: cps/themes/standard/templates/config_edit.html:232
+#: cps/themes/caliblur/templates/config_edit.html:236
+#: cps/themes/standard/templates/config_edit.html:236
 msgid "LDAP Certificate Path (Only needed for Client Certificate Authentication)"
 msgstr "LDAP 인증서 경로 (클라이언트 인증서 인증 시에만 필요)"
 
-#: cps/themes/caliblur/templates/config_edit.html:239
-#: cps/themes/standard/templates/config_edit.html:239
+#: cps/themes/caliblur/templates/config_edit.html:243
+#: cps/themes/standard/templates/config_edit.html:243
 msgid "LDAP Keyfile Path (Only needed for Client Certificate Authentication)"
 msgstr "LDAP 키 파일 경로 (클라이언트 인증서 인증 시에만 필요)"
 
-#: cps/themes/caliblur/templates/config_edit.html:248
-#: cps/themes/standard/templates/config_edit.html:248
+#: cps/themes/caliblur/templates/config_edit.html:252
+#: cps/themes/standard/templates/config_edit.html:252
 msgid "LDAP Authentication"
 msgstr "LDAP 인증"
 
-#: cps/themes/caliblur/templates/config_edit.html:250
-#: cps/themes/standard/templates/config_edit.html:250
+#: cps/themes/caliblur/templates/config_edit.html:254
+#: cps/themes/standard/templates/config_edit.html:254
 msgid "Anonymous"
 msgstr "익명"
 
-#: cps/themes/caliblur/templates/config_edit.html:251
-#: cps/themes/standard/templates/config_edit.html:251
+#: cps/themes/caliblur/templates/config_edit.html:255
+#: cps/themes/standard/templates/config_edit.html:255
 msgid "Unauthenticated"
 msgstr "미인증"
 
-#: cps/themes/caliblur/templates/config_edit.html:252
-#: cps/themes/standard/templates/config_edit.html:252
+#: cps/themes/caliblur/templates/config_edit.html:256
+#: cps/themes/standard/templates/config_edit.html:256
 msgid "Simple"
 msgstr "단순 인증"
 
-#: cps/themes/caliblur/templates/config_edit.html:257
-#: cps/themes/standard/templates/config_edit.html:257
+#: cps/themes/caliblur/templates/config_edit.html:261
+#: cps/themes/standard/templates/config_edit.html:261
 msgid "LDAP Administrator Username"
 msgstr "LDAP 관리자 아이디"
 
-#: cps/themes/caliblur/templates/config_edit.html:263
-#: cps/themes/standard/templates/config_edit.html:263
+#: cps/themes/caliblur/templates/config_edit.html:267
+#: cps/themes/standard/templates/config_edit.html:267
 msgid "LDAP Administrator Password"
 msgstr "LDAP 관리자 비밀번호"
 
-#: cps/themes/caliblur/templates/config_edit.html:268
-#: cps/themes/standard/templates/config_edit.html:268
+#: cps/themes/caliblur/templates/config_edit.html:272
+#: cps/themes/standard/templates/config_edit.html:272
 msgid "LDAP Distinguished Name (DN)"
 msgstr "LDAP 식별 이름 (DN)"
 
-#: cps/themes/caliblur/templates/config_edit.html:272
-#: cps/themes/standard/templates/config_edit.html:272
+#: cps/themes/caliblur/templates/config_edit.html:276
+#: cps/themes/standard/templates/config_edit.html:276
 msgid "LDAP User Object Filter"
 msgstr "LDAP 사용자 객체 필터"
 
-#: cps/themes/caliblur/templates/config_edit.html:277
-#: cps/themes/standard/templates/config_edit.html:277
+#: cps/themes/caliblur/templates/config_edit.html:281
+#: cps/themes/standard/templates/config_edit.html:281
 msgid "LDAP Server is OpenLDAP?"
 msgstr "OpenLDAP 서버인 경우 체크"
 
-#: cps/themes/caliblur/templates/config_edit.html:279
-#: cps/themes/standard/templates/config_edit.html:279
+#: cps/themes/caliblur/templates/config_edit.html:283
+#: cps/themes/standard/templates/config_edit.html:283
 msgid "Following Settings are Needed For User Import"
 msgstr "사용자를 가져오기 위해 다음 설정이 필요합니다."
 
-#: cps/themes/caliblur/templates/config_edit.html:281
-#: cps/themes/standard/templates/config_edit.html:281
+#: cps/themes/caliblur/templates/config_edit.html:285
+#: cps/themes/standard/templates/config_edit.html:285
 msgid "LDAP Group Object Filter"
 msgstr "LDAP 그룹 객체 필터"
 
-#: cps/themes/caliblur/templates/config_edit.html:285
-#: cps/themes/standard/templates/config_edit.html:285
+#: cps/themes/caliblur/templates/config_edit.html:289
+#: cps/themes/standard/templates/config_edit.html:289
 msgid "LDAP Group Name"
 msgstr "LDAP 그룹 이름"
 
-#: cps/themes/caliblur/templates/config_edit.html:289
-#: cps/themes/standard/templates/config_edit.html:289
+#: cps/themes/caliblur/templates/config_edit.html:293
+#: cps/themes/standard/templates/config_edit.html:293
 msgid "LDAP Group Members Field"
 msgstr "LDAP 그룹 구성원 필드"
 
-#: cps/themes/caliblur/templates/config_edit.html:293
-#: cps/themes/standard/templates/config_edit.html:293
+#: cps/themes/caliblur/templates/config_edit.html:297
+#: cps/themes/standard/templates/config_edit.html:297
 msgid "LDAP Member User Filter Detection"
 msgstr "LDAP 구성원 사용자 감지 필터"
 
-#: cps/themes/caliblur/templates/config_edit.html:295
-#: cps/themes/standard/templates/config_edit.html:295
+#: cps/themes/caliblur/templates/config_edit.html:299
+#: cps/themes/standard/templates/config_edit.html:299
 msgid "Autodetect"
 msgstr "자동 감지"
 
-#: cps/themes/caliblur/templates/config_edit.html:296
-#: cps/themes/standard/templates/config_edit.html:296
+#: cps/themes/caliblur/templates/config_edit.html:300
+#: cps/themes/standard/templates/config_edit.html:300
 msgid "Custom Filter"
 msgstr "사용자 지정 필터"
 
-#: cps/themes/caliblur/templates/config_edit.html:301
-#: cps/themes/standard/templates/config_edit.html:301
+#: cps/themes/caliblur/templates/config_edit.html:305
+#: cps/themes/standard/templates/config_edit.html:305
 msgid "LDAP Member User Filter"
 msgstr "LDAP 구성원 사용자 필터"
 
-#: cps/themes/caliblur/templates/config_edit.html:311
-#: cps/themes/standard/templates/config_edit.html:311
+#: cps/themes/caliblur/templates/config_edit.html:315
+#: cps/themes/standard/templates/config_edit.html:315
 #, python-format
 msgid "Obtain %(provider)s OAuth Credential"
 msgstr "%(provider)s OAuth 인증 정보 받기"
 
-#: cps/themes/caliblur/templates/config_edit.html:314
-#: cps/themes/standard/templates/config_edit.html:314
+#: cps/themes/caliblur/templates/config_edit.html:318
+#: cps/themes/standard/templates/config_edit.html:318
 #, python-format
 msgid "%(provider)s OAuth Client Id"
 msgstr "%(provider)s OAuth 클라이언트 ID"
 
-#: cps/themes/caliblur/templates/config_edit.html:318
-#: cps/themes/standard/templates/config_edit.html:318
+#: cps/themes/caliblur/templates/config_edit.html:322
+#: cps/themes/standard/templates/config_edit.html:322
 #, python-format
 msgid "%(provider)s OAuth Client Secret"
 msgstr "%(provider)s OAuth 클라이언트 비밀키"
 
-#: cps/themes/caliblur/templates/config_edit.html:332
-#: cps/themes/standard/templates/config_edit.html:332
+#: cps/themes/caliblur/templates/config_edit.html:336
+#: cps/themes/standard/templates/config_edit.html:336
 msgid "External binaries"
 msgstr "외부 바이너리 설정"
 
-#: cps/themes/caliblur/templates/config_edit.html:337
-#: cps/themes/standard/templates/config_edit.html:337
+#: cps/themes/caliblur/templates/config_edit.html:341
+#: cps/themes/standard/templates/config_edit.html:341
 msgid "Path to Calibre Binaries"
 msgstr "Calibre 바이너리 경로"
 
-#: cps/themes/caliblur/templates/config_edit.html:343
-#: cps/themes/standard/templates/config_edit.html:343
+#: cps/themes/caliblur/templates/config_edit.html:347
+#: cps/themes/standard/templates/config_edit.html:347
 msgid "Calibre E-Book Converter Settings"
 msgstr "Calibre E-Book 컨버터 설정"
 
-#: cps/themes/caliblur/templates/config_edit.html:346
-#: cps/themes/standard/templates/config_edit.html:346
+#: cps/themes/caliblur/templates/config_edit.html:350
+#: cps/themes/standard/templates/config_edit.html:350
 msgid "Path to Kepubify E-Book Converter"
 msgstr "Kepubify 전자책 컨버터 경로"
 
-#: cps/themes/caliblur/templates/config_edit.html:352
-#: cps/themes/standard/templates/config_edit.html:352
+#: cps/themes/caliblur/templates/config_edit.html:356
+#: cps/themes/standard/templates/config_edit.html:356
 msgid "Location of Unrar binary"
 msgstr "UnRar 바이너리 경로"
 
-#: cps/themes/caliblur/templates/config_edit.html:365
-#: cps/themes/standard/templates/config_edit.html:365
+#: cps/themes/caliblur/templates/config_edit.html:369
+#: cps/themes/standard/templates/config_edit.html:369
 msgid "Security Settings"
 msgstr "보안 설정"
 
-#: cps/themes/caliblur/templates/config_edit.html:372
-#: cps/themes/standard/templates/config_edit.html:372
+#: cps/themes/caliblur/templates/config_edit.html:376
+#: cps/themes/standard/templates/config_edit.html:376
 msgid "Limit failed login attempts"
 msgstr "로그인 실패 횟수 제한"
 
-#: cps/themes/caliblur/templates/config_edit.html:376
-#: cps/themes/standard/templates/config_edit.html:376
+#: cps/themes/caliblur/templates/config_edit.html:380
+#: cps/themes/standard/templates/config_edit.html:380
 msgid "Configure Backend for Limiter"
 msgstr "Flask-Limiter 데이터베이스 주소"
 
-#: cps/themes/caliblur/templates/config_edit.html:380
-#: cps/themes/standard/templates/config_edit.html:380
+#: cps/themes/caliblur/templates/config_edit.html:384
+#: cps/themes/standard/templates/config_edit.html:384
 msgid "Options for Limiter Backend"
 msgstr "Flask-Limiter 옵션"
 
-#: cps/themes/caliblur/templates/config_edit.html:386
-#: cps/themes/standard/templates/config_edit.html:386
+#: cps/themes/caliblur/templates/config_edit.html:390
+#: cps/themes/standard/templates/config_edit.html:390
 msgid "Check if file extensions matches file content on upload"
 msgstr "업로드 시 파일 확장자 검사"
 
-#: cps/themes/caliblur/templates/config_edit.html:389
-#: cps/themes/standard/templates/config_edit.html:389
+#: cps/themes/caliblur/templates/config_edit.html:393
+#: cps/themes/standard/templates/config_edit.html:393
 msgid "Session protection"
 msgstr "세션 보호"
 
-#: cps/themes/caliblur/templates/config_edit.html:391
-#: cps/themes/standard/templates/config_edit.html:391
+#: cps/themes/caliblur/templates/config_edit.html:395
+#: cps/themes/standard/templates/config_edit.html:395
 msgid "Basic"
 msgstr "기본"
 
-#: cps/themes/caliblur/templates/config_edit.html:392
-#: cps/themes/standard/templates/config_edit.html:392
+#: cps/themes/caliblur/templates/config_edit.html:396
+#: cps/themes/standard/templates/config_edit.html:396
 msgid "Strong"
 msgstr "강력"
 
-#: cps/themes/caliblur/templates/config_edit.html:397
-#: cps/themes/standard/templates/config_edit.html:397
+#: cps/themes/caliblur/templates/config_edit.html:401
+#: cps/themes/standard/templates/config_edit.html:401
 msgid "User Password policy"
 msgstr "비밀번호 강도 규칙 사용"
 
-#: cps/themes/caliblur/templates/config_edit.html:401
-#: cps/themes/standard/templates/config_edit.html:401
+#: cps/themes/caliblur/templates/config_edit.html:405
+#: cps/themes/standard/templates/config_edit.html:405
 msgid "Minimum password length"
 msgstr "최소 비밀번호 길이"
 
-#: cps/themes/caliblur/templates/config_edit.html:405
-#: cps/themes/standard/templates/config_edit.html:405
+#: cps/themes/caliblur/templates/config_edit.html:409
+#: cps/themes/standard/templates/config_edit.html:409
 msgid "Enforce number"
 msgstr "숫자 필수"
 
-#: cps/themes/caliblur/templates/config_edit.html:406
-#: cps/themes/standard/templates/config_edit.html:406
+#: cps/themes/caliblur/templates/config_edit.html:410
+#: cps/themes/standard/templates/config_edit.html:410
 msgid "Enforce lowercase characters"
 msgstr "소문자 필수"
 
-#: cps/themes/caliblur/templates/config_edit.html:407
-#: cps/themes/standard/templates/config_edit.html:407
+#: cps/themes/caliblur/templates/config_edit.html:411
+#: cps/themes/standard/templates/config_edit.html:411
 msgid "Enforce uppercase characters"
 msgstr "대문자 필수"
 
-#: cps/themes/caliblur/templates/config_edit.html:408
-#: cps/themes/standard/templates/config_edit.html:408
+#: cps/themes/caliblur/templates/config_edit.html:412
+#: cps/themes/standard/templates/config_edit.html:412
 msgid "Enforce characters (needed For Chinese/Japanese/Korean Characters)"
 msgstr "문자 포함 필수 (중국어/일본어/한국어 사용 시 필요)"
 
-#: cps/themes/caliblur/templates/config_edit.html:409
-#: cps/themes/standard/templates/config_edit.html:409
+#: cps/themes/caliblur/templates/config_edit.html:413
+#: cps/themes/standard/templates/config_edit.html:413
 msgid "Enforce special characters"
 msgstr "특수문자 필수"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:16
-#: cps/themes/standard/templates/config_view_edit.html:16
+#: cps/themes/caliblur/templates/config_view_edit.html:17
+#: cps/themes/standard/templates/config_view_edit.html:17
 msgid "View Configuration"
 msgstr "기본 설정"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:22
+#: cps/themes/caliblur/templates/config_view_edit.html:23
 #: cps/themes/standard/templates/book_table.html:92
 #: cps/themes/standard/templates/book_table.html:282
-#: cps/themes/standard/templates/config_view_edit.html:22
+#: cps/themes/standard/templates/config_view_edit.html:23
 #: cps/themes/standard/templates/shelf_edit.html:8
 msgid "Title"
 msgstr "제목"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:30
-#: cps/themes/standard/templates/config_view_edit.html:30
+#: cps/themes/caliblur/templates/config_view_edit.html:31
+#: cps/themes/standard/templates/config_view_edit.html:31
 msgid "No. of Random Books to Display"
 msgstr "랜덤 보기 시 표시할 책 수"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:34
-#: cps/themes/standard/templates/config_view_edit.html:34
+#: cps/themes/caliblur/templates/config_view_edit.html:35
+#: cps/themes/standard/templates/config_view_edit.html:35
 msgid "No. of Authors to Display Before Hiding (0=Disable Hiding)"
 msgstr "숨기기 전 표시할 저자 수 (0=숨기기 비활성화)"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:38
-#: cps/themes/standard/templates/config_view_edit.html:38
+#: cps/themes/caliblur/templates/config_view_edit.html:39
+#: cps/themes/standard/templates/config_view_edit.html:39
 #: cps/themes/standard/templates/readcbr.html:101
 msgid "Theme"
 msgstr "테마"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:46
-#: cps/themes/standard/templates/config_view_edit.html:46
+#: cps/themes/caliblur/templates/config_view_edit.html:47
+#: cps/themes/standard/templates/config_view_edit.html:47
 msgid "Regular Expression for Ignoring Columns"
 msgstr "무시할 항목 정규식"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:50
-#: cps/themes/standard/templates/config_view_edit.html:50
+#: cps/themes/caliblur/templates/config_view_edit.html:51
+#: cps/themes/standard/templates/config_view_edit.html:51
 msgid "Link Read/Unread Status to Calibre Column"
 msgstr "읽음 여부를 Calibre 데이터베이스에 저장"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:59
-#: cps/themes/standard/templates/config_view_edit.html:59
+#: cps/themes/caliblur/templates/config_view_edit.html:60
+#: cps/themes/standard/templates/config_view_edit.html:60
 msgid "View Restrictions based on Calibre column"
 msgstr "Calibre 사용자 정의 항목 기준 표시 제한"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:68
-#: cps/themes/standard/templates/config_view_edit.html:68
+#: cps/themes/caliblur/templates/config_view_edit.html:69
+#: cps/themes/standard/templates/config_view_edit.html:69
 msgid "Regular Expression for Title Sorting"
 msgstr "제목 정렬 정규식"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:78
-#: cps/themes/standard/templates/config_view_edit.html:78
+#: cps/themes/caliblur/templates/config_view_edit.html:79
+#: cps/themes/standard/templates/config_view_edit.html:79
 msgid "Default Settings for New Users"
 msgstr "새 사용자 기본 설정"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:85
+#: cps/themes/caliblur/templates/config_view_edit.html:86
 #: cps/themes/caliblur/templates/user_edit.html:93
-#: cps/themes/standard/templates/config_view_edit.html:85
+#: cps/themes/standard/templates/config_view_edit.html:86
 #: cps/themes/standard/templates/user_edit.html:121
 msgid "Admin User"
 msgstr "관리자"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:89
+#: cps/themes/caliblur/templates/config_view_edit.html:90
 #: cps/themes/caliblur/templates/user_edit.html:98
-#: cps/themes/standard/templates/config_view_edit.html:89
+#: cps/themes/standard/templates/config_view_edit.html:90
 #: cps/themes/standard/templates/user_edit.html:126
 msgid "Allow Downloads"
 msgstr "다운로드 허용"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:93
+#: cps/themes/caliblur/templates/config_view_edit.html:94
 #: cps/themes/caliblur/templates/user_edit.html:102
-#: cps/themes/standard/templates/config_view_edit.html:93
+#: cps/themes/standard/templates/config_view_edit.html:94
 #: cps/themes/standard/templates/user_edit.html:130
 msgid "Allow eBook Viewer"
 msgstr "책 보기 허용"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:98
+#: cps/themes/caliblur/templates/config_view_edit.html:99
 #: cps/themes/caliblur/templates/user_edit.html:107
-#: cps/themes/standard/templates/config_view_edit.html:98
+#: cps/themes/standard/templates/config_view_edit.html:99
 #: cps/themes/standard/templates/user_edit.html:135
 msgid "Allow Uploads"
 msgstr "업로드 허용"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:103
+#: cps/themes/caliblur/templates/config_view_edit.html:104
 #: cps/themes/caliblur/templates/user_edit.html:112
-#: cps/themes/standard/templates/config_view_edit.html:103
+#: cps/themes/standard/templates/config_view_edit.html:104
 #: cps/themes/standard/templates/user_edit.html:140
 msgid "Allow Edit"
 msgstr "편집 허용"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:108
+#: cps/themes/caliblur/templates/config_view_edit.html:109
 #: cps/themes/caliblur/templates/user_edit.html:117
-#: cps/themes/standard/templates/config_view_edit.html:108
+#: cps/themes/standard/templates/config_view_edit.html:109
 #: cps/themes/standard/templates/user_edit.html:145
 msgid "Allow Delete Books"
 msgstr "책 삭제 허용"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:113
+#: cps/themes/caliblur/templates/config_view_edit.html:114
 #: cps/themes/caliblur/templates/user_edit.html:123
-#: cps/themes/standard/templates/config_view_edit.html:113
+#: cps/themes/standard/templates/config_view_edit.html:114
 #: cps/themes/standard/templates/user_edit.html:151
 msgid "Allow Changing Password"
 msgstr "비밀번호 변경 허용"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:117
+#: cps/themes/caliblur/templates/config_view_edit.html:118
 #: cps/themes/caliblur/templates/user_edit.html:127
-#: cps/themes/standard/templates/config_view_edit.html:117
+#: cps/themes/standard/templates/config_view_edit.html:118
 #: cps/themes/standard/templates/user_edit.html:155
 msgid "Allow Editing Public Shelves"
 msgstr "공개 서재 편집 허용"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:120
-#: cps/themes/standard/templates/config_view_edit.html:120
+#: cps/themes/caliblur/templates/config_view_edit.html:121
+#: cps/themes/standard/templates/config_view_edit.html:121
 msgid "Default Language"
 msgstr "기본 언어"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:128
-#: cps/themes/standard/templates/config_view_edit.html:128
+#: cps/themes/caliblur/templates/config_view_edit.html:129
+#: cps/themes/standard/templates/config_view_edit.html:129
 msgid "Default Visible Language of Books"
 msgstr "기본으로 표시할 책 언어"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:143
-#: cps/themes/standard/templates/config_view_edit.html:143
+#: cps/themes/caliblur/templates/config_view_edit.html:144
+#: cps/themes/standard/templates/config_view_edit.html:144
 msgid "Default Visibilities for New Users"
 msgstr "새 사용자 기본 표시 항목"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:158
+#: cps/themes/caliblur/templates/config_view_edit.html:159
 #: cps/themes/caliblur/templates/user_edit.html:85
 #: cps/themes/caliblur/templates/user_table.html:156
-#: cps/themes/standard/templates/config_view_edit.html:158
+#: cps/themes/standard/templates/config_view_edit.html:159
 #: cps/themes/standard/templates/user_edit.html:113
 #: cps/themes/standard/templates/user_table.html:156
 msgid "Show Random Books in Detail View"
 msgstr "상세 보기에서 무작위 추천 표시"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:161
+#: cps/themes/caliblur/templates/config_view_edit.html:162
 #: cps/themes/caliblur/templates/user_edit.html:142
-#: cps/themes/standard/templates/config_view_edit.html:163
+#: cps/themes/standard/templates/config_view_edit.html:164
 #: cps/themes/standard/templates/user_edit.html:170
 msgid "Add Allowed/Denied Tags"
 msgstr "허용/거부 태그 추가"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:162
-#: cps/themes/standard/templates/config_view_edit.html:166
+#: cps/themes/caliblur/templates/config_view_edit.html:163
+#: cps/themes/standard/templates/config_view_edit.html:167
 msgid "Add Allowed/Denied custom column values"
 msgstr "허용/거부 사용자 정의 항목 추가"
 
@@ -3293,7 +3308,7 @@ msgstr "허용/거부 사용자 정의 항목 추가"
 #: cps/themes/caliblur/templates/listenmp3.html:197
 #: cps/themes/caliblur/templates/search.html:18
 #: cps/themes/caliblur/templates/search.html:19
-#: cps/themes/standard/templates/detail.html:298
+#: cps/themes/standard/templates/detail.html:294
 #: cps/themes/standard/templates/listenmp3.html:195
 #: cps/themes/standard/templates/search.html:16
 msgid "Add to shelf"
@@ -3310,13 +3325,13 @@ msgid "Mark As Read"
 msgstr "읽음으로 표시"
 
 #: cps/themes/caliblur/templates/detail.html:81
-#: cps/themes/standard/templates/detail.html:260
+#: cps/themes/standard/templates/detail.html:259
 msgid "Mark Book as Read or Unread"
 msgstr "읽음/읽지 않음으로 표시"
 
 #: cps/themes/caliblur/templates/detail.html:81
 #: cps/themes/caliblur/templates/listenmp3.html:166
-#: cps/themes/standard/templates/detail.html:260
+#: cps/themes/standard/templates/detail.html:259
 #: cps/themes/standard/templates/listenmp3.html:164
 msgid "Read"
 msgstr "읽음"
@@ -3357,7 +3372,7 @@ msgstr "출간일"
 #: cps/themes/caliblur/templates/detail.html:319
 #: cps/themes/caliblur/templates/listenmp3.html:184
 #: cps/themes/standard/templates/basic_detail.html:76
-#: cps/themes/standard/templates/detail.html:283
+#: cps/themes/standard/templates/detail.html:279
 #: cps/themes/standard/templates/listenmp3.html:182
 msgid "Description:"
 msgstr "설명:"
@@ -3588,11 +3603,11 @@ msgstr "시리즈 순서 내림차순 정렬"
 
 #: cps/themes/caliblur/templates/layout.html:30
 msgid "Read more"
-msgstr ""
+msgstr "더 보기"
 
 #: cps/themes/caliblur/templates/layout.html:30
 msgid "Read less"
-msgstr ""
+msgstr "접기"
 
 #: cps/themes/caliblur/templates/layout.html:35
 #: cps/themes/caliblur/templates/layout.html:36
@@ -3608,6 +3623,7 @@ msgid "Home"
 msgstr "홈"
 
 #: cps/themes/caliblur/templates/layout.html:42
+#: cps/themes/caliblur/templates/logviewer.html:46
 #: cps/themes/caliblur/templates/shelf_order.html:44
 #: cps/themes/caliblur/templates/user_table.html:177
 #: cps/themes/standard/templates/email_edit.html:88
@@ -3649,11 +3665,11 @@ msgstr "로그아웃"
 
 #: cps/themes/caliblur/templates/layout.html:83
 msgid "Upload Book"
-msgstr ""
+msgstr "책 업로드"
 
 #: cps/themes/caliblur/templates/layout.html:93
 msgid "Manage"
-msgstr ""
+msgstr "관리"
 
 #: cps/themes/caliblur/templates/layout.html:96
 #: cps/themes/standard/templates/read.html:87
@@ -3671,13 +3687,13 @@ msgstr "페이지를 새로고침하지 마세요."
 msgid "Browse"
 msgstr "탐색"
 
-#: cps/themes/caliblur/templates/layout.html:163
+#: cps/themes/caliblur/templates/layout.html:172
 #: cps/themes/standard/templates/basic_index.html:7
 #: cps/themes/standard/templates/layout.html:143
 msgid "Previous"
 msgstr "이전"
 
-#: cps/themes/caliblur/templates/layout.html:188
+#: cps/themes/caliblur/templates/layout.html:197
 #: cps/themes/standard/templates/layout.html:168
 msgid "Book Details"
 msgstr "책 상세정보"
@@ -3712,7 +3728,7 @@ msgstr "숨김"
 #: cps/themes/standard/templates/reset_password.html:25
 #: cps/themes/standard/templates/reset_password.html:26
 msgid "Show password"
-msgstr ""
+msgstr "비밀번호 보기"
 
 #: cps/themes/caliblur/templates/login.html:16
 #: cps/themes/caliblur/templates/reset_password.html:11
@@ -3721,7 +3737,7 @@ msgstr ""
 #: cps/themes/standard/templates/reset_password.html:14
 #: cps/themes/standard/templates/reset_password.html:25
 msgid "Hide password"
-msgstr ""
+msgstr "비밀번호 숨기기"
 
 #: cps/themes/caliblur/templates/login.html:23
 #: cps/themes/standard/templates/login.html:28
@@ -3787,11 +3803,6 @@ msgstr "사용자의 허용/거부 태그 선택"
 #: cps/themes/standard/templates/modal_dialogs.html:9
 msgid "Select Allowed/Denied Custom Column Values of User"
 msgstr "사용자의 허용/거부 사용자 정의 항목 선택"
-
-#: cps/themes/caliblur/templates/modal_dialogs.html:15
-#: cps/themes/standard/templates/modal_dialogs.html:15
-msgid "Enter Tag"
-msgstr "태그 입력"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:24
 #: cps/themes/standard/templates/modal_dialogs.html:24
@@ -3877,52 +3888,52 @@ msgstr "인증 링크는 10분 뒤 만료됩니다."
 #: cps/themes/caliblur/templates/remote_login_verify.html:5
 #: cps/themes/standard/templates/remote_login_verify.html:5
 msgid "Approve Magic Link Login"
-msgstr ""
+msgstr "매직 링크 로그인 승인"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:6
 #: cps/themes/standard/templates/remote_login_verify.html:6
 msgid "Review the device that requested access before approving this login."
-msgstr ""
+msgstr "로그인을 승인하기 전에 접속을 요청한 기기를 확인하세요."
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:8
 #: cps/themes/standard/templates/remote_login_verify.html:8
 msgid "IP address"
-msgstr ""
+msgstr "IP 주소"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:10
 #: cps/themes/standard/templates/remote_login_verify.html:10
 msgid "Browser"
-msgstr ""
+msgstr "브라우저"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:13
 #: cps/themes/standard/templates/remote_login_verify.html:13
 #, python-format
 msgid "If you approve this request, the device that started it will be logged in as %(username)s."
-msgstr ""
+msgstr "이 요청을 승인하면 요청한 기기가 %(username)s(으)로 로그인됩니다."
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:15
 #: cps/themes/standard/templates/remote_login_verify.html:15
 msgid "Approve Login"
-msgstr ""
+msgstr "로그인 승인"
 
 #: cps/themes/caliblur/templates/reset_password.html:8
 #: cps/themes/caliblur/templates/reset_password.html:10
 #: cps/themes/standard/templates/reset_password.html:11
 #: cps/themes/standard/templates/reset_password.html:13
 msgid "New Password"
-msgstr ""
+msgstr "새 비밀번호"
 
 #: cps/themes/caliblur/templates/reset_password.html:19
 #: cps/themes/caliblur/templates/reset_password.html:21
 #: cps/themes/standard/templates/reset_password.html:22
 #: cps/themes/standard/templates/reset_password.html:24
 msgid "Confirm Password"
-msgstr ""
+msgstr "비밀번호 확인"
 
 #: cps/themes/caliblur/templates/reset_password.html:29
 #: cps/themes/standard/templates/reset_password.html:32
 msgid "Set Password"
-msgstr ""
+msgstr "비밀번호 설정"
 
 #: cps/themes/caliblur/templates/schedule_edit.html:33
 #: cps/themes/standard/templates/schedule_edit.html:33
@@ -4397,7 +4408,7 @@ msgid "The following books will be archived:"
 msgstr "다음 책이 숨겨집니다:"
 
 #: cps/themes/standard/templates/book_table.html:204
-#: cps/themes/standard/templates/detail.html:272
+#: cps/themes/standard/templates/detail.html:269
 msgid "Archive"
 msgstr "숨김"
 
@@ -4431,16 +4442,16 @@ msgstr "변경할 필드만 수정하세요. 빈 필드는 무시됩니다: "
 
 #: cps/themes/standard/templates/book_table.html:280
 msgid "Remove clears all values from the selected books."
-msgstr ""
+msgstr "'선택한 책에서 제거'에 체크하면 선택한 책의 해당 항목을 모두 비웁니다."
 
 #: cps/themes/standard/templates/book_table.html:300
 #: cps/themes/standard/templates/book_table.html:305
 #: cps/themes/standard/templates/book_table.html:310
 #: cps/themes/standard/templates/book_table.html:315
 msgid "Remove from selected books"
-msgstr ""
+msgstr "선택한 책에서 제거"
 
-#: cps/themes/standard/templates/detail.html:272
+#: cps/themes/standard/templates/detail.html:269
 msgid "Mark Book as archived or not, to hide it in Calibre-Web and delete it from Kobo Reader"
 msgstr "책을 숨기면 Calibre-Web에서 숨겨지고 Kobo 리더에서 삭제됩니다."
 
@@ -4454,11 +4465,11 @@ msgstr "Kobo 토큰:"
 
 #: cps/themes/standard/templates/login.html:44
 msgid "Log in with GitHub"
-msgstr ""
+msgstr "GitHub로 로그인"
 
 #: cps/themes/standard/templates/login.html:51
 msgid "Log in with Google"
-msgstr ""
+msgstr "Google로 로그인"
 
 #: cps/themes/standard/templates/read.html:7
 msgid "epub Reader"
@@ -4767,7 +4778,7 @@ msgstr "이 서재를 Kobo 기기와 동기화"
 
 #: cps/themes/standard/templates/tasks.html:9
 msgid "No Records Found"
-msgstr ""
+msgstr "기록이 없습니다."
 
 #: cps/themes/standard/templates/tasks.html:13
 msgid "User"

@@ -331,7 +331,7 @@ def edit_user_table():
                                  custom_values=custom_values,
                                  translations=translations,
                                  languages=languages,
-                                 visiblility=visibility,
+                                 visibility=visibility,
                                  all_roles=constants.ALL_ROLES,
                                  kobo_support=kobo_support,
                                  sidebar_settings=constants.sidebar_settings,
@@ -1858,7 +1858,7 @@ def _db_configuration_update_helper():
             return _db_configuration_result(_('DB Location is not Valid, Please Enter Correct Path'), gdrive_error)
         else:
             calibre_db.setup_db(to_save['config_calibre_dir'], ub.app_DB_path)
-        # if db changed -> delete shelfs, delete download books, delete read books, kobo sync...
+        # If DB changed -> delete shelves, delete downloaded books, delete read books, Kobo sync...
         if db_change:
             log.info("Calibre Database changed, all Calibre-Web info related to old Database gets deleted")
             ub.session.query(ub.Downloads).delete()
@@ -1906,7 +1906,7 @@ def _configuration_update_helper():
         _config_checkbox_int(to_save, "config_uploading")
         _config_checkbox_int(to_save, "config_unicode_filename")
         _config_checkbox_int(to_save, "config_embed_metadata")
-        # Reboot on config_anonbrowse with enabled ldap, as decoraters are changed in this case
+        # Reboot on config_anonbrowse with enabled ldap, as decorators are changed in this case
         reboot_required |= (_config_checkbox_int(to_save, "config_anonbrowse")
                             and config.config_login_type == constants.LOGIN_LDAP)
         _config_checkbox_int(to_save, "config_public_reg")
@@ -2163,7 +2163,7 @@ def _delete_user(content):
     if ub.session.query(ub.User).filter(ub.User.role.op('&')(constants.ROLE_ADMIN) == constants.ROLE_ADMIN,
                                         ub.User.id != content.id).count():
         if content.name != "Guest":
-            # Delete all books in shelfs belonging to user, all shelfs of user, downloadstat of user, read status
+            # Delete all books on shelves belonging to the user, all user's shelves, download stats, read status,
             # and user itself
             ub.session.query(ub.ReadBook).filter(content.id == ub.ReadBook.user_id).delete()
             ub.session.query(ub.Downloads).filter(content.id == ub.Downloads.user_id).delete()
@@ -2223,7 +2223,7 @@ def _handle_edit_user(to_save, content, languages, translations, kobo_support):
         old_state = content.kobo_only_shelves_sync
         content.kobo_only_shelves_sync = int(to_save.get("kobo_only_shelves_sync") == "on") or 0
         # 1 -> 0: nothing has to be done
-        # 0 -> 1: all synced books have to be added to archived books, + currently synced shelfs
+        # 0 -> 1: all synced books have to be added to archived books, + currently synced shelves
         # which don't have to be synced have to be removed (added to Shelf archive)
         if old_state == 0 and content.kobo_only_shelves_sync == 1:
             kobo_sync_status.update_on_sync_shelfs(content.id)

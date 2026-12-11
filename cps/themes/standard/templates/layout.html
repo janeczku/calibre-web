@@ -38,12 +38,16 @@
         </div>
         {% if current_user.is_authenticated or g.allow_anonymous %}
           <form class="navbar-form navbar-left d-flex me-auto" role="search" action="{{url_for('search.simple_search')}}" method="GET">
+            <button type="button" class="btn btn-outline-secondary d-md-none mobile-sidebar-toggle" data-bs-toggle="collapse" data-bs-target="#mobile-sidebar-nav" aria-controls="mobile-sidebar-nav" aria-expanded="false">
+              <i class="bi bi-caret-right-fill mobile-sidebar-toggle-icon" aria-hidden="true"></i>
+            </button>
             <div class="form-group input-group input-group-sm flex-nowrap">
               <label for="query" class="visually-hidden">{{_('Search')}}</label>
               <input type="text" class="form-control" id="query" name="query" placeholder="{{_('Search Library')}}" value="{{searchterm}}">
               <button type="submit" id="query_submit" class="btn btn-outline-secondary">{{_('Search')}}</button>
             </div>
           </form>
+          <div class="collapse d-md-none w-100" id="mobile-sidebar-nav"></div>
         {% endif %}
         <div class="navbar-collapse collapse" id="mainNavbar">
           {% if current_user.is_authenticated or g.allow_anonymous %}
@@ -123,7 +127,7 @@
               {% if current_user.is_authenticated or g.allow_anonymous %}
                 <li class="nav-head d-none d-md-block public-shelves">{{_('Shelves')}}</li>
                 {% for shelf in g.shelves_access %}
-                  <li><a href="{{url_for('shelf.show_shelf', shelf_id=shelf.id)}}"><i class="bi bi-list-ul layout-icon shelf" aria-hidden="true"></i> {{shelf.name|shortentitle(40)}}{% if shelf.is_public == 1 %} {{_('(Public)')}}{% endif %} <span class="badge badge-sm bg-secondary rounded-pill">{{shelf.books.all()|length}}</span></a></li>
+                  <li><a href="{{url_for('shelf.show_shelf', shelf_id=shelf.id)}}"><i class="bi bi-list-ul layout-icon shelf" aria-hidden="true"></i> {{shelf.name|shortentitle(40)}}{% if shelf.is_public == 1 %} {{_('(Public)')}}{% endif %} <span class="badge badge-sm bg-secondary rounded-pill">{{g.shelf_sizes.get(shelf.id, 0)}}</span></a></li>
                 {% endfor %}
               {% if not current_user.is_anonymous %}
                 <li id="nav_createshelf" class="create-shelf"><a href="{{url_for('shelf.create_shelf')}}">{{_('Create a Shelf')}}</a></li>

@@ -72,6 +72,8 @@ def html2text(html: str) -> str:
     h2t.body_width = 0
     h2t.single_line_break = True
     h2t.emphasis_mark = "*"
+    # keep accented letters and typographic quotes instead of ASCII look-alikes
+    h2t.unicode_snob = True
     return h2t.handle(html)
 
 
@@ -94,7 +96,7 @@ class LubimyCzytac(Metadata):
 
     CONTAINER = "//section[@class='container book']"
     PUBLISHER = f"{CONTAINER}//span[contains(text(),'Wydawnictwo:')]/a/text()"
-    DESCRIPTION = f"{CONTAINER}//div[@class='collapse-content']"
+    DESCRIPTION = f"{CONTAINER}//div[@id='book-description']"
     SERIES = f"{CONTAINER}//span[contains(text(),'Cykl:')]/a/text()"
     TRANSLATOR = f"{CONTAINER}//dt[contains(text(),'Tłumacz:')]{SIBLINGS}/a/text()"
 
@@ -327,7 +329,7 @@ class LubimyCzytacParser:
         if description_node is not None:
             for source in self.root.xpath('//p[@class="source"]'):
                 source.getparent().remove(source)
-            description = tostring(description_node, method="html")
+            description = tostring(description_node, method="html", encoding="unicode")
             description = sanitize_comments_html(description)
 
         else:

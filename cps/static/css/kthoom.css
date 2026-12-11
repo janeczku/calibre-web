@@ -172,6 +172,10 @@ body {
   max-width: 70%;
 }
 
+#back-button {
+  width: 52px !important;
+}
+
 th,
 td {
   padding: 5px;

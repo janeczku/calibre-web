@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Calibre-Web\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 09:04+0100\n"
+"POT-Creation-Date: 2026-12-08 06:15+0100\n"
 "PO-Revision-Date: 2025-12-06 13:53+0800\n"
 "Last-Translator: qx100\n"
 "Language: zh_CN\n"
@@ -42,8 +42,8 @@ msgstr "未知命令"
 msgid "Success! Books queued for Metadata Backup, please check Tasks for result"
 msgstr "成功！书籍已排队进行元数据备份，请检查任务列表以获取结果"
 
-#: cps/admin.py:213 cps/editbooks.py:838 cps/editbooks.py:892
-#: cps/editbooks.py:1583
+#: cps/admin.py:213 cps/editbooks.py:846 cps/editbooks.py:900
+#: cps/editbooks.py:1601
 #: cps/themes/caliblur/templates/remote_login_verify.html:9
 #: cps/themes/caliblur/templates/remote_login_verify.html:11
 #: cps/themes/standard/templates/remote_login_verify.html:9
@@ -64,8 +64,8 @@ msgstr "基本配置"
 msgid "UI Configuration"
 msgstr "界面配置"
 
-#: cps/admin.py:320 cps/admin.py:1011 cps/db.py:809 cps/search.py:150
-#: cps/web.py:454 cps/web.py:768
+#: cps/admin.py:320 cps/admin.py:970 cps/admin.py:1041 cps/admin.py:1081
+#: cps/db.py:809 cps/search.py:150 cps/web.py:454 cps/web.py:768
 #, python-format
 msgid "Custom Column No.%(column)d does not exist in calibre database"
 msgstr "自定义列号：%(column)d 在 Calibre 数据库中不存在"
@@ -77,12 +77,14 @@ msgstr "管理用户"
 
 #: cps/admin.py:383 cps/opds.py:571 cps/themes/caliblur/templates/grid.html:14
 #: cps/themes/caliblur/templates/list.html:38
+#: cps/themes/caliblur/templates/logviewer.html:36
 #: cps/themes/standard/templates/grid.html:15
 #: cps/themes/standard/templates/list.html:13
+#: cps/themes/standard/templates/logviewer.html:42
 msgid "All"
 msgstr "全部"
 
-#: cps/admin.py:406 cps/admin.py:1466
+#: cps/admin.py:406 cps/admin.py:1536
 msgid "User not found"
 msgstr "找不到用户"
 
@@ -91,10 +93,10 @@ msgstr "找不到用户"
 msgid "{} users deleted successfully"
 msgstr "成功删除 {} 个用户"
 
-#: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:130
+#: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:131
 #: cps/themes/caliblur/templates/user_edit.html:46
 #: cps/themes/caliblur/templates/user_table.html:81
-#: cps/themes/standard/templates/config_view_edit.html:130
+#: cps/themes/standard/templates/config_view_edit.html:131
 #: cps/themes/standard/templates/user_edit.html:51
 #: cps/themes/standard/templates/user_table.html:81
 msgid "Show All"
@@ -104,7 +106,7 @@ msgstr "显示全部"
 msgid "Malformed request"
 msgstr "格式错误的请求"
 
-#: cps/admin.py:482 cps/admin.py:2169
+#: cps/admin.py:482 cps/admin.py:2252
 msgid "Guest Name can't be changed"
 msgstr "访客名称无法更改"
 
@@ -112,7 +114,7 @@ msgstr "访客名称无法更改"
 msgid "Guest can't have this role"
 msgstr "访客无法拥有此角色"
 
-#: cps/admin.py:506 cps/admin.py:2123
+#: cps/admin.py:506 cps/admin.py:2206
 msgid "No admin user remaining, can't remove admin role"
 msgstr "没有其余管理员账户，无法删除管理员角色"
 
@@ -149,87 +151,91 @@ msgstr "无有效书籍语言"
 msgid "Parameter not found"
 msgstr "参数未找到"
 
-#: cps/admin.py:583
+#: cps/admin.py:584
 msgid "Invalid Read Column"
 msgstr "无效的阅读栏目"
 
-#: cps/admin.py:589
+#: cps/admin.py:590
 msgid "Invalid Restricted Column"
 msgstr "无效的限制栏目"
 
-#: cps/admin.py:595
+#: cps/admin.py:596
 msgid "Invalid Theme"
-msgstr ""
+msgstr "Invalid Theme"
 
-#: cps/admin.py:613 cps/admin.py:1994
+#: cps/admin.py:614 cps/admin.py:2077
 msgid "Calibre-Web configuration updated"
 msgstr "Calibre-Web 配置已更新"
 
-#: cps/admin.py:625
+#: cps/admin.py:616
+msgid "View restrictions may contain invalid values after changing the restricted Calibre column."
+msgstr "View restrictions may contain invalid values after changing the restricted Calibre column."
+
+#: cps/admin.py:629
 msgid "Do you really want to delete the Kobo Token?"
 msgstr "您确定删除 Kobo 令牌吗？"
 
-#: cps/admin.py:627
+#: cps/admin.py:631
 msgid "Do you really want to delete this domain?"
 msgstr "您确定要删除此域吗？"
 
-#: cps/admin.py:629
+#: cps/admin.py:633
 msgid "Do you really want to delete this user?"
 msgstr "您确定要删除此用户吗？"
 
-#: cps/admin.py:631
+#: cps/admin.py:635
 msgid "Do you really want to delete this book?"
 msgstr "您确定要删除这本书吗？"
 
-#: cps/admin.py:633
+#: cps/admin.py:637
 msgid "Are you sure you want to delete this shelf?"
 msgstr "您确定要删除此书架吗？"
 
-#: cps/admin.py:635
+#: cps/admin.py:639
 msgid "Are you sure you want to change locales of selected user(s)?"
 msgstr "您确定要修改选定用户的本地化设置吗？"
 
-#: cps/admin.py:637
+#: cps/admin.py:641
 msgid "Are you sure you want to change visible book languages for selected user(s)?"
 msgstr "您确定要修改选定用户的可见书籍语言吗？"
 
-#: cps/admin.py:639
+#: cps/admin.py:643
 msgid "Are you sure you want to change the selected role for the selected user(s)?"
 msgstr "您确定要修改选定用户的选定角色吗？"
 
-#: cps/admin.py:641
+#: cps/admin.py:645
 msgid "Are you sure you want to change the archive status for the selected book(s)?"
 msgstr "您确定要修改所选书籍的归档状态吗？"
 
-#: cps/admin.py:643
+#: cps/admin.py:647
 msgid "Are you sure you want to change the read status for the selected book(s)?"
 msgstr "您确定要修改所选书记的已读状态吗？"
 
-#: cps/admin.py:645
+#: cps/admin.py:649
 msgid "Are you sure you want to change the selected restrictions for the selected user(s)?"
 msgstr "您确定要修改选定用户的选定限制吗？"
 
-#: cps/admin.py:647
+#: cps/admin.py:651
 msgid "Are you sure you want to change the selected visibility restrictions for the selected user(s)?"
 msgstr "您确定要修改选定用户的选定可视化限制吗？"
 
-#: cps/admin.py:650
+#: cps/admin.py:654
 msgid "Are you sure you want to change shelf sync behavior for the selected user(s)?"
 msgstr "您确定要更改所选用户的书架同步行为吗？"
 
-#: cps/admin.py:652
+#: cps/admin.py:656
 msgid "Are you sure you want to change Calibre library location?"
 msgstr "您确定要更改 Calibre 库位置吗？"
 
-#: cps/admin.py:654
+#: cps/admin.py:658
 msgid "Calibre-Web will search for updated Covers and update Cover Thumbnails, this may take a while?"
 msgstr "Calibre-Web 将搜索更新封面，并更新缩略图，这可能需要一段时间？"
 
-#: cps/admin.py:657
+#: cps/admin.py:661
 msgid "Are you sure you want delete Calibre-Web's sync database to force a full sync with your Kobo Reader?"
 msgstr "您确定要删除 Calibre-Web 的同步数据库以强制与您的 Kobo Reader 进行完全同步吗？"
 
-#: cps/admin.py:900 cps/admin.py:906 cps/admin.py:916 cps/admin.py:926
+#: cps/admin.py:909 cps/admin.py:915 cps/admin.py:925 cps/admin.py:935
 #: cps/themes/caliblur/templates/modal_dialogs.html:29
 #: cps/themes/caliblur/templates/user_table.html:41
 #: cps/themes/caliblur/templates/user_table.html:58
@@ -239,7 +245,7 @@ msgstr "您确定要删除 Calibre-Web 的同步数据库以强制与您的 Kobo
 msgid "Deny"
 msgstr "拒绝"
 
-#: cps/admin.py:902 cps/admin.py:908 cps/admin.py:918 cps/admin.py:928
+#: cps/admin.py:911 cps/admin.py:917 cps/admin.py:927 cps/admin.py:937
 #: cps/themes/caliblur/templates/modal_dialogs.html:28
 #: cps/themes/caliblur/templates/user_table.html:44
 #: cps/themes/caliblur/templates/user_table.html:61
@@ -249,351 +255,360 @@ msgstr "拒绝"
 msgid "Allow"
 msgstr "允许"
 
-#: cps/admin.py:961
+#: cps/admin.py:998
 #, python-brace-format
 msgid "{} sync entries deleted"
 msgstr "{} 同步项目被删除"
 
-#: cps/admin.py:1002
+#: cps/admin.py:1034 cps/admin.py:1072
 msgid "Tag not found"
 msgstr "标签未找到"
 
-#: cps/admin.py:1020
+#: cps/admin.py:1046
+msgid "Custom Column value not found"
+msgstr "Custom Column value not found"
+
+#: cps/admin.py:1090
 msgid "Invalid Action"
 msgstr "无效的动作"
 
-#: cps/admin.py:1143
+#: cps/admin.py:1213
 #, python-format
 msgid "Invalid reverse proxy trusted IP/CIDR entry: %(entry)s"
-msgstr ""
+msgstr "Invalid reverse proxy trusted IP/CIDR entry: %(entry)s"
 
-#: cps/admin.py:1154
+#: cps/admin.py:1224
 #, python-format
 msgid "Invalid %(label)s: %(value)s"
-msgstr ""
+msgstr "Invalid %(label)s: %(value)s"
 
-#: cps/admin.py:1172
+#: cps/admin.py:1242
 msgid "client_secrets.json Is Not Configured For Web Application"
 msgstr "client_secrets.json 未为 Web 应用程序配置"
 
-#: cps/admin.py:1217
+#: cps/admin.py:1287
 msgid "Logfile Location is not Valid, Please Enter Correct Path"
 msgstr "日志文件路径无效，请输入正确的路径"
 
-#: cps/admin.py:1223
+#: cps/admin.py:1293
 msgid "Access Logfile Location is not Valid, Please Enter Correct Path"
 msgstr "访问日志路径无效，请输入正确的路径"
 
-#: cps/admin.py:1257
+#: cps/admin.py:1327
 msgid "Please Enter a LDAP Provider, Port, DN and User Object Identifier"
 msgstr "请输入 LDAP 主机、端口、DN 和用户对象标识符"
 
-#: cps/admin.py:1263
+#: cps/admin.py:1333
 msgid "Please Enter a LDAP Service Account and Password"
 msgstr "请输入一个 LDAP 服务账号和密码"
 
-#: cps/admin.py:1266
+#: cps/admin.py:1336
 msgid "Please Enter a LDAP Service Account"
 msgstr "请输入一个 LDAP 服务账号"
 
-#: cps/admin.py:1271
+#: cps/admin.py:1341
 #, python-format
 msgid "LDAP Group Object Filter Needs to Have One \"%s\" Format Identifier"
 msgstr "LDAP 组对象过滤器需要一个具有“%s”格式标识符"
 
-#: cps/admin.py:1273
+#: cps/admin.py:1343
 msgid "LDAP Group Object Filter Has Unmatched Parenthesis"
 msgstr "LDAP 组对象过滤器的括号不匹配"
 
-#: cps/admin.py:1277
+#: cps/admin.py:1347
 #, python-format
 msgid "LDAP User Object Filter needs to Have One \"%s\" Format Identifier"
 msgstr "LDAP 用户对象过滤器需要一个具有“%s”格式标识符"
 
-#: cps/admin.py:1279
+#: cps/admin.py:1349
 msgid "LDAP User Object Filter Has Unmatched Parenthesis"
 msgstr "LDAP 用户对象过滤器的括号不匹配"
 
-#: cps/admin.py:1286
+#: cps/admin.py:1356
 #, python-format
 msgid "LDAP Member User Filter needs to Have One \"%s\" Format Identifier"
 msgstr "LDAP 成员用户过滤器需要有一个“%s”格式标识符"
 
-#: cps/admin.py:1288
+#: cps/admin.py:1358
 msgid "LDAP Member User Filter Has Unmatched Parenthesis"
 msgstr "LDAP 成员用户过滤器中有不匹配的括号"
 
-#: cps/admin.py:1295
+#: cps/admin.py:1365
 msgid "LDAP CACertificate, Certificate or Key Location is not Valid, Please Enter Correct Path"
 msgstr "LDAP CA证书、证书或密钥位置无效，请输入正确的路径"
 
-#: cps/admin.py:1326 cps/themes/caliblur/templates/admin.html:65
+#: cps/admin.py:1396 cps/themes/caliblur/templates/admin.html:65
 #: cps/themes/standard/templates/admin.html:71
 msgid "Add New User"
 msgstr "添加新用户"
 
-#: cps/admin.py:1335 cps/themes/caliblur/templates/admin.html:89
+#: cps/admin.py:1405 cps/themes/caliblur/templates/admin.html:89
 #: cps/themes/standard/templates/admin.html:101
 msgid "Edit Email Server Settings"
 msgstr "编辑邮件服务器设置"
 
-#: cps/admin.py:1354
+#: cps/admin.py:1424
 msgid "Success! Gmail Account Verified."
 msgstr "Gmail 账户验证成功。"
 
-#: cps/admin.py:1374 cps/admin.py:1377 cps/admin.py:1770 cps/admin.py:1978
-#: cps/admin.py:2076 cps/admin.py:2197 cps/editbooks.py:170
-#: cps/editbooks.py:785 cps/editbooks.py:1537 cps/shelf.py:90 cps/shelf.py:144
+#: cps/admin.py:1444 cps/admin.py:1447 cps/admin.py:1840 cps/admin.py:2061
+#: cps/admin.py:2159 cps/admin.py:2280 cps/editbooks.py:170
+#: cps/editbooks.py:787 cps/editbooks.py:1555 cps/shelf.py:90 cps/shelf.py:144
 #: cps/shelf.py:194 cps/shelf.py:237 cps/shelf.py:287 cps/shelf.py:327
-#: cps/shelf.py:401 cps/shelf.py:519 cps/tasks/convert.py:162 cps/web.py:1611
+#: cps/shelf.py:401 cps/shelf.py:519 cps/tasks/convert.py:162 cps/web.py:1615
 #, python-format
 msgid "Oops! Database Error: %(error)s."
 msgstr "数据库错误：%(error)s。"
 
-#: cps/admin.py:1384
+#: cps/admin.py:1454
 #, python-format
 msgid "Test e-mail queued for sending to %(email)s, please check Tasks for result"
 msgstr "发送给 %(email)s 的测试邮件已加入队列。请检查任务结果"
 
-#: cps/admin.py:1387
+#: cps/admin.py:1457
 #, python-format
 msgid "There was an error sending the Test e-mail: %(res)s"
 msgstr "发送测试邮件时出错：%(res)s"
 
-#: cps/admin.py:1389
+#: cps/admin.py:1459
 msgid "Please configure your e-mail address first..."
 msgstr "请先配置您的邮箱地址..."
 
-#: cps/admin.py:1391
+#: cps/admin.py:1461
 msgid "Email Server Settings updated"
 msgstr "邮件服务器设置已更新"
 
-#: cps/admin.py:1414 cps/themes/caliblur/templates/admin.html:134
+#: cps/admin.py:1484 cps/themes/caliblur/templates/admin.html:134
 #: cps/themes/standard/templates/admin.html:166
 msgid "Edit Scheduled Tasks Settings"
 msgstr "编辑计划任务设置"
 
-#: cps/admin.py:1426
+#: cps/admin.py:1496
 msgid "Invalid start time for task specified"
 msgstr "指定任务的开始时间无效"
 
-#: cps/admin.py:1431
+#: cps/admin.py:1501
 msgid "Invalid duration for task specified"
 msgstr "指定任务的持续时间无效"
 
-#: cps/admin.py:1441
+#: cps/admin.py:1511
 msgid "Scheduled tasks settings updated"
 msgstr "已更新计划任务设置"
 
-#: cps/admin.py:1451 cps/admin.py:1497 cps/admin.py:1505 cps/admin.py:2193
+#: cps/admin.py:1521 cps/admin.py:1567 cps/admin.py:1575 cps/admin.py:2276
 #: cps/web.py:1350
 msgid "Oops! An unknown error occurred. Please try again later."
 msgstr "发生一个未知错误，请稍后再试。"
 
-#: cps/admin.py:1455
+#: cps/admin.py:1525
 msgid "Settings DB is not Writeable"
 msgstr "设置数据库不可写"
 
-#: cps/admin.py:1485 cps/admin.py:2185
+#: cps/admin.py:1555 cps/admin.py:2268
 #, python-format
 msgid "Edit User %(nick)s"
 msgstr "编辑用户 %(nick)s"
 
-#: cps/admin.py:1500
+#: cps/admin.py:1570
 msgid "Oops! Please configure the SMTP mail settings."
 msgstr "请先配置 SMTP 邮箱设置..."
 
-#: cps/admin.py:1510
+#: cps/admin.py:1580
 #, python-format
 msgid "Success! Password reset instructions sent to %(user)s"
-msgstr ""
+msgstr "Success! Password reset instructions sent to %(user)s"
 
-#: cps/admin.py:1522
+#: cps/admin.py:1592
 msgid "Logfile viewer"
 msgstr "日志文件查看器"
 
-#: cps/admin.py:1588
+#: cps/admin.py:1658
 msgid "Requesting update package"
 msgstr "正在请求更新包"
 
-#: cps/admin.py:1589
+#: cps/admin.py:1659
 msgid "Downloading update package"
 msgstr "正在下载更新包"
 
-#: cps/admin.py:1590
+#: cps/admin.py:1660
 msgid "Unzipping update package"
 msgstr "正在解压更新包"
 
-#: cps/admin.py:1591
+#: cps/admin.py:1661
 msgid "Replacing files"
 msgstr "正在替换文件"
 
-#: cps/admin.py:1592
+#: cps/admin.py:1662
 msgid "Database connections are closed"
 msgstr "数据库连接已关闭"
 
-#: cps/admin.py:1593
+#: cps/admin.py:1663
 msgid "Stopping server"
 msgstr "正在停止服务器"
 
-#: cps/admin.py:1594
+#: cps/admin.py:1664
 msgid "Update finished, please press okay and reload page"
 msgstr "更新完成，请点击确定并刷新页面"
 
-#: cps/admin.py:1595 cps/admin.py:1596 cps/admin.py:1597 cps/admin.py:1598
-#: cps/admin.py:1599 cps/admin.py:1600
+#: cps/admin.py:1665 cps/admin.py:1666 cps/admin.py:1667 cps/admin.py:1668
+#: cps/admin.py:1669 cps/admin.py:1670
 msgid "Update failed:"
 msgstr "更新失败："
 
-#: cps/admin.py:1595 cps/updater.py:391 cps/updater.py:626 cps/updater.py:628
+#: cps/admin.py:1665 cps/updater.py:391 cps/updater.py:626 cps/updater.py:628
 msgid "HTTP Error"
 msgstr "HTTP 错误"
 
-#: cps/admin.py:1596 cps/updater.py:393 cps/updater.py:630
+#: cps/admin.py:1666 cps/updater.py:393 cps/updater.py:630
 msgid "Connection error"
 msgstr "连接错误"
 
-#: cps/admin.py:1597 cps/updater.py:395 cps/updater.py:632
+#: cps/admin.py:1667 cps/updater.py:395 cps/updater.py:632
 msgid "Timeout while establishing connection"
 msgstr "建立连接超时"
 
-#: cps/admin.py:1598 cps/updater.py:397 cps/updater.py:634
+#: cps/admin.py:1668 cps/updater.py:397 cps/updater.py:634
 msgid "General error"
 msgstr "一般错误"
 
-#: cps/admin.py:1599
+#: cps/admin.py:1669
 msgid "Update file could not be saved in temp dir"
 msgstr "更新文件无法保存在临时目录中"
 
-#: cps/admin.py:1600
+#: cps/admin.py:1670
 msgid "Files could not be replaced during update"
 msgstr "更新期间无法替换文件"
 
-#: cps/admin.py:1624
+#: cps/admin.py:1694
 msgid "Failed to extract at least One LDAP User"
 msgstr "未能获得任何 LDAP 用户"
 
-#: cps/admin.py:1669
+#: cps/admin.py:1739
 msgid "Failed to Create at Least One LDAP User"
 msgstr "未能创建任何 LDAP 用户"
 
-#: cps/admin.py:1682
+#: cps/admin.py:1752
 #, python-format
 msgid "Error: %(ldaperror)s"
 msgstr "错误：%(ldaperror)s"
 
-#: cps/admin.py:1686
+#: cps/admin.py:1756
 msgid "Error: No user returned in response of LDAP server"
 msgstr "错误：在 LDAP 服务器的响应中没有返回用户"
 
-#: cps/admin.py:1722
+#: cps/admin.py:1792
 msgid "At Least One LDAP User Not Found in Database"
 msgstr "数据库中没有找到任何 LDAP 用户"
 
-#: cps/admin.py:1724
+#: cps/admin.py:1794
 #, python-brace-format
 msgid "{} User Successfully Imported"
 msgstr "{} 用户被成功导入"
 
-#: cps/admin.py:1782
+#: cps/admin.py:1852
 msgid "Books path not valid"
 msgstr "书籍路径无效"
 
-#: cps/admin.py:1788
+#: cps/admin.py:1858
 msgid "DB Location is not Valid, Please Enter Correct Path"
 msgstr "数据库路径无效，请输入正确的路径"
 
-#: cps/admin.py:1816
+#: cps/admin.py:1886
 msgid "DB is not Writeable"
 msgstr "数据库不可写入"
 
-#: cps/admin.py:1830
+#: cps/admin.py:1900
 msgid "Keyfile Location is not Valid, Please Enter Correct Path"
 msgstr "密钥文件路径无效，请输入正确的路径"
 
-#: cps/admin.py:1834
+#: cps/admin.py:1904
 msgid "Certfile Location is not Valid, Please Enter Correct Path"
 msgstr "证书文件路径无效，请输入正确的路径"
 
-#: cps/admin.py:1858
+#: cps/admin.py:1920 cps/admin.py:1925
+#, python-format
+msgid "Kobo sync batch size has to be between 1 and %(max)d"
+msgstr "Kobo 同步批次大小必须在 1 到 %(max)d 之间"
+
+#: cps/admin.py:1941
 msgid "Kepubify binary not found"
-msgstr ""
+msgstr "Kepubify binary not found"
 
-#: cps/admin.py:1907
+#: cps/admin.py:1990
 msgid "reverse proxy login header name"
-msgstr ""
+msgstr "reverse proxy login header name"
 
-#: cps/admin.py:1917
+#: cps/admin.py:2000
 msgid "reverse proxy shared secret header name"
-msgstr ""
+msgstr "reverse proxy shared secret header name"
 
-#: cps/admin.py:1926
+#: cps/admin.py:2009
 msgid "Please configure both reverse proxy shared secret header name and secret"
-msgstr ""
+msgstr "Please configure both reverse proxy shared secret header name and secret"
 
-#: cps/admin.py:1930
+#: cps/admin.py:2013
 msgid "Please configure reverse proxy shared secret header name and secret or disable the feature"
-msgstr ""
+msgstr "Please configure reverse proxy shared secret header name and secret or disable the feature"
 
-#: cps/admin.py:1935
+#: cps/admin.py:2018
 msgid "Please configure at least one trusted reverse proxy IP or CIDR"
-msgstr ""
+msgstr "Please configure at least one trusted reverse proxy IP or CIDR"
 
-#: cps/admin.py:1959
+#: cps/admin.py:2042
 msgid "Password length has to be between 1 and 40"
 msgstr "密码长度必须在1到40之间"
 
-#: cps/admin.py:1970 cps/helper.py:1073
+#: cps/admin.py:2053 cps/helper.py:1073
 msgid "Please specify a valid UnRar directory"
-msgstr ""
+msgstr "Please specify a valid UnRar directory"
 
-#: cps/admin.py:2017
+#: cps/admin.py:2100
 msgid "Database Settings updated"
 msgstr "数据库设置已更新"
 
-#: cps/admin.py:2025
+#: cps/admin.py:2108
 msgid "Database Configuration"
 msgstr "数据库配置"
 
-#: cps/admin.py:2040 cps/web.py:1320
+#: cps/admin.py:2123 cps/web.py:1320
 msgid "Oops! Please complete all fields."
 msgstr "请填写所有字段。"
 
-#: cps/admin.py:2049
+#: cps/admin.py:2132
 msgid "E-mail is not from valid domain"
 msgstr "邮箱域名无效"
 
-#: cps/admin.py:2055
+#: cps/admin.py:2138
 msgid "Add new user"
 msgstr "添加新用户"
 
-#: cps/admin.py:2066
+#: cps/admin.py:2149
 #, python-format
 msgid "User '%(user)s' created"
 msgstr "用户“%(user)s”已创建"
 
-#: cps/admin.py:2072
+#: cps/admin.py:2155
 msgid "Oops! An account already exists for this Email. or name."
 msgstr "使用此邮箱或用户名的账号已经存在。"
 
-#: cps/admin.py:2102
+#: cps/admin.py:2185
 #, python-format
 msgid "User '%(nick)s' deleted"
 msgstr "用户“%(nick)s”已删除"
 
-#: cps/admin.py:2105
+#: cps/admin.py:2188
 msgid "Can't delete Guest User"
 msgstr "无法删除访客用户"
 
-#: cps/admin.py:2108
+#: cps/admin.py:2191
 msgid "No admin user remaining, can't delete user"
 msgstr "管理员账户不存在，无法删除用户"
 
-#: cps/admin.py:2163 cps/web.py:1560
+#: cps/admin.py:2246 cps/web.py:1564
 msgid "Email can't be empty and has to be a valid Email"
 msgstr "电子邮件地址不能为空，并且必须是有效的电子邮件"
 
-#: cps/admin.py:2189
+#: cps/admin.py:2272
 #, python-format
 msgid "User '%(nick)s' updated"
 msgstr "用户“%(nick)s”已更新"
@@ -619,11 +634,11 @@ msgstr "未安装"
 msgid "Execution permissions missing"
 msgstr "缺少执行权限"
 
-#: cps/db.py:1136 cps/themes/caliblur/templates/config_edit.html:219
-#: cps/themes/caliblur/templates/config_view_edit.html:61
+#: cps/db.py:1136 cps/themes/caliblur/templates/config_edit.html:223
+#: cps/themes/caliblur/templates/config_view_edit.html:62
 #: cps/themes/caliblur/templates/email_edit.html:43
-#: cps/themes/standard/templates/config_edit.html:219
-#: cps/themes/standard/templates/config_view_edit.html:61
+#: cps/themes/standard/templates/config_edit.html:223
+#: cps/themes/standard/templates/config_view_edit.html:62
 #: cps/themes/standard/templates/email_edit.html:49 cps/web.py:583
 #: cps/web.py:617 cps/web.py:662 cps/web.py:702 cps/web.py:729 cps/web.py:1015
 #: cps/web.py:1045 cps/web.py:1090 cps/web.py:1118 cps/web.py:1157
@@ -641,11 +656,11 @@ msgstr "转换的源格式或目的格式缺失"
 
 #: cps/editbooks.py:189 cps/editbooks.py:197
 msgid "Source format for conversion not supported"
-msgstr ""
+msgstr "Source format for conversion not supported"
 
 #: cps/editbooks.py:201
 msgid "Destination format for conversion not supported"
-msgstr ""
+msgstr "Destination format for conversion not supported"
 
 #: cps/editbooks.py:209
 #, python-format
@@ -659,7 +674,7 @@ msgstr "转换此书籍时出现错误： %(res)s"
 
 #: cps/editbooks.py:262
 msgid "Invalid request"
-msgstr ""
+msgstr "Invalid request"
 
 #: cps/editbooks.py:320
 msgid "Changes successfully applied"
@@ -670,101 +685,106 @@ msgid "Value is missing on request"
 msgstr "请求中缺少数值"
 
 #: cps/editbooks.py:342 cps/editbooks.py:349 cps/editbooks.py:656
-#: cps/editbooks.py:1189 cps/web.py:550 cps/web.py:1652 cps/web.py:1698
-#: cps/web.py:1748
+#: cps/editbooks.py:1197 cps/web.py:550 cps/web.py:1656 cps/web.py:1702
+#: cps/web.py:1752
 msgid "Oops! Selected book is unavailable. File does not exist or is not accessible"
 msgstr "糟糕！所选书籍无法打开。文件不存在或者文件不可访问"
 
-#: cps/editbooks.py:703 cps/editbooks.py:1566
+#: cps/editbooks.py:703 cps/editbooks.py:1584
 msgid "User has no rights to upload cover"
 msgstr "用户没有权限上传封面"
 
-#: cps/editbooks.py:724 cps/editbooks.py:978
+#: cps/editbooks.py:726 cps/editbooks.py:986
 msgid "Identifiers are not Case Sensitive, Overwriting Old Identifier"
 msgstr "标识符不区分大小写，覆盖旧标识符"
 
-#: cps/editbooks.py:739 cps/editbooks.py:952 cps/editbooks.py:1325
+#: cps/editbooks.py:741 cps/editbooks.py:960 cps/editbooks.py:1333
 #, python-format
 msgid "'%(langname)s' is not a valid language"
 msgstr "'%(langname)s' 不是一种有效语言"
 
-#: cps/editbooks.py:767
+#: cps/editbooks.py:769
 msgid "Metadata successfully updated"
 msgstr "已成功更新元数据"
 
-#: cps/editbooks.py:790
+#: cps/editbooks.py:792
 #, python-brace-format
 msgid "Error editing book: {}"
 msgstr "编辑书籍时出错: {}"
 
-#: cps/editbooks.py:896
+#: cps/editbooks.py:904
 msgid "Uploaded book probably exists in the library, consider to change before upload new: "
 msgstr "上传的书籍可能已经存在，建议修改后重新上传： "
 
-#: cps/editbooks.py:990 cps/editbooks.py:1483
+#: cps/editbooks.py:998 cps/editbooks.py:1491
 msgid "File type isn't allowed to be uploaded to this server"
 msgstr "此文件类型不允许上传到服务器"
 
-#: cps/editbooks.py:996 cps/editbooks.py:1494
+#: cps/editbooks.py:1004 cps/editbooks.py:1502
 #, python-format
 msgid "File extension '%(ext)s' is not allowed to be uploaded to this server"
 msgstr "不能上传文件扩展名为“%(ext)s”的文件到此服务器"
 
-#: cps/editbooks.py:1000 cps/editbooks.py:1499
+#: cps/editbooks.py:1008 cps/editbooks.py:1507
 msgid "File to be uploaded must have an extension"
 msgstr "要上传的文件必须具有扩展名"
 
-#: cps/editbooks.py:1009
+#: cps/editbooks.py:1017
 #, python-format
 msgid "File %(filename)s could not saved to temp dir"
 msgstr "文件 %(filename)s 无法保存到临时目录"
 
-#: cps/editbooks.py:1029
+#: cps/editbooks.py:1037
 #, python-format
 msgid "Failed to Move Cover File %(file)s: %(error)s"
 msgstr "移动封面文件失败 %(file)s：%(error)s"
 
-#: cps/editbooks.py:1084
+#: cps/editbooks.py:1092
 msgid "Book Format Successfully Deleted"
 msgstr "书籍的此格式副本已成功删除"
 
-#: cps/editbooks.py:1087 cps/editbooks.py:1104
+#: cps/editbooks.py:1095 cps/editbooks.py:1112
 msgid "Book Successfully Deleted"
 msgstr "书籍已成功删除"
 
-#: cps/editbooks.py:1108
+#: cps/editbooks.py:1116
 msgid "You are missing permissions to delete books"
 msgstr "您没有删除书籍的权限"
 
-#: cps/editbooks.py:1182
+#: cps/editbooks.py:1190
 #, python-brace-format
 msgid "Book with id \"{}\" could not be deleted: not found"
 msgstr "ID为\"{}\"的书籍无法被删除，原因：未找到"
 
-#: cps/editbooks.py:1224
+#: cps/editbooks.py:1232
 msgid "edit metadata"
 msgstr "编辑元数据"
 
-#: cps/editbooks.py:1286
+#: cps/editbooks.py:1294
 #, python-format
 msgid "Seriesindex: %(seriesindex)s is not a valid number, skipping"
 msgstr "丛书索引: %(seriesindex)s 不是一个有效的数值，跳过"
 
-#: cps/editbooks.py:1488
+#: cps/editbooks.py:1496
 msgid "User has no rights to upload additional file formats"
 msgstr "用户没有权限上传其他文件格式"
 
-#: cps/editbooks.py:1512
+#: cps/editbooks.py:1515
+#, python-format
+msgid "Format %(ext)s already exists for this book, delete it before uploading a new one"
+msgstr "此书的 %(ext)s 格式已存在，请先删除后再上传新格式"
+
+#: cps/editbooks.py:1534
 #, python-format
 msgid "Failed to create path %(path)s (Permission denied)."
 msgstr "创建路径 %(path)s 失败 (权限不足)"
 
-#: cps/editbooks.py:1519
+#: cps/editbooks.py:1541
 #, python-format
 msgid "Failed to store file %(file)s."
 msgstr "保存文件 %(file)s 失败。"
 
-#: cps/editbooks.py:1544
+#: cps/editbooks.py:1562
 #, python-format
 msgid "File format %(ext)s added to %(book)s"
 msgstr "已添加 %(ext)s 格式到 %(book)s"
@@ -831,33 +851,33 @@ msgstr "测试邮件"
 #: cps/helper.py:128 cps/helper.py:152
 #, python-format
 msgid "Hi %(name)s!"
-msgstr ""
+msgstr "Hi %(name)s!"
 
 #: cps/helper.py:130
 msgid "Your account at Calibre-Web has been created."
-msgstr ""
+msgstr "Your account at Calibre-Web has been created."
 
 #: cps/helper.py:131
 msgid "Please log in using the following information:"
-msgstr ""
+msgstr "Please log in using the following information:"
 
 #: cps/helper.py:132
 #, python-format
 msgid "Username: %(name)s"
-msgstr ""
+msgstr "Username: %(name)s"
 
 #: cps/helper.py:133
 #, python-format
 msgid "Password: %(password)s"
-msgstr ""
+msgstr "Password: %(password)s"
 
 #: cps/helper.py:134
 msgid "Don't forget to change your password after your first login."
-msgstr ""
+msgstr "Don't forget to change your password after your first login."
 
 #: cps/helper.py:135 cps/helper.py:157
 msgid "Regards"
-msgstr ""
+msgstr "Regards"
 
 #: cps/helper.py:137
 msgid "Get Started with Calibre-Web"
@@ -870,24 +890,24 @@ msgstr "用户注册电子邮件：%(name)s"
 
 #: cps/helper.py:153
 msgid "You requested a password reset for your Calibre-Web account."
-msgstr ""
+msgstr "You requested a password reset for your Calibre-Web account."
 
 #: cps/helper.py:154
 msgid "Use the following link to set a new password:"
-msgstr ""
+msgstr "Use the following link to set a new password:"
 
 #: cps/helper.py:156
 msgid "If you did not request this, you can ignore this email."
-msgstr ""
+msgstr "If you did not request this, you can ignore this email."
 
 #: cps/helper.py:159
 msgid "Reset your Calibre-Web password"
-msgstr ""
+msgstr "Reset your Calibre-Web password"
 
 #: cps/helper.py:166
 #, python-format
 msgid "Password reset email for user: %(name)s"
-msgstr ""
+msgstr "Password reset email for user: %(name)s"
 
 #: cps/helper.py:177 cps/helper.py:183
 #, python-format
@@ -1057,73 +1077,63 @@ msgstr "Kobo 设置"
 msgid "Register with %(provider)s"
 msgstr "使用 %(provider)s 注册"
 
-#: cps/oauth_bb.py:140
+#: cps/oauth_bb.py:145
 #, python-format
 msgid "This %(oauth)s account is already linked to a different user"
-msgstr ""
+msgstr "This %(oauth)s account is already linked to a different user"
 
-#: cps/oauth_bb.py:147 cps/remotelogin.py:150
+#: cps/oauth_bb.py:152 cps/remotelogin.py:150
 #, python-format
 msgid "Success! You are now logged in as: %(nickname)s"
 msgstr "您现在已以“%(nickname)s”身份登录"
 
-#: cps/oauth_bb.py:157
+#: cps/oauth_bb.py:162
 #, python-format
 msgid "Link to %(oauth)s Succeeded"
 msgstr "链接到 %(oauth)s 成功"
 
-#: cps/oauth_bb.py:164
+#: cps/oauth_bb.py:169
 msgid "Login failed, No User Linked With OAuth Account"
 msgstr "登录失败，没有用户与 OAuth 帐户关联"
 
-#: cps/oauth_bb.py:206
+#: cps/oauth_bb.py:211
 #, python-format
 msgid "Unlink to %(oauth)s Succeeded"
 msgstr "取消链接到 %(oauth)s 成功"
 
-#: cps/oauth_bb.py:211
+#: cps/oauth_bb.py:216
 #, python-format
 msgid "Unlink to %(oauth)s Failed"
 msgstr "取消链接到 %(oauth)s 失败"
 
-#: cps/oauth_bb.py:214
+#: cps/oauth_bb.py:219
 #, python-format
 msgid "Not Linked to %(oauth)s"
 msgstr "未连接到 %(oauth)s"
 
-#: cps/oauth_bb.py:271
+#: cps/oauth_bb.py:276
 msgid "Failed to log in with GitHub."
 msgstr "使用 Github 登录失败。"
 
-#: cps/oauth_bb.py:277
+#: cps/oauth_bb.py:282
 msgid "Failed to fetch user info from GitHub."
 msgstr "从 Github 获取用户信息失败。"
 
-#: cps/oauth_bb.py:289
+#: cps/oauth_bb.py:294
 msgid "Failed to log in with Google."
 msgstr "使用 Google 登录失败。"
 
-#: cps/oauth_bb.py:295
+#: cps/oauth_bb.py:300
 msgid "Failed to fetch user info from Google."
 msgstr "从 Google 获取用户信息失败。"
 
-#: cps/oauth_bb.py:343
+#: cps/oauth_bb.py:351
 msgid "GitHub Oauth error, please retry later."
 msgstr "GitHub Oauth 错误，请重试。"
 
-#: cps/oauth_bb.py:346
-#, python-brace-format
-msgid "GitHub Oauth error: {}"
-msgstr "GitHub Oauth 错误: {}"
-
-#: cps/oauth_bb.py:367
+#: cps/oauth_bb.py:379
 msgid "Google Oauth error, please retry later."
 msgstr "Google Oauth 错误，请重试。"
-
-#: cps/oauth_bb.py:370
-#, python-brace-format
-msgid "Google Oauth error: {}"
-msgstr "Google Oauth 错误: {}"
 
 #: cps/opds.py:309
 #, python-brace-format
@@ -1150,7 +1160,7 @@ msgstr "登录"
 
 #: cps/remotelogin.py:100
 msgid "Token already approved"
-msgstr ""
+msgstr "Token already approved"
 
 #: cps/remotelogin.py:108
 msgid "Success! Please return to your device"
@@ -1420,7 +1430,7 @@ msgstr "此书已从书架 %(sname)s 中删除"
 msgid "Sorry you are not allowed to remove a book from this shelf"
 msgstr "抱歉，您没有从这个书架删除书籍的权限"
 
-#: cps/shelf.py:262 cps/themes/caliblur/templates/layout.html:150
+#: cps/shelf.py:262 cps/themes/caliblur/templates/layout.html:159
 #: cps/themes/standard/templates/layout.html:129
 msgid "Create a Shelf"
 msgstr "创建书架"
@@ -1614,7 +1624,7 @@ msgstr "文件格式列表"
 
 #: cps/web.py:1287
 msgid "Book format not supported"
-msgstr ""
+msgstr "Book format not supported"
 
 #: cps/web.py:1289
 msgid "Please configure the SMTP mail settings first..."
@@ -1649,19 +1659,19 @@ msgstr "确认邮件已经发送到您的邮箱。"
 #: cps/themes/caliblur/templates/reset_password.html:4
 #: cps/themes/standard/templates/reset_password.html:7 cps/web.py:1397
 msgid "Reset Password"
-msgstr ""
+msgstr "Reset Password"
 
 #: cps/web.py:1412 cps/web.py:1429
 msgid "The password reset link is invalid or has expired."
-msgstr ""
+msgstr "The password reset link is invalid or has expired."
 
 #: cps/web.py:1419
 msgid "Please enter a new password."
-msgstr ""
+msgstr "Please enter a new password."
 
 #: cps/web.py:1422
 msgid "Passwords do not match."
-msgstr ""
+msgstr "Passwords do not match."
 
 #: cps/web.py:1446
 msgid "An unknown error occurred. Please try again later."
@@ -1669,7 +1679,7 @@ msgstr "发生一个未知错误，请稍后再试。"
 
 #: cps/web.py:1449
 msgid "Your password has been updated. Please log in."
-msgstr ""
+msgstr "Your password has been updated. Please log in."
 
 #: cps/web.py:1461 cps/web.py:1475
 msgid "Cannot activate LDAP authentication"
@@ -1690,29 +1700,33 @@ msgstr "后备登录“%(nickname)s”：无法访问 LDAP 服务器，或用户
 msgid "Could not login: %(message)s"
 msgstr "无法登录：%(message)s"
 
-#: cps/web.py:1500 cps/web.py:1525
+#: cps/web.py:1500 cps/web.py:1529
 msgid "Wrong Username or Password"
 msgstr "用户名或密码错误"
 
-#: cps/web.py:1513
-msgid "If the username exists, you will receive an email with password reset instructions."
-msgstr ""
+#: cps/web.py:1505
+msgid "Please enter valid username to reset password"
+msgstr "请输入有效的用户名进行密码重置"
 
-#: cps/web.py:1521
+#: cps/web.py:1517
+msgid "If the username exists, you will receive an email with password reset instructions."
+msgstr "If the username exists, you will receive an email with password reset instructions."
+
+#: cps/web.py:1525
 #, python-format
 msgid "You are now logged in as: '%(nickname)s'"
 msgstr "您现在已以“%(nickname)s”身份登录"
 
-#: cps/web.py:1586 cps/web.py:1636
+#: cps/web.py:1590 cps/web.py:1640
 #, python-format
 msgid "%(name)s's Profile"
 msgstr "%(name)s 的用户配置"
 
-#: cps/web.py:1602
+#: cps/web.py:1606
 msgid "Success! Profile Updated"
 msgstr "资料已更新"
 
-#: cps/web.py:1606
+#: cps/web.py:1610
 msgid "Oops! An account already exists for this Email."
 msgstr "使用此邮箱的账号已经存在。"
 
@@ -1746,7 +1760,7 @@ msgstr "发生未知错误，书籍转换失败"
 #: cps/tasks/convert.py:230
 #, python-format
 msgid "Metadata export failed: %(error)s"
-msgstr ""
+msgstr "Metadata export failed: %(error)s"
 
 #: cps/tasks/convert.py:241
 #, python-format
@@ -1813,7 +1827,7 @@ msgstr "正在清理封面缩略图缓存"
 msgid "Upload"
 msgstr "上传书籍"
 
-#: cps/templates/feed.xml:22 cps/themes/caliblur/templates/layout.html:177
+#: cps/templates/feed.xml:22 cps/themes/caliblur/templates/layout.html:186
 #: cps/themes/standard/templates/basic_index.html:12
 #: cps/themes/standard/templates/layout.html:157
 msgid "Next"
@@ -1821,13 +1835,12 @@ msgstr "下一个"
 
 #: cps/templates/feed.xml:131 cps/themes/caliblur/templates/detail.html:43
 #: cps/themes/caliblur/templates/detail.html:62
-#: cps/themes/caliblur/templates/layout.html:147
 #: cps/themes/caliblur/templates/listenmp3.html:207
 #: cps/themes/caliblur/templates/listenmp3.html:224
 #: cps/themes/caliblur/templates/search.html:24
 #: cps/themes/caliblur/templates/search.html:36
-#: cps/themes/standard/templates/detail.html:310
-#: cps/themes/standard/templates/detail.html:329
+#: cps/themes/standard/templates/detail.html:306
+#: cps/themes/standard/templates/detail.html:325
 #: cps/themes/standard/templates/layout.html:126
 #: cps/themes/standard/templates/listenmp3.html:206
 #: cps/themes/standard/templates/listenmp3.html:223
@@ -2098,9 +2111,9 @@ msgid "External Port"
 msgstr "扩展端口"
 
 #: cps/themes/caliblur/templates/admin.html:103
-#: cps/themes/caliblur/templates/config_view_edit.html:26
+#: cps/themes/caliblur/templates/config_view_edit.html:27
 #: cps/themes/standard/templates/admin.html:123
-#: cps/themes/standard/templates/config_view_edit.html:26
+#: cps/themes/standard/templates/config_view_edit.html:27
 msgid "Books per Page"
 msgstr "每页书籍数"
 
@@ -2131,33 +2144,33 @@ msgid "Reverse Proxy Login"
 msgstr "反向代理登录"
 
 #: cps/themes/caliblur/templates/admin.html:110
-#: cps/themes/caliblur/templates/config_edit.html:170
+#: cps/themes/caliblur/templates/config_edit.html:174
 #: cps/themes/standard/templates/admin.html:130
-#: cps/themes/standard/templates/config_edit.html:170
+#: cps/themes/standard/templates/config_edit.html:174
 msgid "Reverse Proxy Header Name"
 msgstr "反向代理头部名称"
 
 #: cps/themes/caliblur/templates/admin.html:111
 #: cps/themes/standard/templates/admin.html:131
 msgid "Reverse Proxy Trusted IPs/CIDRs"
-msgstr ""
+msgstr "Reverse Proxy Trusted IPs/CIDRs"
 
 #: cps/themes/caliblur/templates/admin.html:112
-#: cps/themes/caliblur/templates/config_edit.html:183
+#: cps/themes/caliblur/templates/config_edit.html:187
 #: cps/themes/standard/templates/admin.html:132
-#: cps/themes/standard/templates/config_edit.html:183
+#: cps/themes/standard/templates/config_edit.html:187
 msgid "Reverse Proxy Shared Secret Header Name"
-msgstr ""
+msgstr "Reverse Proxy Shared Secret Header Name"
 
 #: cps/themes/caliblur/templates/admin.html:113
 #: cps/themes/standard/templates/admin.html:133
 msgid "Reverse Proxy Shared Secret Header"
-msgstr ""
+msgstr "Reverse Proxy Shared Secret Header"
 
 #: cps/themes/caliblur/templates/admin.html:114
 #: cps/themes/standard/templates/admin.html:134
 msgid "Reverse Proxy Shared Secret Configured"
-msgstr ""
+msgstr "Reverse Proxy Shared Secret Configured"
 
 #: cps/themes/caliblur/templates/admin.html:117
 #: cps/themes/standard/templates/admin.html:141
@@ -2238,14 +2251,16 @@ msgid "View Logs"
 msgstr "查看日志文件"
 
 #: cps/themes/caliblur/templates/admin.html:153
+#: cps/themes/caliblur/templates/admin.html:201
 #: cps/themes/standard/templates/admin.html:192
-msgid "Restart"
-msgstr "重启"
+#: cps/themes/standard/templates/admin.html:248
+msgid "Restart Calibre-Web"
+msgstr "Restart Calibre-Web"
 
 #: cps/themes/caliblur/templates/admin.html:154
 #: cps/themes/standard/templates/admin.html:195
-msgid "Shutdown"
-msgstr "停止"
+msgid "Shutdown Calibre-Web"
+msgstr "Shutdown Calibre-Web"
 
 #: cps/themes/caliblur/templates/admin.html:166
 #: cps/themes/standard/templates/admin.html:208
@@ -2273,14 +2288,9 @@ msgid "Check for Update"
 msgstr "检查更新"
 
 #: cps/themes/caliblur/templates/admin.html:188
-#: cps/themes/standard/templates/admin.html:234
+#: cps/themes/standard/templates/admin.html:232
 msgid "Perform Update"
 msgstr "执行更新"
-
-#: cps/themes/caliblur/templates/admin.html:201
-#: cps/themes/standard/templates/admin.html:250
-msgid "Restart Calibre-Web"
-msgstr ""
 
 #: cps/themes/caliblur/templates/admin.html:202
 #: cps/themes/caliblur/templates/admin.html:221
@@ -2288,13 +2298,13 @@ msgstr ""
 #: cps/themes/caliblur/templates/book_edit.html:238
 #: cps/themes/caliblur/templates/book_edit.html:257
 #: cps/themes/caliblur/templates/layout.html:80
-#: cps/themes/caliblur/templates/layout.html:189
-#: cps/themes/caliblur/templates/layout.html:193
+#: cps/themes/caliblur/templates/layout.html:198
+#: cps/themes/caliblur/templates/layout.html:202
 #: cps/themes/caliblur/templates/modal_dialogs.html:34
 #: cps/themes/caliblur/templates/user_edit.html:167
 #: cps/themes/caliblur/templates/user_edit.html:171
-#: cps/themes/standard/templates/admin.html:251
-#: cps/themes/standard/templates/admin.html:276
+#: cps/themes/standard/templates/admin.html:249
+#: cps/themes/standard/templates/admin.html:274
 #: cps/themes/standard/templates/book_edit.html:56
 #: cps/themes/standard/templates/book_edit.html:250
 #: cps/themes/standard/templates/book_edit.html:269
@@ -2309,17 +2319,17 @@ msgid "Close"
 msgstr "关闭"
 
 #: cps/themes/caliblur/templates/admin.html:205
-#: cps/themes/standard/templates/admin.html:254
+#: cps/themes/standard/templates/admin.html:252
 msgid "Are you sure you want to restart?"
 msgstr "您确定要重启吗？"
 
 #: cps/themes/caliblur/templates/admin.html:210
 #: cps/themes/caliblur/templates/admin.html:225
-#: cps/themes/caliblur/templates/admin.html:244
+#: cps/themes/caliblur/templates/admin.html:245
 #: cps/themes/caliblur/templates/config_db.html:82
-#: cps/themes/standard/templates/admin.html:261
-#: cps/themes/standard/templates/admin.html:282
-#: cps/themes/standard/templates/admin.html:305
+#: cps/themes/standard/templates/admin.html:259
+#: cps/themes/standard/templates/admin.html:280
+#: cps/themes/standard/templates/admin.html:303
 #: cps/themes/standard/templates/config_db.html:89
 msgid "OK"
 msgstr "确定"
@@ -2328,8 +2338,8 @@ msgstr "确定"
 #: cps/themes/caliblur/templates/admin.html:226
 #: cps/themes/caliblur/templates/book_edit.html:222
 #: cps/themes/caliblur/templates/config_db.html:64
-#: cps/themes/caliblur/templates/config_edit.html:424
-#: cps/themes/caliblur/templates/config_view_edit.html:170
+#: cps/themes/caliblur/templates/config_edit.html:428
+#: cps/themes/caliblur/templates/config_view_edit.html:171
 #: cps/themes/caliblur/templates/detail.html:329
 #: cps/themes/caliblur/templates/email_edit.html:70
 #: cps/themes/caliblur/templates/modal_dialogs.html:62
@@ -2339,8 +2349,8 @@ msgstr "确定"
 #: cps/themes/caliblur/templates/remote_login_verify.html:16
 #: cps/themes/caliblur/templates/schedule_edit.html:45
 #: cps/themes/caliblur/templates/user_edit.html:154
-#: cps/themes/standard/templates/admin.html:264
-#: cps/themes/standard/templates/admin.html:285
+#: cps/themes/standard/templates/admin.html:262
+#: cps/themes/standard/templates/admin.html:283
 #: cps/themes/standard/templates/book_edit.html:231
 #: cps/themes/standard/templates/book_table.html:166
 #: cps/themes/standard/templates/book_table.html:185
@@ -2350,9 +2360,9 @@ msgstr "确定"
 #: cps/themes/standard/templates/book_table.html:265
 #: cps/themes/standard/templates/book_table.html:329
 #: cps/themes/standard/templates/config_db.html:71
-#: cps/themes/standard/templates/config_edit.html:427
-#: cps/themes/standard/templates/config_view_edit.html:180
-#: cps/themes/standard/templates/detail.html:350
+#: cps/themes/standard/templates/config_edit.html:431
+#: cps/themes/standard/templates/config_view_edit.html:181
+#: cps/themes/standard/templates/detail.html:346
 #: cps/themes/standard/templates/modal_dialogs.html:71
 #: cps/themes/standard/templates/modal_dialogs.html:112
 #: cps/themes/standard/templates/modal_dialogs.html:136
@@ -2366,19 +2376,19 @@ msgid "Cancel"
 msgstr "取消"
 
 #: cps/themes/caliblur/templates/admin.html:220
-#: cps/themes/standard/templates/admin.html:275
+#: cps/themes/standard/templates/admin.html:273
 msgid "Stop Calibre-Web"
-msgstr ""
+msgstr "Stop Calibre-Web"
 
 #: cps/themes/caliblur/templates/admin.html:224
-#: cps/themes/standard/templates/admin.html:279
+#: cps/themes/standard/templates/admin.html:277
 msgid "Are you sure you want to shutdown?"
 msgstr "您确定要关闭吗？"
 
 #: cps/themes/caliblur/templates/admin.html:235
-#: cps/themes/standard/templates/admin.html:296
+#: cps/themes/standard/templates/admin.html:294
 msgid "Update Calibre-Web"
-msgstr ""
+msgstr "Update Calibre-Web"
 
 #: cps/themes/caliblur/templates/book_edit.html:11
 #: cps/themes/caliblur/templates/modal_dialogs.html:46
@@ -2389,7 +2399,7 @@ msgstr "删除书籍"
 
 #: cps/themes/caliblur/templates/book_edit.html:15
 msgid "Delete Format"
-msgstr ""
+msgstr "Delete Format"
 
 #: cps/themes/caliblur/templates/book_edit.html:26
 #: cps/themes/standard/templates/book_edit.html:28
@@ -2450,8 +2460,8 @@ msgstr "上传格式"
 #: cps/themes/caliblur/templates/detail.html:91
 #: cps/themes/caliblur/templates/detail.html:92
 #: cps/themes/standard/templates/book_table.html:276
-#: cps/themes/standard/templates/detail.html:347
-#: cps/themes/standard/templates/detail.html:358
+#: cps/themes/standard/templates/detail.html:343
+#: cps/themes/standard/templates/detail.html:354
 msgid "Edit Metadata"
 msgstr "编辑元数据"
 
@@ -2601,16 +2611,16 @@ msgstr "获取元数据"
 
 #: cps/themes/caliblur/templates/book_edit.html:221
 #: cps/themes/caliblur/templates/config_db.html:65
-#: cps/themes/caliblur/templates/config_edit.html:423
-#: cps/themes/caliblur/templates/config_view_edit.html:169
+#: cps/themes/caliblur/templates/config_edit.html:427
+#: cps/themes/caliblur/templates/config_view_edit.html:170
 #: cps/themes/caliblur/templates/email_edit.html:71
 #: cps/themes/caliblur/templates/schedule_edit.html:44
 #: cps/themes/caliblur/templates/shelf_order.html:45
 #: cps/themes/caliblur/templates/user_edit.html:156
 #: cps/themes/standard/templates/book_edit.html:228
 #: cps/themes/standard/templates/config_db.html:68
-#: cps/themes/standard/templates/config_edit.html:424
-#: cps/themes/standard/templates/config_view_edit.html:177
+#: cps/themes/standard/templates/config_edit.html:428
+#: cps/themes/standard/templates/config_view_edit.html:178
 #: cps/themes/standard/templates/email_edit.html:82
 #: cps/themes/standard/templates/schedule_edit.html:46
 #: cps/themes/standard/templates/shelf_edit.html:27
@@ -2823,468 +2833,473 @@ msgstr "代理未知请求到 Kobo 商店"
 msgid "Server External Port (for port forwarded API calls)"
 msgstr "服务器扩展端口 (用于转发的 API 调用的端口)"
 
-#: cps/themes/caliblur/templates/config_edit.html:147
-#: cps/themes/standard/templates/config_edit.html:147
-msgid "Use Goodreads"
-msgstr "使用 Goodreads"
+#: cps/themes/caliblur/templates/config_edit.html:143
+#: cps/themes/standard/templates/config_edit.html:143
+msgid "Number of items to sync at once (lower this if experiencing sync issues)"
+msgstr "一次同步的项目数量（如果遇到同步问题，请降低此值）"
 
 #: cps/themes/caliblur/templates/config_edit.html:151
 #: cps/themes/standard/templates/config_edit.html:151
+msgid "Use Goodreads"
+msgstr "使用 Goodreads"
+
+#: cps/themes/caliblur/templates/config_edit.html:155
+#: cps/themes/standard/templates/config_edit.html:155
 msgid "Goodreads API Key"
 msgstr "Goodreads API Key"
 
-#: cps/themes/caliblur/templates/config_edit.html:157
-#: cps/themes/standard/templates/config_edit.html:157
+#: cps/themes/caliblur/templates/config_edit.html:161
+#: cps/themes/standard/templates/config_edit.html:161
 msgid "Google Books API Key"
 msgstr "Google Books API Key"
 
-#: cps/themes/caliblur/templates/config_edit.html:162
-#: cps/themes/standard/templates/config_edit.html:162
+#: cps/themes/caliblur/templates/config_edit.html:166
+#: cps/themes/standard/templates/config_edit.html:166
 msgid "Allow Reverse Proxy Authentication"
 msgstr "允许反向代理认证方式"
 
-#: cps/themes/caliblur/templates/config_edit.html:166
-#: cps/themes/standard/templates/config_edit.html:166
+#: cps/themes/caliblur/templates/config_edit.html:170
+#: cps/themes/standard/templates/config_edit.html:170
 msgid "Security Warning"
-msgstr ""
+msgstr "Security Warning"
 
-#: cps/themes/caliblur/templates/config_edit.html:167
-#: cps/themes/standard/templates/config_edit.html:167
+#: cps/themes/caliblur/templates/config_edit.html:171
+#: cps/themes/standard/templates/config_edit.html:171
 msgid "Only enable this when Calibre-Web is reachable exclusively through a trusted reverse proxy. Never expose Calibre-Web directly to untrusted networks while reverse proxy authentication is enabled."
-msgstr ""
+msgstr "Only enable this when Calibre-Web is reachable exclusively through a trusted reverse proxy. Never expose Calibre-Web directly to untrusted networks while reverse proxy authentication is enabled."
 
-#: cps/themes/caliblur/templates/config_edit.html:174
-#: cps/themes/standard/templates/config_edit.html:174
+#: cps/themes/caliblur/templates/config_edit.html:178
+#: cps/themes/standard/templates/config_edit.html:178
 msgid "Reverse Proxy Trusted IPs/CIDRs (Comma Separated)"
-msgstr ""
+msgstr "Reverse Proxy Trusted IPs/CIDRs (Comma Separated)"
 
-#: cps/themes/caliblur/templates/config_edit.html:179
-#: cps/themes/standard/templates/config_edit.html:179
+#: cps/themes/caliblur/templates/config_edit.html:183
+#: cps/themes/standard/templates/config_edit.html:183
 msgid "Enable Reverse Proxy Shared Secret Header"
-msgstr ""
+msgstr "Enable Reverse Proxy Shared Secret Header"
 
-#: cps/themes/caliblur/templates/config_edit.html:187
-#: cps/themes/standard/templates/config_edit.html:187
+#: cps/themes/caliblur/templates/config_edit.html:191
+#: cps/themes/standard/templates/config_edit.html:191
 msgid "Reverse Proxy Shared Secret"
-msgstr ""
+msgstr "Reverse Proxy Shared Secret"
 
-#: cps/themes/caliblur/templates/config_edit.html:188
-#: cps/themes/caliblur/templates/config_edit.html:264
+#: cps/themes/caliblur/templates/config_edit.html:192
+#: cps/themes/caliblur/templates/config_edit.html:268
 #: cps/themes/caliblur/templates/email_edit.html:54
 #: cps/themes/caliblur/templates/user_edit.html:25
-#: cps/themes/standard/templates/config_edit.html:188
-#: cps/themes/standard/templates/config_edit.html:264
+#: cps/themes/standard/templates/config_edit.html:192
+#: cps/themes/standard/templates/config_edit.html:268
 #: cps/themes/standard/templates/email_edit.html:64
 #: cps/themes/standard/templates/user_edit.html:31
 msgid "Leave this field empty to keep the current password."
 msgstr "将此字段留空以保留当前密码。"
 
-#: cps/themes/caliblur/templates/config_edit.html:195
-#: cps/themes/standard/templates/config_edit.html:195
+#: cps/themes/caliblur/templates/config_edit.html:199
+#: cps/themes/standard/templates/config_edit.html:199
 msgid "Login type"
 msgstr "登录类型"
 
-#: cps/themes/caliblur/templates/config_edit.html:197
-#: cps/themes/standard/templates/config_edit.html:197
+#: cps/themes/caliblur/templates/config_edit.html:201
+#: cps/themes/standard/templates/config_edit.html:201
 msgid "Use Standard Authentication"
 msgstr "使用标准认证"
 
-#: cps/themes/caliblur/templates/config_edit.html:199
-#: cps/themes/standard/templates/config_edit.html:199
+#: cps/themes/caliblur/templates/config_edit.html:203
+#: cps/themes/standard/templates/config_edit.html:203
 msgid "Use LDAP Authentication"
 msgstr "使用 LDAP 认证"
 
-#: cps/themes/caliblur/templates/config_edit.html:202
-#: cps/themes/standard/templates/config_edit.html:202
+#: cps/themes/caliblur/templates/config_edit.html:206
+#: cps/themes/standard/templates/config_edit.html:206
 msgid "Use OAuth"
 msgstr "使用 OAuth 认证"
 
-#: cps/themes/caliblur/templates/config_edit.html:209
-#: cps/themes/standard/templates/config_edit.html:209
+#: cps/themes/caliblur/templates/config_edit.html:213
+#: cps/themes/standard/templates/config_edit.html:213
 msgid "LDAP Server Host Name or IP Address"
 msgstr "LDAP 服务器主机名或 IP 地址"
 
-#: cps/themes/caliblur/templates/config_edit.html:213
-#: cps/themes/standard/templates/config_edit.html:213
+#: cps/themes/caliblur/templates/config_edit.html:217
+#: cps/themes/standard/templates/config_edit.html:217
 msgid "LDAP Server Port"
 msgstr "LDAP 服务器端口"
 
-#: cps/themes/caliblur/templates/config_edit.html:217
-#: cps/themes/standard/templates/config_edit.html:217
+#: cps/themes/caliblur/templates/config_edit.html:221
+#: cps/themes/standard/templates/config_edit.html:221
 msgid "LDAP Encryption"
 msgstr "LDAP 加密"
 
-#: cps/themes/caliblur/templates/config_edit.html:220
-#: cps/themes/standard/templates/config_edit.html:220
+#: cps/themes/caliblur/templates/config_edit.html:224
+#: cps/themes/standard/templates/config_edit.html:224
 msgid "TLS"
 msgstr "TLS 协议"
 
-#: cps/themes/caliblur/templates/config_edit.html:221
-#: cps/themes/standard/templates/config_edit.html:221
+#: cps/themes/caliblur/templates/config_edit.html:225
+#: cps/themes/standard/templates/config_edit.html:225
 msgid "SSL"
 msgstr "SSL 协议"
 
-#: cps/themes/caliblur/templates/config_edit.html:225
-#: cps/themes/standard/templates/config_edit.html:225
+#: cps/themes/caliblur/templates/config_edit.html:229
+#: cps/themes/standard/templates/config_edit.html:229
 msgid "LDAP CACertificate Path (Only needed for Client Certificate Authentication)"
 msgstr "LDAP CA证书路径 (仅用于客户端证书认证)"
 
-#: cps/themes/caliblur/templates/config_edit.html:232
-#: cps/themes/standard/templates/config_edit.html:232
+#: cps/themes/caliblur/templates/config_edit.html:236
+#: cps/themes/standard/templates/config_edit.html:236
 msgid "LDAP Certificate Path (Only needed for Client Certificate Authentication)"
 msgstr "LDAP 证书路径 (仅用于客户端证书认证)"
 
-#: cps/themes/caliblur/templates/config_edit.html:239
-#: cps/themes/standard/templates/config_edit.html:239
+#: cps/themes/caliblur/templates/config_edit.html:243
+#: cps/themes/standard/templates/config_edit.html:243
 msgid "LDAP Keyfile Path (Only needed for Client Certificate Authentication)"
 msgstr "LDAP 密钥文件路径 (仅用于客户端证书认证)"
 
-#: cps/themes/caliblur/templates/config_edit.html:248
-#: cps/themes/standard/templates/config_edit.html:248
+#: cps/themes/caliblur/templates/config_edit.html:252
+#: cps/themes/standard/templates/config_edit.html:252
 msgid "LDAP Authentication"
 msgstr "LDAP 验证方式"
 
-#: cps/themes/caliblur/templates/config_edit.html:250
-#: cps/themes/standard/templates/config_edit.html:250
+#: cps/themes/caliblur/templates/config_edit.html:254
+#: cps/themes/standard/templates/config_edit.html:254
 msgid "Anonymous"
 msgstr "匿名"
 
-#: cps/themes/caliblur/templates/config_edit.html:251
-#: cps/themes/standard/templates/config_edit.html:251
+#: cps/themes/caliblur/templates/config_edit.html:255
+#: cps/themes/standard/templates/config_edit.html:255
 msgid "Unauthenticated"
 msgstr "无验证"
 
-#: cps/themes/caliblur/templates/config_edit.html:252
-#: cps/themes/standard/templates/config_edit.html:252
+#: cps/themes/caliblur/templates/config_edit.html:256
+#: cps/themes/standard/templates/config_edit.html:256
 msgid "Simple"
 msgstr "简单"
 
-#: cps/themes/caliblur/templates/config_edit.html:257
-#: cps/themes/standard/templates/config_edit.html:257
+#: cps/themes/caliblur/templates/config_edit.html:261
+#: cps/themes/standard/templates/config_edit.html:261
 msgid "LDAP Administrator Username"
 msgstr "LDAP 管理员用户名"
 
-#: cps/themes/caliblur/templates/config_edit.html:263
-#: cps/themes/standard/templates/config_edit.html:263
+#: cps/themes/caliblur/templates/config_edit.html:267
+#: cps/themes/standard/templates/config_edit.html:267
 msgid "LDAP Administrator Password"
 msgstr "LDAP 管理员密码"
 
-#: cps/themes/caliblur/templates/config_edit.html:268
-#: cps/themes/standard/templates/config_edit.html:268
+#: cps/themes/caliblur/templates/config_edit.html:272
+#: cps/themes/standard/templates/config_edit.html:272
 msgid "LDAP Distinguished Name (DN)"
 msgstr "LDAP 专有名称（DN）"
 
-#: cps/themes/caliblur/templates/config_edit.html:272
-#: cps/themes/standard/templates/config_edit.html:272
+#: cps/themes/caliblur/templates/config_edit.html:276
+#: cps/themes/standard/templates/config_edit.html:276
 msgid "LDAP User Object Filter"
 msgstr "LDAP 用户对象过滤器"
 
-#: cps/themes/caliblur/templates/config_edit.html:277
-#: cps/themes/standard/templates/config_edit.html:277
+#: cps/themes/caliblur/templates/config_edit.html:281
+#: cps/themes/standard/templates/config_edit.html:281
 msgid "LDAP Server is OpenLDAP?"
 msgstr "LDAP 服务器为 OpenLDAP？"
 
-#: cps/themes/caliblur/templates/config_edit.html:279
-#: cps/themes/standard/templates/config_edit.html:279
+#: cps/themes/caliblur/templates/config_edit.html:283
+#: cps/themes/standard/templates/config_edit.html:283
 msgid "Following Settings are Needed For User Import"
 msgstr "用户导入需要以下设置"
 
-#: cps/themes/caliblur/templates/config_edit.html:281
-#: cps/themes/standard/templates/config_edit.html:281
+#: cps/themes/caliblur/templates/config_edit.html:285
+#: cps/themes/standard/templates/config_edit.html:285
 msgid "LDAP Group Object Filter"
 msgstr "LDAP 组对象过滤器"
 
-#: cps/themes/caliblur/templates/config_edit.html:285
-#: cps/themes/standard/templates/config_edit.html:285
+#: cps/themes/caliblur/templates/config_edit.html:289
+#: cps/themes/standard/templates/config_edit.html:289
 msgid "LDAP Group Name"
 msgstr "LDAP 组名"
 
-#: cps/themes/caliblur/templates/config_edit.html:289
-#: cps/themes/standard/templates/config_edit.html:289
+#: cps/themes/caliblur/templates/config_edit.html:293
+#: cps/themes/standard/templates/config_edit.html:293
 msgid "LDAP Group Members Field"
 msgstr "LDAP 组成员字段"
 
-#: cps/themes/caliblur/templates/config_edit.html:293
-#: cps/themes/standard/templates/config_edit.html:293
+#: cps/themes/caliblur/templates/config_edit.html:297
+#: cps/themes/standard/templates/config_edit.html:297
 msgid "LDAP Member User Filter Detection"
 msgstr "LDAP 成员用户过滤器探测"
 
-#: cps/themes/caliblur/templates/config_edit.html:295
-#: cps/themes/standard/templates/config_edit.html:295
+#: cps/themes/caliblur/templates/config_edit.html:299
+#: cps/themes/standard/templates/config_edit.html:299
 msgid "Autodetect"
 msgstr "自动检测"
 
-#: cps/themes/caliblur/templates/config_edit.html:296
-#: cps/themes/standard/templates/config_edit.html:296
+#: cps/themes/caliblur/templates/config_edit.html:300
+#: cps/themes/standard/templates/config_edit.html:300
 msgid "Custom Filter"
 msgstr "自定义过滤器"
 
-#: cps/themes/caliblur/templates/config_edit.html:301
-#: cps/themes/standard/templates/config_edit.html:301
+#: cps/themes/caliblur/templates/config_edit.html:305
+#: cps/themes/standard/templates/config_edit.html:305
 msgid "LDAP Member User Filter"
 msgstr "LDAP 成员用户过滤器"
 
-#: cps/themes/caliblur/templates/config_edit.html:311
-#: cps/themes/standard/templates/config_edit.html:311
+#: cps/themes/caliblur/templates/config_edit.html:315
+#: cps/themes/standard/templates/config_edit.html:315
 #, python-format
 msgid "Obtain %(provider)s OAuth Credential"
 msgstr "获取 %(provider)s OAuth 凭证"
 
-#: cps/themes/caliblur/templates/config_edit.html:314
-#: cps/themes/standard/templates/config_edit.html:314
+#: cps/themes/caliblur/templates/config_edit.html:318
+#: cps/themes/standard/templates/config_edit.html:318
 #, python-format
 msgid "%(provider)s OAuth Client Id"
 msgstr "%(provider)s OAuth 客户端 Id"
 
-#: cps/themes/caliblur/templates/config_edit.html:318
-#: cps/themes/standard/templates/config_edit.html:318
+#: cps/themes/caliblur/templates/config_edit.html:322
+#: cps/themes/standard/templates/config_edit.html:322
 #, python-format
 msgid "%(provider)s OAuth Client Secret"
 msgstr "%(provider)s OAuth 客户端 Secret"
 
-#: cps/themes/caliblur/templates/config_edit.html:332
-#: cps/themes/standard/templates/config_edit.html:332
+#: cps/themes/caliblur/templates/config_edit.html:336
+#: cps/themes/standard/templates/config_edit.html:336
 msgid "External binaries"
 msgstr "扩展程序配置"
 
-#: cps/themes/caliblur/templates/config_edit.html:337
-#: cps/themes/standard/templates/config_edit.html:337
+#: cps/themes/caliblur/templates/config_edit.html:341
+#: cps/themes/standard/templates/config_edit.html:341
 msgid "Path to Calibre Binaries"
 msgstr "Calibre 程序的路径"
 
-#: cps/themes/caliblur/templates/config_edit.html:343
-#: cps/themes/standard/templates/config_edit.html:343
+#: cps/themes/caliblur/templates/config_edit.html:347
+#: cps/themes/standard/templates/config_edit.html:347
 msgid "Calibre E-Book Converter Settings"
 msgstr "Calibre 电子书转换器设置"
 
-#: cps/themes/caliblur/templates/config_edit.html:346
-#: cps/themes/standard/templates/config_edit.html:346
+#: cps/themes/caliblur/templates/config_edit.html:350
+#: cps/themes/standard/templates/config_edit.html:350
 msgid "Path to Kepubify E-Book Converter"
 msgstr "KEpubify 电子书转换器路径"
 
-#: cps/themes/caliblur/templates/config_edit.html:352
-#: cps/themes/standard/templates/config_edit.html:352
+#: cps/themes/caliblur/templates/config_edit.html:356
+#: cps/themes/standard/templates/config_edit.html:356
 msgid "Location of Unrar binary"
 msgstr "Unrar 程序的位置"
 
-#: cps/themes/caliblur/templates/config_edit.html:365
-#: cps/themes/standard/templates/config_edit.html:365
+#: cps/themes/caliblur/templates/config_edit.html:369
+#: cps/themes/standard/templates/config_edit.html:369
 msgid "Security Settings"
 msgstr "安全设置"
 
-#: cps/themes/caliblur/templates/config_edit.html:372
-#: cps/themes/standard/templates/config_edit.html:372
+#: cps/themes/caliblur/templates/config_edit.html:376
+#: cps/themes/standard/templates/config_edit.html:376
 msgid "Limit failed login attempts"
 msgstr "限制失败的登录尝试"
 
-#: cps/themes/caliblur/templates/config_edit.html:376
-#: cps/themes/standard/templates/config_edit.html:376
+#: cps/themes/caliblur/templates/config_edit.html:380
+#: cps/themes/standard/templates/config_edit.html:380
 msgid "Configure Backend for Limiter"
 msgstr "配置限制器后台"
 
-#: cps/themes/caliblur/templates/config_edit.html:380
-#: cps/themes/standard/templates/config_edit.html:380
+#: cps/themes/caliblur/templates/config_edit.html:384
+#: cps/themes/standard/templates/config_edit.html:384
 msgid "Options for Limiter Backend"
 msgstr "限制器后台选项"
 
-#: cps/themes/caliblur/templates/config_edit.html:386
-#: cps/themes/standard/templates/config_edit.html:386
+#: cps/themes/caliblur/templates/config_edit.html:390
+#: cps/themes/standard/templates/config_edit.html:390
 msgid "Check if file extensions matches file content on upload"
 msgstr "检查上传的文件扩展名是否与文件内容匹配"
 
-#: cps/themes/caliblur/templates/config_edit.html:389
-#: cps/themes/standard/templates/config_edit.html:389
+#: cps/themes/caliblur/templates/config_edit.html:393
+#: cps/themes/standard/templates/config_edit.html:393
 msgid "Session protection"
 msgstr "会话保护"
 
-#: cps/themes/caliblur/templates/config_edit.html:391
-#: cps/themes/standard/templates/config_edit.html:391
+#: cps/themes/caliblur/templates/config_edit.html:395
+#: cps/themes/standard/templates/config_edit.html:395
 msgid "Basic"
 msgstr "基本"
 
-#: cps/themes/caliblur/templates/config_edit.html:392
-#: cps/themes/standard/templates/config_edit.html:392
+#: cps/themes/caliblur/templates/config_edit.html:396
+#: cps/themes/standard/templates/config_edit.html:396
 msgid "Strong"
 msgstr "强"
 
-#: cps/themes/caliblur/templates/config_edit.html:397
-#: cps/themes/standard/templates/config_edit.html:397
+#: cps/themes/caliblur/templates/config_edit.html:401
+#: cps/themes/standard/templates/config_edit.html:401
 msgid "User Password policy"
 msgstr "用户密码策略"
 
-#: cps/themes/caliblur/templates/config_edit.html:401
-#: cps/themes/standard/templates/config_edit.html:401
+#: cps/themes/caliblur/templates/config_edit.html:405
+#: cps/themes/standard/templates/config_edit.html:405
 msgid "Minimum password length"
 msgstr "最小密码长度"
 
-#: cps/themes/caliblur/templates/config_edit.html:405
-#: cps/themes/standard/templates/config_edit.html:405
+#: cps/themes/caliblur/templates/config_edit.html:409
+#: cps/themes/standard/templates/config_edit.html:409
 msgid "Enforce number"
 msgstr "必须使用数字"
 
-#: cps/themes/caliblur/templates/config_edit.html:406
-#: cps/themes/standard/templates/config_edit.html:406
+#: cps/themes/caliblur/templates/config_edit.html:410
+#: cps/themes/standard/templates/config_edit.html:410
 msgid "Enforce lowercase characters"
 msgstr "必须使用小写字符"
 
-#: cps/themes/caliblur/templates/config_edit.html:407
-#: cps/themes/standard/templates/config_edit.html:407
+#: cps/themes/caliblur/templates/config_edit.html:411
+#: cps/themes/standard/templates/config_edit.html:411
 msgid "Enforce uppercase characters"
 msgstr "必须使用大写字符"
 
-#: cps/themes/caliblur/templates/config_edit.html:408
-#: cps/themes/standard/templates/config_edit.html:408
+#: cps/themes/caliblur/templates/config_edit.html:412
+#: cps/themes/standard/templates/config_edit.html:412
 msgid "Enforce characters (needed For Chinese/Japanese/Korean Characters)"
 msgstr "必须使用文字（需要中文/日文/韩文文字）"
 
-#: cps/themes/caliblur/templates/config_edit.html:409
-#: cps/themes/standard/templates/config_edit.html:409
+#: cps/themes/caliblur/templates/config_edit.html:413
+#: cps/themes/standard/templates/config_edit.html:413
 msgid "Enforce special characters"
 msgstr "必须使用特殊字符"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:16
-#: cps/themes/standard/templates/config_view_edit.html:16
+#: cps/themes/caliblur/templates/config_view_edit.html:17
+#: cps/themes/standard/templates/config_view_edit.html:17
 msgid "View Configuration"
 msgstr "查看配置"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:22
+#: cps/themes/caliblur/templates/config_view_edit.html:23
 #: cps/themes/standard/templates/book_table.html:92
 #: cps/themes/standard/templates/book_table.html:282
-#: cps/themes/standard/templates/config_view_edit.html:22
+#: cps/themes/standard/templates/config_view_edit.html:23
 #: cps/themes/standard/templates/shelf_edit.html:8
 msgid "Title"
 msgstr "标题"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:30
-#: cps/themes/standard/templates/config_view_edit.html:30
+#: cps/themes/caliblur/templates/config_view_edit.html:31
+#: cps/themes/standard/templates/config_view_edit.html:31
 msgid "No. of Random Books to Display"
 msgstr "随机书籍显示数量"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:34
-#: cps/themes/standard/templates/config_view_edit.html:34
+#: cps/themes/caliblur/templates/config_view_edit.html:35
+#: cps/themes/standard/templates/config_view_edit.html:35
 msgid "No. of Authors to Display Before Hiding (0=Disable Hiding)"
 msgstr "主页中书籍作者的最大显示数量（0=不隐藏）"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:38
-#: cps/themes/standard/templates/config_view_edit.html:38
+#: cps/themes/caliblur/templates/config_view_edit.html:39
+#: cps/themes/standard/templates/config_view_edit.html:39
 #: cps/themes/standard/templates/readcbr.html:101
 msgid "Theme"
 msgstr "主题"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:46
-#: cps/themes/standard/templates/config_view_edit.html:46
+#: cps/themes/caliblur/templates/config_view_edit.html:47
+#: cps/themes/standard/templates/config_view_edit.html:47
 msgid "Regular Expression for Ignoring Columns"
 msgstr "可忽略的自定义栏目（正则表达式）"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:50
-#: cps/themes/standard/templates/config_view_edit.html:50
+#: cps/themes/caliblur/templates/config_view_edit.html:51
+#: cps/themes/standard/templates/config_view_edit.html:51
 msgid "Link Read/Unread Status to Calibre Column"
 msgstr "选择自定义栏目作为阅读状态"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:59
-#: cps/themes/standard/templates/config_view_edit.html:59
+#: cps/themes/caliblur/templates/config_view_edit.html:60
+#: cps/themes/standard/templates/config_view_edit.html:60
 msgid "View Restrictions based on Calibre column"
 msgstr "选择自定义栏目作为书籍可见性"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:68
-#: cps/themes/standard/templates/config_view_edit.html:68
+#: cps/themes/caliblur/templates/config_view_edit.html:69
+#: cps/themes/standard/templates/config_view_edit.html:69
 msgid "Regular Expression for Title Sorting"
 msgstr "按规则提取书名后排序（正则表达式）"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:78
-#: cps/themes/standard/templates/config_view_edit.html:78
+#: cps/themes/caliblur/templates/config_view_edit.html:79
+#: cps/themes/standard/templates/config_view_edit.html:79
 msgid "Default Settings for New Users"
 msgstr "新用户默认权限设置"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:85
+#: cps/themes/caliblur/templates/config_view_edit.html:86
 #: cps/themes/caliblur/templates/user_edit.html:93
-#: cps/themes/standard/templates/config_view_edit.html:85
+#: cps/themes/standard/templates/config_view_edit.html:86
 #: cps/themes/standard/templates/user_edit.html:121
 msgid "Admin User"
 msgstr "管理员用户"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:89
+#: cps/themes/caliblur/templates/config_view_edit.html:90
 #: cps/themes/caliblur/templates/user_edit.html:98
-#: cps/themes/standard/templates/config_view_edit.html:89
+#: cps/themes/standard/templates/config_view_edit.html:90
 #: cps/themes/standard/templates/user_edit.html:126
 msgid "Allow Downloads"
 msgstr "允许下载书籍"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:93
+#: cps/themes/caliblur/templates/config_view_edit.html:94
 #: cps/themes/caliblur/templates/user_edit.html:102
-#: cps/themes/standard/templates/config_view_edit.html:93
+#: cps/themes/standard/templates/config_view_edit.html:94
 #: cps/themes/standard/templates/user_edit.html:130
 msgid "Allow eBook Viewer"
 msgstr "允许在线阅读"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:98
+#: cps/themes/caliblur/templates/config_view_edit.html:99
 #: cps/themes/caliblur/templates/user_edit.html:107
-#: cps/themes/standard/templates/config_view_edit.html:98
+#: cps/themes/standard/templates/config_view_edit.html:99
 #: cps/themes/standard/templates/user_edit.html:135
 msgid "Allow Uploads"
 msgstr "允许上传书籍"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:103
+#: cps/themes/caliblur/templates/config_view_edit.html:104
 #: cps/themes/caliblur/templates/user_edit.html:112
-#: cps/themes/standard/templates/config_view_edit.html:103
+#: cps/themes/standard/templates/config_view_edit.html:104
 #: cps/themes/standard/templates/user_edit.html:140
 msgid "Allow Edit"
 msgstr "允许编辑书籍"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:108
+#: cps/themes/caliblur/templates/config_view_edit.html:109
 #: cps/themes/caliblur/templates/user_edit.html:117
-#: cps/themes/standard/templates/config_view_edit.html:108
+#: cps/themes/standard/templates/config_view_edit.html:109
 #: cps/themes/standard/templates/user_edit.html:145
 msgid "Allow Delete Books"
 msgstr "允许删除书籍"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:113
+#: cps/themes/caliblur/templates/config_view_edit.html:114
 #: cps/themes/caliblur/templates/user_edit.html:123
-#: cps/themes/standard/templates/config_view_edit.html:113
+#: cps/themes/standard/templates/config_view_edit.html:114
 #: cps/themes/standard/templates/user_edit.html:151
 msgid "Allow Changing Password"
 msgstr "允许修改密码"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:117
+#: cps/themes/caliblur/templates/config_view_edit.html:118
 #: cps/themes/caliblur/templates/user_edit.html:127
-#: cps/themes/standard/templates/config_view_edit.html:117
+#: cps/themes/standard/templates/config_view_edit.html:118
 #: cps/themes/standard/templates/user_edit.html:155
 msgid "Allow Editing Public Shelves"
 msgstr "允许编辑公共书架"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:120
-#: cps/themes/standard/templates/config_view_edit.html:120
+#: cps/themes/caliblur/templates/config_view_edit.html:121
+#: cps/themes/standard/templates/config_view_edit.html:121
 msgid "Default Language"
 msgstr "默认语言"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:128
-#: cps/themes/standard/templates/config_view_edit.html:128
+#: cps/themes/caliblur/templates/config_view_edit.html:129
+#: cps/themes/standard/templates/config_view_edit.html:129
 msgid "Default Visible Language of Books"
 msgstr "默认显示书籍语言"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:143
-#: cps/themes/standard/templates/config_view_edit.html:143
+#: cps/themes/caliblur/templates/config_view_edit.html:144
+#: cps/themes/standard/templates/config_view_edit.html:144
 msgid "Default Visibilities for New Users"
 msgstr "新用户默认显示权限"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:158
+#: cps/themes/caliblur/templates/config_view_edit.html:159
 #: cps/themes/caliblur/templates/user_edit.html:85
 #: cps/themes/caliblur/templates/user_table.html:156
-#: cps/themes/standard/templates/config_view_edit.html:158
+#: cps/themes/standard/templates/config_view_edit.html:159
 #: cps/themes/standard/templates/user_edit.html:113
 #: cps/themes/standard/templates/user_table.html:156
 msgid "Show Random Books in Detail View"
 msgstr "在主页显示随机书籍"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:161
+#: cps/themes/caliblur/templates/config_view_edit.html:162
 #: cps/themes/caliblur/templates/user_edit.html:142
-#: cps/themes/standard/templates/config_view_edit.html:163
+#: cps/themes/standard/templates/config_view_edit.html:164
 #: cps/themes/standard/templates/user_edit.html:170
 msgid "Add Allowed/Denied Tags"
 msgstr "添加显示或隐藏书籍的标签值"
 
-#: cps/themes/caliblur/templates/config_view_edit.html:162
-#: cps/themes/standard/templates/config_view_edit.html:166
+#: cps/themes/caliblur/templates/config_view_edit.html:163
+#: cps/themes/standard/templates/config_view_edit.html:167
 msgid "Add Allowed/Denied custom column values"
 msgstr "添加显示或隐藏书籍的自定义栏目值"
 
@@ -3293,7 +3308,7 @@ msgstr "添加显示或隐藏书籍的自定义栏目值"
 #: cps/themes/caliblur/templates/listenmp3.html:197
 #: cps/themes/caliblur/templates/search.html:18
 #: cps/themes/caliblur/templates/search.html:19
-#: cps/themes/standard/templates/detail.html:298
+#: cps/themes/standard/templates/detail.html:294
 #: cps/themes/standard/templates/listenmp3.html:195
 #: cps/themes/standard/templates/search.html:16
 msgid "Add to shelf"
@@ -3310,13 +3325,13 @@ msgid "Mark As Read"
 msgstr "标为已读"
 
 #: cps/themes/caliblur/templates/detail.html:81
-#: cps/themes/standard/templates/detail.html:260
+#: cps/themes/standard/templates/detail.html:259
 msgid "Mark Book as Read or Unread"
 msgstr "将书籍标记为已读或未读"
 
 #: cps/themes/caliblur/templates/detail.html:81
 #: cps/themes/caliblur/templates/listenmp3.html:166
-#: cps/themes/standard/templates/detail.html:260
+#: cps/themes/standard/templates/detail.html:259
 #: cps/themes/standard/templates/listenmp3.html:164
 msgid "Read"
 msgstr "已读"
@@ -3357,7 +3372,7 @@ msgstr "出版日期"
 #: cps/themes/caliblur/templates/detail.html:319
 #: cps/themes/caliblur/templates/listenmp3.html:184
 #: cps/themes/standard/templates/basic_detail.html:76
-#: cps/themes/standard/templates/detail.html:283
+#: cps/themes/standard/templates/detail.html:279
 #: cps/themes/standard/templates/listenmp3.html:182
 msgid "Description:"
 msgstr "简介:"
@@ -3588,11 +3603,11 @@ msgstr "按丛书编号逆排序"
 
 #: cps/themes/caliblur/templates/layout.html:30
 msgid "Read more"
-msgstr ""
+msgstr "Read more"
 
 #: cps/themes/caliblur/templates/layout.html:30
 msgid "Read less"
-msgstr ""
+msgstr "Read less"
 
 #: cps/themes/caliblur/templates/layout.html:35
 #: cps/themes/caliblur/templates/layout.html:36
@@ -3608,6 +3623,7 @@ msgid "Home"
 msgstr "首页"
 
 #: cps/themes/caliblur/templates/layout.html:42
+#: cps/themes/caliblur/templates/logviewer.html:46
 #: cps/themes/caliblur/templates/shelf_order.html:44
 #: cps/themes/caliblur/templates/user_table.html:177
 #: cps/themes/standard/templates/email_edit.html:88
@@ -3649,11 +3665,11 @@ msgstr "注销"
 
 #: cps/themes/caliblur/templates/layout.html:83
 msgid "Upload Book"
-msgstr ""
+msgstr "Upload Book"
 
 #: cps/themes/caliblur/templates/layout.html:93
 msgid "Manage"
-msgstr ""
+msgstr "Manage"
 
 #: cps/themes/caliblur/templates/layout.html:96
 #: cps/themes/standard/templates/read.html:87
@@ -3671,13 +3687,13 @@ msgstr "请不要刷新页面"
 msgid "Browse"
 msgstr "按条件浏览"
 
-#: cps/themes/caliblur/templates/layout.html:163
+#: cps/themes/caliblur/templates/layout.html:172
 #: cps/themes/standard/templates/basic_index.html:7
 #: cps/themes/standard/templates/layout.html:143
 msgid "Previous"
 msgstr "上一个"
 
-#: cps/themes/caliblur/templates/layout.html:188
+#: cps/themes/caliblur/templates/layout.html:197
 #: cps/themes/standard/templates/layout.html:168
 msgid "Book Details"
 msgstr "书籍详情"
@@ -3712,7 +3728,7 @@ msgstr "归档"
 #: cps/themes/standard/templates/reset_password.html:25
 #: cps/themes/standard/templates/reset_password.html:26
 msgid "Show password"
-msgstr ""
+msgstr "Show password"
 
 #: cps/themes/caliblur/templates/login.html:16
 #: cps/themes/caliblur/templates/reset_password.html:11
@@ -3721,7 +3737,7 @@ msgstr ""
 #: cps/themes/standard/templates/reset_password.html:14
 #: cps/themes/standard/templates/reset_password.html:25
 msgid "Hide password"
-msgstr ""
+msgstr "Hide password"
 
 #: cps/themes/caliblur/templates/login.html:23
 #: cps/themes/standard/templates/login.html:28
@@ -3787,11 +3803,6 @@ msgstr "选择此用户显示的标签与隐藏的标签"
 #: cps/themes/standard/templates/modal_dialogs.html:9
 msgid "Select Allowed/Denied Custom Column Values of User"
 msgstr "选择此用户显示的自定义栏目值与隐藏的自定义栏目值"
-
-#: cps/themes/caliblur/templates/modal_dialogs.html:15
-#: cps/themes/standard/templates/modal_dialogs.html:15
-msgid "Enter Tag"
-msgstr "输入标签"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:24
 #: cps/themes/standard/templates/modal_dialogs.html:24
@@ -3877,52 +3888,52 @@ msgstr "此验证链接将在10分钟后失效。"
 #: cps/themes/caliblur/templates/remote_login_verify.html:5
 #: cps/themes/standard/templates/remote_login_verify.html:5
 msgid "Approve Magic Link Login"
-msgstr ""
+msgstr "Approve Magic Link Login"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:6
 #: cps/themes/standard/templates/remote_login_verify.html:6
 msgid "Review the device that requested access before approving this login."
-msgstr ""
+msgstr "Review the device that requested access before approving this login."
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:8
 #: cps/themes/standard/templates/remote_login_verify.html:8
 msgid "IP address"
-msgstr ""
+msgstr "IP address"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:10
 #: cps/themes/standard/templates/remote_login_verify.html:10
 msgid "Browser"
-msgstr ""
+msgstr "Browser"
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:13
 #: cps/themes/standard/templates/remote_login_verify.html:13
 #, python-format
 msgid "If you approve this request, the device that started it will be logged in as %(username)s."
-msgstr ""
+msgstr "If you approve this request, the device that started it will be logged in as %(username)s."
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:15
 #: cps/themes/standard/templates/remote_login_verify.html:15
 msgid "Approve Login"
-msgstr ""
+msgstr "Approve Login"
 
 #: cps/themes/caliblur/templates/reset_password.html:8
 #: cps/themes/caliblur/templates/reset_password.html:10
 #: cps/themes/standard/templates/reset_password.html:11
 #: cps/themes/standard/templates/reset_password.html:13
 msgid "New Password"
-msgstr ""
+msgstr "New Password"
 
 #: cps/themes/caliblur/templates/reset_password.html:19
 #: cps/themes/caliblur/templates/reset_password.html:21
 #: cps/themes/standard/templates/reset_password.html:22
 #: cps/themes/standard/templates/reset_password.html:24
 msgid "Confirm Password"
-msgstr ""
+msgstr "Confirm Password"
 
 #: cps/themes/caliblur/templates/reset_password.html:29
 #: cps/themes/standard/templates/reset_password.html:32
 msgid "Set Password"
-msgstr ""
+msgstr "Set Password"
 
 #: cps/themes/caliblur/templates/schedule_edit.html:33
 #: cps/themes/standard/templates/schedule_edit.html:33
@@ -4397,7 +4408,7 @@ msgid "The following books will be archived:"
 msgstr "以下书籍将被归档："
 
 #: cps/themes/standard/templates/book_table.html:204
-#: cps/themes/standard/templates/detail.html:272
+#: cps/themes/standard/templates/detail.html:269
 msgid "Archive"
 msgstr "归档"
 
@@ -4431,16 +4442,16 @@ msgstr "请编辑您想要修改的内容域，留空的内容域将被忽略：
 
 #: cps/themes/standard/templates/book_table.html:280
 msgid "Remove clears all values from the selected books."
-msgstr ""
+msgstr "Remove clears all values from the selected books."
 
 #: cps/themes/standard/templates/book_table.html:300
 #: cps/themes/standard/templates/book_table.html:305
 #: cps/themes/standard/templates/book_table.html:310
 #: cps/themes/standard/templates/book_table.html:315
 msgid "Remove from selected books"
-msgstr ""
+msgstr "Remove from selected books"
 
-#: cps/themes/standard/templates/detail.html:272
+#: cps/themes/standard/templates/detail.html:269
 msgid "Mark Book as archived or not, to hide it in Calibre-Web and delete it from Kobo Reader"
 msgstr "将书籍标记为已归档或未归档，以便在 Calibre-Web 中隐藏书籍并从 Kobo 阅读器中删除书籍"
 
@@ -4454,11 +4465,11 @@ msgstr "Kobo Token:"
 
 #: cps/themes/standard/templates/login.html:44
 msgid "Log in with GitHub"
-msgstr ""
+msgstr "Log in with GitHub"
 
 #: cps/themes/standard/templates/login.html:51
 msgid "Log in with Google"
-msgstr ""
+msgstr "Log in with Google"
 
 #: cps/themes/standard/templates/read.html:7
 msgid "epub Reader"
@@ -4767,7 +4778,7 @@ msgstr "同步这个书架到 Kobo device"
 
 #: cps/themes/standard/templates/tasks.html:9
 msgid "No Records Found"
-msgstr ""
+msgstr "No Records Found"
 
 #: cps/themes/standard/templates/tasks.html:13
 msgid "User"

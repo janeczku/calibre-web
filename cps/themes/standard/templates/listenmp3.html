@@ -31,7 +31,7 @@
 
   <div class="row" style="display: inline-block; width: 100%;">
     <div class="col-sm-3 col-lg-3 col-xs-5">
-      
+      <a id="back-button" href="{{ url_for('web.index') }}" class="btn btn-default" style="margin-top: 20px;">{{_('Back')}}</a>
     </div>
     <div class="col-sm-6 col-lg-6 book-meta" style="margin-bottom: 2%;">
       <img id="detailcover" title="{{entry.title}}" src="{{url_for('web.get_cover', book_id=entry.id, resolution='og', c=entry|last_modified)}}" style="float: right; margin-top: 20px"/>

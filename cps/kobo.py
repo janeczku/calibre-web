@@ -162,7 +162,7 @@ def HandleSyncRequest():
         sync_token.books_last_created = datetime.min
         sync_token.reading_state_last_modified = datetime.min
 
-    new_books_last_modified = sync_token.books_last_modified  # needed for sync selected shelfs only
+    new_books_last_modified = sync_token.books_last_modified  # needed for syncing selected shelves only
     new_books_last_created = sync_token.books_last_created  # needed to distinguish between new and changed entitlement
     new_reading_state_last_modified = sync_token.reading_state_last_modified
 
@@ -463,7 +463,7 @@ def get_metadata(book):
                         "Format": kobo_format,
                         "Size": book_data.uncompressed_size,
                         "Url": get_download_url_for_book(book.id, book_data.format),
-                        # The Kobo forma accepts platforms: (Generic, Android)
+                        # The Kobo format accepts platforms: (Generic, Android)
                         "Platform": "Generic",
                         # "DrmType": "None", # Not required
                     }
@@ -682,7 +682,7 @@ def HandleTagRemoveItem(tag_id):
 # Note: Public shelves that aren't owned by the user aren't supported.
 def sync_shelves(sync_token, sync_results, only_kobo_shelves=False):
     new_tags_last_modified = sync_token.tags_last_modified
-    # transmit all archived shelfs independent of last sync (why should this matter?)
+    # transmit all archived shelves independent of last sync (why should this matter?)
     for shelf in ub.session.query(ub.ShelfArchive).filter(ub.ShelfArchive.user_id == current_user.id):
         new_tags_last_modified = max(shelf.last_modified, new_tags_last_modified)
         sync_results.append({
@@ -1054,7 +1054,7 @@ def HandleProductsRequest(dummy=None):
 
 def make_calibre_web_auth_response():
     # As described in kobo_auth.py, CalibreWeb doesn't make use practical use of this auth/device API call for
-    # authentation (nor for authorization). We return a dummy response just to keep the device happy.
+    # authentication (nor for authorization). We return a dummy response just to keep the device happy.
     content = request.get_json()
     AccessToken = base64.b64encode(os.urandom(24)).decode('utf-8')
     RefreshToken = base64.b64encode(os.urandom(24)).decode('utf-8')

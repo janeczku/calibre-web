@@ -1292,6 +1292,13 @@ function loadSuccess() {
 }
 
 function move_header_elements() {
+    $(".header_select").each(function () {
+        var item = $(this).parent();
+        var parent = item.parent().parent();
+        if (parent.prop('nodeName') === "TH") {
+            item.prependTo(parent);
+        }
+    });
     $(".form-check").each(function () {
         var item = $(this).parent();
         var parent = item.parent().parent();
@@ -1429,7 +1436,7 @@ function BookCheckboxChange(checkbox, bookId, field) {
 }
 
 function selectHeader(element, field) {
-    if (element.value !== "None") {
+    if (element.value && element.value.toLowerCase() !== "none") {
         confirmDialog(element.id, "GeneralChangeModal", 0, function () {
             var result = $('#user-table').bootstrapTable('getSelections').map(a => a.id);
             $.ajax({

@@ -103,11 +103,11 @@ $(function () {
                         });
                     }
                     else {
-                        $("#meta-info").html("<p class=\"text-danger\">" + msg.no_result + "</p>" + $("#meta-info")[0].innerHTML)
+                        $("#meta-info").html("<p class=\"text-danger\">" + msg.no_result + "</p>");
                     }
                 },
                 error: function error() {
-                    $("#meta-info").html("<p class=\"text-danger\">" + msg.search_error + "</p>" + $("#meta-info")[0].innerHTML);
+                    $("#meta-info").html("<p class=\"text-danger\">" + msg.search_error + "</p>");
                 },
             });
         }
@@ -125,14 +125,14 @@ $(function () {
                     if (provider.active) {
                         checked = "checked";
                     }
-                    var $provider_button = '<input type="checkbox" id="show-' + provider.name + '" class="pill" data-initial="' + provider.initial + '" data-control="' + provider.id + '" ' + checked + '><label for="show-' + provider.name + '">' + provider.name + ' <span class="bi bi-check"></span></label>'
+                    var $provider_button = '<input type="checkbox" id="show-' + provider.name + '" class="btn-check metadata-provider-toggle" data-initial="' + provider.initial + '" data-control="' + provider.id + '" autocomplete="off" ' + checked + '><label class="btn btn-primary btn-sm mb-1 me-1" for="show-' + provider.name + '">' + provider.name + '</label>';
                     $("#metadata_provider").append($provider_button);
                 });
             },
         });
     }
 
-    $(document).on("change", ".pill", function () {
+    $(document).on("change", ".metadata-provider-toggle", function () {
         var element = $(this);
         var id = element.data("control");
         var initial = String(element.data("initial")) === "true";
