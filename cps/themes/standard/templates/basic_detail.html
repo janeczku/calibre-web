@@ -4,6 +4,9 @@
 <div>
 
 <h2 id="title">{{ entry.title }}</h2>
+{% for message in get_flashed_messages() %}
+  <p>{{ message }}</p>
+{% endfor %}
 <div>
   {% for author in entry.ordered_authors %}
     <p>{{ author.name.replace("|",",") }}</p>
@@ -26,6 +29,17 @@
         {% endfor %}
     </div>
   {% endif %}
+{% endif %}
+
+{% if send_options %}
+  <h2>{{ _('Send to eReader') }}</h2>
+  {% for option in send_options %}
+    <form method="post" action="{{ url_for('web.send_to_ereader', book_id=entry.id, book_format=option.format, convert=option.convert) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="return_to_basic" value="1">
+      <button type="submit">{{ option.text }}</button>
+    </form>
+  {% endfor %}
 {% endif %}
 
 <h2>Details</h2>

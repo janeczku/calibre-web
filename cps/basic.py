@@ -27,7 +27,9 @@ from flask import request, redirect, url_for
 from . import logger, isoLanguages
 from . import db, config
 from . import calibre_db
+from .cw_login import current_user
 from .usermanagement import login_required_if_no_ano
+from .helper import check_send_to_ereader
 from .render_template import render_title_template
 from .web import get_sort_function
 
@@ -79,7 +81,12 @@ def show_book(book_id):
                 lang_index].lang_code)
         entry.ordered_authors = calibre_db.order_authors([entry])
 
+        send_options = []
+        if current_user.role_download() and current_user.kindle_mail and config.get_mail_server_configured():
+            send_options = check_send_to_ereader(entry)
+
         return render_title_template('basic_detail.html',
+                                     send_options=send_options,
                                      entry=entry,
                                      is_xhr=request.headers.get('X-Requested-With') == 'XMLHttpRequest',
                                      title=entry.title,
