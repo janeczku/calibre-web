@@ -16,14 +16,17 @@
 #   You should have received a copy of the GNU General Public License
 #   along with this program. If not, see <http://www.gnu.org/licenses/>.
 import sys
+from collections import ChainMap
 
-from .iso_language_names import LANGUAGE_NAMES as _LANGUAGE_NAMES
 from . import logger
+from .iso_language_names import LANGUAGE_NAMES as _LANGUAGE_NAMES
 from .string_helper import strip_whitespaces
 
 log = logger.create()
 
 
+# English names for valid ISO 639-3 codes missing from the generated translated
+# table. The table still takes precedence when a code exists in both.
 try:
     from pycountry import languages as pyc_languages
 
@@ -39,17 +42,37 @@ try:
             return _copy_fields(pyc_languages.get(alpha_2=part1))
         if name is not None:
             return _copy_fields(pyc_languages.get(name=name))
-except ImportError as ex:
+
+    _FALLBACK_LANGUAGE_NAMES = {
+        lang.alpha_3: lang.name
+        for lang in pyc_languages
+        if getattr(lang, 'alpha_3', None) and getattr(lang, 'name', None)
+    }
+except ImportError:
     if sys.version_info >= (3, 12):
         print("Python 3.12 isn't compatible with iso-639. Please install pycountry.")
     from iso639 import languages
+
     get = languages.get
+    _FALLBACK_LANGUAGE_NAMES = {
+        lang.part3: lang.name
+        for lang in languages
+        if getattr(lang, 'part3', None) and getattr(lang, 'name', None)
+    }
 
 
 def get_language_names(locale):
+    """Return localized language names, with ISO 639-3 English names as fallback.
+
+    The generated table only contains the languages Calibre translates. Falling
+    back to the ISO 639-3 name keeps every valid code selectable and editable;
+    translated names still win because the table is the first mapping.
+    """
     names = _LANGUAGE_NAMES.get(str(locale))
     if names is None:
         names = _LANGUAGE_NAMES.get(locale.language)
+    if names is not None:
+        return ChainMap(names, _FALLBACK_LANGUAGE_NAMES)
     return names
 
 
