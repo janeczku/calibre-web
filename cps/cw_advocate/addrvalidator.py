@@ -19,13 +19,8 @@ import functools
 import fnmatch
 import ipaddress
 import re
-
-try:
-    import netifaces
-    HAVE_NETIFACES = True
-except ImportError:
-    netifaces = None
-    HAVE_NETIFACES = False
+import psutil
+import socket
 
 from .exceptions import NameserverException, ConfigException
 
@@ -40,20 +35,15 @@ def canonicalize_hostname(hostname):
 
 
 def determine_local_addresses():
-    """Get all IPs that refer to this machine according to netifaces"""
-    if not HAVE_NETIFACES:
-        raise ConfigException("Tried to determine local addresses, "
-                              "but netifaces module was not importable")
+    """Get all IPs assigned to local network interfaces."""
     ips = []
-    for interface in netifaces.interfaces():
-        if_families = netifaces.ifaddresses(interface)
-        for family_kind in {netifaces.AF_INET, netifaces.AF_INET6}:
-            addrs = if_families.get(family_kind, [])
-            for addr in (x.get("addr", "") for x in addrs):
-                if family_kind == netifaces.AF_INET6:
-                    # We can't do anything sensible with the scope here
-                    addr = addr.split("%")[0]
-                ips.append(ipaddress.ip_network(addr))
+
+    for interface, addresses in psutil.net_if_addrs().items():
+        for addr in addresses:
+            if addr.family in (socket.AF_INET, socket.AF_INET6):
+                ip = addr.address.split("%")[0]
+                ips.append(ipaddress.ip_network(ip))
+
     return ips
 
 

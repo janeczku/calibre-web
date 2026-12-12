@@ -45,7 +45,7 @@ dependencies = [
     "lxml>=4.9.1,<6.2.0",
     "flask-wtf>=0.14.2,<1.4.0",
     "chardet>=3.0.0,<7.8.0",
-    "netifaces-plus>=0.12.0,<0.13.0",
+    "psutil>=5.9.0,<7.3.0",
     "urllib3>=2.8.0,<3.0",
     "Flask-Limiter>=2.3.0,<4.2.0",
     "regex>=2022.3.2,<2026.11.20",
@@ -54,7 +54,7 @@ dependencies = [
     "python-magic-bin>=0.4.0,<0.5.0;sys_platform=='win32'",
     "flask-httpAuth>=4.4.0,<5.0.0",
     "cryptography>=50.0.0,<51.0.0",
-    "certifi>=2026.10.18,<2026.11.20",
+    "certifi>=2026.10.18,<2026.11.30",
 ]
 dynamic = ["version"]
 
@@ -107,7 +107,8 @@ metadata = [
     "html2text>=2020.1.16,<2025.4.16",
     "python-dateutil>=2.1,<4.1.0",
     "beautifulsoup4>=4.0.1,<4.16.0",
-    "faust-cchardet>=2.1.18,<3.3.0",
+    "faust-cchardet>=2.1.18,<3.3.0;python_version<'3.15'",
+    "cchardet>=2.4.0,<3.3.0;python_version>='3.15'",
     "py7zr>=1.1.4,<1.2.0",
     "mutagen>=1.40.0,<1.50.0",
     "pycountry>=20.0.0,<27.0.0",
