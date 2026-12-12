@@ -253,16 +253,17 @@ def edit_selected_books():
     series = d.get('series')
     languages = d.get('languages')
     publishers = d.get('publishers')
+    rating = d.get('rating')
     comments = d.get('comments')
     remove_fields = d.get('remove_fields', [])
-    removable_fields = ('categories', 'series', 'languages', 'publishers')
+    removable_fields = ('categories', 'series', 'languages', 'publishers', 'rating')
     if (not isinstance(remove_fields, list)
             or any(field not in removable_fields for field in remove_fields)
             or any(d.get(field) for field in remove_fields)):
         return _("Invalid request"), 400
 
     if not (
-      title or title_sort or authors or categories or series or languages or publishers or comments or remove_fields) or not selections:
+      title or title_sort or authors or categories or series or languages or publishers or rating or comments or remove_fields) or not selections:
         return _("Parameter not found"), 400
     vals = {
         "pk": selections,
@@ -309,6 +310,16 @@ def edit_selected_books():
     if publishers or 'publishers' in remove_fields:
         vals['value'] = publishers or ''
         out = edit_book_param('publishers', vals, True)
+        if out[0].get('success') != True:
+            res.extend(out)
+    if 'rating' in remove_fields:
+        vals['value'] = "0"
+        out = edit_book_param('rating', vals, True)
+        if out[0].get('success') != True:
+            res.extend(out)
+    elif rating is not None and rating != "":
+        vals['value'] = rating
+        out = edit_book_param('rating', vals, True)
         if out[0].get('success') != True:
             res.extend(out)
     if comments:
@@ -409,6 +420,10 @@ def edit_book_param(param, vals, multi=False):
                 edit_book_comments(vals['value'], book)
                 ret = {"success":True,
                        "newValue":book.comments[0].text}
+            elif param == 'rating':
+                edit_book_ratings({"rating": vals['value']}, book)
+                ret = {"success": True,
+                       "newValue": (book.ratings[0].rating / 2) if len(book.ratings) > 0 else ""}
             elif param == 'authors':
                 input_authors, __ = handle_author_on_edit(book, vals['value'], vals.get('checkA', None) == True)
                 rename_error = helper.update_dir_structure(book.id, config.get_book_path(), input_authors[0])
@@ -1242,16 +1257,20 @@ def edit_book_ratings(to_save, book):
         if len(book.ratings) > 0:
             old_rating = book.ratings[0].rating
         rating_x2 = int(float(to_save.get("rating", "")) * 2)
-        if rating_x2 != old_rating:
+        if rating_x2 > 0:
+            if rating_x2 != old_rating:
+                changed = True
+                is_rating = calibre_db.session.query(db.Ratings).filter(db.Ratings.rating == rating_x2).first()
+                if is_rating:
+                    book.ratings.append(is_rating)
+                else:
+                    new_rating = db.Ratings(rating=rating_x2)
+                    book.ratings.append(new_rating)
+                if old_rating:
+                    book.ratings.remove(book.ratings[0])
+        elif len(book.ratings) > 0:
+            book.ratings.remove(book.ratings[0])
             changed = True
-            is_rating = calibre_db.session.query(db.Ratings).filter(db.Ratings.rating == rating_x2).first()
-            if is_rating:
-                book.ratings.append(is_rating)
-            else:
-                new_rating = db.Ratings(rating=rating_x2)
-                book.ratings.append(new_rating)
-            if old_rating:
-                book.ratings.remove(book.ratings[0])
     else:
         if len(book.ratings) > 0:
             book.ratings.remove(book.ratings[0])

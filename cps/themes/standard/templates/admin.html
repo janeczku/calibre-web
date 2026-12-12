@@ -5,7 +5,7 @@
   </span>
 {%- endmacro %}
 {% macro detail_row(label, value, label_classes='col-6 col-md-6', value_classes='col-6 col-md-6') -%}
-  <div class="row g-2 py-2 border-top admin-detail-row">
+  <div class="row g-2 py-2 border-bottom admin-detail-row">
     <div class="{{ label_classes }} fw-semibold text-body-secondary">{{ label }}</div>
     <div class="{{ value_classes }}">{{ value }}</div>
   </div>
@@ -32,6 +32,7 @@
               <th class="d-none d-md-table-cell">{{_('Download')}}</th>
               <th class="d-none d-lg-table-cell">{{_('View Books')}}</th>
               <th class="d-none d-lg-table-cell">{{_('Edit')}}</th>
+              <th class="d-none d-lg-table-cell">{{_('Delete')}}</th>
               <th class="d-none d-lg-table-cell">{{_('Delete')}}</th>
               <th class="d-none d-lg-table-cell">{{_('Public Shelf')}}</th>
             </tr>
@@ -80,19 +81,19 @@
   </div>
 
   <div class="row mb-4">
-    <div class="col">
+    <div class="col-12 col-lg-6">
       <h2 class="h4 mb-3">{{_('Email Server Settings')}}</h2>
       {% if config.get_mail_server_configured() %}
         <div class="admin-detail-list">
           {% if config.mail_server_type == 0 %}
-            {{ detail_row(_('SMTP Hostname'), config.mail_server, 'col-6 col-md-3', 'col-6 col-md-3') }}
-            {{ detail_row(_('SMTP Port'), config.mail_port, 'col-6 col-md-3', 'col-6 col-md-3') }}
-            {{ detail_row(_('Encryption'), display_bool_setting(config.mail_use_ssl), 'col-6 col-md-3', 'col-6 col-md-3') }}
-            {{ detail_row(_('SMTP Login'), config.mail_login, 'col-6 col-md-3', 'col-6 col-md-3') }}
-            {{ detail_row(_('From Email'), config.mail_from, 'col-6 col-md-3', 'col-6 col-md-3') }}
+            {{ detail_row(_('SMTP Hostname'), config.mail_server, 'col-6 col-md-7', 'col-6 col-md-5') }}
+            {{ detail_row(_('SMTP Port'), config.mail_port, 'col-6 col-md-7', 'col-6 col-md-5') }}
+            {{ detail_row(_('Encryption'), display_bool_setting(config.mail_use_ssl), 'col-6 col-md-7', 'col-6 col-md-5') }}
+            {{ detail_row(_('SMTP Login'), config.mail_login, 'col-6 col-md-7', 'col-6 col-md-5') }}
+            {{ detail_row(_('From Email'), config.mail_from, 'col-6 col-md-7', 'col-6 col-md-5') }}
           {% else %}
-            {{ detail_row(_('Email Service'), _('Gmail via Oauth2'), 'col-6 col-md-3', 'col-6 col-md-3') }}
-            {{ detail_row(_('From Email'), config.mail_gmail_token['email'], 'col-6 col-md-3', 'col-6 col-md-3') }}
+            {{ detail_row(_('Email Service'), _('Gmail via Oauth2'), 'col-6 col-md-7', 'col-6 col-md-5') }}
+            {{ detail_row(_('From Email'), config.mail_gmail_token['email'], 'col-6 col-md-7', 'col-6 col-md-5') }}
           {% endif %}
         </div>
       {% endif %}
@@ -152,14 +153,14 @@
 
   {% if feature_support['scheduler'] %}
   <div class="row mb-4">
-    <div class="col">
+    <div class="col-12 col-lg-6">
       <h2 class="h4 mb-3">{{_('Scheduled Tasks')}}</h2>
       <div class="scheduled_tasks_details admin-detail-list">
-        {{ detail_row(_('Start Time'), schedule_time, 'col-6 col-md-3', 'col-6 col-md-3') }}
-        {{ detail_row(_('Maximum Duration'), schedule_duration, 'col-6 col-md-3', 'col-6 col-md-3') }}
-        {{ detail_row(_('Generate Thumbnails'), display_bool_setting(config.schedule_generate_book_covers), 'col-6 col-md-3', 'col-6 col-md-3') }}
-        {{ detail_row(_('Reconnect Calibre Database'), display_bool_setting(config.schedule_reconnect), 'col-6 col-md-3', 'col-6 col-md-3') }}
-        {{ detail_row(_('Generate Metadata Backup Files'), display_bool_setting(config.schedule_metadata_backup), 'col-6 col-md-3', 'col-6 col-md-3') }}
+        {{ detail_row(_('Start Time'), schedule_time, 'col-6 col-md-7', 'col-6 col-md-5') }}
+        {{ detail_row(_('Maximum Duration'), schedule_duration, 'col-6 col-md-7', 'col-6 col-md-5') }}
+        {{ detail_row(_('Generate Thumbnails'), display_bool_setting(config.schedule_generate_book_covers), 'col-6 col-md-7', 'col-6 col-md-5') }}
+        {{ detail_row(_('Reconnect Calibre Database'), display_bool_setting(config.schedule_reconnect), 'col-6 col-md-7', 'col-6 col-md-5') }}
+        {{ detail_row(_('Generate Metadata Backup Files'), display_bool_setting(config.schedule_metadata_backup), 'col-6 col-md-7', 'col-6 col-md-5') }}
       </div>
       <div class="admin-actions row row-cols-1 row-cols-md-2 row-cols-lg-3 mt-3 gx-1 gy-2">
         <div class="col">
