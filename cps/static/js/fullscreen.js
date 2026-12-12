@@ -40,6 +40,10 @@ function toggleFullscreen(elem) {
   }
 }
 
-$("#detailcover").click(function() {
+$(".cover-fullscreen").click(function() {
+  toggleFullscreen(this.querySelector("img"));
+});
+
+$("#detailcover").not(".cover-fullscreen img").click(function() {
   toggleFullscreen(this);
 });
