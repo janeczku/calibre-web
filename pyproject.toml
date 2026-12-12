@@ -33,8 +33,7 @@ dependencies = [
     "Flask-Principal>=0.3.2,<0.5.1",
     "Flask>=1.0.2,<3.2.0",
     "Flask-Themes2>=1.0.1,<2.1.0",
-    "iso-639>=0.4.5,<0.5.0;python_version<'3.12'",
-    "pycountry>=20.0.0,<27.0.0;python_version>='3.12'",
+    "pycountry>=20.0.0,<27.0.0",
     "PyPDF>=6.21.4,<7.2.0",
     "pytz>=2016.10",
     "requests>=2.32.0,<2.35.0",
@@ -110,7 +109,6 @@ metadata = [
     "faust-cchardet>=2.1.18,<3.3.0",
     "py7zr>=1.1.4,<1.2.0",
     "mutagen>=1.40.0,<1.50.0",
-    "pycountry>=20.0.0,<27.0.0",
 ]
 comics = [
     "natsort>=2.2.0,<8.5.0",
