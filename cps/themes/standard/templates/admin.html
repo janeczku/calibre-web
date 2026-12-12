@@ -97,10 +97,10 @@
           {% endif %}
         </div>
       {% endif %}
-      <div class="admin-actions row row-cols-1 row-cols-md-2 row-cols-lg-3 mt-3 gx-1 gy-2">
-        <div class="col">
-          <a class="btn btn-outline-secondary emailconfig w-100" id="admin_edit_email" href="{{url_for('admin.edit_mailsettings')}}">{{_('Edit Email Server Settings')}}</a>
-        </div>
+    </div>
+    <div class="admin-actions row row-cols-1 row-cols-md-2 row-cols-lg-3 mt-3 gx-1 gy-2">
+      <div class="col">
+        <a class="btn btn-outline-secondary emailconfig w-100" id="admin_edit_email" href="{{url_for('admin.edit_mailsettings')}}">{{_('Edit Email Server Settings')}}</a>
       </div>
     </div>
   </div>
@@ -162,7 +162,8 @@
         {{ detail_row(_('Reconnect Calibre Database'), display_bool_setting(config.schedule_reconnect), 'col-6 col-md-7', 'col-6 col-md-5') }}
         {{ detail_row(_('Generate Metadata Backup Files'), display_bool_setting(config.schedule_metadata_backup), 'col-6 col-md-7', 'col-6 col-md-5') }}
       </div>
-      <div class="admin-actions row row-cols-1 row-cols-md-2 row-cols-lg-3 mt-3 gx-1 gy-2">
+    </div>
+    <div class="admin-actions row row-cols-1 row-cols-md-2 row-cols-lg-3 mt-3 gx-1 gy-2">
         <div class="col">
           <a class="btn btn-outline-secondary scheduledtasks w-100" id="admin_edit_scheduled_tasks" href="{{url_for('admin.edit_scheduledtasks')}}">{{_('Edit Scheduled Tasks Settings')}}</a>
         </div>
@@ -171,7 +172,6 @@
           <a class="btn btn-outline-secondary w-100" id="admin_refresh_cover_cache">{{_('Refresh Thumbnail Cache')}}</a>
         </div>
         {% endif %}
-      </div>
     </div>
   </div>
   {% endif %}
