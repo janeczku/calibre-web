@@ -38,7 +38,6 @@ beautifulsoup4>=4.0.1,<4.16.0
 faust-cchardet>=2.1.18,<3.3.0
 py7zr>=1.1.4,<1.2.0
 mutagen>=1.40.0,<1.50.0
-pycountry>=20.0.0,<27.0.0
 
 # Comics
 natsort>=2.2.0,<8.5.0
