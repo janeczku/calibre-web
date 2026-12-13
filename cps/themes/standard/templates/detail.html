@@ -13,8 +13,10 @@
         <div class="col-5 col-md-3">
             <div class="cover">
                 <!-- Always use full-sized image for the detail page -->
-                <img id="detailcover" title="{{ entry.title }}"
-                     src="{{ url_for('web.get_cover', book_id=entry.id, resolution='og', c=entry|last_modified) }}"/>
+                <button type="button" class="cover-fullscreen" aria-label="{{ _('View cover') }}">
+                    <img id="detailcover" title="{{ entry.title }}"
+                         src="{{ url_for('web.get_cover', book_id=entry.id, resolution='og', c=entry|last_modified) }}"/>
+                </button>
             </div>
         </div>
         <div class="col-12 col-md-9 book-meta">
