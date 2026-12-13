@@ -17,7 +17,9 @@
 #  along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 from . import logger
+from lxml import etree, html as lxml_html
 from lxml.etree import ParserError
+from markupsafe import escape
 import re
 
 log = logger.create()
@@ -64,3 +66,18 @@ def clean_string(unsafe_text, book_id=0):
         log.error("Comments can't be parsed, maybe 'lxml' is too new, try installing 'bleach': {}".format(e))
         safe_text = ""
     return safe_text
+
+
+def clean_xhtml(unsafe_text, book_id=0):
+    """Sanitize an HTML fragment and serialize it as well-formed XHTML, for XML output such as the OPDS feed."""
+    safe_text = clean_string(unsafe_text, book_id)
+    if not safe_text.strip():
+        return ""
+    try:
+        fragments = lxml_html.fragments_fromstring(safe_text)
+    except (ParserError, ValueError) as e:
+        log.error("Comments of book {} can't be converted to XHTML: {}".format(book_id, e))
+        return ""
+    return "".join(str(escape(fragment)) if isinstance(fragment, str)
+                   else etree.tostring(fragment, method="xml", encoding="unicode")
+                   for fragment in fragments)

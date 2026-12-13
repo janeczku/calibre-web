@@ -94,7 +94,7 @@
                             {% elif c.datatype == 'datetime' %}
                                 {{ column.value|formatdate }}
                             {% elif c.datatype == 'comments' %}
-                                {{ column.value|clean_string|safe }}
+                                {{ column.value|xhtml }}
                             {% elif c.datatype == 'series' %}
                                 {{ '%s [%s]' % (column.value, column.extra|formatfloat(2)) }}
                             {% elif c.datatype == 'text' %}
@@ -111,7 +111,7 @@
     {% endif %}
 
     {% if entry.Books.comments[0] %}
-        <p>{{entry.Books.comments[0].text}}</p>
+        <div>{{entry.Books.comments[0].text|xhtml}}</div>
     {% endif %}
     </div></content>
     {% if entry.Books.has_cover %}
