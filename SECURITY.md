@@ -48,7 +48,30 @@ To receive fixes for security vulnerabilities it is required to always upgrade t
 | V 0.6.22      | Upload mimetype is checked to prevent malicious file content in the books library                                                |                |
 | V 0.6.22      | Cross-site scripting (XSS) stored in comments section is prevented better (switching from lxml to bleach for sanitizing strings) |                |
 | V 0.6.23      | Cookies are no longer stored for opds basic authentication and proxy authentication                                              |                |
-
+| V 0.6.26      | Sensitive information is no longer exposed in config_sql.py API key exports                                                     |                |
+| V 0.6.27      | XSS payloads in Calibre-imported book comments are sanitized before display                                                      |                |
+| V 0.6.27      | External binary names are restricted to prevent remote command execution                                                         | CVE-2025-7404  |
+| V 0.6.27      | ReDoS vulnerability in whitespace stripping is fixed                                                                             | CVE-2025-6998  |
+| V 0.6.27      | Stored XSS via author names in author.html is prevented                                                                          |                |
+| V 0.6.27      | Magic link login is hardened against misuse                                                                                      |                |
+| V 0.6.27      | SQL injection via the database path parameter is prevented                                                                       |                |
+| V 0.6.27      | LDAP injection in bind_user and get_object_details is prevented                                                                  |                |
+| V 0.6.27      | XXE injection in EPUB, FB2 and Goodreads API parsing is prevented                                                                |                |
+| V 0.6.27      | Insecure direct object reference in Kobo tokens is fixed                                                                         |                |
+| V 0.6.27      | Unauthorized OAuth account relinking is prevented                                                                                |                |
+| V 0.6.27      | Shelf editing is restricted to users with appropriate permissions                                                                |                |
+| V 0.6.27      | Unauthorized access to book files via /show/ is prevented                                                                        |                |
+| V 0.6.27      | Server credentials are no longer exposed in debug output                                                                          |                |
+| V 0.6.27      | Encryption key file permissions are restricted to 0o600                                                                           |                |
+| V 0.6.27      | CSP nonce entropy is increased from 32 to 128 bits                                                                               |                |
+| V 0.6.27      | SQL comment column names are properly escaped                                                                                    |                |
+| V 0.6.27      | A format check is performed during conversion                                                                                    |                |
+| V 0.6.27      | Non-admin users no longer see full stack traces on HTTP 500 errors                                                               |                |
+| V 0.6.27      | Bleach is replaced with nh3 for improved comment sanitization and security                                                       |                |
+| V 0.6.28      | Missing permission checks on edit-object operations and shelf arrangement restrictions are fixed                                  |                |
+| V 0.6.28      | Book visibility restrictions are applied to e-reader sending, shelf operations, and Calibre Companion metadata requests          |                |
+| V 0.6.28      | LDAP authentication for OPDS requests without a password is fixed                                                               |                |
+| V 0.6.28      | Link rendering and identifier display on book detail and audiobook pages are fixed                                                |                |
 
 
 
