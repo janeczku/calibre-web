@@ -232,11 +232,14 @@ body .btn-primary:is(:active, .active) {
   color: #444;
 }
 
-.rating-input i.glyphicon-star,
-.rating .glyphicon-star.good,
 .rating .bi-star-fill.good,
 .rating .bi-star-half.good {
   color: #45b29d;
+}
+
+.rating-input i.glyphicon-star,
+.rating .glyphicon-star.good {
+  color: #444;
 }
 
 .filterheader .btn {
