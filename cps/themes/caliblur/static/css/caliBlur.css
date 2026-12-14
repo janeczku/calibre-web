@@ -4467,7 +4467,7 @@ body.admin > div.container-fluid > div > div.col-sm-10 > div.container-fluid.adm
     padding: 0 10px 0 40px !important
 }
 
-body.admin > div.container-fluid > div > div.col-sm-10 > div.container-fluid > div.row > div.col > h2, body.admin > div.container-fluid > div > div.col-sm-10 > div.discover > h2, body.blur.usertable > div.container-fluid > div > div.col-sm-10 > div.user-edit-page > h2 {
+body.admin > div.container-fluid > div > div.col-sm-10 > div.container-fluid > div.row > div:is(.col, .col-12) > h2, body.admin > div.container-fluid > div > div.col-sm-10 > div.discover > h2, body.blur.usertable > div.container-fluid > div > div.col-sm-10 > div.user-edit-page > h2 {
     font-size: 24px;
     font-family: Open Sans Bold, Helvetica Neue, Helvetica, Arial, sans-serif;
     color: #eee;
@@ -5217,7 +5217,7 @@ body.login > nav.navbar > div > div.navbar-header > a:hover {
     display: none
 }
 
-.admin #container > h2, body.admin > div.container-fluid > div > div.col-sm-10 > div.container-fluid > div.row > div.col > h2 {
+.admin #container > h2, body.admin > div.container-fluid > div > div.col-sm-10 > div.container-fluid > div.row > div:is(.col, .col-12) > h2 {
     font-size: 24px;
     font-family: Open Sans Bold, Helvetica Neue, Helvetica, Arial, sans-serif;
     color: #eee;
@@ -6765,7 +6765,7 @@ body.edituser.admin > div.container-fluid > div.row > div.col-sm-10 > div.discov
         font-size: 13px
     }
 
-    body.admin > div.container-fluid > div > div.col-sm-10 > div.container-fluid > div.row > div.col > h2, body.admin > div.container-fluid > div > div.col-sm-10 > div.discover > h2, body.blur.usertable > div.container-fluid > div > div.col-sm-10 > div.user-edit-page > h2 {
+    body.admin > div.container-fluid > div > div.col-sm-10 > div.container-fluid > div.row > div:is(.col, .col-12) > h2, body.admin > div.container-fluid > div > div.col-sm-10 > div.discover > h2, body.blur.usertable > div.container-fluid > div > div.col-sm-10 > div.user-edit-page > h2 {
         font-size: 14px;
         text-transform: uppercase
     }

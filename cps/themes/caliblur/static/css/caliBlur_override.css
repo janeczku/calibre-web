@@ -65,6 +65,13 @@ body.blur .discover > h1 + .filterheader {
   padding: 0 10px 0 40px;
 }
 
+/* standard shows the list sort buttons on phones too; caliBlur keeps them from md up */
+@media (max-width: 767px) {
+  body.blur .list-page > .list-filterheader {
+    display: none !important;
+  }
+}
+
 body.blur .list-page > .filterheader .btn,
 body.blur:not(.author) .discover.load-more > .filterheader .btn,
 body.blur .discover > h1 + .filterheader .btn {
@@ -307,7 +314,7 @@ body.blur .datepicker table tr td span.active:hover {
   --bs-gutter-x: 30px;
 }
 
-.admin-dashboard > .row > .col > h2 {
+.admin-dashboard > .row > :is(.col, .col-12) > h2 {
   margin: 20px 0 10px !important;
 }
 
@@ -315,7 +322,9 @@ body.blur .datepicker table tr td span.active:hover {
   margin: 0 !important;
 }
 
-.admin-dashboard > .row > .col {
+/* standard puts some sections in half-width columns at lg: caliBlur keeps every section full width */
+.admin-dashboard > .row > :is(.col, .col-12) {
+  width: 100%;
   padding: 0;
 }
 
@@ -331,6 +340,7 @@ body.blur .datepicker table tr td span.active:hover {
   --bs-gutter-y: 0;
   padding: 0 !important;
   border-top: 0 !important;
+  border-bottom: 0 !important;
 }
 
 /* label/value always half and half, whatever column classes standard passes */
@@ -382,6 +392,17 @@ body.blur .admin-dashboard .status-indicator .bi-x-circle::before {
 }
 
 body.admin .table,
+/* standard sets the selection buttons in a grid (row > col > .btn.w-100); caliBlur keeps them compact */
+body.blur.book_table .form-group.row:has(#merge_books) {
+  --bs-gutter-x: 0;
+  --bs-gutter-y: 0;
+  gap: 4px;
+}
+
+body.blur.book_table .form-group.row:has(#merge_books) > [class*="col"] {
+  display: contents;
+}
+
 body.book_table .table {
   --bs-table-color: hsla(0, 0%, 100%, .65);
   --bs-table-bg: transparent;
@@ -509,6 +530,11 @@ body.admin .discover > form > [class*="col-"] > .col-sm-6 {
    compact buttons: the columns drop out of the layout and each button takes its own width */
 body.blur .btn.w-100,
 body.blur .btn-group.w-100 {
+  width: auto !important;
+}
+
+/* the file picker's Show Hidden Files button is half the dialog wide in standard */
+body.blur #file_show_hidden {
   width: auto !important;
 }
 
