@@ -18,8 +18,11 @@
 #  along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 import base64
+from contextlib import ExitStack
 from datetime import datetime, timezone
 import os
+import subprocess
+from tempfile import TemporaryDirectory
 import uuid
 import zipfile
 from time import gmtime, strftime
@@ -35,6 +38,7 @@ from flask import (
     current_app,
     url_for,
     redirect,
+    send_file,
     abort
 )
 from .cw_login import current_user
@@ -45,6 +49,7 @@ from sqlalchemy.exc import StatementError
 
 from . import config, logger, kobo_auth, db, calibre_db, helper, shelf as shelf_lib, ub, csrf, kobo_sync_status
 from . import isoLanguages, limiter
+from .binary_helper import resolve_binary_path, SUPPORTED_KEPUBIFY_BINARIES
 from .epub import get_epub_layout
 from .constants import (
     COVER_THUMBNAIL_SMALL,
@@ -62,6 +67,7 @@ from .kobo_auth import requires_kobo_auth, get_auth_token
 KOBO_FORMATS = {"KEPUB": ["KEPUB"], "EPUB": ["EPUB3", "EPUB"]}
 KOBO_STOREAPI_URL = "https://storeapi.kobo.com"
 KOBO_IMAGEHOST_URL = "https://cdn.kobo.com/book-images"
+KEPUBIFY_TIMEOUT = 20
 
 kobo = Blueprint("kobo", __name__, url_prefix="/kobo/<auth_token>")
 kobo_auth.disable_failed_auth_redirect_for_blueprint(kobo)
@@ -220,7 +226,8 @@ def HandleSyncRequest():
     log.debug("Max Batch Size to Sync: {}".format(sync_item_limit))
     for book in books:
         formats = [data.format for data in book.Books.data]
-        if 'KEPUB' not in formats and config.config_kepubifypath and 'EPUB' in formats:
+        if not config.config_kobo_kepub_on_demand and config.config_kepubifypath \
+                and 'KEPUB' not in formats and 'EPUB' in formats:
             helper.convert_book_format(book.Books.id, config.get_book_path(), 'EPUB', 'KEPUB', current_user.name)
 
         kobo_reading_state = get_or_create_reading_state(book.Books.id)
@@ -446,11 +453,37 @@ def get_language(book):
     return isoLanguages.get(part3=book.languages[0].lang_code).part1
 
 
+def get_on_demand_kepub_source(book):
+    if not config.config_kobo_kepub_on_demand or config.config_use_google_drive:
+        return None
+    binary = resolve_binary_path(config.config_kepubifypath, SUPPORTED_KEPUBIFY_BINARIES)
+    epub = next((data for data in book.data if data.format == "EPUB"), None)
+    if not binary or epub is None:
+        return None
+    path = os.path.abspath(os.path.join(config.get_book_path(), book.path, epub.name + ".epub"))
+    try:
+        if os.path.isfile(path) and get_epub_layout(book, epub) != "pre-paginated":
+            return binary, epub, path
+    except zipfile.BadZipFile:
+        log.warning("Cannot offer KEPUB for invalid EPUB (book %s)", book.id)
+    return None
+
+
 def get_metadata(book):
     download_urls = []
     kepub = [data for data in book.data if data.format == 'KEPUB']
+    source = get_on_demand_kepub_source(book) if not kepub else None
+    if source:
+        _, epub, _ = source
+        download_urls.append({
+            "Format": "KEPUB",
+            # The converted size is only known when the device downloads the book.
+            "Size": epub.uncompressed_size,
+            "Url": get_download_url_for_book(book.id, "kepub"),
+            "Platform": "Generic",
+        })
 
-    for book_data in kepub if len(kepub) > 0 else book.data:
+    for book_data in ([] if source else kepub or book.data):
         if book_data.format not in KOBO_FORMATS:
             continue
         for kobo_format in KOBO_FORMATS[book_data.format]:
@@ -1159,10 +1192,46 @@ def HandleInitRequest():
     return response
 
 
+def send_generated_kepub(book, binary, epub_path):
+    try:
+        with ExitStack() as cleanup:
+            directory = cleanup.enter_context(TemporaryDirectory(prefix="calibre-web-kepub-"))
+            output = os.path.join(directory, "book.kepub.epub")
+            subprocess.run([binary, "--output", output, epub_path], check=True, timeout=KEPUBIFY_TIMEOUT,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            stream = cleanup.enter_context(open(output, "rb"))
+            size = os.fstat(stream.fileno()).st_size
+            if not size:
+                raise OSError("Kepubify returned an empty file")
+            name = helper.get_valid_filename(book.title, replace_whitespace=False, force_unidecode=False)
+            response = send_file(stream, mimetype="application/epub+zip", as_attachment=True,
+                                 download_name=name + ".kepub.epub", conditional=False, etag=False)
+            response.content_length = size
+            response.make_conditional(request, accept_ranges=True, complete_length=size)
+            response.cache_control.private = True
+            response.cache_control.no_store = True
+            # Run cleanup after WSGI closes the response, including on disconnect.
+            response.direct_passthrough = False
+            response.call_on_close(cleanup.pop_all().close)
+            return response
+    except (OSError, subprocess.SubprocessError) as error:
+        log.warning("On-demand KEPUB conversion failed for book %s: %s", book.id, type(error).__name__)
+        abort(503)
+
+
 @kobo.route("/download/<book_id>/<book_format>")
 @requires_kobo_auth
 @download_required
 def download_book(book_id, book_format):
+    if config.config_kobo_kepub_on_demand and book_format.split(".")[0] == "kepub":
+        book = calibre_db.get_filtered_book(book_id, allow_show_archived=True)
+        if book and not any(data.format == "KEPUB" for data in book.data):
+            source = get_on_demand_kepub_source(book)
+            if source:
+                binary, _, epub_path = source
+                if current_user.is_authenticated:
+                    ub.update_download(book_id, int(current_user.id))
+                return send_generated_kepub(book, binary, epub_path)
     return get_download_link(book_id, book_format, "kobo")
 
 

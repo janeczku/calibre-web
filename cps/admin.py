@@ -1927,6 +1927,7 @@ def _configuration_update_helper():
             )
         _config_int(to_save, "config_kobo_sync_limit")
         _config_checkbox_int(to_save, "config_kobo_proxy")
+        _config_checkbox_int(to_save, "config_kobo_kepub_on_demand")
 
         if "config_upload_formats" in to_save:
             to_save["config_upload_formats"] = ','.join(
