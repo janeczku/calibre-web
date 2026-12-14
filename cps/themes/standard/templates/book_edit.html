@@ -102,6 +102,7 @@
        <input type="text" class="form-control fake-input d-none" id="fake_pubdate" value="{% if book.pubdate %}{{book.pubdate|formatdate}}{% endif %}">
       <button type="button" id="pubdate_delete" class="datepicker_delete btn btn-outline-secondary"><span class="bi bi-x-circle"></span></button>
     </div>
+    </div>
     <div class="form-group">
       <label for="publisher">{{_('Publisher')}}</label>
       <input type="text" class="form-control typeahead" autocomplete="off" name="publisher" id="publisher" value="{% if book.publishers|length > 0 %}{{book.publishers[0].name}}{% endif %}">
