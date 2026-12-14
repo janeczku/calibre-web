@@ -25,6 +25,8 @@ import re
 import json
 import ipaddress
 import operator
+import shutil
+import subprocess
 import time
 import sys
 import string
@@ -39,7 +41,6 @@ from markupsafe import Markup
 from .cw_login import current_user
 from flask_babel import gettext as _
 from flask_babel import get_locale, format_time, format_datetime, format_timedelta
-from sqlalchemy import and_
 from sqlalchemy.orm.attributes import flag_modified
 from sqlalchemy.exc import IntegrityError, OperationalError, InvalidRequestError, ArgumentError
 from sqlalchemy.sql.expression import func, or_, text
@@ -55,6 +56,7 @@ from .binary_helper import resolve_binary_path, SUPPORTED_KEPUBIFY_BINARIES, SUP
 from .render_template import render_title_template, get_sidebar_config
 from .reverse_proxy_auth import is_valid_header_name
 from .services.worker import WorkerThread
+from .subproc_wrapper import process_open
 from .usermanagement import user_login_required
 from .cw_babel import get_available_translations, get_available_locale, get_user_locale_language
 from . import debug_info
@@ -90,6 +92,7 @@ except ImportError as err:
     oauth_check = {}
 
 admi = Blueprint('admin', __name__)
+SUPPORTED_CUSTOM_PROPERTY_TYPES = ('text', 'int', 'float', 'bool', 'datetime', 'enumeration', 'rating')
 
 
 def admin_required(f):
@@ -104,6 +107,169 @@ def admin_required(f):
         abort(403)
 
     return inner
+
+
+def _custom_property_type_choices():
+    return [
+        ('text', _("Text")),
+        ('int', _("Integer")),
+        ('float', _("Decimal")),
+        ('bool', _("Yes/No")),
+        ('datetime', _("Date")),
+        ('enumeration', _("Choice list")),
+        ('rating', _("Rating")),
+    ]
+
+
+def _default_custom_property_form():
+    return {
+        'label': '',
+        'name': '',
+        'datatype': 'text',
+        'is_multiple': False,
+        'enum_values': '',
+    }
+
+
+def _get_calibredb_binary():
+    configured_path = get_calibre_binarypath("calibredb")
+    if configured_path and os.path.isfile(configured_path):
+        return configured_path
+    return shutil.which("calibredb")
+
+
+def _run_calibredb(command, quotes, env, timeout=120):
+    """Run calibredb with no open library session, so Calibre can write to metadata.db."""
+    old_session = g.pop("lib_sql", None)
+    if old_session:
+        old_session.remove()
+    try:
+        process = process_open(command, quotes=quotes, env=env)
+    except OSError as ex:
+        return -1, "", str(ex)
+    try:
+        output, error = process.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        process.communicate()
+        return -1, "", _("calibredb did not finish within %(seconds)s seconds.", seconds=timeout)
+    if process.returncode != 0:
+        log.error("calibredb failed: %s", (error or output).strip())
+    return process.returncode, output, error
+
+
+def _calibredb_error_message(error, output, default):
+    """Return the useful part of a calibredb failure without its Python traceback."""
+    message = (error or output or default).strip()
+    lines = [line.strip() for line in message.splitlines() if line.strip()]
+    if any(line.startswith("Traceback (most recent call last)") for line in lines):
+        message = lines[-1]
+    return message
+
+
+def _custom_property_rows():
+    sidebar_settings = config.config_custom_sidebar_columns or {}
+    visible_ids = {column.id for column in
+                   calibre_db.get_cc_columns(config, filter_config_custom_read=True)}
+    columns = sorted(calibre_db.get_all_cc_columns(include_exceptions=True), key=lambda column: column.id)
+    rows = []
+    for column in columns:
+        browseable = column.id in visible_ids and db.is_browseable_cc_column(column)
+        str_id = str(column.id)
+        if str_id in sidebar_settings:
+            show_in_sidebar = sidebar_settings[str_id]
+        else:
+            show_in_sidebar = browseable and db.cc_column_defaults_to_sidebar(column)
+        rows.append({
+            'id': column.id,
+            'label': column.label,
+            'name': column.name,
+            'datatype': column.datatype,
+            'is_multiple': column.is_multiple,
+            'browseable': browseable,
+            'show_in_sidebar': show_in_sidebar,
+        })
+    return rows
+
+
+def _render_custom_properties(form_data=None):
+    return render_title_template(
+        "custom_properties.html",
+        custom_columns=_custom_property_rows(),
+        property_types=_custom_property_type_choices(),
+        form_data=form_data or _default_custom_property_form(),
+        title=_("Custom Properties"),
+        page="customproperties"
+    )
+
+
+def _create_custom_property():
+    form_data = _default_custom_property_form()
+    form_data.update({
+        'label': strip_whitespaces(request.form.get("label", "")),
+        'name': strip_whitespaces(request.form.get("name", "")),
+        'datatype': request.form.get("datatype", "text"),
+        'is_multiple': bool(request.form.get("is_multiple")),
+        'enum_values': request.form.get("enum_values", ""),
+    })
+
+    if not form_data["label"] or not form_data["name"]:
+        flash(_("Please provide both a property label and display name."), category="error")
+        return _render_custom_properties(form_data)
+    if not re.match(r'^[a-z][a-z0-9_]*$', form_data["label"]):
+        flash(_("The property label must start with a letter and use only lowercase letters, numbers, and underscores."),
+              category="error")
+        return _render_custom_properties(form_data)
+    if form_data["datatype"] not in SUPPORTED_CUSTOM_PROPERTY_TYPES:
+        flash(_("The selected property type is not supported."), category="error")
+        return _render_custom_properties(form_data)
+    if form_data["datatype"] != 'text':
+        form_data["is_multiple"] = False
+
+    existing_columns = calibre_db.get_all_cc_columns(include_exceptions=True)
+    if any(column.label == form_data["label"] for column in existing_columns):
+        flash(_("A custom property with this label already exists."), category="error")
+        return _render_custom_properties(form_data)
+    if any((column.name or '').casefold() == form_data["name"].casefold() for column in existing_columns):
+        flash(_("A custom property with this display name already exists."), category="error")
+        return _render_custom_properties(form_data)
+
+    display = {}
+    if form_data["datatype"] == 'enumeration':
+        enum_values = [strip_whitespaces(value) for value in form_data["enum_values"].split(',')]
+        enum_values = [value for value in helper.uniq(enum_values) if value]
+        if not enum_values:
+            flash(_("Choice list properties need at least one option."), category="error")
+            return _render_custom_properties(form_data)
+        display["enum_values"] = enum_values
+
+    calibredb_binary = _get_calibredb_binary()
+    if not calibredb_binary:
+        flash(_("Calibre's calibredb binary could not be found. Configure the Calibre binaries path or install calibre."),
+              category="error")
+        return _render_custom_properties(form_data)
+
+    my_env = os.environ.copy()
+    library_path = config.get_book_path() or config.config_calibre_dir
+    if not library_path:
+        flash(_("Calibre library path is not configured."), category="error")
+        return _render_custom_properties(form_data)
+    if config.config_calibre_split:
+        my_env['CALIBRE_OVERRIDE_DATABASE_PATH'] = os.path.join(config.config_calibre_dir, "metadata.db")
+    command = [calibredb_binary, 'add_custom_column', '--display', json.dumps(display), '--with-library', library_path]
+    if form_data["is_multiple"]:
+        command.append('--is-multiple')
+    command.extend([form_data["label"], form_data["name"], form_data["datatype"]])
+
+    quotes = [0, 3, 5, len(command) - 3, len(command) - 2]
+    returncode, output, error = _run_calibredb(command, quotes, my_env)
+    if returncode != 0:
+        flash(_calibredb_error_message(error, output, _("Failed to create the custom property.")), category="error")
+        return _render_custom_properties(form_data)
+
+    calibre_db.reconnect_db(config, ub.app_DB_path)
+    flash(_("Custom property %(name)s created successfully.", name=form_data["name"]), category="success")
+    return redirect(url_for('admin.custom_properties'))
 
 
 @admi.before_app_request
@@ -247,6 +413,116 @@ def db_configuration():
     return _db_configuration_result()
 
 
+@admi.route("/admin/customproperties", methods=["GET", "POST"])
+@user_login_required
+@admin_required
+def custom_properties():
+    if request.method == "POST":
+        return _create_custom_property()
+    return _render_custom_properties()
+
+
+@admi.route("/admin/customproperty/delete/<label>", methods=["POST"])
+@user_login_required
+@admin_required
+def custom_property_delete(label):
+    if not re.match(r'^[a-z][a-z0-9_]*$', label):
+        flash(_("Invalid custom property label."), category="error")
+        return redirect(url_for('admin.custom_properties'))
+
+    column = next((column for column in calibre_db.get_all_cc_columns(include_exceptions=True)
+                   if column.label == label), None)
+    if not column:
+        flash(_("Custom property not found."), category="error")
+        return redirect(url_for('admin.custom_properties'))
+
+    column_id = column.id
+    if column_id in (config.config_read_column, config.config_restricted_column):
+        flash(_("Custom property %(name)s is used by the read status or view restriction settings "
+                "and cannot be deleted. Clear those settings first.", name=column.name), category="error")
+        return redirect(url_for('admin.custom_properties'))
+
+    calibredb_binary = _get_calibredb_binary()
+    if not calibredb_binary:
+        flash(_("Calibre's calibredb binary could not be found. Configure the Calibre binaries path or install calibre."),
+              category="error")
+        return redirect(url_for('admin.custom_properties'))
+
+    my_env = os.environ.copy()
+    library_path = config.get_book_path() or config.config_calibre_dir
+    if not library_path:
+        flash(_("Calibre library path is not configured."), category="error")
+        return redirect(url_for('admin.custom_properties'))
+    if config.config_calibre_split:
+        my_env['CALIBRE_OVERRIDE_DATABASE_PATH'] = os.path.join(config.config_calibre_dir, "metadata.db")
+
+    command = [calibredb_binary, 'remove_custom_column', '--force', '--with-library', library_path, label]
+
+    returncode, output, error = _run_calibredb(command, [0, 4], my_env)
+    if returncode != 0:
+        flash(_calibredb_error_message(error, output, _("Failed to delete the custom property.")), category="error")
+        return redirect(url_for('admin.custom_properties'))
+
+    calibre_db.remove_db_cc_class(column_id)
+    sidebar_settings = config.config_custom_sidebar_columns or {}
+    if str(column_id) in sidebar_settings:
+        sidebar_settings = dict(sidebar_settings)
+        sidebar_settings.pop(str(column_id), None)
+        config.config_custom_sidebar_columns = sidebar_settings
+        config.save()
+    calibre_db.reconnect_db(config, ub.app_DB_path)
+    flash(_("Custom property deleted successfully."), category="success")
+    return redirect(url_for('admin.custom_properties'))
+
+
+@admi.route("/admin/customproperty/edit/<label>", methods=["POST"])
+@user_login_required
+@admin_required
+def custom_property_edit(label):
+    new_name = strip_whitespaces(request.form.get("name", ""))
+    if not new_name:
+        flash(_("Please provide a display name."), category="error")
+        return redirect(url_for('admin.custom_properties'))
+
+    columns = calibre_db.get_all_cc_columns(include_exceptions=True)
+    column = next((column for column in columns if column.label == label), None)
+    if not column:
+        flash(_("Custom property not found."), category="error")
+        return redirect(url_for('admin.custom_properties'))
+    if any(other.id != column.id and (other.name or '').casefold() == new_name.casefold()
+           for other in columns):
+        flash(_("A custom property with this display name already exists."), category="error")
+        return redirect(url_for('admin.custom_properties'))
+
+    column.name = new_name
+    calibre_db.session.commit()
+
+    flash(_("Custom property %(name)s updated successfully.", name=new_name), category="success")
+    return redirect(url_for('admin.custom_properties'))
+
+@admi.route("/admin/customproperty/toggle_sidebar/<int:column_id>", methods=["POST"])
+@user_login_required
+@admin_required
+def custom_property_toggle_sidebar(column_id):
+    column = next((column for column in calibre_db.get_all_cc_columns(include_exceptions=True)
+                   if column.id == column_id), None)
+    if not column:
+        return "", 404
+    visible_ids = {col.id for col in
+                   calibre_db.get_cc_columns(config, filter_config_custom_read=True)}
+    if column.id not in visible_ids or not db.is_browseable_cc_column(column):
+        return "", 400
+
+    val = request.form.get("show_in_sidebar") == "true"
+    sidebar_settings = config.config_custom_sidebar_columns or {}
+    # Create a new dict because SQLAlchemy JSON columns don't detect in-place dict modifications reliably
+    new_settings = dict(sidebar_settings)
+    new_settings[str(column.id)] = val
+    config.config_custom_sidebar_columns = new_settings
+    config.save()
+    
+    return "", 200
+
 @admi.route("/admin/config", methods=["GET"])
 @user_login_required
 @admin_required
@@ -283,10 +559,11 @@ def calibreweb_alive():
 @user_login_required
 @admin_required
 def view_configuration():
-    read_column = calibre_db.session.query(db.CustomColumns) \
-        .filter(and_(db.CustomColumns.datatype == 'bool', db.CustomColumns.mark_for_delete == 0)).all()
-    restrict_columns = calibre_db.session.query(db.CustomColumns) \
-        .filter(and_(db.CustomColumns.datatype == 'text', db.CustomColumns.mark_for_delete == 0)).all()
+    cc_columns = calibre_db.get_all_cc_columns()
+    read_column = [column for column in cc_columns
+                   if column.datatype == 'bool' and column.mark_for_delete == 0]
+    restrict_columns = [column for column in cc_columns
+                        if column.datatype == 'text' and column.mark_for_delete == 0]
     languages = calibre_db.speaking_language()
     translations = get_available_locale()
     return render_title_template("config_view_edit.html", conf=config, readColumns=read_column,
@@ -805,6 +1082,11 @@ def add_restriction(res_type, user_id):
     except Exception as ex:
         log.error_or_exception(ex)
         return str(ex), 400
+    if res_type in (1, 3):
+        if not add_elements:
+            return "", 200
+        if any(',' in value for value in add_elements):
+            return _("Custom column values cannot contain commas."), 400
     if res_type == 0:  # Tags as template
         if 'submit_allow' in element:
             config.config_allowed_tags = restriction_addition(add_elements, config.list_allowed_tags)
@@ -815,9 +1097,13 @@ def add_restriction(res_type, user_id):
     if res_type == 1:  # CCustom as template
         if 'submit_allow' in element:
             config.config_allowed_column_value = restriction_addition(add_elements, config.list_allowed_column_values)
+            config.config_denied_column_value = ','.join(
+                value for value in config.list_denied_column_values() if value not in add_elements)
             config.save()
         elif 'submit_deny' in element:
             config.config_denied_column_value = restriction_addition(add_elements, config.list_denied_column_values)
+            config.config_allowed_column_value = ','.join(
+                value for value in config.list_allowed_column_values() if value not in add_elements)
             config.save()
     if res_type == 2:  # Tags per user
         if isinstance(user_id, int):
@@ -837,10 +1123,14 @@ def add_restriction(res_type, user_id):
             usr = current_user
         if 'submit_allow' in element:
             usr.allowed_column_value = restriction_addition(add_elements, usr.list_allowed_column_values)
+            usr.denied_column_value = ','.join(
+                value for value in usr.list_denied_column_values() if value not in add_elements)
             ub.session_commit("Changed allowed columns of user {} to {}".format(usr.name,
                                                                                 usr.list_allowed_column_values()))
         elif 'submit_deny' in element:
             usr.denied_column_value = restriction_addition(add_elements, usr.list_denied_column_values)
+            usr.allowed_column_value = ','.join(
+                value for value in usr.list_allowed_column_values() if value not in add_elements)
             ub.session_commit("Changed denied columns of user {} to {}".format(usr.name,
                                                                                usr.list_denied_column_values()))
     return ""
@@ -1002,16 +1292,16 @@ def do_full_kobo_sync(userid):
 
 def check_valid_read_column(column):
     if column != "0":
-        if not calibre_db.session.query(db.CustomColumns).filter(db.CustomColumns.id == column) \
-          .filter(and_(db.CustomColumns.datatype == 'bool', db.CustomColumns.mark_for_delete == 0)).all():
+        if not any(str(c.id) == str(column) and c.datatype == 'bool' and c.mark_for_delete == 0
+                   for c in calibre_db.get_all_cc_columns()):
             return False
     return True
 
 
 def check_valid_restricted_column(column):
     if column != "0":
-        if not calibre_db.session.query(db.CustomColumns).filter(db.CustomColumns.id == column) \
-          .filter(and_(db.CustomColumns.datatype == 'text', db.CustomColumns.mark_for_delete == 0)).all():
+        if not any(str(c.id) == str(column) and c.datatype == 'text' and c.mark_for_delete == 0
+                   for c in calibre_db.get_all_cc_columns()):
             return False
     return True
 

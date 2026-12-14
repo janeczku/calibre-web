@@ -23,12 +23,12 @@
       </div>
       <div data-related="split_settings">
        <div class="input-group mb-3">
-        <input type="text" class="form-control" id="config_calibre_split_dir" name="config_calibre_split_dir" value="{% if config.config_calibre_split_dir != None %}{{ config.config_calibre_split_dir }}{% endif %}" autocomplete="off">
-        <span class="input-group-text p-0 border-0 bg-transparent">
-          <button type="button" data-bs-toggle="modal" id="calibre_modal_split_path" data-link="config_calibre_split_dir" data-filefilter="" data-bs-target="#fileModal" id="book_path" class="btn btn-outline-secondary"><span class="bi bi-folder2-open"></span></button>
-        </span>
-      </div>
-      </div>
+         <input type="text" class="form-control" id="config_calibre_split_dir" name="config_calibre_split_dir" value="{% if config.config_calibre_split_dir != None %}{{ config.config_calibre_split_dir }}{% endif %}" autocomplete="off">
+         <span class="input-group-text p-0 border-0 bg-transparent">
+           <button type="button" data-bs-toggle="modal" id="calibre_modal_split_path" data-link="config_calibre_split_dir" data-filefilter="" data-bs-target="#fileModal" id="book_path" class="btn btn-outline-secondary"><span class="bi bi-folder2-open"></span></button>
+         </span>
+       </div>
+       </div>
     {% if feature_support['gdrive'] %}
       <div class="form-check mb-3">
         <input type="checkbox" id="config_use_google_drive" name="config_use_google_drive" data-control="gdrive_settings" {% if config.config_use_google_drive %}checked{% endif %} >
