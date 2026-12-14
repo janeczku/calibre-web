@@ -176,16 +176,17 @@ def HandleSyncRequest():
     only_kobo_shelves = current_user.kobo_only_shelves_sync
 
     if only_kobo_shelves:
+        # The per-user sent IDs track progress across batches. A shelf
+        # timestamp cutoff can skip older entries in a later batch.
         changed_entries = calibre_db.session.query(db.Books,
                                                    ub.ArchivedBook.last_modified,
-                                                   ub.BookShelf.date_added,
+                                                   func.max(ub.BookShelf.date_added).label("date_added"),
                                                    ub.ArchivedBook.is_archived)
         changed_entries = (changed_entries
                            .join(db.Data).outerjoin(ub.ArchivedBook, and_(db.Books.id == ub.ArchivedBook.book_id,
                                                                           ub.ArchivedBook.user_id == current_user.id))
                            .filter(db.Books.id.notin_(calibre_db.session.query(ub.KoboSyncedBooks.book_id)
                                                       .filter(ub.KoboSyncedBooks.user_id == current_user.id)))
-                           .filter(ub.BookShelf.date_added > sync_token.books_last_modified)
                            .filter(db.Data.format.in_(KOBO_FORMATS))
                            .filter(calibre_db.common_filters(allow_show_archived=True))
                            .order_by(db.Books.id)
@@ -194,7 +195,7 @@ def HandleSyncRequest():
                            .join(ub.Shelf)
                            .filter(ub.Shelf.user_id == current_user.id)
                            .filter(ub.Shelf.kobo_sync)
-                           .distinct())
+                           .group_by(db.Books.id, ub.ArchivedBook.last_modified, ub.ArchivedBook.is_archived))
     else:
         changed_entries = calibre_db.session.query(db.Books,
                                                    ub.ArchivedBook.last_modified,
@@ -235,13 +236,16 @@ def HandleSyncRequest():
             reading_states_in_new_entitlements.append(book.Books.id)
 
         ts_created = book.Books.timestamp.replace(tzinfo=None)
+        shelf_date = getattr(book, "date_added", None)
+        if shelf_date is not None:
+            ts_created = max(ts_created, shelf_date)
+            new_books_last_modified = max(new_books_last_modified, shelf_date)
 
-        try:
-            ts_created = max(ts_created, book.date_added)
-        except AttributeError:
-            pass
-
-        if ts_created > sync_token.books_last_created:
+        # A book skipped by the old shelf cutoff may be older than both cursors
+        # but still needs to be introduced to the Kobo as a new entitlement.
+        missed_shelf_book = (only_kobo_shelves and not book.is_archived
+                             and (shelf_date is None or shelf_date <= sync_token.books_last_modified))
+        if missed_shelf_book or ts_created > sync_token.books_last_created:
             sync_results.append({"NewEntitlement": entitlement})
         else:
             sync_results.append({"ChangedEntitlement": entitlement})
@@ -249,12 +253,6 @@ def HandleSyncRequest():
         new_books_last_modified = max(
             book.Books.last_modified.replace(tzinfo=None), new_books_last_modified
         )
-        try:
-            new_books_last_modified = max(
-                new_books_last_modified, book.date_added
-            )
-        except AttributeError:
-            pass
 
         new_books_last_created = max(ts_created, new_books_last_created)
         kobo_sync_status.add_synced_books(book.Books.id)
