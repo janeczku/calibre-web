@@ -332,6 +332,44 @@ def edit_selected_books():
     else:
         return jsonify(res)
 
+def edit_book_author_sort(book, new_author_sort):
+    # book.author_sort is the "&"-joined sort names of the book's authors,
+    # and the authors list sorts by Authors.sort. Changing only the book
+    # left the two out of sync: order_authors couldn't match the new token
+    # (warning on every listing) and the author kept the old position in
+    # the authors list (#3705). Propagate each changed token to the author
+    # it belongs to and to the other books by that author.
+    old_tokens = [strip_whitespaces(token) for token in (book.author_sort or "").split("&")]
+    new_tokens = [strip_whitespaces(token) for token in (new_author_sort or "").split("&")]
+    if len(old_tokens) == len(new_tokens) == len(book.authors) and all(new_tokens):
+        # Match old tokens to authors first, bail out to a plain set if any
+        # token doesn't belong to exactly one of the book's authors.
+        unmatched = list(book.authors)
+        pairs = list()
+        for old_token, new_token in zip(old_tokens, new_tokens):
+            matches = [author for author in unmatched if author.sort == old_token]
+            if len(matches) != 1:
+                pairs = None
+                break
+            # Authors.__eq__ compares against a name, so filter by id
+            unmatched = [author for author in unmatched if author.id != matches[0].id]
+            pairs.append((matches[0], old_token, new_token))
+        if pairs:
+            for author, old_token, new_token in pairs:
+                if old_token == new_token:
+                    continue
+                author.sort = new_token
+                for other_book in author.books:
+                    if other_book.id == book.id or not other_book.author_sort:
+                        continue
+                    tokens = [strip_whitespaces(token)
+                              for token in other_book.author_sort.split("&")]
+                    if old_token in tokens:
+                        other_book.author_sort = " & ".join(
+                            new_token if token == old_token else token for token in tokens)
+    book.author_sort = new_author_sort
+
+
 # Separated from /editbooks so that /editselectedbooks can also use this
 #
 # param: the property of the book to be changed
@@ -396,7 +434,7 @@ def edit_book_param(param, vals, multi=False):
                     ret = {"success":True,
                            "newValue":', '.join(lang_names)}
             elif param == 'author_sort':
-                book.author_sort = vals['value']
+                edit_book_author_sort(book, vals['value'])
                 ret = {"success":True,
                        "newValue":book.author_sort}
             elif param == 'title':

@@ -918,9 +918,11 @@ class CalibreDB:
 
             # Create dictionary for O(1) lookup instead of nested loops
             authors_by_sort = {}
+            authors_by_name = {}
             authors_by_id = {}
             for author in authors_list:
                 authors_by_sort[author.sort] = author
+                authors_by_name[author.name] = author
                 authors_by_id[author.id] = author
 
             authors_ordered = []
@@ -929,10 +931,15 @@ class CalibreDB:
             # Order authors based on sort field using dictionary lookup
             for auth in sort_authors:
                 auth = strip_whitespaces(auth)
-                if auth in authors_by_sort:
-                    author = authors_by_sort[auth]
+                # Fall back to the author name: libraries where author_sort
+                # was edited before it propagated to Authors.sort (#3705)
+                # hold the name here instead of the sort value.
+                author = authors_by_sort.get(auth) or authors_by_name.get(auth)
+                if author is not None and author.id in ids_remaining:
                     authors_ordered.append(author)
                     ids_remaining.discard(author.id)
+                elif author is not None:
+                    continue
                 else:
                     # This can happen if author_sort has stale data or formatting issues
                     book_id = entry.id if isinstance(entry, Books) else (entry.Books.id if combined else entry.id)
