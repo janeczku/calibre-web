@@ -138,6 +138,12 @@ in your Docker run/compose file. Omit this variable for a lightweight image.
    - Set **Path to Calibre Binaries** to `/usr/bin`.
    - Set **Path to Unrar** to `/usr/bin/unrar`.
 
+## Managed hosting
+
+Don't want to run it yourself? [CoreHost](https://corehost.io/p/calibre-web?utm_source=github&utm_medium=readme) runs Calibre-Web for you as a managed app, with automatic updates and nightly backups, in Australia, the US and Poland.
+
+<a href="https://corehost.io/p/calibre-web?utm_source=github&utm_medium=readme"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.corehost.io/public/v1/apps/calibre-web/badge/price?theme=dark"><img alt="Calibre-Web on CoreHost: from US$1.50/mo" src="https://api.corehost.io/public/v1/apps/calibre-web/badge/price?theme=light"></picture></a>
+
 ## Troubleshooting
 
 - **Common Issues**: 
