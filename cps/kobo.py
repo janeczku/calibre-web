@@ -105,7 +105,8 @@ def make_request_to_kobo_store(sync_token=None):
         allow_redirects=False,
         timeout=(2, 10)
     )
-    log.debug("Content: " + str(store_response.content))
+    # Don't log the store answer itself, it can hold profile/wishlist data
+    # and people paste these logs into issues.
     log.debug("StatusCode: " + str(store_response.status_code))
     return store_response
 
@@ -113,25 +114,29 @@ def make_request_to_kobo_store(sync_token=None):
 def redirect_or_proxy_request(auth=False):
     if config.config_kobo_proxy:
         try:
-            if request.method == "GET":
-                alfa = redirect(get_store_url_for_current_request(), 307)
-                return alfa
-            else:
-                # The Kobo device turns other request types into GET requests on redirects,
-                # so we instead proxy to the Kobo store ourselves.
-                store_response = make_request_to_kobo_store()
+            # Proxy every method ourselves instead of redirecting the device
+            # to the store. Firmware 6.x stops at the 307 and never gets to
+            # /v1/library/sync (#3776), and the device turns other request
+            # types into GET requests on redirects anyway.
+            store_response = make_request_to_kobo_store()
 
-                response_headers = store_response.headers
-                for header_key in CONNECTION_SPECIFIC_HEADERS:
-                    response_headers.pop(header_key, default=None)
+            response_headers = store_response.headers
+            for header_key in CONNECTION_SPECIFIC_HEADERS:
+                response_headers.pop(header_key, default=None)
 
-                return make_response(
-                    store_response.content, store_response.status_code, response_headers.items()
-                )
+            return make_response(
+                store_response.content, store_response.status_code, response_headers.items()
+            )
+        except requests.exceptions.Timeout as e:
+            log.error("Kobo store request timed out: {}".format(e))
+            if auth:
+                return make_calibre_web_auth_response()
+            return make_response(jsonify({}), 504)
         except Exception as e:
             log.error("Failed to receive or parse response from Kobo's endpoint: {}".format(e))
             if auth:
                 return make_calibre_web_auth_response()
+            return make_response(jsonify({}), 502)
     return make_response(jsonify({}))
 
 
