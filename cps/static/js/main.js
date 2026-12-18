@@ -169,11 +169,16 @@ $(".container-fluid").bind('drop', function (e) {
     e.stopPropagation();
     if($("#btn-upload").length) {
         var files = e.originalEvent.dataTransfer.files;
-        var test = $("#btn-upload")[0].accept;
+        const extensions = $("#btn-upload")[0].accept.toLowerCase().split(",");
+        const allowAll = extensions.includes(".*");
         $(this).css('background', '');
         const dt = new DataTransfer();
         jQuery.each(files, function (index, item) {
-            if (test.indexOf(item.name.substr(item.name.lastIndexOf('.'))) !== -1) {
+            const dot = item.name.lastIndexOf(".");
+            if (dot === -1 || dot === item.name.length - 1) {
+                return;
+            }
+            if (allowAll || extensions.includes(item.name.slice(dot).toLowerCase())) {
                 dt.items.add(item);
             }
         });
