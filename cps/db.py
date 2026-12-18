@@ -855,6 +855,13 @@ class CalibreDB:
         return outcome[offset:offset + limit]
 
     # Fill indexpage with all requested data from database
+    @staticmethod
+    def book_list_loads():
+        # Load the relations that book lists and OPDS feeds show for every book
+        # with one query each, instead of one query per book and relation
+        return [selectinload(rel) for rel in (Books.authors, Books.series, Books.ratings, Books.data,
+                                              Books.tags, Books.languages, Books.publishers, Books.comments)]
+
     def fill_indexpage(self, page, pagesize, database, db_filter, order,
                        join_archive_read=False, config_read_column=0, *join):
         return self.fill_indexpage_with_archived_books(page, database, pagesize, db_filter, order, False,
@@ -866,6 +873,7 @@ class CalibreDB:
         if current_user.show_detail_random():
             random_query = self.generate_linked_query(config_read_column, database)
             randm = (random_query.filter(self.common_filters(allow_show_archived))
+                     .options(*self.book_list_loads())
                      .order_by(func.random())
                      .limit(self.config.config_random_books).all())
         else:
@@ -892,7 +900,8 @@ class CalibreDB:
                 indx -= 1
                 element += 1
         query = query.filter(db_filter)\
-            .filter(self.common_filters(allow_show_archived))
+            .filter(self.common_filters(allow_show_archived))\
+            .options(*self.book_list_loads())
         entries = list()
         pagination = list()
         try:
@@ -1009,8 +1018,8 @@ class CalibreDB:
         base_query = self.generate_linked_query(config.config_read_column, Books)
         base_query = base_query.filter(self.common_filters(True))
 
-        # Apply eager loading for authors to avoid N+1 queries
-        base_query = base_query.options(selectinload(Books.authors))
+        # Eager-load the relations the result list shows
+        base_query = base_query.options(*self.book_list_loads())
 
         if len(join) == 6:
             base_query = base_query.outerjoin(join[0], join[1]).outerjoin(join[2]).outerjoin(join[3], join[4]).outerjoin(join[5])
