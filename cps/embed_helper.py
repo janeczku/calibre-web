@@ -57,7 +57,7 @@ def run_calibredb(command, quotes, env, newlines=True):
 
 def do_calibre_export(book_id, book_format):
     try:
-        quotes = [5, 7]
+        quotes = [4, 6]
         tmp_dir = get_temp_dir()
         calibredb_binarypath = get_calibre_binarypath("calibredb")
         temp_file_name = str(uuid4())
@@ -65,7 +65,10 @@ def do_calibre_export(book_id, book_format):
         if config.config_calibre_split:
             my_env['CALIBRE_OVERRIDE_DATABASE_PATH'] = os.path.join(config.config_calibre_dir, "metadata.db")
         library_path = config.get_book_path()
-        opf_command = [calibredb_binarypath, 'export', '--dont-write-opf', '--dont-save-cover',
+        # No --dont-save-cover here: it also stops calibredb updating the
+        # cover embedded in the exported file. The sibling cover image it
+        # writes next to the book is removed below instead.
+        opf_command = [calibredb_binarypath, 'export', '--dont-write-opf',
                        '--with-library', library_path,
                        '--to-dir', tmp_dir, '--formats', book_format, "--template", "{}".format(temp_file_name),
                        str(book_id)]
@@ -88,6 +91,15 @@ def do_calibre_export(book_id, book_format):
                 error_message = err.decode('utf-8', errors='replace').strip()
             log.error('Metadata embedder encountered an error: %s', error_message)
             return None, error_message
+        if book_format.lower() != 'jpg':
+            cover_file = os.path.join(tmp_dir, temp_file_name + '.jpg')
+            if os.path.isfile(cover_file):
+                try:
+                    os.remove(cover_file)
+                except OSError as ex:
+                    # The export itself worked, a leftover cover file in
+                    # the temp dir shouldn't fail the download.
+                    log.error('Could not remove exported cover file: %s', ex)
         return tmp_dir, temp_file_name
     except OSError as ex:
         log.error_or_exception(ex)
