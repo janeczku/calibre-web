@@ -94,7 +94,12 @@ def do_calibre_export(book_id, book_format):
         if book_format.lower() != 'jpg':
             cover_file = os.path.join(tmp_dir, temp_file_name + '.jpg')
             if os.path.isfile(cover_file):
-                os.remove(cover_file)
+                try:
+                    os.remove(cover_file)
+                except OSError as ex:
+                    # The export itself worked, a leftover cover file in
+                    # the temp dir shouldn't fail the download.
+                    log.error('Could not remove exported cover file: %s', ex)
         return tmp_dir, temp_file_name
     except OSError as ex:
         log.error_or_exception(ex)
