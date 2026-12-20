@@ -1056,10 +1056,10 @@ class CalibreDB:
 
         for c in cc:
             if c.datatype not in ["datetime", "rating", "bool", "int", "float"]:
-                filter_expression.append(
-                    getattr(Books,
-                            'custom_column_' + str(c.id)).any(
-                        func.lower(cc_classes[c.id].value).ilike("%" + term + "%")))
+                column = getattr(Books, 'custom_column_' + str(c.id), None)
+                if column is not None:
+                    filter_expression.append(
+                        column.any(func.lower(cc_classes[c.id].value).ilike("%" + term + "%")))
 
         return base_query.filter(or_(*filter_expression))
 
