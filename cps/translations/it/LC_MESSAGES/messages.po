@@ -5,18 +5,19 @@
 # SPDX-FileCopyrightText: 2023-2026 Massimo Pissarello <mapi68@gmail.com>
 msgid ""
 msgstr ""
-"Project-Id-Version:  Calibre-Web\n"
+"Project-Id-Version: Calibre-Web\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-08 06:15+0100\n"
-"PO-Revision-Date: 2026-10-01 19:12+0200\n"
+"PO-Revision-Date: 2026-12-20 07:44+0100\n"
 "Last-Translator: Massimo Pissarello <mapi68@gmail.com>\n"
-"Language: it\n"
 "Language-Team: Italian <>\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: it\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.13.1\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: cps/about.py:85
 msgid "Statistics"
@@ -39,8 +40,11 @@ msgid "Unknown command"
 msgstr "Comando sconosciuto"
 
 #: cps/admin.py:180
-msgid "Success! Books queued for Metadata Backup, please check Tasks for result"
-msgstr "Tutto OK! Libri in coda per il backup dei metadati, controlla le attività per il risultato"
+msgid ""
+"Success! Books queued for Metadata Backup, please check Tasks for result"
+msgstr ""
+"Tutto OK! Libri in coda per il backup dei metadati, controlla le attività "
+"per il risultato"
 
 #: cps/admin.py:213 cps/editbooks.py:846 cps/editbooks.py:900
 #: cps/editbooks.py:1601
@@ -68,7 +72,8 @@ msgstr "Configurazione dell'interfaccia utente"
 #: cps/db.py:809 cps/search.py:150 cps/web.py:454 cps/web.py:768
 #, python-format
 msgid "Custom Column No.%(column)d does not exist in calibre database"
-msgstr "La colonna personalizzata no.%(column)d non esiste nel database di Calibre"
+msgstr ""
+"La colonna personalizzata no.%(column)d non esiste nel database di Calibre"
 
 #: cps/admin.py:338 cps/themes/caliblur/templates/admin.html:63
 #: cps/themes/standard/templates/admin.html:67
@@ -91,7 +96,7 @@ msgstr "Utente non trovato"
 #: cps/admin.py:420
 #, python-brace-format
 msgid "{} users deleted successfully"
-msgstr "utenti eliminati correttamente"
+msgstr "{} utenti eliminati correttamente"
 
 #: cps/admin.py:443 cps/themes/caliblur/templates/config_view_edit.html:131
 #: cps/themes/caliblur/templates/user_edit.html:46
@@ -116,7 +121,9 @@ msgstr "L'utente Guest (ospite) non può avere questo ruolo"
 
 #: cps/admin.py:506 cps/admin.py:2206
 msgid "No admin user remaining, can't remove admin role"
-msgstr "Non rimarrebbe nessun utente amministratore, non è possibile rimuovere il ruolo di amministratore"
+msgstr ""
+"Non rimarrebbe nessun utente amministratore, non è possibile rimuovere il "
+"ruolo di amministratore"
 
 #: cps/admin.py:510 cps/admin.py:524
 msgid "Value has to be true or false"
@@ -136,7 +143,9 @@ msgstr "Visualizzazione non valida"
 
 #: cps/admin.py:529
 msgid "Guest's Locale is determined automatically and can't be set"
-msgstr "Le impostazioni locali dell'utente Guest (ospite) sono determinate automaticamente e non possono essere configurate"
+msgstr ""
+"Le impostazioni locali dell'utente Guest (ospite) sono determinate "
+"automaticamente e non possono essere configurate"
 
 #: cps/admin.py:533
 msgid "No Valid Locale Given"
@@ -168,8 +177,12 @@ msgid "Calibre-Web configuration updated"
 msgstr "La configurazione di Calibre-Web è stata aggiornata"
 
 #: cps/admin.py:616
-msgid "View restrictions may contain invalid values after changing the restricted Calibre column."
-msgstr "View restrictions may contain invalid values after changing the restricted Calibre column."
+msgid ""
+"View restrictions may contain invalid values after changing the restricted "
+"Calibre column."
+msgstr ""
+"Le restrizioni di visualizzazione potrebbero contenere valori non validi dopo "
+"aver cambiato la colonna di Calibre con restrizioni."
 
 #: cps/admin.py:629
 msgid "Do you really want to delete the Kobo Token?"
@@ -193,47 +206,77 @@ msgstr "Sei sicuro di voler eliminare questo scaffale?"
 
 #: cps/admin.py:639
 msgid "Are you sure you want to change locales of selected user(s)?"
-msgstr "Sei sicuro di voler cambiare le impostazioni internazionali degli utenti selezionati?"
+msgstr ""
+"Sei sicuro di voler cambiare le impostazioni internazionali degli utenti "
+"selezionati?"
 
 #: cps/admin.py:641
-msgid "Are you sure you want to change visible book languages for selected user(s)?"
-msgstr "Sei sicuro di voler cambiare le lingue visibili del libro per gli utenti selezionati?"
+msgid ""
+"Are you sure you want to change visible book languages for selected user(s)?"
+msgstr ""
+"Sei sicuro di voler cambiare le lingue visibili del libro per gli utenti "
+"selezionati?"
 
 #: cps/admin.py:643
-msgid "Are you sure you want to change the selected role for the selected user(s)?"
-msgstr "Sei sicuro di voler cambiare il ruolo selezionato per gli utenti selezionati?"
+msgid ""
+"Are you sure you want to change the selected role for the selected user(s)?"
+msgstr ""
+"Sei sicuro di voler cambiare il ruolo selezionato per gli utenti selezionati?"
 
 #: cps/admin.py:645
-msgid "Are you sure you want to change the archive status for the selected book(s)?"
-msgstr "Sei sicuro di voler cambiare lo stato dell'archivio per i libri selezionati?"
+msgid ""
+"Are you sure you want to change the archive status for the selected book(s)?"
+msgstr ""
+"Sei sicuro di voler cambiare lo stato dell'archivio per i libri selezionati?"
 
 #: cps/admin.py:647
-msgid "Are you sure you want to change the read status for the selected book(s)?"
-msgstr "Sei sicuro di voler cambiare lo stato di lettura per i libri selezionati?"
+msgid ""
+"Are you sure you want to change the read status for the selected book(s)?"
+msgstr ""
+"Sei sicuro di voler cambiare lo stato di lettura per i libri selezionati?"
 
 #: cps/admin.py:649
-msgid "Are you sure you want to change the selected restrictions for the selected user(s)?"
-msgstr "Sei sicuro di voler cambiare le restrizioni selezionate per gli utenti selezionati?"
+msgid ""
+"Are you sure you want to change the selected restrictions for the selected "
+"user(s)?"
+msgstr ""
+"Sei sicuro di voler cambiare le restrizioni selezionate per gli utenti "
+"selezionati?"
 
 #: cps/admin.py:651
-msgid "Are you sure you want to change the selected visibility restrictions for the selected user(s)?"
-msgstr "Sei sicuro di voler cambiare le restrizioni di visibilità selezionate per gli utenti selezionati?"
+msgid ""
+"Are you sure you want to change the selected visibility restrictions for the "
+"selected user(s)?"
+msgstr ""
+"Sei sicuro di voler cambiare le restrizioni di visibilità selezionate per "
+"gli utenti selezionati?"
 
 #: cps/admin.py:654
-msgid "Are you sure you want to change shelf sync behavior for the selected user(s)?"
-msgstr "Sei sicuro di voler cambiare il comportamento di sincronizzazione dello scaffale per gli utenti selezionati?"
+msgid ""
+"Are you sure you want to change shelf sync behavior for the selected user(s)?"
+msgstr ""
+"Sei sicuro di voler cambiare il comportamento di sincronizzazione dello "
+"scaffale per gli utenti selezionati?"
 
 #: cps/admin.py:656
 msgid "Are you sure you want to change Calibre library location?"
 msgstr "Sei sicuro di voler cambiare la posizione della biblioteca di Calibre?"
 
 #: cps/admin.py:658
-msgid "Calibre-Web will search for updated Covers and update Cover Thumbnails, this may take a while?"
-msgstr "Calibre-Web cercherà le copertine aggiornate e aggiornerà le miniature delle copertine, ma ci vorrà un po' di tempo."
+msgid ""
+"Calibre-Web will search for updated Covers and update Cover Thumbnails, this "
+"may take a while?"
+msgstr ""
+"Calibre-Web cercherà le copertine aggiornate e aggiornerà le miniature delle "
+"copertine, ma ci vorrà un po' di tempo."
 
 #: cps/admin.py:661
-msgid "Are you sure you want delete Calibre-Web's sync database to force a full sync with your Kobo Reader?"
-msgstr "Sei sicuro di voler eliminare il database sincronizzato di Calibre-Web e forzare una sincronizzazione completa con il tuo lettore Kobo?"
+msgid ""
+"Are you sure you want delete Calibre-Web's sync database to force a full "
+"sync with your Kobo Reader?"
+msgstr ""
+"Sei sicuro di voler eliminare il database sincronizzato di Calibre-Web e "
+"forzare una sincronizzazione completa con il tuo lettore Kobo?"
 
 #: cps/admin.py:909 cps/admin.py:915 cps/admin.py:925 cps/admin.py:935
 #: cps/themes/caliblur/templates/modal_dialogs.html:29
@@ -266,7 +309,7 @@ msgstr "Etichetta non trovata"
 
 #: cps/admin.py:1046
 msgid "Custom Column value not found"
-msgstr "Custom Column value not found"
+msgstr "Valore della colonna personalizzata non trovato"
 
 #: cps/admin.py:1090
 msgid "Invalid Action"
@@ -288,15 +331,21 @@ msgstr "client_secrets.json non è configurato per Web Application"
 
 #: cps/admin.py:1287
 msgid "Logfile Location is not Valid, Please Enter Correct Path"
-msgstr "La posizione del file di log non è valida, per favore indica il percorso corretto"
+msgstr ""
+"La posizione del file di log non è valida, per favore indica il percorso "
+"corretto"
 
 #: cps/admin.py:1293
 msgid "Access Logfile Location is not Valid, Please Enter Correct Path"
-msgstr "La posizione del file del log di accesso non è valida, indica il percorso corretto"
+msgstr ""
+"La posizione del file del log di accesso non è valida, indica il percorso "
+"corretto"
 
 #: cps/admin.py:1327
 msgid "Please Enter a LDAP Provider, Port, DN and User Object Identifier"
-msgstr "Inserisci un provider LDAP, una porta, un DN e un identificatore oggetto utente"
+msgstr ""
+"Inserisci un provider LDAP, una porta, un DN e un identificatore oggetto "
+"utente"
 
 #: cps/admin.py:1333
 msgid "Please Enter a LDAP Service Account and Password"
@@ -309,7 +358,8 @@ msgstr "Inserisci un account di servizio LDAP"
 #: cps/admin.py:1341
 #, python-format
 msgid "LDAP Group Object Filter Needs to Have One \"%s\" Format Identifier"
-msgstr "Il filtro oggetto gruppo LDAP deve avere un identificatore di formato \"%s\""
+msgstr ""
+"Il filtro oggetto gruppo LDAP deve avere un identificatore di formato \"%s\""
 
 #: cps/admin.py:1343
 msgid "LDAP Group Object Filter Has Unmatched Parenthesis"
@@ -318,7 +368,8 @@ msgstr "Il filtro oggetto gruppo LDAP ha parentesi senza corrispondenza"
 #: cps/admin.py:1347
 #, python-format
 msgid "LDAP User Object Filter needs to Have One \"%s\" Format Identifier"
-msgstr "Il filtro oggetto utente LDAP deve avere un identificatore di formato \"%s\""
+msgstr ""
+"Il filtro oggetto utente LDAP deve avere un identificatore di formato \"%s\""
 
 #: cps/admin.py:1349
 msgid "LDAP User Object Filter Has Unmatched Parenthesis"
@@ -327,15 +378,20 @@ msgstr "Il filtro oggetto utente LDAP ha parentesi senza corrispondenza"
 #: cps/admin.py:1356
 #, python-format
 msgid "LDAP Member User Filter needs to Have One \"%s\" Format Identifier"
-msgstr "Il filtro utente membro LDAP deve avere un identificatore di formato \"%s\""
+msgstr ""
+"Il filtro utente membro LDAP deve avere un identificatore di formato \"%s\""
 
 #: cps/admin.py:1358
 msgid "LDAP Member User Filter Has Unmatched Parenthesis"
 msgstr "Il filtro utente membro LDAP ha parentesi senza corrispondenza"
 
 #: cps/admin.py:1365
-msgid "LDAP CACertificate, Certificate or Key Location is not Valid, Please Enter Correct Path"
-msgstr "Il certificato CA LDAP, il certificato o la posizione della chiave non sono validi. Inserisci il percorso corretto"
+msgid ""
+"LDAP CACertificate, Certificate or Key Location is not Valid, Please Enter "
+"Correct Path"
+msgstr ""
+"Il certificato CA LDAP, il certificato o la posizione della chiave non sono "
+"validi. Inserisci il percorso corretto"
 
 #: cps/admin.py:1396 cps/themes/caliblur/templates/admin.html:65
 #: cps/themes/standard/templates/admin.html:71
@@ -362,8 +418,11 @@ msgstr "Errore nel database: %(error)s."
 
 #: cps/admin.py:1454
 #, python-format
-msgid "Test e-mail queued for sending to %(email)s, please check Tasks for result"
-msgstr "L'e-mail di prova è stato accodata correttamente per essere spedita a %(email)s, controlla il risultato in Attività"
+msgid ""
+"Test e-mail queued for sending to %(email)s, please check Tasks for result"
+msgstr ""
+"L'e-mail di prova è stato accodata correttamente per essere spedita a "
+"%(email)s, controlla il risultato in Attività"
 
 #: cps/admin.py:1457
 #, python-format
@@ -416,7 +475,7 @@ msgstr "Per favore configura le impostazioni della posta SMTP."
 #: cps/admin.py:1580
 #, python-format
 msgid "Success! Password reset instructions sent to %(user)s"
-msgstr "Success! Password reset instructions sent to %(user)s"
+msgstr "Tutto OK! Istruzioni per reimpostare la password inviate a %(user)s"
 
 #: cps/admin.py:1592
 msgid "Logfile viewer"
@@ -473,7 +532,8 @@ msgstr "Errore generale"
 
 #: cps/admin.py:1669
 msgid "Update file could not be saved in temp dir"
-msgstr "Il file di aggiornamento non può essere salvato nella cartella temporanea"
+msgstr ""
+"Il file di aggiornamento non può essere salvato nella cartella temporanea"
 
 #: cps/admin.py:1670
 msgid "Files could not be replaced during update"
@@ -511,7 +571,8 @@ msgstr "Percorso dei libri non valido"
 
 #: cps/admin.py:1858
 msgid "DB Location is not Valid, Please Enter Correct Path"
-msgstr "La posizione del DB non è valida, per favore indica il percorso corretto"
+msgstr ""
+"La posizione del DB non è valida, per favore indica il percorso corretto"
 
 #: cps/admin.py:1886
 msgid "DB is not Writeable"
@@ -528,7 +589,9 @@ msgstr "La posizione del Certfile non è valida, indica il percorso corretto"
 #: cps/admin.py:1920 cps/admin.py:1925
 #, python-format
 msgid "Kobo sync batch size has to be between 1 and %(max)d"
-msgstr "La dimensione del batch di sincronizzazione Kobo deve essere compresa tra 1 e %(max)d"
+msgstr ""
+"La dimensione del lotto di sincronizzazione Kobo deve essere compresa tra 1 "
+"e %(max)d"
 
 #: cps/admin.py:1941
 msgid "Kepubify binary not found"
@@ -543,12 +606,19 @@ msgid "reverse proxy shared secret header name"
 msgstr "nome dell'intestazione del segreto condiviso reverse proxy"
 
 #: cps/admin.py:2009
-msgid "Please configure both reverse proxy shared secret header name and secret"
-msgstr "Configura sia il nome dell'intestazione del segreto condiviso reverse proxy sia il segreto"
+msgid ""
+"Please configure both reverse proxy shared secret header name and secret"
+msgstr ""
+"Configura sia il nome dell'intestazione del segreto condiviso reverse proxy "
+"sia il segreto"
 
 #: cps/admin.py:2013
-msgid "Please configure reverse proxy shared secret header name and secret or disable the feature"
-msgstr "Configura il nome dell'intestazione del segreto condiviso reverse proxy e il segreto, oppure disattiva la funzione"
+msgid ""
+"Please configure reverse proxy shared secret header name and secret or "
+"disable the feature"
+msgstr ""
+"Configura il nome dell'intestazione del segreto condiviso reverse proxy e il "
+"segreto, oppure disattiva la funzione"
 
 #: cps/admin.py:2018
 msgid "Please configure at least one trusted reverse proxy IP or CIDR"
@@ -602,7 +672,9 @@ msgstr "Impossibile eliminare l'utente Guest (ospite)"
 
 #: cps/admin.py:2191
 msgid "No admin user remaining, can't delete user"
-msgstr "Non rimarrebbe nessun utente amministratore, non è possibile eliminare l'utente"
+msgstr ""
+"Non rimarrebbe nessun utente amministratore, non è possibile eliminare "
+"l'utente"
 
 #: cps/admin.py:2246 cps/web.py:1564
 msgid "Email can't be empty and has to be a valid Email"
@@ -674,7 +746,7 @@ msgstr "Si è verificato un errore durante la conversione del libro: %(res)s"
 
 #: cps/editbooks.py:262
 msgid "Invalid request"
-msgstr "Invalid request"
+msgstr "Richiesta non valida"
 
 #: cps/editbooks.py:320
 msgid "Changes successfully applied"
@@ -687,8 +759,11 @@ msgstr "Il valore non è presente nella richiesta"
 #: cps/editbooks.py:342 cps/editbooks.py:349 cps/editbooks.py:656
 #: cps/editbooks.py:1197 cps/web.py:550 cps/web.py:1656 cps/web.py:1702
 #: cps/web.py:1752
-msgid "Oops! Selected book is unavailable. File does not exist or is not accessible"
-msgstr "Il libro selezionato non è disponibile. Il file non esiste o non è accessibile"
+msgid ""
+"Oops! Selected book is unavailable. File does not exist or is not accessible"
+msgstr ""
+"Il libro selezionato non è disponibile. Il file non esiste o non è "
+"accessibile"
 
 #: cps/editbooks.py:703 cps/editbooks.py:1584
 msgid "User has no rights to upload cover"
@@ -696,7 +771,9 @@ msgstr "L'utente non ha i permessi per caricare le copertine"
 
 #: cps/editbooks.py:726 cps/editbooks.py:986
 msgid "Identifiers are not Case Sensitive, Overwriting Old Identifier"
-msgstr "Gli identificatori non fanno distinzione tra maiuscole e minuscole e sovrascrivono il vecchio identificatore"
+msgstr ""
+"Gli identificatori non fanno distinzione tra maiuscole e minuscole e "
+"sovrascrivono il vecchio identificatore"
 
 #: cps/editbooks.py:741 cps/editbooks.py:960 cps/editbooks.py:1333
 #, python-format
@@ -713,8 +790,12 @@ msgid "Error editing book: {}"
 msgstr "Errore nella modifica del libro: {}"
 
 #: cps/editbooks.py:904
-msgid "Uploaded book probably exists in the library, consider to change before upload new: "
-msgstr "Probabilmente il libro caricato esiste già nella biblioteca, cambialo prima di caricarlo di nuovo:"
+msgid ""
+"Uploaded book probably exists in the library, consider to change before "
+"upload new: "
+msgstr ""
+"Probabilmente il libro caricato esiste già nella biblioteca, cambialo prima "
+"di caricarlo di nuovo:"
 
 #: cps/editbooks.py:998 cps/editbooks.py:1491
 msgid "File type isn't allowed to be uploaded to this server"
@@ -723,7 +804,8 @@ msgstr "Non è consentito caricare questo tipo di file su questo server"
 #: cps/editbooks.py:1004 cps/editbooks.py:1502
 #, python-format
 msgid "File extension '%(ext)s' is not allowed to be uploaded to this server"
-msgstr "Non è consentito caricare l'estensione del file '%(ext)s' su questo server"
+msgstr ""
+"Non è consentito caricare l'estensione del file '%(ext)s' su questo server"
 
 #: cps/editbooks.py:1008 cps/editbooks.py:1507
 msgid "File to be uploaded must have an extension"
@@ -771,8 +853,12 @@ msgstr "L'utente non ha i permessi per caricare formati di file aggiuntivi"
 
 #: cps/editbooks.py:1515
 #, python-format
-msgid "Format %(ext)s already exists for this book, delete it before uploading a new one"
-msgstr "Il formato %(ext)s esiste già per questo libro, eliminalo prima di caricarne uno nuovo"
+msgid ""
+"Format %(ext)s already exists for this book, delete it before uploading a "
+"new one"
+msgstr ""
+"Il formato %(ext)s esiste già per questo libro, eliminalo prima di caricarne "
+"uno nuovo"
 
 #: cps/editbooks.py:1534
 #, python-format
@@ -807,12 +893,20 @@ msgid "Please wait one minute before next login"
 msgstr "Attendi un minuto prima del prossimo accesso"
 
 #: cps/gdrive.py:58
-msgid "Google Drive setup not completed, try to deactivate and activate Google Drive again"
-msgstr "Configurazione di Google Drive non completata, prova a disattivare e attivare nuovamente Google Drive"
+msgid ""
+"Google Drive setup not completed, try to deactivate and activate Google "
+"Drive again"
+msgstr ""
+"Configurazione di Google Drive non completata, prova a disattivare e "
+"attivare nuovamente Google Drive"
 
 #: cps/gdrive.py:96
-msgid "Callback domain is not verified, please follow steps to verify domain in google developer console"
-msgstr "Il dominio di callback non è stato verificato, segui i passaggi per verificare il dominio nella console per sviluppatori di Google"
+msgid ""
+"Callback domain is not verified, please follow steps to verify domain in "
+"google developer console"
+msgstr ""
+"Il dominio di callback non è stato verificato, segui i passaggi per "
+"verificare il dominio nella console per sviluppatori di Google"
 
 #: cps/helper.py:83
 #, python-format
@@ -890,24 +984,25 @@ msgstr "E-mail di registrazione per l'utente: %(name)s"
 
 #: cps/helper.py:153
 msgid "You requested a password reset for your Calibre-Web account."
-msgstr "You requested a password reset for your Calibre-Web account."
+msgstr ""
+"Hai richiesto la reimpostazione della password per il tuo account Calibre-Web."
 
 #: cps/helper.py:154
 msgid "Use the following link to set a new password:"
-msgstr "Use the following link to set a new password:"
+msgstr "Usa il link seguente per impostare una nuova password:"
 
 #: cps/helper.py:156
 msgid "If you did not request this, you can ignore this email."
-msgstr "If you did not request this, you can ignore this email."
+msgstr "Se non hai effettuato questa richiesta, puoi ignorare questa e-mail."
 
 #: cps/helper.py:159
 msgid "Reset your Calibre-Web password"
-msgstr "Reset your Calibre-Web password"
+msgstr "Reimposta la password di Calibre-Web"
 
 #: cps/helper.py:166
 #, python-format
 msgid "Password reset email for user: %(name)s"
-msgstr "Password reset email for user: %(name)s"
+msgstr "E-mail di reimpostazione della password per l'utente: %(name)s"
 
 #: cps/helper.py:177 cps/helper.py:183
 #, python-format
@@ -935,8 +1030,11 @@ msgstr "Impossibile impostare lo stato di lettura: {}"
 
 #: cps/helper.py:393
 #, python-format
-msgid "Deleting bookfolder for book %(id)s failed, path has subfolders: %(path)s"
-msgstr "Eliminazione della cartella di libri per il libro %(id)s non riuscita, il percorso ha sottocartelle: %(path)s"
+msgid ""
+"Deleting bookfolder for book %(id)s failed, path has subfolders: %(path)s"
+msgstr ""
+"Eliminazione della cartella di libri per il libro %(id)s non riuscita, il "
+"percorso ha sottocartelle: %(path)s"
 
 #: cps/helper.py:399
 #, python-format
@@ -945,18 +1043,29 @@ msgstr "Eliminazione del libro %(id)s non riuscita: %(message)s"
 
 #: cps/helper.py:410
 #, python-format
-msgid "Deleting book %(id)s from database only, book path in database not valid: %(path)s"
-msgstr "Eliminazione del libro %(id)s solo dal database, percorso del libro nel database non valido: %(path)s"
+msgid ""
+"Deleting book %(id)s from database only, book path in database not valid: "
+"%(path)s"
+msgstr ""
+"Eliminazione del libro %(id)s solo dal database, percorso del libro nel "
+"database non valido: %(path)s"
 
 #: cps/helper.py:424
 #, python-format
-msgid "Moving book path of Book %(book_id)s to: '%(src)s' failed with error: %(error)s"
-msgstr "Spostamento del percorso del libro %(book_id)s a: '%(src)s' non riuscito con errore: %(error)s"
+msgid ""
+"Moving book path of Book %(book_id)s to: '%(src)s' failed with error: "
+"%(error)s"
+msgstr ""
+"Spostamento del percorso del libro %(book_id)s a: '%(src)s' non riuscito con "
+"errore: %(error)s"
 
 #: cps/helper.py:483
 #, python-format
-msgid "Rename author from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
-msgstr "La modifica dell'autore da '%(src)s' a '%(dest)s' è terminata con l'errore: %(error)s"
+msgid ""
+"Rename author from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
+msgstr ""
+"La modifica dell'autore da '%(src)s' a '%(dest)s' è terminata con l'errore: "
+"%(error)s"
 
 #: cps/helper.py:553 cps/helper.py:562
 #, python-format
@@ -966,7 +1075,9 @@ msgstr "Il file %(file)s non è stato trovato su Google Drive"
 #: cps/helper.py:606
 #, python-format
 msgid "Rename title from: '%(src)s' to '%(dest)s' failed with error: %(error)s"
-msgstr "La modifica del titolo da '%(src)s' a '%(dest)s' è terminata con l'errore: %(error)s"
+msgstr ""
+"La modifica del titolo da '%(src)s' a '%(dest)s' è terminata con l'errore: "
+"%(error)s"
 
 #: cps/helper.py:625
 #, python-format
@@ -990,8 +1101,11 @@ msgid "Password doesn't comply with password validation rules"
 msgstr "La password non è conforme alle regole di convalida della password"
 
 #: cps/helper.py:892
-msgid "Python module 'advocate' is not installed but is needed for cover uploads"
-msgstr "Il modulo Python \"advocate\" non è installato ma è necessario per il caricamento delle copertine"
+msgid ""
+"Python module 'advocate' is not installed but is needed for cover uploads"
+msgstr ""
+"Il modulo Python \"advocate\" non è installato ma è necessario per il "
+"caricamento delle copertine"
 
 #: cps/helper.py:902
 msgid "Error Downloading Cover"
@@ -1002,8 +1116,12 @@ msgid "Cover Format Error"
 msgstr "Errore nel formato della copertina"
 
 #: cps/helper.py:908
-msgid "You are not allowed to access localhost or the local network for cover uploads"
-msgstr "Non ti è consentito accedere all'host locale o alla rete locale per caricare le copertine"
+msgid ""
+"You are not allowed to access localhost or the local network for cover "
+"uploads"
+msgstr ""
+"Non ti è consentito accedere all'host locale o alla rete locale per caricare "
+"le copertine"
 
 #: cps/helper.py:918
 msgid "Failed to create path for cover"
@@ -1011,11 +1129,14 @@ msgstr "Impossibile creare il percorso per la copertina"
 
 #: cps/helper.py:934
 msgid "Cover-file is not a valid image file, or could not be stored"
-msgstr "Il file della copertina non è in un formato di immagine valido o non può essere salvato"
+msgstr ""
+"Il file della copertina non è in un formato di immagine valido o non può "
+"essere salvato"
 
 #: cps/helper.py:945
 msgid "Only jpg/jpeg/png/webp/bmp files are supported as coverfile"
-msgstr "Solo i file jpg/jpeg/png/webp/bmp sono supportati come file di copertina"
+msgstr ""
+"Solo i file jpg/jpeg/png/webp/bmp sono supportati come file di copertina"
 
 #: cps/helper.py:957
 msgid "Invalid cover file content"
@@ -1065,8 +1186,12 @@ msgid "Queue all books for metadata backup"
 msgstr "Metti in coda tutti i libri per il backup dei metadati"
 
 #: cps/kobo_auth.py:93
-msgid "Please access Calibre-Web from non localhost to get valid api_endpoint for kobo device"
-msgstr "Accedi a Calibre-Web da un host non locale per ottenere un api_endpoint valido per il dispositivo Kobo"
+msgid ""
+"Please access Calibre-Web from non localhost to get valid api_endpoint for "
+"kobo device"
+msgstr ""
+"Accedi a Calibre-Web da un host non locale per ottenere un api_endpoint "
+"valido per il dispositivo Kobo"
 
 #: cps/kobo_auth.py:119
 msgid "Kobo Setup"
@@ -1094,7 +1219,8 @@ msgstr "Collegamento riuscito a %(oauth)s"
 
 #: cps/oauth_bb.py:169
 msgid "Login failed, No User Linked With OAuth Account"
-msgstr "Accesso non riuscito, non c'è nessun utente collegato all'account OAuth"
+msgstr ""
+"Accesso non riuscito, non c'è nessun utente collegato all'account OAuth"
 
 #: cps/oauth_bb.py:211
 #, python-format
@@ -1352,7 +1478,9 @@ msgstr "Stato di lettura = '%(status)s'"
 
 #: cps/search.py:365
 msgid "Error on search for custom columns, please restart Calibre-Web"
-msgstr "Errore nella ricerca delle colonne personalizzate. Per favore riavvia Calibre-Web"
+msgstr ""
+"Errore nella ricerca delle colonne personalizzate. Per favore riavvia "
+"Calibre-Web"
 
 #: cps/search.py:384 cps/search.py:416
 #: cps/themes/caliblur/templates/layout.html:138
@@ -1366,7 +1494,8 @@ msgstr "Scaffale specificato non valido"
 
 #: cps/shelf.py:55
 msgid "Sorry you are not allowed to add a book to that shelf"
-msgstr "Spiacente, ma non sei autorizzato ad aggiungere libri a questo scaffale"
+msgstr ""
+"Spiacente, ma non sei autorizzato ad aggiungere libri a questo scaffale"
 
 #: cps/shelf.py:64
 #, python-format
@@ -1376,7 +1505,8 @@ msgstr "Il libro è gia presente nello scaffale: %(shelfname)s"
 #: cps/shelf.py:77
 #, python-format
 msgid "%(book_id)s is a invalid Book Id. Could not be added to Shelf"
-msgstr "%(book_id)s non è un valido ID libro. Impossibile aggiungerlo allo scaffale"
+msgstr ""
+"%(book_id)s non è un valido ID libro. Impossibile aggiungerlo allo scaffale"
 
 #: cps/shelf.py:97
 #, python-format
@@ -1491,7 +1621,9 @@ msgstr "Scaffale: '%(name)s'"
 
 #: cps/shelf.py:530
 msgid "Error opening shelf. Shelf does not exist or is not accessible"
-msgstr "Errore nell'apertura dello scaffale. Lo scaffale non esiste o non è accessibile"
+msgstr ""
+"Errore nell'apertura dello scaffale. Lo scaffale non esiste o non è "
+"accessibile"
 
 #: cps/tasks_status.py:47 cps/themes/caliblur/templates/layout.html:93
 #: cps/themes/standard/templates/layout.html:70
@@ -1536,8 +1668,12 @@ msgid "No update available. You already have the latest version installed"
 msgstr "Nessun aggiornamento disponibile. Hai già l'ultima versione installata"
 
 #: cps/updater.py:459
-msgid "A new update is available. Click on the button below to update to the latest version."
-msgstr "È disponibile un nuovo aggiornamento. Fai clic sul pulsante in basso per aggiornare all'ultima versione"
+msgid ""
+"A new update is available. Click on the button below to update to the latest "
+"version."
+msgstr ""
+"È disponibile un nuovo aggiornamento. Fai clic sul pulsante in basso per "
+"aggiornare all'ultima versione"
 
 #: cps/updater.py:476
 msgid "Could not fetch update information"
@@ -1545,12 +1681,18 @@ msgstr "Impossibile recuperare le informazioni sull'aggiornamento"
 
 #: cps/updater.py:487
 msgid "Click on the button below to update to the latest stable version."
-msgstr "Fai clic sul pulsante in basso per eseguire l'aggiornamento all'ultima versione stabile."
+msgstr ""
+"Fai clic sul pulsante in basso per eseguire l'aggiornamento all'ultima "
+"versione stabile."
 
 #: cps/updater.py:495 cps/updater.py:509 cps/updater.py:520
 #, python-format
-msgid "A new update is available. Click on the button below to update to version: %(version)s"
-msgstr "È disponibile un nuovo aggiornamento. Fai clic sul pulsante in basso per aggiornare alla versione:%(version)s"
+msgid ""
+"A new update is available. Click on the button below to update to version: "
+"%(version)s"
+msgstr ""
+"È disponibile un nuovo aggiornamento. Fai clic sul pulsante in basso per "
+"aggiornare alla versione: %(version)s"
 
 #: cps/updater.py:538
 msgid "No release information available"
@@ -1645,8 +1787,10 @@ msgid "Oops! Please update your profile with a valid eReader Email."
 msgstr "Per favore aggiorna il tuo profilo con un'e-mail eReader valida."
 
 #: cps/web.py:1316 cps/web.py:1367
-msgid "Oops! Email server is not configured, please contact your administrator."
-msgstr "Il server e-mail non è configurato, per favore contatta l'amministratore"
+msgid ""
+"Oops! Email server is not configured, please contact your administrator."
+msgstr ""
+"Il server e-mail non è configurato, per favore contatta l'amministratore"
 
 #: cps/web.py:1353
 msgid "Oops! Your Email is not allowed."
@@ -1659,19 +1803,19 @@ msgstr "Tutto OK! L'e-mail di conferma è stata inviata."
 #: cps/themes/caliblur/templates/reset_password.html:4
 #: cps/themes/standard/templates/reset_password.html:7 cps/web.py:1397
 msgid "Reset Password"
-msgstr "Reset Password"
+msgstr "Reimposta password"
 
 #: cps/web.py:1412 cps/web.py:1429
 msgid "The password reset link is invalid or has expired."
-msgstr "The password reset link is invalid or has expired."
+msgstr "Il link per reimpostare la password non è valido o è scaduto."
 
 #: cps/web.py:1419
 msgid "Please enter a new password."
-msgstr "Please enter a new password."
+msgstr "Inserisci una nuova password."
 
 #: cps/web.py:1422
 msgid "Passwords do not match."
-msgstr "Passwords do not match."
+msgstr "Le password non corrispondono."
 
 #: cps/web.py:1446
 msgid "An unknown error occurred. Please try again later."
@@ -1679,7 +1823,7 @@ msgstr "Si è verificato un errore sconosciuto, riprova più tardi."
 
 #: cps/web.py:1449
 msgid "Your password has been updated. Please log in."
-msgstr "Your password has been updated. Please log in."
+msgstr "La tua password è stata aggiornata. Accedi."
 
 #: cps/web.py:1461 cps/web.py:1475
 msgid "Cannot activate LDAP authentication"
@@ -1692,8 +1836,12 @@ msgstr "ora sei connesso come: '%(nickname)s'"
 
 #: cps/web.py:1491
 #, python-format
-msgid "Fallback Login as: '%(nickname)s', LDAP Server not reachable, or user not known"
-msgstr "Accesso di riserva come: '%(nickname)s', il server LDAP non è raggiungibile o l'utente è sconosciuto"
+msgid ""
+"Fallback Login as: '%(nickname)s', LDAP Server not reachable, or user not "
+"known"
+msgstr ""
+"Accesso di riserva come: '%(nickname)s', il server LDAP non è raggiungibile "
+"o l'utente è sconosciuto"
 
 #: cps/web.py:1496
 #, python-format
@@ -1709,8 +1857,12 @@ msgid "Please enter valid username to reset password"
 msgstr "Inserisci un nome utente valido per reimpostare la password"
 
 #: cps/web.py:1517
-msgid "If the username exists, you will receive an email with password reset instructions."
-msgstr "If the username exists, you will receive an email with password reset instructions."
+msgid ""
+"If the username exists, you will receive an email with password reset "
+"instructions."
+msgstr ""
+"Se il nome utente esiste, riceverai un'e-mail con le istruzioni per "
+"reimpostare la password."
 
 #: cps/web.py:1525
 #, python-format
@@ -1770,7 +1922,8 @@ msgstr "Errore con il convertitore Kepubify: %(error)s"
 #: cps/tasks/convert.py:261
 #, python-format
 msgid "Converted file not found or more than one file in folder %(folder)s"
-msgstr "File convertito non trovato oppure più di un file nella cartella %(folder)s"
+msgstr ""
+"File convertito non trovato oppure più di un file nella cartella %(folder)s"
 
 #: cps/tasks/convert.py:293 cps/tasks/convert.py:344
 #, python-format
@@ -2260,7 +2413,7 @@ msgstr "Riavvia Calibre-Web"
 #: cps/themes/caliblur/templates/admin.html:154
 #: cps/themes/standard/templates/admin.html:195
 msgid "Shutdown Calibre-Web"
-msgstr "Shutdown Calibre-Web"
+msgstr "Arresta Calibre-Web"
 
 #: cps/themes/caliblur/templates/admin.html:166
 #: cps/themes/standard/templates/admin.html:208
@@ -2575,8 +2728,11 @@ msgstr "Aggiungi identificatore"
 
 #: cps/themes/caliblur/templates/book_edit.html:135
 #: cps/themes/standard/templates/book_edit.html:138
-msgid "Fetch Cover from URL (JPEG - Image will be downloaded and stored in database)"
-msgstr "Recupera la copertina dall'URL (JPEG: l'immagine verrà scaricata e archiviata nel database)"
+msgid ""
+"Fetch Cover from URL (JPEG - Image will be downloaded and stored in database)"
+msgstr ""
+"Recupera la copertina dall'URL (JPEG: l'immagine verrà scaricata e "
+"archiviata nel database)"
 
 #: cps/themes/caliblur/templates/book_edit.html:139
 #: cps/themes/standard/templates/book_edit.html:142
@@ -2706,7 +2862,8 @@ msgstr "Revoca"
 #: cps/themes/caliblur/templates/config_db.html:80
 #: cps/themes/standard/templates/config_db.html:87
 msgid "New db location is invalid, please enter valid path"
-msgstr "La nuova posizione del database non è valida, inserisci un percorso valido"
+msgstr ""
+"La nuova posizione del database non è valida, inserisci un percorso valido"
 
 #: cps/themes/caliblur/templates/config_edit.html:17
 #: cps/themes/standard/templates/config_edit.html:17
@@ -2721,12 +2878,16 @@ msgstr "Porta del server"
 #: cps/themes/caliblur/templates/config_edit.html:26
 #: cps/themes/standard/templates/config_edit.html:26
 msgid "SSL certfile location (leave it empty for non-SSL Servers)"
-msgstr "Posizione del file del certificato SSL (lascia vuoto per una configurazione del server senza SSL)"
+msgstr ""
+"Posizione del file del certificato SSL (lascia vuoto per una configurazione "
+"del server senza SSL)"
 
 #: cps/themes/caliblur/templates/config_edit.html:31
 #: cps/themes/standard/templates/config_edit.html:31
 msgid "SSL Keyfile location (leave it empty for non-SSL Servers)"
-msgstr "Posizione del file della chiave SSL (lascia vuoto per una configurazione del server senza SSL)"
+msgstr ""
+"Posizione del file della chiave SSL (lascia vuoto per una configurazione del "
+"server senza SSL)"
 
 #: cps/themes/caliblur/templates/config_edit.html:37
 #: cps/themes/standard/templates/config_edit.html:37
@@ -2756,7 +2917,8 @@ msgstr "Configurazione del file di log"
 #: cps/themes/caliblur/templates/config_edit.html:69
 #: cps/themes/standard/templates/config_edit.html:69
 msgid "Location and name of logfile (calibre-web.log for no entry)"
-msgstr "Posizione e nome del file di log (se non specificato sarà calibre-web.log)"
+msgstr ""
+"Posizione e nome del file di log (se non specificato sarà calibre-web.log)"
 
 #: cps/themes/caliblur/templates/config_edit.html:74
 #: cps/themes/standard/templates/config_edit.html:74
@@ -2766,7 +2928,9 @@ msgstr "Abilita il log degli accessi"
 #: cps/themes/caliblur/templates/config_edit.html:77
 #: cps/themes/standard/templates/config_edit.html:77
 msgid "Location and name of access logfile (access.log for no entry)"
-msgstr "Posizione e nome del file di log degli accessi (se non specificato sarà access.log)"
+msgstr ""
+"Posizione e nome del file di log degli accessi (se non specificato sarà "
+"access.log)"
 
 #: cps/themes/caliblur/templates/config_edit.html:87
 #: cps/themes/standard/templates/config_edit.html:87
@@ -2776,12 +2940,18 @@ msgstr "Configurazione funzionalità"
 #: cps/themes/caliblur/templates/config_edit.html:94
 #: cps/themes/standard/templates/config_edit.html:94
 msgid "Convert non-English characters in title and author while saving to disk"
-msgstr "Converti caratteri non inglesi nel titolo e nell'autore durante il salvataggio su disco"
+msgstr ""
+"Converti caratteri non inglesi nel titolo e nell'autore durante il "
+"salvataggio su disco"
 
 #: cps/themes/caliblur/templates/config_edit.html:98
 #: cps/themes/standard/templates/config_edit.html:98
-msgid "Embed Metadata to Ebook File on Download/Conversion/e-mail (needs Calibre/Kepubify binaries)"
-msgstr "Incorpora metadati nel file del libro al momento del download e della conversione per e-mail (sono necessari gli eseguibili Calibre/Kepubify)"
+msgid ""
+"Embed Metadata to Ebook File on Download/Conversion/e-mail (needs Calibre/"
+"Kepubify binaries)"
+msgstr ""
+"Incorpora metadati nel file del libro al momento del download e della "
+"conversione per e-mail (sono necessari gli eseguibili Calibre/Kepubify)"
 
 #: cps/themes/caliblur/templates/config_edit.html:102
 #: cps/themes/standard/templates/config_edit.html:102
@@ -2791,7 +2961,9 @@ msgstr "Abilita il caricamento"
 #: cps/themes/caliblur/templates/config_edit.html:102
 #: cps/themes/standard/templates/config_edit.html:102
 msgid "(Please ensure that users also have upload permissions)"
-msgstr "(assicurati che gli utenti dispongano anche delle autorizzazioni di caricamento)"
+msgstr ""
+"(assicurati che gli utenti dispongano anche delle autorizzazioni di "
+"caricamento)"
 
 #: cps/themes/caliblur/templates/config_edit.html:106
 #: cps/themes/standard/templates/config_edit.html:106
@@ -2835,8 +3007,11 @@ msgstr "Porta esterna del server (per chiamate API con port forwarding)"
 
 #: cps/themes/caliblur/templates/config_edit.html:143
 #: cps/themes/standard/templates/config_edit.html:143
-msgid "Number of items to sync at once (lower this if experiencing sync issues)"
-msgstr "Numero di elementi da sincronizzare in una volta (riduci questo valore se riscontri problemi di sincronizzazione)"
+msgid ""
+"Number of items to sync at once (lower this if experiencing sync issues)"
+msgstr ""
+"Numero di elementi da sincronizzare alla volta (riducilo in caso di problemi "
+"di sincronizzazione)"
 
 #: cps/themes/caliblur/templates/config_edit.html:151
 #: cps/themes/standard/templates/config_edit.html:151
@@ -2865,8 +3040,15 @@ msgstr "Avviso di sicurezza"
 
 #: cps/themes/caliblur/templates/config_edit.html:171
 #: cps/themes/standard/templates/config_edit.html:171
-msgid "Only enable this when Calibre-Web is reachable exclusively through a trusted reverse proxy. Never expose Calibre-Web directly to untrusted networks while reverse proxy authentication is enabled."
-msgstr "Attiva questa opzione solo quando Calibre-Web è raggiungibile esclusivamente tramite un reverse proxy attendibile. Non esporre mai Calibre-Web direttamente a reti non attendibili mentre l'autenticazione con reverse proxy è attiva."
+msgid ""
+"Only enable this when Calibre-Web is reachable exclusively through a trusted "
+"reverse proxy. Never expose Calibre-Web directly to untrusted networks while "
+"reverse proxy authentication is enabled."
+msgstr ""
+"Attiva questa opzione solo quando Calibre-Web è raggiungibile esclusivamente "
+"tramite un reverse proxy attendibile. Non esporre mai Calibre-Web "
+"direttamente a reti non attendibili mentre l'autenticazione con reverse "
+"proxy è attiva."
 
 #: cps/themes/caliblur/templates/config_edit.html:178
 #: cps/themes/standard/templates/config_edit.html:178
@@ -2892,7 +3074,7 @@ msgstr "Segreto condiviso reverse proxy"
 #: cps/themes/standard/templates/email_edit.html:64
 #: cps/themes/standard/templates/user_edit.html:31
 msgid "Leave this field empty to keep the current password."
-msgstr "Lascia questo campo vuoto per mantenere la password attuale."
+msgstr "Lascia vuoto questo campo per mantenere la password attuale."
 
 #: cps/themes/caliblur/templates/config_edit.html:199
 #: cps/themes/standard/templates/config_edit.html:199
@@ -2941,18 +3123,26 @@ msgstr "SSL"
 
 #: cps/themes/caliblur/templates/config_edit.html:229
 #: cps/themes/standard/templates/config_edit.html:229
-msgid "LDAP CACertificate Path (Only needed for Client Certificate Authentication)"
-msgstr "Percorso certificato CA LDAP (necessario solo per l'autenticazione del certificato client)"
+msgid ""
+"LDAP CACertificate Path (Only needed for Client Certificate Authentication)"
+msgstr ""
+"Percorso certificato CA LDAP (necessario solo per l'autenticazione del "
+"certificato client)"
 
 #: cps/themes/caliblur/templates/config_edit.html:236
 #: cps/themes/standard/templates/config_edit.html:236
-msgid "LDAP Certificate Path (Only needed for Client Certificate Authentication)"
-msgstr "Percorso certificato LDAP (necessario solo per l'autenticazione del certificato client)"
+msgid ""
+"LDAP Certificate Path (Only needed for Client Certificate Authentication)"
+msgstr ""
+"Percorso certificato LDAP (necessario solo per l'autenticazione del "
+"certificato client)"
 
 #: cps/themes/caliblur/templates/config_edit.html:243
 #: cps/themes/standard/templates/config_edit.html:243
 msgid "LDAP Keyfile Path (Only needed for Client Certificate Authentication)"
-msgstr "Percorso del file di chiavi LDAP (necessario solo per l'autenticazione del certificato client)"
+msgstr ""
+"Percorso del file di chiavi LDAP (necessario solo per l'autenticazione del "
+"certificato client)"
 
 #: cps/themes/caliblur/templates/config_edit.html:252
 #: cps/themes/standard/templates/config_edit.html:252
@@ -3002,7 +3192,8 @@ msgstr "Il server LDAP è OpenLDAP?"
 #: cps/themes/caliblur/templates/config_edit.html:283
 #: cps/themes/standard/templates/config_edit.html:283
 msgid "Following Settings are Needed For User Import"
-msgstr "Per l'importazione degli utenti sono necessarie le seguenti impostazioni"
+msgstr ""
+"Per l'importazione degli utenti sono necessarie le seguenti impostazioni"
 
 #: cps/themes/caliblur/templates/config_edit.html:285
 #: cps/themes/standard/templates/config_edit.html:285
@@ -3105,7 +3296,9 @@ msgstr "Opzioni per il limitatore del Backend"
 #: cps/themes/caliblur/templates/config_edit.html:390
 #: cps/themes/standard/templates/config_edit.html:390
 msgid "Check if file extensions matches file content on upload"
-msgstr "Controlla se le estensioni dei file corrispondono al contenuto del file al momento del caricamento"
+msgstr ""
+"Controlla se le estensioni dei file corrispondono al contenuto del file al "
+"momento del caricamento"
 
 #: cps/themes/caliblur/templates/config_edit.html:393
 #: cps/themes/standard/templates/config_edit.html:393
@@ -3150,7 +3343,8 @@ msgstr "Obbliga caratteri maiuscoli"
 #: cps/themes/caliblur/templates/config_edit.html:412
 #: cps/themes/standard/templates/config_edit.html:412
 msgid "Enforce characters (needed For Chinese/Japanese/Korean Characters)"
-msgstr "Obbliga caratteri (necessario per caratteri cinesi, giapponesi e coreani)"
+msgstr ""
+"Obbliga caratteri (necessario per caratteri cinesi, giapponesi e coreani)"
 
 #: cps/themes/caliblur/templates/config_edit.html:413
 #: cps/themes/standard/templates/config_edit.html:413
@@ -3178,7 +3372,8 @@ msgstr "Numero di libri casuali da mostrare"
 #: cps/themes/caliblur/templates/config_view_edit.html:35
 #: cps/themes/standard/templates/config_view_edit.html:35
 msgid "No. of Authors to Display Before Hiding (0=Disable Hiding)"
-msgstr "Numero di autori da mostrare prima di nascondere (0=disabilita nascondere)"
+msgstr ""
+"Numero di autori da mostrare prima di nascondere (0=disabilita nascondere)"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:39
 #: cps/themes/standard/templates/config_view_edit.html:39
@@ -3468,7 +3663,8 @@ msgstr "Elenco"
 #: cps/themes/caliblur/templates/http_error.html:37
 #: cps/themes/standard/templates/http_error.html:36
 msgid "Calibre-Web Instance is unconfigured, please contact your administrator"
-msgstr "L'istanza Calibre-Web non è configurata, per favore contatta l'amministratore"
+msgstr ""
+"L'istanza Calibre-Web non è configurata, per favore contatta l'amministratore"
 
 #: cps/themes/caliblur/templates/http_error.html:47
 #: cps/themes/standard/templates/http_error.html:46
@@ -3787,7 +3983,7 @@ msgstr "Scarica il log di accesso"
 #: cps/themes/caliblur/templates/modal_dialogs.html:6
 #: cps/themes/standard/templates/modal_dialogs.html:6
 msgid "Select Allowed/Denied Tags"
-msgstr "Seleziona le etchette consentite/negate"
+msgstr "Seleziona le etichette consentite/negate"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:7
 #: cps/themes/standard/templates/modal_dialogs.html:7
@@ -3802,7 +3998,8 @@ msgstr "Seleziona le categorie consentite/negate per l'utente"
 #: cps/themes/caliblur/templates/modal_dialogs.html:9
 #: cps/themes/standard/templates/modal_dialogs.html:9
 msgid "Select Allowed/Denied Custom Column Values of User"
-msgstr "Seleziona i valori personali consentiti/negati per le colonne dell'utente"
+msgstr ""
+"Seleziona i valori personali consentiti/negati per le colonne dell'utente"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:24
 #: cps/themes/standard/templates/modal_dialogs.html:24
@@ -3817,17 +4014,25 @@ msgstr "Questo formato di libro verrà definitivamente cancellato dal database"
 #: cps/themes/caliblur/templates/modal_dialogs.html:51
 #: cps/themes/standard/templates/modal_dialogs.html:59
 msgid "This book will be permanently erased from database and hard disk"
-msgstr "Questo libro verrà cancellato definitivamente dal database e dal disco rigido"
+msgstr ""
+"Questo libro verrà cancellato definitivamente dal database e dal disco rigido"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:55
 #: cps/themes/standard/templates/modal_dialogs.html:63
-msgid "Important Kobo Note: deleted books will remain on any paired Kobo device."
-msgstr "Nota importante su Kobo: i libri eliminati rimarranno su qualsiasi dispositivo Kobo associato."
+msgid ""
+"Important Kobo Note: deleted books will remain on any paired Kobo device."
+msgstr ""
+"Nota importante su Kobo: i libri eliminati rimarranno su qualsiasi "
+"dispositivo Kobo associato."
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:56
 #: cps/themes/standard/templates/modal_dialogs.html:64
-msgid "Books must first be archived and the device synced before a book can safely be deleted."
-msgstr "I libri devono essere prima archiviati e il dispositivo sincronizzato prima che un libro possa essere eliminato in sicurezza."
+msgid ""
+"Books must first be archived and the device synced before a book can safely "
+"be deleted."
+msgstr ""
+"I libri devono essere prima archiviati e il dispositivo sincronizzato prima "
+"che un libro possa essere eliminato in sicurezza."
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:75
 #: cps/themes/standard/templates/modal_dialogs.html:83
@@ -3893,7 +4098,8 @@ msgstr "Approva accesso con Magic Link"
 #: cps/themes/caliblur/templates/remote_login_verify.html:6
 #: cps/themes/standard/templates/remote_login_verify.html:6
 msgid "Review the device that requested access before approving this login."
-msgstr "Controlla il dispositivo che ha richiesto l'accesso prima di approvarlo."
+msgstr ""
+"Controlla il dispositivo che ha richiesto l'accesso prima di approvarlo."
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:8
 #: cps/themes/standard/templates/remote_login_verify.html:8
@@ -3908,8 +4114,12 @@ msgstr "Browser"
 #: cps/themes/caliblur/templates/remote_login_verify.html:13
 #: cps/themes/standard/templates/remote_login_verify.html:13
 #, python-format
-msgid "If you approve this request, the device that started it will be logged in as %(username)s."
-msgstr "Se approvi questa richiesta, il dispositivo che l'ha avviata verrà connesso come %(username)s."
+msgid ""
+"If you approve this request, the device that started it will be logged in as "
+"%(username)s."
+msgstr ""
+"Se approvi questa richiesta, il dispositivo che l'ha avviata verrà connesso "
+"come %(username)s."
 
 #: cps/themes/caliblur/templates/remote_login_verify.html:15
 #: cps/themes/standard/templates/remote_login_verify.html:15
@@ -3921,19 +4131,19 @@ msgstr "Approva accesso"
 #: cps/themes/standard/templates/reset_password.html:11
 #: cps/themes/standard/templates/reset_password.html:13
 msgid "New Password"
-msgstr "New Password"
+msgstr "Nuova password"
 
 #: cps/themes/caliblur/templates/reset_password.html:19
 #: cps/themes/caliblur/templates/reset_password.html:21
 #: cps/themes/standard/templates/reset_password.html:22
 #: cps/themes/standard/templates/reset_password.html:24
 msgid "Confirm Password"
-msgstr "Confirm Password"
+msgstr "Conferma password"
 
 #: cps/themes/caliblur/templates/reset_password.html:29
 #: cps/themes/standard/templates/reset_password.html:32
 msgid "Set Password"
-msgstr "Set Password"
+msgstr "Imposta password"
 
 #: cps/themes/caliblur/templates/schedule_edit.html:33
 #: cps/themes/standard/templates/schedule_edit.html:33
@@ -4053,8 +4263,12 @@ msgstr "Reimposta la password dell'utente"
 
 #: cps/themes/caliblur/templates/user_edit.html:29
 #: cps/themes/standard/templates/user_edit.html:35
-msgid "Send to eReader Email Address. Use comma to separate emails for multiple eReaders"
-msgstr "Invia all'indirizzo e-mail dell'eReader. Usa la virgola per separare le email per più eReader"
+msgid ""
+"Send to eReader Email Address. Use comma to separate emails for multiple "
+"eReaders"
+msgstr ""
+"Invia all'indirizzo e-mail dell'eReader. Usa la virgola per separare le "
+"email per più eReader"
 
 #: cps/themes/caliblur/templates/user_edit.html:44
 #: cps/themes/standard/templates/user_edit.html:49
@@ -4438,26 +4652,35 @@ msgstr "Contrassegna come da leggere"
 
 #: cps/themes/standard/templates/book_table.html:279
 msgid "Edit the fields you want changed. Blank fields will be ignored:"
-msgstr "Modifica i campi che desideri modificare. I campi vuoti saranno ignorati:"
+msgstr ""
+"Modifica i campi che desideri modificare. I campi vuoti saranno ignorati:"
 
 #: cps/themes/standard/templates/book_table.html:280
 msgid "Remove clears all values from the selected books."
-msgstr "Remove clears all values from the selected books."
+msgstr "Rimuovi cancella tutti i valori dai libri selezionati."
 
 #: cps/themes/standard/templates/book_table.html:300
 #: cps/themes/standard/templates/book_table.html:305
 #: cps/themes/standard/templates/book_table.html:310
 #: cps/themes/standard/templates/book_table.html:315
 msgid "Remove from selected books"
-msgstr "Remove from selected books"
+msgstr "Rimuovi dai libri selezionati"
 
 #: cps/themes/standard/templates/detail.html:269
-msgid "Mark Book as archived or not, to hide it in Calibre-Web and delete it from Kobo Reader"
-msgstr "Contrassegna il libro come archiviato o no per nasconderlo in Calibre-Web ed eliminarlo da Kobo Reader"
+msgid ""
+"Mark Book as archived or not, to hide it in Calibre-Web and delete it from "
+"Kobo Reader"
+msgstr ""
+"Contrassegna il libro come archiviato o no per nasconderlo in Calibre-Web ed "
+"eliminarlo da Kobo Reader"
 
 #: cps/themes/standard/templates/generate_kobo_auth_url.html:6
-msgid "Open the .kobo/Kobo/Kobo eReader.conf file in a text editor and add (or edit):"
-msgstr "Apri il file .kobo/Kobo/Kobo eReader.conf in un editor di testo e aggiungi (o modifica):"
+msgid ""
+"Open the .kobo/Kobo/Kobo eReader.conf file in a text editor and add (or "
+"edit):"
+msgstr ""
+"Apri il file .kobo/Kobo/Kobo eReader.conf in un editor di testo e aggiungi "
+"(o modifica):"
 
 #: cps/themes/standard/templates/generate_kobo_auth_url.html:11
 msgid "Kobo Token:"
@@ -4465,11 +4688,11 @@ msgstr "Token di Kobo:"
 
 #: cps/themes/standard/templates/login.html:44
 msgid "Log in with GitHub"
-msgstr "Log in with GitHub"
+msgstr "Accedi con GitHub"
 
 #: cps/themes/standard/templates/login.html:51
 msgid "Log in with Google"
-msgstr "Log in with Google"
+msgstr "Accedi con Google"
 
 #: cps/themes/standard/templates/read.html:7
 msgid "epub Reader"
@@ -4809,10 +5032,16 @@ msgid "Actions"
 msgstr "Azioni"
 
 #: cps/themes/standard/templates/tasks.html:44
-msgid "This task will be cancelled. Any progress made by this task will be saved."
-msgstr "Questa attività sarà annullata. Tutti i progressi compiuti da questa attività saranno salvati."
+msgid ""
+"This task will be cancelled. Any progress made by this task will be saved."
+msgstr ""
+"Questa attività sarà annullata. Tutti i progressi compiuti da questa "
+"attività saranno salvati."
 
 #: cps/themes/standard/templates/tasks.html:45
-msgid "If this is a scheduled task, it will be re-ran during the next scheduled time."
-msgstr "Se si tratta di un'attività pianificata, verrà eseguita nuovamente all'orario pianificato successivo."
-
+msgid ""
+"If this is a scheduled task, it will be re-ran during the next scheduled "
+"time."
+msgstr ""
+"Se si tratta di un'attività pianificata, verrà eseguita nuovamente "
+"all'orario pianificato successivo."
