@@ -1095,6 +1095,12 @@ def HandleInitRequest():
         try:
             store_response = make_request_to_kobo_store()
             store_response_json = store_response.json()
+            # The device only refreshes its store token if it gets the 401, with the native
+            # resources it would lose store features like Google Drive until the next refresh
+            if store_response.status_code == 401 and \
+                    store_response_json.get("ResponseStatus", {}).get("ErrorCode") == "ExpiredToken":
+                log.debug("Kobo store token expired, passing 401 to device")
+                return make_response(jsonify(store_response_json), 401)
             if "Resources" in store_response_json:
                 kobo_resources = store_response_json["Resources"]
         except Exception:
