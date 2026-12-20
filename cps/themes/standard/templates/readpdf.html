@@ -60,6 +60,12 @@ See https://github.com/adobe-type-tools/cmap-resources
         background-color: var(--button-hover-color);
         outline: var(--toolbar-outline);
       }
+
+      @media screen {
+        #viewer.pdf-inverted-colors .canvasWrapper canvas {
+          filter: invert(1);
+        }
+      }
     </style>
 
     <script src="{{ url_for('static', filename='js/libs/viewer.js') }}" type="module"></script>
@@ -81,6 +87,14 @@ See https://github.com/adobe-type-tools/cmap-resources
         PDFViewerApplicationOptions.set('rendererSrc', "{{ url_for('static', filename='js/libs/pdf.renderer.js') }}");
         PDFViewerApplicationOptions.set('workerSrc', "{{ url_for('static', filename='js/libs/pdf.worker.js') }}");
         PDFViewerApplicationOptions.set('defaultUrl', "{{ url_for('web.serve_book', book_id=pdffile, book_format='pdf') }}");
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+        var button = document.getElementById('invertPdfColors');
+        var viewer = document.getElementById('viewer');
+        button.addEventListener('click', function() {
+            var inverted = viewer.classList.toggle('pdf-inverted-colors');
+            button.setAttribute('aria-pressed', String(inverted));
+        });
     });
     </script>
     <script type="text/javascript">
@@ -703,6 +717,10 @@ See https://github.com/adobe-type-tools/cmap-resources
 
                       <button id="presentationMode" class="toolbarButton labeled" type="button" tabindex="0" data-l10n-id="pdfjs-presentation-mode-button">
                         <span data-l10n-id="pdfjs-presentation-mode-button-label"></span>
+                      </button>
+
+                      <button id="invertPdfColors" class="toolbarButton labeled" type="button" aria-pressed="false">
+                        <span>{{_('Invert PDF colors')}}</span>
                       </button>
 
                       <a href="#" id="viewBookmark" class="toolbarButton labeled" tabindex="0" data-l10n-id="pdfjs-bookmark-button">
