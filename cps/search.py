@@ -118,7 +118,7 @@ def adv_search_language(q, include_languages_inputs, exclude_languages_inputs):
         for language in include_languages_inputs:
             q = q.filter(db.Books.languages.any(db.Languages.id == language))
         for language in exclude_languages_inputs:
-            q = q.filter(not_(db.Books.series.any(db.Languages.id == language)))
+            q = q.filter(not_(db.Books.languages.any(db.Languages.id == language)))
     return q
 
 
