@@ -18,6 +18,10 @@ body.serieslist.grid-view div.container-fluid > div > div.col-sm-10::before {
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
 }
 
+#books > .cover > a {
+  display: block;
+}
+
 .cover .read {
   padding: 0 0;
   line-height: 15px;
