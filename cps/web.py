@@ -885,7 +885,7 @@ def list_books():
         order = [func.coalesce(db.Ratings.rating, 0).asc()] if order == "asc" \
             else [func.coalesce(db.Ratings.rating, 0).desc()]
         join = db.books_ratings_link, db.Books.id == db.books_ratings_link.c.book, db.Ratings
-    elif order and sort_param in ["sort", "title", "authors_sort", "series_index"]:
+    elif order and sort_param in ["sort", "title", "author_sort", "series_index"]:
         order = [text(sort_param + " " + order)]
     elif not state:
         order = [db.Books.timestamp.desc()]
