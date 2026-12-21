@@ -661,7 +661,10 @@ def do_gdrive_download(df, headers, convert_encoding=False):
             else:
                 log.warning('An error occurred: {}'.format(resp))
                 return
-    return Response(stream_with_context(stream(convert_encoding)), headers=headers)
+    response = Response(stream_with_context(stream(convert_encoding)), headers=headers)
+    if not convert_encoding:
+        response.headers["Content-Length"] = str(total_size)
+    return response
 
 
 _SETTINGS_YAML_TEMPLATE = """

@@ -19,82 +19,111 @@
 from tornado.wsgi import WSGIContainer
 import tornado
 
-from tornado import escape
 from tornado import httputil
 from tornado.ioloop import IOLoop
-from tornado.log import access_log
+from tornado.iostream import StreamClosedError
+from tornado.log import access_log, app_log
 
-from typing import List, Tuple, Optional, Callable, Any, Dict, Text
-from types import TracebackType
-import typing
+from typing import Callable, Any, Dict, Text
 
-if typing.TYPE_CHECKING:
-    from typing import Type  # noqa: F401
-    from wsgiref.types import WSGIApplication as WSGIAppType  # noqa: F4
+# Small body chunks are coalesced into writes of this size to limit per-chunk overhead
+STREAM_WRITE_BATCH_BYTES = 256 * 1024
 
 class MyWSGIContainer(WSGIContainer):
 
     def __call__(self, request: httputil.HTTPServerRequest) -> None:
-        if tornado.version_info < (6, 3, 0, -99):
-            data = {}  # type: Dict[str, Any]
-            response = []  # type: List[bytes]
+        IOLoop.current().spawn_callback(self._stream_response, request)
 
-            def start_response(
-                status: str,
-                headers: List[Tuple[str, str]],
-                exc_info: Optional[
-                    Tuple[
-                        "Optional[Type[BaseException]]",
-                        Optional[BaseException],
-                        Optional[TracebackType],
-                    ]
-                ] = None,
-            ) -> Callable[[bytes], Any]:
-                data["status"] = status
-                data["headers"] = headers
-                return response.append
+    async def _stream_response(self, request: httputil.HTTPServerRequest) -> None:
+        connection = request.connection
+        assert connection is not None
+        wsgi_state: dict[str, Any] = {}
 
-            app_response = self.wsgi_application(
-                MyWSGIContainer.environ(self, request), start_response
-            )
-            try:
-                response.extend(app_response)
-                body = b"".join(response)
-            finally:
-                if hasattr(app_response, "close"):
-                    app_response.close()  # type: ignore
-            if not data:
-                raise Exception("WSGI app did not call start_response")
+        def start_response(
+            status: str,
+            headers: list[tuple[str, str]],
+            exc_info: Any | None = None,
+        ) -> Callable[[bytes], Any]:
+            wsgi_state["status"] = status
+            wsgi_state["headers"] = headers
+            return lambda _chunk: None
 
-            status_code_str, reason = data["status"].split(" ", 1)
+        app_response: Any = None
+        headers_sent = False
+        try:
+            app_response = self.wsgi_application(MyWSGIContainer.environ(self, request), start_response)
+            if "status" not in wsgi_state:
+                raise RuntimeError("WSGI app did not call start_response")
+            status_code_str, reason = wsgi_state["status"].split(" ", 1)
             status_code = int(status_code_str)
-            headers = data["headers"]  # type: List[Tuple[str, str]]
-            header_set = set(k.lower() for (k, v) in headers)
-            body = escape.utf8(body)
-            if status_code != 304:
-                if "content-length" not in header_set:
-                    headers.append(("Content-Length", str(len(body))))
-                if "content-type" not in header_set:
-                    headers.append(("Content-Type", "text/html; charset=UTF-8"))
-            if "server" not in header_set:
-                headers.append(("Server", "TornadoServer/%s" % tornado.version))
+            headers = list(wsgi_state["headers"])
+            header_names = {k.lower() for (k, _v) in headers}
+            declared_length: int | None = None
+            if "content-length" in header_names:
+                declared_length = int(next(v for (k, v) in headers if k.lower() == "content-length"))
+            if status_code != 304 and "content-type" not in header_names:
+                headers.append(("Content-Type", "text/html; charset=UTF-8"))
+            if "server" not in header_names:
+                headers.append(("Server", f"TornadoServer/{tornado.version}"))
+            # Without Content-Length an HTTP/1.0 body is delimited only by connection close
+            close_after_body = declared_length is None and request.version == "HTTP/1.0"
 
             start_line = httputil.ResponseStartLine("HTTP/1.1", status_code, reason)
             header_obj = httputil.HTTPHeaders()
             for key, value in headers:
                 header_obj.add(key, value)
-            assert request.connection is not None
-            request.connection.write_headers(start_line, header_obj, chunk=body)
-            request.connection.finish()
+            await connection.write_headers(start_line, header_obj)
+            headers_sent = True
+
+            body_allowed = status_code not in (204, 304) and status_code >= 200 and request.method != "HEAD"
+            if body_allowed:
+                await self._stream_body(connection, app_response, declared_length)
+            connection.finish()
+            if close_after_body:
+                connection.close()
             self._log(status_code, request)
-        else:
-            IOLoop.current().spawn_callback(self.handle_request, request)
+        except StreamClosedError:
+            # The client went away; nothing more can be sent on this connection.
+            pass
+        except Exception:
+            app_log.exception("Error while streaming WSGI response for %s", request.uri)
+            if headers_sent:
+                # Headers already promised a length or chunked body: close so the client sees a truncated transfer
+                connection.close()
+            else:
+                await connection.write_headers(
+                    httputil.ResponseStartLine("HTTP/1.1", 500, "Internal Server Error"),
+                    httputil.HTTPHeaders({"Content-Length": "0"}),
+                )
+                connection.finish()
+        finally:
+            if hasattr(app_response, "close"):
+                app_response.close()
+
+    async def _stream_body(self, connection: Any, app_response: Any, declared_length: int | None) -> None:
+        sent = 0
+        pending = bytearray()
+        for chunk in app_response:
+            if not chunk:
+                continue
+            pending += chunk
+            if len(pending) >= STREAM_WRITE_BATCH_BYTES:
+                sent += len(pending)
+                if declared_length is not None and sent > declared_length:
+                    raise RuntimeError(f"WSGI body exceeds declared Content-Length {declared_length}")
+                await connection.write(bytes(pending))
+                pending.clear()
+        sent += len(pending)
+        if declared_length is not None and sent != declared_length:
+            raise RuntimeError(f"WSGI body is {sent} bytes, but Content-Length declared {declared_length}")
+        if pending:
+            await connection.write(bytes(pending))
 
 
     def environ(self, request: httputil.HTTPServerRequest) -> Dict[Text, Any]:
         try:
             environ = WSGIContainer.environ(self, request)
-        except TypeError as e:
+        except TypeError:
             environ = WSGIContainer.environ(request)
         environ['RAW_URI'] = request.path
         self.env = environ
