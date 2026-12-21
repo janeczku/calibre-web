@@ -861,7 +861,7 @@ def prepare_authors(authr, calibre_path, gdrive=False):
         input_authors = [_('Unknown')]  # prevent empty Author
 
     for in_aut in input_authors:
-        renamed_author = calibre_db.session.query(db.Authors).filter(func.lower(db.Authors.name).ilike(in_aut)).first()
+        renamed_author = calibre_db.session.query(db.Authors).filter(func.lower(db.Authors.name) == func.lower(in_aut)).first()
         # The custom lower() SQL function transliterates via unidecode (see cps.db.lcase), so the
         # case-insensitive lookup above also matches accent- or homophone-twins with a genuinely
         # different name (e.g. "José Luis Corral"/"Jose Luis Corral", "姚尧"/"妖妖"). Only treat the
@@ -925,7 +925,7 @@ def prepare_authors_on_upload(title, authr):
     db_author = None
     for inp in input_authors:
         # stored_author = calibre_db.session.query(db.Authors).filter(db.Authors.name == inp).first()
-        stored_author = calibre_db.session.query(db.Authors).filter(func.lower(db.Authors.name).ilike(inp)).first()
+        stored_author = calibre_db.session.query(db.Authors).filter(func.lower(db.Authors.name) == func.lower(inp)).first()
         if not stored_author:
             if not db_author:
                 db_author = db.Authors(inp, helper.get_sorted_author(inp), "")
@@ -1705,7 +1705,7 @@ def add_objects(db_book_object, db_object, db_session, db_type, add_elements):
     for add_element in add_elements:
         # check if an element with that name exists
         changed = True
-        db_element = db_session.query(db_object).filter((func.lower(db_filter).ilike(add_element))).all()
+        db_element = db_session.query(db_object).filter(func.lower(db_filter) == func.lower(add_element)).all()
         # if no element is found add it
         if not db_element:
             if db_type == 'author':
