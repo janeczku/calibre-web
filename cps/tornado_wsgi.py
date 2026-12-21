@@ -24,10 +24,25 @@ from tornado.ioloop import IOLoop
 from tornado.iostream import StreamClosedError
 from tornado.log import access_log, app_log
 
-from typing import Callable, Any, Dict, Text
+from typing import Callable, Any, Dict, Iterable, Iterator, Text
 
 # Small body chunks are coalesced into writes of this size to limit per-chunk overhead
 STREAM_WRITE_BATCH_BYTES = 256 * 1024
+
+
+def _wsgi_body(first_chunk: bytes | None, chunks: Iterator[bytes], written_chunks: list[bytes]) -> Iterator[bytes]:
+    # write() data is sent before the iterable chunk that follows it
+    def drain() -> Iterator[bytes]:
+        while written_chunks:
+            yield written_chunks.pop(0)
+
+    yield from drain()
+    if first_chunk:
+        yield first_chunk
+    for chunk in chunks:
+        yield from drain()
+        yield chunk
+    yield from drain()
 
 class MyWSGIContainer(WSGIContainer):
 
@@ -38,6 +53,8 @@ class MyWSGIContainer(WSGIContainer):
         connection = request.connection
         assert connection is not None
         wsgi_state: dict[str, Any] = {}
+        # Bytes passed to the write() callable, sent ahead of the body iterable's chunks
+        written_chunks: list[bytes] = []
 
         def start_response(
             status: str,
@@ -46,12 +63,21 @@ class MyWSGIContainer(WSGIContainer):
         ) -> Callable[[bytes], Any]:
             wsgi_state["status"] = status
             wsgi_state["headers"] = headers
-            return lambda _chunk: None
+            return written_chunks.append
 
+        environ = MyWSGIContainer.environ(self, request)
         app_response: Any = None
+        status_code: int | None = None
         headers_sent = False
         try:
-            app_response = self.wsgi_application(MyWSGIContainer.environ(self, request), start_response)
+            app_response = self.wsgi_application(environ, start_response)
+            # PEP 3333 allows start_response to be called lazily from the first body chunk, so pull until one arrives
+            body_chunks = iter(app_response)
+            first_chunk: bytes | None = None
+            for chunk in body_chunks:
+                if chunk:
+                    first_chunk = chunk
+                    break
             if "status" not in wsgi_state:
                 raise RuntimeError("WSGI app did not call start_response")
             status_code_str, reason = wsgi_state["status"].split(" ", 1)
@@ -66,7 +92,8 @@ class MyWSGIContainer(WSGIContainer):
             if "server" not in header_names:
                 headers.append(("Server", f"TornadoServer/{tornado.version}"))
             # Without Content-Length an HTTP/1.0 body is delimited only by connection close
-            close_after_body = declared_length is None and request.version == "HTTP/1.0"
+            body_allowed = status_code not in (204, 304) and status_code >= 200 and request.method != "HEAD"
+            close_after_body = body_allowed and declared_length is None and request.version == "HTTP/1.0"
 
             start_line = httputil.ResponseStartLine("HTTP/1.1", status_code, reason)
             header_obj = httputil.HTTPHeaders()
@@ -75,13 +102,12 @@ class MyWSGIContainer(WSGIContainer):
             await connection.write_headers(start_line, header_obj)
             headers_sent = True
 
-            body_allowed = status_code not in (204, 304) and status_code >= 200 and request.method != "HEAD"
             if body_allowed:
-                await self._stream_body(connection, app_response, declared_length)
+                body = _wsgi_body(first_chunk, body_chunks, written_chunks)
+                await self._stream_body(connection, body, declared_length)
             connection.finish()
             if close_after_body:
                 connection.close()
-            self._log(status_code, request)
         except StreamClosedError:
             # The client went away; nothing more can be sent on this connection.
             pass
@@ -91,19 +117,25 @@ class MyWSGIContainer(WSGIContainer):
                 # Headers already promised a length or chunked body: close so the client sees a truncated transfer
                 connection.close()
             else:
-                await connection.write_headers(
-                    httputil.ResponseStartLine("HTTP/1.1", 500, "Internal Server Error"),
-                    httputil.HTTPHeaders({"Content-Length": "0"}),
-                )
-                connection.finish()
+                status_code = 500
+                try:
+                    await connection.write_headers(
+                        httputil.ResponseStartLine("HTTP/1.1", 500, "Internal Server Error"),
+                        httputil.HTTPHeaders({"Content-Length": "0"}),
+                    )
+                    connection.finish()
+                except StreamClosedError:
+                    pass
         finally:
+            if status_code is not None:
+                self._log(status_code, request, environ)
             if hasattr(app_response, "close"):
                 app_response.close()
 
-    async def _stream_body(self, connection: Any, app_response: Any, declared_length: int | None) -> None:
+    async def _stream_body(self, connection: Any, body: Iterable[bytes], declared_length: int | None) -> None:
         sent = 0
         pending = bytearray()
-        for chunk in app_response:
+        for chunk in body:
             if not chunk:
                 continue
             pending += chunk
@@ -119,17 +151,15 @@ class MyWSGIContainer(WSGIContainer):
         if pending:
             await connection.write(bytes(pending))
 
-
     def environ(self, request: httputil.HTTPServerRequest) -> Dict[Text, Any]:
         try:
             environ = WSGIContainer.environ(self, request)
         except TypeError:
             environ = WSGIContainer.environ(request)
         environ['RAW_URI'] = request.path
-        self.env = environ
         return environ
 
-    def _log(self, status_code: int, request: httputil.HTTPServerRequest) -> None:
+    def _log(self, status_code: int, request: httputil.HTTPServerRequest, environ: Dict[Text, Any]) -> None:
         if status_code < 400:
             log_method = access_log.info
         elif status_code < 500:
@@ -139,7 +169,7 @@ class MyWSGIContainer(WSGIContainer):
         request_time = 1000.0 * request.request_time()
         assert request.method is not None
         assert request.uri is not None
-        ip = self.env.get("HTTP_FORWARD_FOR", None) or request.remote_ip
+        ip = environ.get("HTTP_FORWARD_FOR", None) or request.remote_ip
         summary = (
             request.method  # type: ignore[operator]
             + " "

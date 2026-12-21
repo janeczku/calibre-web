@@ -21,6 +21,15 @@ class StreamingWSGITest(AsyncHTTPTestCase):
         if path == "/short":
             start_response("200 OK", [("Content-Length", str(self.declared_length + 100))])
             return self.chunks(self.body)
+        if path == "/lazy":
+            def lazy_body():
+                start_response("200 OK", [("Content-Length", "5")])
+                yield b"hello"
+            return lazy_body()
+        if path == "/write":
+            write = start_response("200 OK", [("Content-Length", "8")])
+            write(b"HEAD")
+            return iter([b"BODY"])
         start_response("200 OK", [("Content-Length", "10")])
         return self.chunks(b"0123456789abcdef")
 
@@ -48,6 +57,17 @@ class StreamingWSGITest(AsyncHTTPTestCase):
     def test_body_shorter_than_declared_length_aborts_the_connection(self):
         with self.assertRaises(HTTPStreamClosedError):
             self.fetch("/short")
+
+    def test_start_response_called_lazily_from_body_still_responds(self):
+        response = self.fetch("/lazy")
+
+        assert response.code == 200
+        assert response.body == b"hello"
+
+    def test_write_callable_data_precedes_the_body(self):
+        response = self.fetch("/write")
+
+        assert response.body == b"HEADBODY"
 
     def test_body_longer_than_declared_length_aborts_the_connection(self):
         with self.assertRaises(HTTPStreamClosedError):
