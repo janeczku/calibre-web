@@ -808,7 +808,10 @@ def render_archived_books(page, sort_param):
                                                                                 archived_filter,
                                                                                 order,
                                                                                 True,
-                                                                                True, config.config_read_column)
+                                                                                True, config.config_read_column,
+                                                                                db.books_series_link,
+                                                                                db.Books.id == db.books_series_link.c.book,
+                                                                                db.Series)
 
     name = _('Archived Books') + ' (' + str(len(entries)) + ')'
     page_name = "archived"
