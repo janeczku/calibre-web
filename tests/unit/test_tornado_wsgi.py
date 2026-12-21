@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from tornado.simple_httpclient import HTTPStreamClosedError
 from tornado.tcpclient import TCPClient
 from tornado.testing import AsyncHTTPTestCase, gen_test
@@ -72,3 +74,28 @@ class StreamingWSGITest(AsyncHTTPTestCase):
     def test_body_longer_than_declared_length_aborts_the_connection(self):
         with self.assertRaises(HTTPStreamClosedError):
             self.fetch("/long")
+
+    @gen_test
+    async def test_stream_body_yields_when_writes_complete_immediately(self):
+        events = []
+
+        class ImmediateConnection:
+            async def write(self, data):
+                events.append("write")
+
+        body = [b"x" * STREAM_WRITE_BATCH_BYTES, b"y" * STREAM_WRITE_BATCH_BYTES]
+        async def yield_control(delay):
+            events.append("yield")
+
+        with patch("cps.tornado_wsgi.asyncio.sleep", side_effect=yield_control):
+            await self.get_app()._stream_body(ImmediateConnection(), body, len(b"".join(body)))
+
+        assert events == ["write", "yield", "write", "yield"]
+
+    @gen_test
+    async def test_malformed_host_receives_internal_server_error(self):
+        stream = await TCPClient().connect("127.0.0.1", self.get_http_port())
+        await stream.write(b"GET / HTTP/1.1\r\nHost: a:\r\nConnection: close\r\n\r\n")
+        response = await stream.read_until(b"\r\n\r\n")
+
+        assert response.startswith(b"HTTP/1.1 500 Internal Server Error")

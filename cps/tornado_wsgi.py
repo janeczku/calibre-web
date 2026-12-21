@@ -16,6 +16,8 @@
 #  You should have received a copy of the GNU General Public License
 #  along with this program. If not, see <http://www.gnu.org/licenses/>.
 
+import asyncio
+
 from tornado.wsgi import WSGIContainer
 import tornado
 
@@ -65,11 +67,12 @@ class MyWSGIContainer(WSGIContainer):
             wsgi_state["headers"] = headers
             return written_chunks.append
 
-        environ = MyWSGIContainer.environ(self, request)
+        environ: Dict[Text, Any] = {}
         app_response: Any = None
         status_code: int | None = None
         headers_sent = False
         try:
+            environ = MyWSGIContainer.environ(self, request)
             app_response = self.wsgi_application(environ, start_response)
             # PEP 3333 allows start_response to be called lazily from the first body chunk, so pull until one arrives
             body_chunks = iter(app_response)
@@ -144,17 +147,19 @@ class MyWSGIContainer(WSGIContainer):
                 if declared_length is not None and sent > declared_length:
                     raise RuntimeError(f"WSGI body exceeds declared Content-Length {declared_length}")
                 await connection.write(bytes(pending))
+                await asyncio.sleep(0)
                 pending.clear()
         sent += len(pending)
         if declared_length is not None and sent != declared_length:
             raise RuntimeError(f"WSGI body is {sent} bytes, but Content-Length declared {declared_length}")
         if pending:
             await connection.write(bytes(pending))
+            await asyncio.sleep(0)
 
     def environ(self, request: httputil.HTTPServerRequest) -> Dict[Text, Any]:
         try:
             environ = WSGIContainer.environ(self, request)
-        except TypeError:
+        except (TypeError, ValueError):
             environ = WSGIContainer.environ(request)
         environ['RAW_URI'] = request.path
         return environ
