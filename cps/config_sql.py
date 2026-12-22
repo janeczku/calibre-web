@@ -193,7 +193,6 @@ class ConfigSQL(object):
 
     def init_config(self, session, secret_key, cli):
         self._session = session
-        self._settings = None
         self.db_configured = None
         self.config_calibre_dir = None
         self._fernet = Fernet(secret_key)
@@ -226,10 +225,8 @@ class ConfigSQL(object):
             self.save()
 
     def _read_from_storage(self):
-        if self._settings is None:
-            log.debug("_ConfigSQL._read_from_storage")
-            self._settings = self._session.query(_Settings).first()
-        return self._settings
+        # Query each time: the row must belong to the current thread's session
+        return self._session.query(_Settings).first()
 
     def get_config_certfile(self):
         if self.cli.certfilepath:

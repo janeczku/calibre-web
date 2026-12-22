@@ -1,6 +1,7 @@
 import time
-from unittest.mock import patch
+from threading import Event
 
+from tornado import gen
 from tornado.simple_httpclient import HTTPStreamClosedError
 from tornado.tcpclient import TCPClient
 from tornado.testing import AsyncHTTPTestCase, gen_test
@@ -37,9 +38,23 @@ class StreamingWSGITest(AsyncHTTPTestCase):
             start_response("200 OK", [("Content-Length", "4")])
             return iter([b"fast"])
         if path == "/write":
-            write = start_response("200 OK", [("Content-Length", "8")])
-            write(b"HEAD")
-            return iter([b"BODY"])
+            write = start_response("200 OK", [("Content-Length", "18")])
+            def write_body():
+                yield b"HEAD"
+                write(b"MIDDLE")
+                yield b"BODY"
+                write(b"TAIL")
+            return write_body()
+        if path == "/streaming":
+            start_response(
+                "200 OK",
+                [("Content-Type", "text/plain"), ("Content-Length", "11")],
+            )
+            def streaming_body():
+                yield b"first"
+                self.stream_continue.wait()
+                yield b"second"
+            return streaming_body()
         start_response("200 OK", [("Content-Length", "10")])
         return self.chunks(b"0123456789abcdef")
 
@@ -48,6 +63,7 @@ class StreamingWSGITest(AsyncHTTPTestCase):
             yield data[offset:offset + self.chunk_size]
 
     def get_app(self):
+        self.stream_continue = Event()
         return MyWSGIContainer(self.wsgi_app)
 
     def test_body_matching_declared_length_is_streamed_in_full(self):
@@ -74,31 +90,31 @@ class StreamingWSGITest(AsyncHTTPTestCase):
         assert response.code == 200
         assert response.body == b"hello"
 
-    def test_write_callable_data_precedes_the_body(self):
+    def test_write_callable_data_preserves_iteration_order(self):
         response = self.fetch("/write")
 
-        assert response.body == b"HEADBODY"
+        assert response.body == b"HEADMIDDLEBODYTAIL"
+
+    @gen_test
+    async def test_headers_are_sent_before_next_body_chunk_is_pulled(self):
+        stream = await TCPClient().connect("127.0.0.1", self.get_http_port())
+        await stream.write(
+            b"GET /streaming HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n"
+        )
+        try:
+            response = await gen.with_timeout(
+                self.io_loop.time() + 1,
+                stream.read_until(b"\r\n\r\n"),
+            )
+        finally:
+            self.stream_continue.set()
+
+        assert response.startswith(b"HTTP/1.1 200 OK")
+        assert await stream.read_bytes(11) == b"firstsecond"
 
     def test_body_longer_than_declared_length_aborts_the_connection(self):
         with self.assertRaises(HTTPStreamClosedError):
             self.fetch("/long")
-
-    @gen_test
-    async def test_stream_body_yields_when_writes_complete_immediately(self):
-        events = []
-
-        class ImmediateConnection:
-            async def write(self, data):
-                events.append("write")
-
-        body = [b"x" * STREAM_WRITE_BATCH_BYTES, b"y" * STREAM_WRITE_BATCH_BYTES]
-        async def yield_control(delay):
-            events.append("yield")
-
-        with patch("cps.tornado_wsgi.asyncio.sleep", side_effect=yield_control):
-            await self.get_app()._stream_body(ImmediateConnection(), body, len(b"".join(body)))
-
-        assert events == ["write", "yield", "write", "yield"]
 
     @gen_test
     async def test_malformed_host_receives_bad_request(self):
