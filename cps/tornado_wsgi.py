@@ -19,6 +19,7 @@
 import asyncio
 import contextvars
 from collections.abc import Callable, Iterator
+from concurrent.futures import ThreadPoolExecutor
 
 from tornado.wsgi import WSGIContainer
 import tornado
@@ -68,6 +69,7 @@ class MyWSGIContainer(WSGIContainer):
 
     def __init__(self, wsgi_application, executor=None):
         super().__init__(wsgi_application, executor=executor)
+        self.body_executor = ThreadPoolExecutor(thread_name_prefix="wsgi-body")
         if executor is None:
             # Use asyncio's default ThreadPoolExecutor instead of the base
             # class's synchronous DummyExecutor so requests do not block the
@@ -88,6 +90,9 @@ class MyWSGIContainer(WSGIContainer):
         async def run(func: Callable[..., Any], *args: Any) -> Any:
             # Each step is a short job in a worker thread; the event loop writes to the socket between steps
             return await loop.run_in_executor(self.executor, context.run, func, *args)
+
+        async def run_body(func: Callable[..., Any], *args: Any) -> Any:
+            return await loop.run_in_executor(self.body_executor, context.run, func, *args)
 
         wsgi_state: dict[str, Any] = {}
         written_chunks: list[bytes] = []
@@ -128,7 +133,7 @@ class MyWSGIContainer(WSGIContainer):
             # PEP 3333 allows start_response to be called lazily from the first
             # body chunk, but a HEAD response must not pull the body to find it.
             if "status" not in wsgi_state and request.method != "HEAD":
-                first_data, body_ended = await run(
+                first_data, body_ended = await run_body(
                     _pull_body, body, written_chunks, STREAM_WRITE_BATCH_BYTES, wsgi_state
                 )
                 body_started = True
@@ -165,10 +170,10 @@ class MyWSGIContainer(WSGIContainer):
 
             if body_allowed:
                 if not body_started:
-                    first_data, body_ended = await run(
+                    first_data, body_ended = await run_body(
                         _pull_body, body, written_chunks, STREAM_WRITE_BATCH_BYTES
                     )
-                await self._send_body(connection, run, body, written_chunks,
+                await self._send_body(connection, run_body, body, written_chunks,
                                       first_data, body_ended, declared_length)
             connection.finish()
             if close_after_body:
@@ -194,8 +199,9 @@ class MyWSGIContainer(WSGIContainer):
         finally:
             if hasattr(app_response, "close"):
                 try:
+                    close_task = asyncio.create_task(run_body(app_response.close))
                     await asyncio.wait_for(
-                        run(app_response.close),
+                        asyncio.shield(close_task),
                         WSGI_WORKER_SHUTDOWN_TIMEOUT_SECONDS,
                     )
                 except asyncio.TimeoutError:
