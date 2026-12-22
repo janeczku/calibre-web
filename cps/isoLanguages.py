@@ -15,42 +15,86 @@
 #
 #   You should have received a copy of the GNU General Public License
 #   along with this program. If not, see <http://www.gnu.org/licenses/>.
-import sys
+from functools import cache
 
-from .iso_language_names import LANGUAGE_NAMES as _LANGUAGE_NAMES
+from pycountry import languages as pyc_languages
+
 from . import logger
+from .iso_language_names import LANGUAGE_NAMES as _LANGUAGE_NAMES
 from .string_helper import strip_whitespaces
 
 log = logger.create()
 
 
-try:
-    from pycountry import languages as pyc_languages
+def _copy_fields(l):
+    if l is None:
+        return None
+    l.part1 = getattr(l, 'alpha_2', None)
+    l.part3 = getattr(l, 'alpha_3', None)
+    return l
 
-    def _copy_fields(l):
-        l.part1 = getattr(l, 'alpha_2', None)
-        l.part3 = getattr(l, 'alpha_3', None)
-        return l
 
-    def get(name=None, part1=None, part3=None):
-        if part3 is not None:
-            return _copy_fields(pyc_languages.get(alpha_3=part3))
-        if part1 is not None:
-            return _copy_fields(pyc_languages.get(alpha_2=part1))
-        if name is not None:
-            return _copy_fields(pyc_languages.get(name=name))
-except ImportError as ex:
-    if sys.version_info >= (3, 12):
-        print("Python 3.12 isn't compatible with iso-639. Please install pycountry.")
-    from iso639 import languages
-    get = languages.get
+def get(name=None, part1=None, part3=None):
+    if part3 is not None:
+        return _copy_fields(pyc_languages.get(alpha_3=part3))
+    if part1 is not None:
+        return _copy_fields(pyc_languages.get(alpha_2=part1))
+    if name is not None:
+        return _copy_fields(pyc_languages.get(name=name))
+
+
+# English names for valid ISO 639-3 codes missing from the generated translated
+# table. The table still takes precedence when a code exists in both.
+_FALLBACK_LANGUAGE_NAMES = {
+    lang.alpha_3: lang.name
+    for lang in pyc_languages
+    if getattr(lang, 'alpha_3', None) and getattr(lang, 'name', None)
+}
+
+
+def get_part1_or_part3(code):
+    """Return the ISO 639-1 code when one exists, otherwise the ISO 639-3 code."""
+    lang = get(part3=code)
+    return (lang and lang.part1) or code
+
+
+_ISO_CODES = frozenset(
+    code.lower()
+    for lang in pyc_languages
+    for code in (getattr(lang, 'alpha_2', None), getattr(lang, 'alpha_3', None))
+    if code
+)
+
+
+@cache
+def _language_names_for_table(table_key):
+    merged = dict(_LANGUAGE_NAMES[table_key])
+    taken = {strip_whitespaces(part).lower() for name in merged.values() for part in name.split(",")}
+    taken |= {strip_whitespaces(name).lower() for name in merged.values()}
+    # Codes are reserved too, so a name like "En" yields "En (enc)" instead of matching the code "en".
+    taken |= _ISO_CODES
+    for code, name in _FALLBACK_LANGUAGE_NAMES.items():
+        if code in merged:
+            continue
+        if strip_whitespaces(name).lower() in taken:
+            name = f"{name} ({code})"
+        merged[code] = name
+        taken.add(strip_whitespaces(name).lower())
+    return merged
 
 
 def get_language_names(locale):
-    names = _LANGUAGE_NAMES.get(str(locale))
-    if names is None:
-        names = _LANGUAGE_NAMES.get(locale.language)
-    return names
+    """Return localized language names, with ISO 639-3 English names as fallback.
+
+    The generated table only contains the languages Calibre translates. Falling
+    back to the ISO 639-3 name keeps every valid code selectable and editable.
+    Table entries come first in iteration order so translated names win for
+    both display and name-to-code lookups.
+    """
+    table_key = str(locale) if str(locale) in _LANGUAGE_NAMES else locale.language
+    if table_key not in _LANGUAGE_NAMES:
+        return None
+    return _language_names_for_table(table_key)
 
 
 def get_language_name(locale, lang_code):
@@ -71,7 +115,7 @@ def get_language_code_from_name(locale, language_names, remainder=None):
     language_names = set(strip_whitespaces(x).lower() for x in language_names if x)
     lang = list()
     for key, val in get_language_names(locale).items():
-        val = val.lower()
+        val = strip_whitespaces(val).lower()
         if val in language_names:
             lang.append(key)
             language_names.remove(val)
@@ -81,16 +125,19 @@ def get_language_code_from_name(locale, language_names, remainder=None):
 
 
 def get_valid_language_codes_from_code(locale, language_names, remainder=None):
-    lang = list()
     if "" in language_names:
         language_names.remove("")
-    for k, __ in get_language_names(locale).items():
-        if k in language_names:
-            lang.append(k)
-            language_names.remove(k)
-    if remainder is not None and len(language_names):
-        remainder.extend(language_names)
+    wanted = set(language_names)
+    lang = [k for k in get_language_names(locale) if k in wanted]
+    if remainder is not None:
+        found = set(lang)
+        remainder.extend(x for x in language_names if x not in found)
     return lang
+
+
+def _alpha3_from_bibliographic(code):
+    bibliographic = pyc_languages.get(bibliographic=code)
+    return getattr(bibliographic, 'alpha_3', None) or code
 
 
 def get_lang3(lang):
@@ -98,7 +145,7 @@ def get_lang3(lang):
         if len(lang) == 2:
             ret_value = get(part1=lang).part3
         elif len(lang) == 3:
-            ret_value = lang
+            ret_value = _alpha3_from_bibliographic(lang)
         else:
             ret_value = ""
     except (KeyError, AttributeError):
