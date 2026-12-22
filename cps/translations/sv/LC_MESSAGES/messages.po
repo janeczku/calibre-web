@@ -4,13 +4,14 @@
 # project.
 # FIRST AUTHOR OzzieIsaacs, 2016.
 # Jonatan Nyberg, 2021, 2026.
+# Claes Norin (Infraverket), 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version:  Calibre-Web\n"
 "Report-Msgid-Bugs-To: https://github.com/janeczku/Calibre-Web\n"
 "POT-Creation-Date: 2026-12-08 06:15+0100\n"
-"PO-Revision-Date: 2026-08-15 12:46+0300\n"
-"Last-Translator: Jonatan Nyberg, 2026\n"
+"PO-Revision-Date: 2026-12-22 14:00+0100\n"
+"Last-Translator: Claes Norin (Infraverket), 2026\n"
 "Language: sv\n"
 "Language-Team: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -41,7 +42,7 @@ msgstr "Okänt kommando"
 
 #: cps/admin.py:180
 msgid "Success! Books queued for Metadata Backup, please check Tasks for result"
-msgstr "Success! Books queued for Metadata Backup, please check Tasks for result"
+msgstr "Böckerna har lagts i kö för säkerhetskopiering av metadata. Kontrollera Uppgifter för resultatet"
 
 #: cps/admin.py:213 cps/editbooks.py:846 cps/editbooks.py:900
 #: cps/editbooks.py:1601
@@ -117,7 +118,7 @@ msgstr "Gäst kan inte ha den här rollen"
 
 #: cps/admin.py:506 cps/admin.py:2206
 msgid "No admin user remaining, can't remove admin role"
-msgstr "Ingen administratörsanvändare kvar, kan inte ta bort administratörsrollen"
+msgstr "Ingen administratörsanvändare kvar. Administratörsrollen kan inte tas bort"
 
 #: cps/admin.py:510 cps/admin.py:524
 msgid "Value has to be true or false"
@@ -162,7 +163,7 @@ msgstr "Ogiltig begränsningskolumn"
 
 #: cps/admin.py:596
 msgid "Invalid Theme"
-msgstr "Invalid Theme"
+msgstr "Ogiltigt tema"
 
 #: cps/admin.py:614 cps/admin.py:2077
 msgid "Calibre-Web configuration updated"
@@ -170,7 +171,7 @@ msgstr "Calibre-Web-konfigurationen har uppdaterats"
 
 #: cps/admin.py:616
 msgid "View restrictions may contain invalid values after changing the restricted Calibre column."
-msgstr "View restrictions may contain invalid values after changing the restricted Calibre column."
+msgstr "Visningsbegränsningarna kan innehålla ogiltiga värden efter att begränsningskolumnen i Calibre har ändrats."
 
 #: cps/admin.py:629
 msgid "Do you really want to delete the Kobo Token?"
@@ -234,7 +235,7 @@ msgstr "Calibre-Web söker efter uppdaterade omslag och uppdaterar omslagsminiat
 
 #: cps/admin.py:661
 msgid "Are you sure you want delete Calibre-Web's sync database to force a full sync with your Kobo Reader?"
-msgstr "Are you sure you want delete Calibre-Web's sync database to force a full sync with your Kobo Reader?"
+msgstr "Vill du verkligen ta bort synkroniseringsdatabasen i Calibre-Web för att tvinga fram en fullständig synkronisering med din Kobo-läsare?"
 
 #: cps/admin.py:909 cps/admin.py:915 cps/admin.py:925 cps/admin.py:935
 #: cps/themes/caliblur/templates/modal_dialogs.html:29
@@ -259,7 +260,7 @@ msgstr "Tillåt"
 #: cps/admin.py:998
 #, python-brace-format
 msgid "{} sync entries deleted"
-msgstr "{} synkroniseringsposter har tagits bort"
+msgstr "Antal borttagna synkroniseringsposter: {}"
 
 #: cps/admin.py:1034 cps/admin.py:1072
 msgid "Tag not found"
@@ -267,7 +268,7 @@ msgstr "Taggen hittades inte"
 
 #: cps/admin.py:1046
 msgid "Custom Column value not found"
-msgstr "Custom Column value not found"
+msgstr "Värdet i den anpassade kolumnen hittades inte"
 
 #: cps/admin.py:1090
 msgid "Invalid Action"
@@ -281,7 +282,7 @@ msgstr "Ogiltig betrodd IP-/CIDR-post för omvänd proxy: %(entry)s"
 #: cps/admin.py:1224
 #, python-format
 msgid "Invalid %(label)s: %(value)s"
-msgstr "Ogiltig %(label)s: %(value)s"
+msgstr "Ogiltigt %(label)s: %(value)s"
 
 #: cps/admin.py:1242
 msgid "client_secrets.json Is Not Configured For Web Application"
@@ -289,7 +290,7 @@ msgstr "client_secrets.json är inte konfigurerad för webbapplikation"
 
 #: cps/admin.py:1287
 msgid "Logfile Location is not Valid, Please Enter Correct Path"
-msgstr "Loggfilens plats är inte giltig, vänligen ange rätt sökväg"
+msgstr "Loggfilens plats är inte giltig. Ange rätt sökväg"
 
 #: cps/admin.py:1293
 msgid "Access Logfile Location is not Valid, Please Enter Correct Path"
@@ -297,7 +298,7 @@ msgstr "Åtkomstloggfilens plats är inte giltig. Ange rätt sökväg"
 
 #: cps/admin.py:1327
 msgid "Please Enter a LDAP Provider, Port, DN and User Object Identifier"
-msgstr "Vänligen ange en LDAP-leverantör, port, DN och användarobjektidentifierare"
+msgstr "Ange en LDAP-leverantör, port, DN och användarobjektidentifierare"
 
 #: cps/admin.py:1333
 msgid "Please Enter a LDAP Service Account and Password"
@@ -346,7 +347,7 @@ msgstr "Lägg till ny användare"
 #: cps/admin.py:1405 cps/themes/caliblur/templates/admin.html:89
 #: cps/themes/standard/templates/admin.html:101
 msgid "Edit Email Server Settings"
-msgstr "Ändra SMTP-inställningar"
+msgstr "Redigera inställningar för e-postserver"
 
 #: cps/admin.py:1424
 msgid "Success! Gmail Account Verified."
@@ -373,11 +374,11 @@ msgstr "Det gick inte att skicka testmeddelandet: %(res)s"
 
 #: cps/admin.py:1459
 msgid "Please configure your e-mail address first..."
-msgstr "Vänligen konfigurera din e-postadress först..."
+msgstr "Konfigurera din e-postadress först..."
 
 #: cps/admin.py:1461
 msgid "Email Server Settings updated"
-msgstr "E-postserverinställningar uppdaterade"
+msgstr "Inställningarna för e-postservern har uppdaterats"
 
 #: cps/admin.py:1484 cps/themes/caliblur/templates/admin.html:134
 #: cps/themes/standard/templates/admin.html:166
@@ -417,11 +418,11 @@ msgstr "Konfigurera SMTP-inställningarna för e-post."
 #: cps/admin.py:1580
 #, python-format
 msgid "Success! Password reset instructions sent to %(user)s"
-msgstr "Success! Password reset instructions sent to %(user)s"
+msgstr "Instruktioner för lösenordsåterställning har skickats till %(user)s"
 
 #: cps/admin.py:1592
 msgid "Logfile viewer"
-msgstr "Loggfilvisare"
+msgstr "Loggfilsvisare"
 
 #: cps/admin.py:1658
 msgid "Requesting update package"
@@ -590,7 +591,7 @@ msgstr "Användaren '%(user)s' skapad"
 
 #: cps/admin.py:2155
 msgid "Oops! An account already exists for this Email. or name."
-msgstr "Hittade ett befintligt konto för den här e-postadressen eller namnet."
+msgstr "Det finns redan ett konto för den här e-postadressen eller namnet."
 
 #: cps/admin.py:2185
 #, python-format
@@ -653,7 +654,7 @@ msgstr "Filen %(file)s har laddats upp"
 
 #: cps/editbooks.py:185
 msgid "Source or destination format for conversion missing"
-msgstr "Källa eller målformat för konvertering saknas"
+msgstr "Käll- eller målformat för konvertering saknas"
 
 #: cps/editbooks.py:189 cps/editbooks.py:197
 msgid "Source format for conversion not supported"
@@ -675,7 +676,7 @@ msgstr "Det gick inte att konvertera den här boken: %(res)s"
 
 #: cps/editbooks.py:262
 msgid "Invalid request"
-msgstr "Invalid request"
+msgstr "Ogiltig begäran"
 
 #: cps/editbooks.py:320
 msgid "Changes successfully applied"
@@ -689,7 +690,7 @@ msgstr "Ett värde saknas i begäran"
 #: cps/editbooks.py:1197 cps/web.py:550 cps/web.py:1656 cps/web.py:1702
 #: cps/web.py:1752
 msgid "Oops! Selected book is unavailable. File does not exist or is not accessible"
-msgstr "Hoppsan! Vald boktitel är inte tillgänglig. Filen finns inte eller är inte tillgänglig"
+msgstr "Den valda boken är inte tillgänglig. Filen finns inte eller går inte att komma åt"
 
 #: cps/editbooks.py:703 cps/editbooks.py:1584
 msgid "User has no rights to upload cover"
@@ -738,11 +739,11 @@ msgstr "Filen %(filename)s kunde inte sparas i den tillfälliga mappen"
 #: cps/editbooks.py:1037
 #, python-format
 msgid "Failed to Move Cover File %(file)s: %(error)s"
-msgstr "Det gick inte att flytta omslagsfil %(file)s: %(error)s"
+msgstr "Det gick inte att flytta omslagsfilen %(file)s: %(error)s"
 
 #: cps/editbooks.py:1092
 msgid "Book Format Successfully Deleted"
-msgstr "Bokformat har tagits bort"
+msgstr "Bokformatet har tagits bort"
 
 #: cps/editbooks.py:1095 cps/editbooks.py:1112
 msgid "Book Successfully Deleted"
@@ -778,7 +779,7 @@ msgstr "Formatet %(ext)s finns redan för den här boken. Ta bort det innan du l
 #: cps/editbooks.py:1534
 #, python-format
 msgid "Failed to create path %(path)s (Permission denied)."
-msgstr "Det gick inte att skapa sökväg %(path)s (behörighet nekad)."
+msgstr "Det gick inte att skapa sökvägen %(path)s (behörighet nekad)."
 
 #: cps/editbooks.py:1541
 #, python-format
@@ -788,7 +789,7 @@ msgstr "Det gick inte att lagra filen %(file)s."
 #: cps/editbooks.py:1562
 #, python-format
 msgid "File format %(ext)s added to %(book)s"
-msgstr "Filformatet %(ext)s lades till %(book)s"
+msgstr "Filformatet %(ext)s har lagts till i %(book)s"
 
 #: cps/error_handler.py:107
 msgid "Please wait one minute to register next user"
@@ -809,7 +810,7 @@ msgstr "Vänta en minut före nästa inloggning"
 
 #: cps/gdrive.py:58
 msgid "Google Drive setup not completed, try to deactivate and activate Google Drive again"
-msgstr "Installationen av Google Drive är inte klar, försök att inaktivera och aktivera Google Drive igen"
+msgstr "Konfigurationen av Google Drive är inte klar. Försök att inaktivera och aktivera Google Drive igen"
 
 #: cps/gdrive.py:96
 msgid "Callback domain is not verified, please follow steps to verify domain in google developer console"
@@ -891,24 +892,24 @@ msgstr "Registreringsmeddelande för användaren: %(name)s"
 
 #: cps/helper.py:153
 msgid "You requested a password reset for your Calibre-Web account."
-msgstr "You requested a password reset for your Calibre-Web account."
+msgstr "Du har begärt en lösenordsåterställning för ditt konto i Calibre-Web."
 
 #: cps/helper.py:154
 msgid "Use the following link to set a new password:"
-msgstr "Use the following link to set a new password:"
+msgstr "Använd följande länk för att ange ett nytt lösenord:"
 
 #: cps/helper.py:156
 msgid "If you did not request this, you can ignore this email."
-msgstr "If you did not request this, you can ignore this email."
+msgstr "Om du inte har begärt detta kan du ignorera det här e-postmeddelandet."
 
 #: cps/helper.py:159
 msgid "Reset your Calibre-Web password"
-msgstr "Reset your Calibre-Web password"
+msgstr "Återställ ditt lösenord för Calibre-Web"
 
 #: cps/helper.py:166
 #, python-format
 msgid "Password reset email for user: %(name)s"
-msgstr "Password reset email for user: %(name)s"
+msgstr "E-post om lösenordsåterställning för användaren: %(name)s"
 
 #: cps/helper.py:177 cps/helper.py:183
 #, python-format
@@ -1081,21 +1082,21 @@ msgstr "Registrera dig med %(provider)s"
 #: cps/oauth_bb.py:145
 #, python-format
 msgid "This %(oauth)s account is already linked to a different user"
-msgstr "Det här %(oauth)s-kontot är redan länkat till en annan användare"
+msgstr "Det här %(oauth)s-kontot är redan kopplat till en annan användare"
 
 #: cps/oauth_bb.py:152 cps/remotelogin.py:150
 #, python-format
 msgid "Success! You are now logged in as: %(nickname)s"
-msgstr "du är nu inloggad som: \"%(nickname)s\""
+msgstr "Du är nu inloggad som: %(nickname)s"
 
 #: cps/oauth_bb.py:162
 #, python-format
 msgid "Link to %(oauth)s Succeeded"
-msgstr "Länkningen till %(oauth)s lyckades"
+msgstr "Kopplingen till %(oauth)s lyckades"
 
 #: cps/oauth_bb.py:169
 msgid "Login failed, No User Linked With OAuth Account"
-msgstr "Inloggningen misslyckades, ingen användare kopplad till OAuth-konto"
+msgstr "Inloggningen misslyckades. Ingen användare är kopplad till OAuth-kontot"
 
 #: cps/oauth_bb.py:211
 #, python-format
@@ -1130,16 +1131,16 @@ msgstr "Det gick inte att hämta användarinformation från Google."
 
 #: cps/oauth_bb.py:351
 msgid "GitHub Oauth error, please retry later."
-msgstr "GitHub Oauth-fel, försök igen senare."
+msgstr "OAuth-fel med GitHub. Försök igen senare."
 
 #: cps/oauth_bb.py:379
 msgid "Google Oauth error, please retry later."
-msgstr "Google Oauth-fel, försök igen senare."
+msgstr "OAuth-fel med Google. Försök igen senare."
 
 #: cps/opds.py:309
 #, python-brace-format
 msgid "{} Stars"
-msgstr "{} stjärnor"
+msgstr "{} av 5 stjärnor"
 
 #: cps/remotelogin.py:46 cps/remotelogin.py:128
 msgid "Token not found"
@@ -1195,12 +1196,12 @@ msgstr "Visa hämtade böcker"
 
 #: cps/render_template.py:77 cps/templates/index.xml:36 cps/web.py:439
 msgid "Top Rated Books"
-msgstr "Bäst rankade böcker"
+msgstr "Högst betygsatta böcker"
 
 #: cps/render_template.py:79 cps/themes/caliblur/templates/user_table.html:163
 #: cps/themes/standard/templates/user_table.html:163
 msgid "Show Top Rated Books"
-msgstr "Visa böcker med bästa betyg"
+msgstr "Visa högst betygsatta böcker"
 
 #: cps/render_template.py:80 cps/templates/index.xml:63
 #: cps/templates/index.xml:67 cps/web.py:787
@@ -1278,7 +1279,7 @@ msgstr "Förlag"
 #: cps/render_template.py:102 cps/themes/caliblur/templates/user_table.html:165
 #: cps/themes/standard/templates/user_table.html:165
 msgid "Show Publisher Section"
-msgstr "Visa utgivarsektionen"
+msgstr "Visa förlagssektionen"
 
 #: cps/render_template.py:103 cps/templates/index.xml:115
 #: cps/themes/standard/templates/book_table.html:99
@@ -1363,7 +1364,7 @@ msgstr "Avancerad sökning"
 
 #: cps/shelf.py:49 cps/shelf.py:111 cps/shelf.py:157
 msgid "Invalid shelf specified"
-msgstr "Ogiltig hylla specificerad"
+msgstr "Ogiltig hylla har angetts"
 
 #: cps/shelf.py:55
 msgid "Sorry you are not allowed to add a book to that shelf"
@@ -1382,7 +1383,7 @@ msgstr "%(book_id)s är ett ogiltigt bok-id och kunde inte läggas till på hyll
 #: cps/shelf.py:97
 #, python-format
 msgid "Book has been added to shelf: %(sname)s"
-msgstr "Boken har lagts till i hyllan: %(sname)s"
+msgstr "Boken har lagts till på hyllan: %(sname)s"
 
 #: cps/shelf.py:116
 msgid "You are not allowed to remove a book from the shelf"
@@ -1410,17 +1411,17 @@ msgstr "Du har inte behörighet att lägga till en bok på hyllan"
 #: cps/shelf.py:178
 #, python-format
 msgid "Books are already part of the shelf: %(name)s"
-msgstr "Böcker är redan en del av hyllan: %(name)s"
+msgstr "Böckerna finns redan på hyllan: %(name)s"
 
 #: cps/shelf.py:190
 #, python-format
 msgid "Books have been added to shelf: %(sname)s"
-msgstr "Böcker har lagts till hyllan: %(sname)s"
+msgstr "Böckerna har lagts till på hyllan: %(sname)s"
 
 #: cps/shelf.py:197
 #, python-format
 msgid "Could not add books to shelf: %(sname)s"
-msgstr "Kunde inte lägga till böcker till hyllan: %(sname)s"
+msgstr "Kunde inte lägga till böcker på hyllan: %(sname)s"
 
 #: cps/shelf.py:243
 #, python-format
@@ -1473,7 +1474,7 @@ msgstr "Hyllan %(title)s ändrad"
 
 #: cps/shelf.py:405
 msgid "There was an error"
-msgstr "Det fanns ett fel"
+msgstr "Ett fel uppstod"
 
 #: cps/shelf.py:427
 #, python-format
@@ -1492,7 +1493,7 @@ msgstr "Hylla: '%(name)s'"
 
 #: cps/shelf.py:530
 msgid "Error opening shelf. Shelf does not exist or is not accessible"
-msgstr "Fel vid öppning av hyllan. Hylla finns inte eller är inte tillgänglig"
+msgstr "Fel vid öppning av hyllan. Hyllan finns inte eller är inte tillgänglig"
 
 #: cps/tasks_status.py:47 cps/themes/caliblur/templates/layout.html:93
 #: cps/themes/standard/templates/layout.html:70
@@ -1584,7 +1585,7 @@ msgstr "Förlag: %(name)s"
 #: cps/web.py:630
 #, python-format
 msgid "Series: %(serie)s"
-msgstr "Serier: %(serie)s"
+msgstr "Serie: %(serie)s"
 
 #: cps/web.py:644
 msgid "Rating: None"
@@ -1593,7 +1594,7 @@ msgstr "Betyg: inget"
 #: cps/web.py:653
 #, python-format
 msgid "Rating: %(rating)s stars"
-msgstr "Betyg: %(rating)s stars"
+msgstr "Betyg: %(rating)s av 5 stjärnor"
 
 #: cps/web.py:684
 #, python-format
@@ -1629,12 +1630,12 @@ msgstr "Bokformatet stöds inte"
 
 #: cps/web.py:1289
 msgid "Please configure the SMTP mail settings first..."
-msgstr "Konfigurera SMTP-postinställningarna först..."
+msgstr "Konfigurera SMTP-inställningarna för e-post först..."
 
 #: cps/web.py:1295
 #, python-format
 msgid "Success! Book queued for sending to %(eReadermail)s"
-msgstr "Boken är i kö för att skicka till %(eReadermail)s"
+msgstr "Boken har lagts i kö för att skickas till %(eReadermail)s"
 
 #: cps/web.py:1298
 #, python-format
@@ -1647,32 +1648,32 @@ msgstr "Uppdatera din profil med en giltig e-postadress för e-läsaren."
 
 #: cps/web.py:1316 cps/web.py:1367
 msgid "Oops! Email server is not configured, please contact your administrator."
-msgstr "E-postservern är inte konfigurerad, kontakta din administratör!"
+msgstr "E-postservern är inte konfigurerad. Kontakta din administratör."
 
 #: cps/web.py:1353
 msgid "Oops! Your Email is not allowed."
-msgstr "Din e-post är inte tillåten att registrera"
+msgstr "Din e-postadress är inte tillåten."
 
 #: cps/web.py:1356
 msgid "Success! Confirmation Email has been sent."
-msgstr "Bekräftelsemail skickades till ditt e-postkonto."
+msgstr "Ett bekräftelsemeddelande har skickats via e-post."
 
 #: cps/themes/caliblur/templates/reset_password.html:4
 #: cps/themes/standard/templates/reset_password.html:7 cps/web.py:1397
 msgid "Reset Password"
-msgstr "Reset Password"
+msgstr "Återställ lösenord"
 
 #: cps/web.py:1412 cps/web.py:1429
 msgid "The password reset link is invalid or has expired."
-msgstr "The password reset link is invalid or has expired."
+msgstr "Länken för lösenordsåterställning är ogiltig eller har löpt ut."
 
 #: cps/web.py:1419
 msgid "Please enter a new password."
-msgstr "Please enter a new password."
+msgstr "Ange ett nytt lösenord."
 
 #: cps/web.py:1422
 msgid "Passwords do not match."
-msgstr "Passwords do not match."
+msgstr "Lösenorden stämmer inte överens."
 
 #: cps/web.py:1446
 msgid "An unknown error occurred. Please try again later."
@@ -1680,7 +1681,7 @@ msgstr "Ett okänt fel uppstod. Försök igen senare."
 
 #: cps/web.py:1449
 msgid "Your password has been updated. Please log in."
-msgstr "Your password has been updated. Please log in."
+msgstr "Ditt lösenord har uppdaterats. Logga in."
 
 #: cps/web.py:1461 cps/web.py:1475
 msgid "Cannot activate LDAP authentication"
@@ -1711,17 +1712,17 @@ msgstr "Ange giltigt användarnamn för att återställa lösenordet"
 
 #: cps/web.py:1517
 msgid "If the username exists, you will receive an email with password reset instructions."
-msgstr "If the username exists, you will receive an email with password reset instructions."
+msgstr "Om användarnamnet finns kommer du att få ett e-postmeddelande med instruktioner för att återställa lösenordet."
 
 #: cps/web.py:1525
 #, python-format
 msgid "You are now logged in as: '%(nickname)s'"
-msgstr "Du är nu inloggad som: \"%(nickname)s\""
+msgstr "Du är nu inloggad som '%(nickname)s'"
 
 #: cps/web.py:1590 cps/web.py:1640
 #, python-format
 msgid "%(name)s's Profile"
-msgstr "%(name)ss profil"
+msgstr "Profil för %(name)s"
 
 #: cps/web.py:1606
 msgid "Success! Profile Updated"
@@ -1729,7 +1730,7 @@ msgstr "Profilen har uppdaterats"
 
 #: cps/web.py:1610
 msgid "Oops! An account already exists for this Email."
-msgstr "Hittade ett befintligt konto för den här e-postadressen"
+msgstr "Det finns redan ett konto för den här e-postadressen."
 
 #: cps/services/gmail.py:59
 msgid "Found no valid gmail.json file with OAuth information"
@@ -1747,7 +1748,7 @@ msgstr "%(book)s skickad till e-läsare"
 #: cps/tasks/convert.py:181
 #, python-format
 msgid "Calibre ebook-convert %(tool)s not found"
-msgstr "calibre e-bokkonverterings %(tool)s hittades inte"
+msgstr "Calibre-verktyget ebook-convert %(tool)s hittades inte"
 
 #: cps/tasks/convert.py:215
 #, python-format
@@ -1756,12 +1757,12 @@ msgstr "%(format)s-format hittades inte på disken"
 
 #: cps/tasks/convert.py:219
 msgid "Ebook converter failed with unknown error"
-msgstr "E-bokkonverteraren misslyckades med okänt fel"
+msgstr "E-bokskonverteraren misslyckades med ett okänt fel"
 
 #: cps/tasks/convert.py:230
 #, python-format
 msgid "Metadata export failed: %(error)s"
-msgstr "Metadata export failed: %(error)s"
+msgstr "Metadataexporten misslyckades: %(error)s"
 
 #: cps/tasks/convert.py:241
 #, python-format
@@ -1771,17 +1772,17 @@ msgstr "Kepubify-konverteraren misslyckades: %(error)s"
 #: cps/tasks/convert.py:261
 #, python-format
 msgid "Converted file not found or more than one file in folder %(folder)s"
-msgstr "Konverterad fil hittades inte eller mer än en fil i mappen %(folder)s"
+msgstr "Konverterad fil hittades inte eller så finns det fler än en fil i mappen %(folder)s"
 
 #: cps/tasks/convert.py:293 cps/tasks/convert.py:344
 #, python-format
 msgid "Calibre failed with error: %(error)s"
-msgstr "calibre misslyckades med fel: %(error)s"
+msgstr "Calibre misslyckades med felet: %(error)s"
 
 #: cps/tasks/convert.py:321
 #, python-format
 msgid "Ebook-converter failed: %(error)s"
-msgstr "E-bokkonverteraren misslyckades: %(error)s"
+msgstr "E-bokskonverteraren misslyckades: %(error)s"
 
 #: cps/tasks/convert.py:349
 msgid "Convert"
@@ -1802,7 +1803,7 @@ msgstr "Säkerhetskopierar metadata"
 #: cps/tasks/thumbnail.py:93
 #, python-format
 msgid "Generated %(count)s cover thumbnails"
-msgstr "%(count)s omslagsminiatyrer har skapats"
+msgstr "Antal skapade omslagsminiatyrer: %(count)s"
 
 #: cps/tasks/thumbnail.py:229 cps/tasks/thumbnail.py:444
 #: cps/tasks/thumbnail.py:514
@@ -1812,7 +1813,7 @@ msgstr "Omslagsminiatyrer"
 #: cps/tasks/thumbnail.py:290
 #, python-brace-format
 msgid "Generated {0} series thumbnails"
-msgstr "{0} serieminiatyrer har skapats"
+msgstr "Antal skapade serieminiatyrer: {0}"
 
 #: cps/tasks/thumbnail.py:455
 msgid "Clearing cover thumbnail cache"
@@ -1852,7 +1853,7 @@ msgstr "(Offentlig)"
 
 #: cps/templates/index.xml:7
 msgid "Start"
-msgstr "Starta"
+msgstr "Start"
 
 #: cps/templates/index.xml:19
 msgid "Alphabetical Books"
@@ -1872,7 +1873,7 @@ msgstr "Populära publikationer från den här katalogen baserat på betyg."
 
 #: cps/templates/index.xml:45
 msgid "Recently added Books"
-msgstr "Senaste tillagda böcker"
+msgstr "Nyligen tillagda böcker"
 
 #: cps/templates/index.xml:49
 msgid "The latest Books"
@@ -1922,12 +1923,12 @@ msgstr "Böcker organiserade i hyllor"
 
 #: cps/templates/osd.xml:5
 msgid "Calibre-Web eBook Catalog"
-msgstr "Calibre-Web e-bokkatalog"
+msgstr "E-bokskatalog för Calibre-Web"
 
 #: cps/themes/caliblur/templates/admin.html:15
 #: cps/themes/standard/templates/admin.html:17
 msgid "Users"
-msgstr "Användarlista"
+msgstr "Användare"
 
 #: cps/themes/caliblur/templates/admin.html:21
 #: cps/themes/caliblur/templates/login.html:9
@@ -1941,7 +1942,7 @@ msgstr "Användarlista"
 #: cps/themes/standard/templates/user_edit.html:11
 #: cps/themes/standard/templates/user_table.html:136
 msgid "Username"
-msgstr "Smeknamn"
+msgstr "Användarnamn"
 
 #: cps/themes/caliblur/templates/admin.html:22
 #: cps/themes/caliblur/templates/user_edit.html:16
@@ -1956,7 +1957,7 @@ msgstr "E-post"
 #: cps/themes/caliblur/templates/admin.html:23
 #: cps/themes/standard/templates/admin.html:25
 msgid "Send to eReader Email"
-msgstr "Skicka till e-läsarens e-postadress"
+msgstr "E-postadress för e-läsare"
 
 #: cps/themes/caliblur/templates/admin.html:25
 #: cps/themes/caliblur/templates/layout.html:96
@@ -2025,7 +2026,7 @@ msgstr "Ta bort"
 #: cps/themes/caliblur/templates/admin.html:34
 #: cps/themes/standard/templates/admin.html:36
 msgid "Public Shelf"
-msgstr "Publik hylla"
+msgstr "Offentlig hylla"
 
 #: cps/themes/caliblur/templates/admin.html:67
 #: cps/themes/standard/templates/admin.html:75
@@ -2035,7 +2036,7 @@ msgstr "Importera LDAP-användare"
 #: cps/themes/caliblur/templates/admin.html:74
 #: cps/themes/standard/templates/admin.html:84
 msgid "Email Server Settings"
-msgstr "Inställningar för SMTP-e-postserver"
+msgstr "Inställningar för e-postserver"
 
 #: cps/themes/caliblur/templates/admin.html:78
 #: cps/themes/caliblur/templates/email_edit.html:33
@@ -2056,7 +2057,7 @@ msgstr "SMTP-port"
 #: cps/themes/standard/templates/admin.html:90
 #: cps/themes/standard/templates/email_edit.html:47
 msgid "Encryption"
-msgstr "SSL"
+msgstr "Kryptering"
 
 #: cps/themes/caliblur/templates/admin.html:81
 #: cps/themes/caliblur/templates/email_edit.html:49
@@ -2072,7 +2073,7 @@ msgstr "SMTP-inloggning"
 #: cps/themes/standard/templates/admin.html:95
 #: cps/themes/standard/templates/email_edit.html:69
 msgid "From Email"
-msgstr "Från meddelande"
+msgstr "Avsändaradress"
 
 #: cps/themes/caliblur/templates/admin.html:84
 #: cps/themes/standard/templates/admin.html:94
@@ -2082,7 +2083,7 @@ msgstr "E-posttjänst"
 #: cps/themes/caliblur/templates/admin.html:84
 #: cps/themes/standard/templates/admin.html:94
 msgid "Gmail via Oauth2"
-msgstr "Gmail via Oauth2"
+msgstr "Gmail via OAuth2"
 
 #: cps/themes/caliblur/templates/admin.html:95
 #: cps/themes/standard/templates/admin.html:109
@@ -2092,7 +2093,7 @@ msgstr "Konfiguration"
 #: cps/themes/caliblur/templates/admin.html:97
 #: cps/themes/standard/templates/admin.html:113
 msgid "Calibre Database Directory"
-msgstr "Calibre DB dir"
+msgstr "Katalog för Calibre-databasen"
 
 #: cps/themes/caliblur/templates/admin.html:98
 #: cps/themes/caliblur/templates/config_edit.html:60
@@ -2121,7 +2122,7 @@ msgstr "Böcker per sida"
 #: cps/themes/caliblur/templates/admin.html:104
 #: cps/themes/standard/templates/admin.html:124
 msgid "Uploads"
-msgstr "Laddar upp"
+msgstr "Uppladdningar"
 
 #: cps/themes/caliblur/templates/admin.html:105
 #: cps/themes/caliblur/templates/login.html:37
@@ -2132,24 +2133,24 @@ msgstr "Anonym surfning"
 #: cps/themes/caliblur/templates/admin.html:106
 #: cps/themes/standard/templates/admin.html:126
 msgid "Public Registration"
-msgstr "Publik registrering"
+msgstr "Offentlig registrering"
 
 #: cps/themes/caliblur/templates/admin.html:107
 #: cps/themes/standard/templates/admin.html:127
 msgid "Magic Link Remote Login"
-msgstr "Fjärrinloggning"
+msgstr "Fjärrinloggning med magisk länk"
 
 #: cps/themes/caliblur/templates/admin.html:108
 #: cps/themes/standard/templates/admin.html:128
 msgid "Reverse Proxy Login"
-msgstr "Omvänd proxy inloggning"
+msgstr "Inloggning via omvänd proxy"
 
 #: cps/themes/caliblur/templates/admin.html:110
 #: cps/themes/caliblur/templates/config_edit.html:174
 #: cps/themes/standard/templates/admin.html:130
 #: cps/themes/standard/templates/config_edit.html:174
 msgid "Reverse Proxy Header Name"
-msgstr "Rubriknamn för omvänd proxy"
+msgstr "Namn på huvud för omvänd proxy"
 
 #: cps/themes/caliblur/templates/admin.html:111
 #: cps/themes/standard/templates/admin.html:131
@@ -2222,7 +2223,7 @@ msgstr "Skapa miniatyrer"
 #: cps/themes/standard/templates/admin.html:189
 #: cps/themes/standard/templates/schedule_edit.html:37
 msgid "Reconnect Calibre Database"
-msgstr "Anslut till Calibre DB igen"
+msgstr "Återanslut till Calibre-databasen"
 
 #: cps/themes/caliblur/templates/admin.html:132
 #: cps/themes/caliblur/templates/schedule_edit.html:41
@@ -2256,12 +2257,12 @@ msgstr "Visa loggfiler"
 #: cps/themes/standard/templates/admin.html:192
 #: cps/themes/standard/templates/admin.html:248
 msgid "Restart Calibre-Web"
-msgstr "Restart Calibre-Web"
+msgstr "Starta om Calibre-Web"
 
 #: cps/themes/caliblur/templates/admin.html:154
 #: cps/themes/standard/templates/admin.html:195
 msgid "Shutdown Calibre-Web"
-msgstr "Shutdown Calibre-Web"
+msgstr "Stäng av Calibre-Web"
 
 #: cps/themes/caliblur/templates/admin.html:166
 #: cps/themes/standard/templates/admin.html:208
@@ -2333,7 +2334,7 @@ msgstr "Är du säker på att du vill starta om Calibre-Web?"
 #: cps/themes/standard/templates/admin.html:303
 #: cps/themes/standard/templates/config_db.html:89
 msgid "OK"
-msgstr "Ok"
+msgstr "OK"
 
 #: cps/themes/caliblur/templates/admin.html:211
 #: cps/themes/caliblur/templates/admin.html:226
@@ -2379,17 +2380,17 @@ msgstr "Avbryt"
 #: cps/themes/caliblur/templates/admin.html:220
 #: cps/themes/standard/templates/admin.html:273
 msgid "Stop Calibre-Web"
-msgstr "Stop Calibre-Web"
+msgstr "Stoppa Calibre-Web"
 
 #: cps/themes/caliblur/templates/admin.html:224
 #: cps/themes/standard/templates/admin.html:277
 msgid "Are you sure you want to shutdown?"
-msgstr "Är du säker på att du vill stoppa Calibre-Web?"
+msgstr "Är du säker på att du vill stänga av Calibre-Web?"
 
 #: cps/themes/caliblur/templates/admin.html:235
 #: cps/themes/standard/templates/admin.html:294
 msgid "Update Calibre-Web"
-msgstr "Update Calibre-Web"
+msgstr "Uppdatera Calibre-Web"
 
 #: cps/themes/caliblur/templates/book_edit.html:11
 #: cps/themes/caliblur/templates/modal_dialogs.html:46
@@ -2400,7 +2401,7 @@ msgstr "Ta bort boken"
 
 #: cps/themes/caliblur/templates/book_edit.html:15
 msgid "Delete Format"
-msgstr "Delete Format"
+msgstr "Ta bort format"
 
 #: cps/themes/caliblur/templates/book_edit.html:26
 #: cps/themes/standard/templates/book_edit.html:28
@@ -2577,7 +2578,7 @@ msgstr "Lägg till identifierare"
 #: cps/themes/caliblur/templates/book_edit.html:135
 #: cps/themes/standard/templates/book_edit.html:138
 msgid "Fetch Cover from URL (JPEG - Image will be downloaded and stored in database)"
-msgstr "Omslagswebbadress (jpg, omslag hämtas och lagras i databasen, fältet är efteråt tomt igen)"
+msgstr "Hämta omslag från URL (JPEG – bilden hämtas och lagras i databasen)"
 
 #: cps/themes/caliblur/templates/book_edit.html:139
 #: cps/themes/standard/templates/book_edit.html:142
@@ -2601,7 +2602,7 @@ msgstr "Nej"
 #: cps/themes/caliblur/templates/book_edit.html:217
 #: cps/themes/standard/templates/book_edit.html:220
 msgid "View Book on Save"
-msgstr "Visa bok vid Spara"
+msgstr "Visa boken när ändringar sparas"
 
 #: cps/themes/caliblur/templates/book_edit.html:220
 #: cps/themes/caliblur/templates/book_edit.html:237
@@ -2662,7 +2663,7 @@ msgstr "Källa"
 #: cps/themes/caliblur/templates/book_edit.html:293
 #: cps/themes/standard/templates/book_edit.html:305
 msgid "Search error!"
-msgstr "Sökningsfel!"
+msgstr "Sökfel!"
 
 #: cps/themes/caliblur/templates/book_edit.html:294
 #: cps/themes/standard/templates/book_edit.html:306
@@ -2692,7 +2693,7 @@ msgstr "Autentisera Google Drive"
 #: cps/themes/caliblur/templates/config_db.html:41
 #: cps/themes/standard/templates/config_db.html:45
 msgid "Google Drive Calibre folder"
-msgstr "Google Drive Calibre-mapp"
+msgstr "Calibre-mapp på Google Drive"
 
 #: cps/themes/caliblur/templates/config_db.html:49
 #: cps/themes/standard/templates/config_db.html:53
@@ -2732,7 +2733,7 @@ msgstr "Sökväg till SSL-nyckelfil (lämna tomt för servrar utan SSL)"
 #: cps/themes/caliblur/templates/config_edit.html:37
 #: cps/themes/standard/templates/config_edit.html:37
 msgid "Update Channel"
-msgstr "Uppdatera kanal"
+msgstr "Uppdateringskanal"
 
 #: cps/themes/caliblur/templates/config_edit.html:39
 #: cps/themes/standard/templates/config_edit.html:39
@@ -2757,7 +2758,7 @@ msgstr "Loggfilskonfiguration"
 #: cps/themes/caliblur/templates/config_edit.html:69
 #: cps/themes/standard/templates/config_edit.html:69
 msgid "Location and name of logfile (calibre-web.log for no entry)"
-msgstr "Plats och namn på loggfilen (calibre-web.log för ingen post)"
+msgstr "Plats och namn på loggfilen (calibre-web.log om fältet lämnas tomt)"
 
 #: cps/themes/caliblur/templates/config_edit.html:74
 #: cps/themes/standard/templates/config_edit.html:74
@@ -2767,7 +2768,7 @@ msgstr "Aktivera åtkomstlogg"
 #: cps/themes/caliblur/templates/config_edit.html:77
 #: cps/themes/standard/templates/config_edit.html:77
 msgid "Location and name of access logfile (access.log for no entry)"
-msgstr "Plats och namn på åtkomstloggfil (access.log för ingen post)"
+msgstr "Plats och namn på åtkomstloggfilen (access.log om fältet lämnas tomt)"
 
 #: cps/themes/caliblur/templates/config_edit.html:87
 #: cps/themes/standard/templates/config_edit.html:87
@@ -2817,7 +2818,7 @@ msgstr "Använd e-post som användarnamn"
 #: cps/themes/caliblur/templates/config_edit.html:126
 #: cps/themes/standard/templates/config_edit.html:126
 msgid "Enable Magic Link Remote Login"
-msgstr "Aktivera fjärrinloggning (\"magisk länk\")"
+msgstr "Aktivera fjärrinloggning med magisk länk"
 
 #: cps/themes/caliblur/templates/config_edit.html:131
 #: cps/themes/standard/templates/config_edit.html:131
@@ -2847,7 +2848,7 @@ msgstr "Använd Goodreads"
 #: cps/themes/caliblur/templates/config_edit.html:155
 #: cps/themes/standard/templates/config_edit.html:155
 msgid "Goodreads API Key"
-msgstr "Goodreads API-nyckel"
+msgstr "API-nyckel för Goodreads"
 
 #: cps/themes/caliblur/templates/config_edit.html:161
 #: cps/themes/standard/templates/config_edit.html:161
@@ -2857,7 +2858,7 @@ msgstr "API-nyckel för Google Books"
 #: cps/themes/caliblur/templates/config_edit.html:166
 #: cps/themes/standard/templates/config_edit.html:166
 msgid "Allow Reverse Proxy Authentication"
-msgstr "Tillåt omvänd proxyautentisering"
+msgstr "Tillåt autentisering via omvänd proxy"
 
 #: cps/themes/caliblur/templates/config_edit.html:170
 #: cps/themes/standard/templates/config_edit.html:170
@@ -2943,17 +2944,17 @@ msgstr "SSL"
 #: cps/themes/caliblur/templates/config_edit.html:229
 #: cps/themes/standard/templates/config_edit.html:229
 msgid "LDAP CACertificate Path (Only needed for Client Certificate Authentication)"
-msgstr "Sökväg till LDAP-CA-certifikat (behövs endast för klientcertifikatautentisering)"
+msgstr "Sökväg till CA-certifikat för LDAP (behövs endast för autentisering med klientcertifikat)"
 
 #: cps/themes/caliblur/templates/config_edit.html:236
 #: cps/themes/standard/templates/config_edit.html:236
 msgid "LDAP Certificate Path (Only needed for Client Certificate Authentication)"
-msgstr "LDAP-certifikatsökväg (behövs endast för autentisering av klientcertifikat)"
+msgstr "Sökväg till LDAP-certifikat (behövs endast för autentisering med klientcertifikat)"
 
 #: cps/themes/caliblur/templates/config_edit.html:243
 #: cps/themes/standard/templates/config_edit.html:243
 msgid "LDAP Keyfile Path (Only needed for Client Certificate Authentication)"
-msgstr "LDAP-nyckelfilsökväg (behövs endast för autentisering av klientcertifikat)"
+msgstr "Sökväg till LDAP-nyckelfil (behövs endast för autentisering med klientcertifikat)"
 
 #: cps/themes/caliblur/templates/config_edit.html:252
 #: cps/themes/standard/templates/config_edit.html:252
@@ -2998,7 +2999,7 @@ msgstr "LDAP-användarobjektfilter"
 #: cps/themes/caliblur/templates/config_edit.html:281
 #: cps/themes/standard/templates/config_edit.html:281
 msgid "LDAP Server is OpenLDAP?"
-msgstr "LDAP-server är OpenLDAP?"
+msgstr "Är LDAP-servern OpenLDAP?"
 
 #: cps/themes/caliblur/templates/config_edit.html:283
 #: cps/themes/standard/templates/config_edit.html:283
@@ -3050,7 +3051,7 @@ msgstr "Hämta OAuth-autentiseringsuppgifter för %(provider)s"
 #: cps/themes/standard/templates/config_edit.html:318
 #, python-format
 msgid "%(provider)s OAuth Client Id"
-msgstr "%(provider)s OAuth-klient-id"
+msgstr "OAuth-klient-ID för %(provider)s"
 
 #: cps/themes/caliblur/templates/config_edit.html:322
 #: cps/themes/standard/templates/config_edit.html:322
@@ -3061,7 +3062,7 @@ msgstr "OAuth-klienthemlighet för %(provider)s"
 #: cps/themes/caliblur/templates/config_edit.html:336
 #: cps/themes/standard/templates/config_edit.html:336
 msgid "External binaries"
-msgstr "Externa binärer"
+msgstr "Externa körfiler"
 
 #: cps/themes/caliblur/templates/config_edit.html:341
 #: cps/themes/standard/templates/config_edit.html:341
@@ -3071,17 +3072,17 @@ msgstr "Sökväg till Calibre-körfiler"
 #: cps/themes/caliblur/templates/config_edit.html:347
 #: cps/themes/standard/templates/config_edit.html:347
 msgid "Calibre E-Book Converter Settings"
-msgstr "Inställningar för Calibres e-bokskonverterare"
+msgstr "Inställningar för e-bokskonverteraren i Calibre"
 
 #: cps/themes/caliblur/templates/config_edit.html:350
 #: cps/themes/standard/templates/config_edit.html:350
 msgid "Path to Kepubify E-Book Converter"
-msgstr "Sökväg till Kepubify e-bokskonverterare"
+msgstr "Sökväg till e-bokskonverteraren Kepubify"
 
 #: cps/themes/caliblur/templates/config_edit.html:356
 #: cps/themes/standard/templates/config_edit.html:356
 msgid "Location of Unrar binary"
-msgstr "Plats för den körbara Unrar-filen"
+msgstr "Sökväg till körfilen för UnRar"
 
 #: cps/themes/caliblur/templates/config_edit.html:369
 #: cps/themes/standard/templates/config_edit.html:369
@@ -3096,12 +3097,12 @@ msgstr "Begränsa misslyckade inloggningsförsök"
 #: cps/themes/caliblur/templates/config_edit.html:380
 #: cps/themes/standard/templates/config_edit.html:380
 msgid "Configure Backend for Limiter"
-msgstr "Konfigurera bakände för begränsning"
+msgstr "Konfigurera backend för begränsning"
 
 #: cps/themes/caliblur/templates/config_edit.html:384
 #: cps/themes/standard/templates/config_edit.html:384
 msgid "Options for Limiter Backend"
-msgstr "Alternativ för begränsningsbakände"
+msgstr "Alternativ för begränsningsbackend"
 
 #: cps/themes/caliblur/templates/config_edit.html:390
 #: cps/themes/standard/templates/config_edit.html:390
@@ -3161,7 +3162,7 @@ msgstr "Kräv specialtecken"
 #: cps/themes/caliblur/templates/config_view_edit.html:17
 #: cps/themes/standard/templates/config_view_edit.html:17
 msgid "View Configuration"
-msgstr "Visa konfiguration"
+msgstr "Vykonfiguration"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:23
 #: cps/themes/standard/templates/book_table.html:92
@@ -3200,7 +3201,7 @@ msgstr "Länka läst/oläst-status till Calibre-kolumn"
 #: cps/themes/caliblur/templates/config_view_edit.html:60
 #: cps/themes/standard/templates/config_view_edit.html:60
 msgid "View Restrictions based on Calibre column"
-msgstr "Visa begränsningar baserade på calibre-kolumnen"
+msgstr "Visningsbegränsningar baserade på Calibre-kolumn"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:69
 #: cps/themes/standard/templates/config_view_edit.html:69
@@ -3231,7 +3232,7 @@ msgstr "Tillåt hämtningar"
 #: cps/themes/standard/templates/config_view_edit.html:94
 #: cps/themes/standard/templates/user_edit.html:130
 msgid "Allow eBook Viewer"
-msgstr "Tillåt bokvisare"
+msgstr "Tillåt e-boksvisare"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:99
 #: cps/themes/caliblur/templates/user_edit.html:107
@@ -3281,7 +3282,7 @@ msgstr "Förvalt synligt språk för böcker"
 #: cps/themes/caliblur/templates/config_view_edit.html:144
 #: cps/themes/standard/templates/config_view_edit.html:144
 msgid "Default Visibilities for New Users"
-msgstr "Standardvisning för nya användare"
+msgstr "Standardsynlighet för nya användare"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:159
 #: cps/themes/caliblur/templates/user_edit.html:85
@@ -3297,12 +3298,12 @@ msgstr "Visa slumpmässiga böcker i detaljvyn"
 #: cps/themes/standard/templates/config_view_edit.html:164
 #: cps/themes/standard/templates/user_edit.html:170
 msgid "Add Allowed/Denied Tags"
-msgstr "Lägg till tillåtna/avvisade taggar"
+msgstr "Lägg till tillåtna/nekade taggar"
 
 #: cps/themes/caliblur/templates/config_view_edit.html:163
 #: cps/themes/standard/templates/config_view_edit.html:167
 msgid "Add Allowed/Denied custom column values"
-msgstr "Lägg till tillåtna/avvisade anpassade kolumnvärden"
+msgstr "Lägg till tillåtna/nekade anpassade kolumnvärden"
 
 #: cps/themes/caliblur/templates/detail.html:29
 #: cps/themes/caliblur/templates/detail.html:32
@@ -3313,7 +3314,7 @@ msgstr "Lägg till tillåtna/avvisade anpassade kolumnvärden"
 #: cps/themes/standard/templates/listenmp3.html:195
 #: cps/themes/standard/templates/search.html:16
 msgid "Add to shelf"
-msgstr "Lägg till hyllan"
+msgstr "Lägg till på hyllan"
 
 #: cps/themes/caliblur/templates/detail.html:78
 #: cps/themes/caliblur/templates/listenmp3.html:165
@@ -3381,7 +3382,7 @@ msgstr "Beskrivning:"
 #: cps/themes/caliblur/templates/email_edit.html:14
 #: cps/themes/standard/templates/email_edit.html:15
 msgid "Email Account Type"
-msgstr "Välj servertyp"
+msgstr "Typ av e-postkonto"
 
 #: cps/themes/caliblur/templates/email_edit.html:16
 #: cps/themes/standard/templates/email_edit.html:17
@@ -3459,7 +3460,7 @@ msgstr "Ange domännamn"
 #: cps/themes/caliblur/templates/email_edit.html:96
 #: cps/themes/standard/templates/email_edit.html:121
 msgid "Denied Domains (Blacklist)"
-msgstr "Avvisade domäner för registrering"
+msgstr "Nekade domäner för registrering"
 
 #: cps/themes/caliblur/templates/grid.html:21
 #: cps/themes/standard/templates/grid.html:22
@@ -3484,7 +3485,7 @@ msgstr "Återgå till databaskonfigurationen"
 #: cps/themes/caliblur/templates/http_error.html:57
 #: cps/themes/standard/templates/http_error.html:56
 msgid "Return to Home"
-msgstr "Tillbaka till hemmet"
+msgstr "Tillbaka till startsidan"
 
 #: cps/themes/caliblur/templates/http_error.html:60
 #: cps/themes/standard/templates/http_error.html:59
@@ -3502,7 +3503,7 @@ msgstr "Logga ut användare"
 #: cps/themes/standard/templates/search.html:81
 #: cps/themes/standard/templates/shelf.html:70
 msgid "reduce"
-msgstr "minska"
+msgstr "visa färre"
 
 #: cps/themes/caliblur/templates/index.html:71
 #: cps/themes/standard/templates/index.html:71
@@ -3532,7 +3533,7 @@ msgstr "Sortera efter bokdatum, nyast först"
 #: cps/themes/standard/templates/search.html:46
 #: cps/themes/standard/templates/shelf.html:33
 msgid "Sort according to book date, oldest first"
-msgstr "Sortera efter bokdatum, äldsta först"
+msgstr "Sortera efter bokdatum, äldst först"
 
 #: cps/themes/caliblur/templates/index.html:76
 #: cps/themes/caliblur/templates/search.html:48
@@ -3590,7 +3591,7 @@ msgstr "Sortera efter publiceringsdatum, nyast först"
 #: cps/themes/standard/templates/search.html:52
 #: cps/themes/standard/templates/shelf.html:39
 msgid "Sort according to publishing date, oldest first"
-msgstr "Sortera efter publiceringsdatum, äldsta först"
+msgstr "Sortera efter publiceringsdatum, äldst först"
 
 #: cps/themes/caliblur/templates/index.html:83
 #: cps/themes/standard/templates/index.html:83
@@ -3604,11 +3605,11 @@ msgstr "Sortera fallande enligt serieindex"
 
 #: cps/themes/caliblur/templates/layout.html:30
 msgid "Read more"
-msgstr "Read more"
+msgstr "Läs mer"
 
 #: cps/themes/caliblur/templates/layout.html:30
 msgid "Read less"
-msgstr "Read less"
+msgstr "Läs mindre"
 
 #: cps/themes/caliblur/templates/layout.html:35
 #: cps/themes/caliblur/templates/layout.html:36
@@ -3639,7 +3640,7 @@ msgstr "Tillbaka"
 #: cps/themes/standard/templates/basic_layout.html:21
 #: cps/themes/standard/templates/layout.html:43
 msgid "Search Library"
-msgstr "Sök i bibliotek"
+msgstr "Sök i biblioteket"
 
 #: cps/themes/caliblur/templates/layout.html:58
 #: cps/themes/standard/templates/layout.html:52
@@ -3666,11 +3667,11 @@ msgstr "Logga ut"
 
 #: cps/themes/caliblur/templates/layout.html:83
 msgid "Upload Book"
-msgstr "Upload Book"
+msgstr "Ladda upp bok"
 
 #: cps/themes/caliblur/templates/layout.html:93
 msgid "Manage"
-msgstr "Manage"
+msgstr "Hantera"
 
 #: cps/themes/caliblur/templates/layout.html:96
 #: cps/themes/standard/templates/read.html:87
@@ -3729,7 +3730,7 @@ msgstr "Arkiverad"
 #: cps/themes/standard/templates/reset_password.html:25
 #: cps/themes/standard/templates/reset_password.html:26
 msgid "Show password"
-msgstr "Show password"
+msgstr "Visa lösenord"
 
 #: cps/themes/caliblur/templates/login.html:16
 #: cps/themes/caliblur/templates/reset_password.html:11
@@ -3738,7 +3739,7 @@ msgstr "Show password"
 #: cps/themes/standard/templates/reset_password.html:14
 #: cps/themes/standard/templates/reset_password.html:25
 msgid "Hide password"
-msgstr "Hide password"
+msgstr "Dölj lösenord"
 
 #: cps/themes/caliblur/templates/login.html:23
 #: cps/themes/standard/templates/login.html:28
@@ -3788,22 +3789,22 @@ msgstr "Hämta åtkomstlogg"
 #: cps/themes/caliblur/templates/modal_dialogs.html:6
 #: cps/themes/standard/templates/modal_dialogs.html:6
 msgid "Select Allowed/Denied Tags"
-msgstr "Välj tillåtna/avvisade taggar"
+msgstr "Välj tillåtna/nekade taggar"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:7
 #: cps/themes/standard/templates/modal_dialogs.html:7
 msgid "Select Allowed/Denied Custom Column Values"
-msgstr "Välj tillåtna/avvisade anpassade kolumnvärden"
+msgstr "Välj tillåtna/nekade anpassade kolumnvärden"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:8
 #: cps/themes/standard/templates/modal_dialogs.html:8
 msgid "Select Allowed/Denied Tags of User"
-msgstr "Välj användarens tillåtna/nekade taggar"
+msgstr "Välj tillåtna/nekade taggar för användaren"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:9
 #: cps/themes/standard/templates/modal_dialogs.html:9
 msgid "Select Allowed/Denied Custom Column Values of User"
-msgstr "Välj tillåtna/avvisade anpassade kolumnvärden för användaren"
+msgstr "Välj tillåtna/nekade anpassade kolumnvärden för användaren"
 
 #: cps/themes/caliblur/templates/modal_dialogs.html:24
 #: cps/themes/standard/templates/modal_dialogs.html:24
@@ -3874,7 +3875,7 @@ msgstr "Magisk länk – auktorisera ny enhet"
 #: cps/themes/caliblur/templates/remote_login.html:7
 #: cps/themes/standard/templates/remote_login.html:7
 msgid "On another device, login and visit:"
-msgstr "Logga in på en annan enhet och besök:"
+msgstr "Logga in på en annan enhet och öppna:"
 
 #: cps/themes/caliblur/templates/remote_login.html:11
 #: cps/themes/standard/templates/remote_login.html:11
@@ -3922,24 +3923,24 @@ msgstr "Godkänn inloggning"
 #: cps/themes/standard/templates/reset_password.html:11
 #: cps/themes/standard/templates/reset_password.html:13
 msgid "New Password"
-msgstr "New Password"
+msgstr "Nytt lösenord"
 
 #: cps/themes/caliblur/templates/reset_password.html:19
 #: cps/themes/caliblur/templates/reset_password.html:21
 #: cps/themes/standard/templates/reset_password.html:22
 #: cps/themes/standard/templates/reset_password.html:24
 msgid "Confirm Password"
-msgstr "Confirm Password"
+msgstr "Bekräfta lösenord"
 
 #: cps/themes/caliblur/templates/reset_password.html:29
 #: cps/themes/standard/templates/reset_password.html:32
 msgid "Set Password"
-msgstr "Set Password"
+msgstr "Ange lösenord"
 
 #: cps/themes/caliblur/templates/schedule_edit.html:33
 #: cps/themes/standard/templates/schedule_edit.html:33
 msgid "Generate Series Cover Thumbnails"
-msgstr "Generate Series Cover Thumbnails"
+msgstr "Skapa miniatyrer för serieomslag"
 
 #: cps/themes/caliblur/templates/search.html:9
 #: cps/themes/standard/templates/basic_index.html:18
@@ -3990,12 +3991,12 @@ msgstr "Aktivera ändring av ordning"
 #: cps/themes/caliblur/templates/shelf.html:38
 #: cps/themes/standard/templates/shelf.html:40
 msgid "Sort according to book added to shelf, newest first"
-msgstr "Sortera efter när boken lades till på hyllan, nyaste först"
+msgstr "Sortera efter när boken lades till på hyllan, nyast först"
 
 #: cps/themes/caliblur/templates/shelf.html:39
 #: cps/themes/standard/templates/shelf.html:41
 msgid "Sort according to book added to shelf, oldest first"
-msgstr "Sortera efter när boken lades till på hyllan, äldsta först"
+msgstr "Sortera efter när boken lades till på hyllan, äldst först"
 
 #: cps/themes/caliblur/templates/shelf_order.html:7
 #: cps/themes/standard/templates/shelf_order.html:5
@@ -4010,7 +4011,7 @@ msgstr "Dold bok"
 #: cps/themes/caliblur/templates/stats.html:9
 #: cps/themes/standard/templates/stats.html:8
 msgid "Library Statistics"
-msgstr "Calibre-biblioteksstatistik"
+msgstr "Biblioteksstatistik"
 
 #: cps/themes/caliblur/templates/stats.html:14
 #: cps/themes/standard/templates/stats.html:14
@@ -4055,7 +4056,7 @@ msgstr "Återställ användarens lösenord"
 #: cps/themes/caliblur/templates/user_edit.html:29
 #: cps/themes/standard/templates/user_edit.html:35
 msgid "Send to eReader Email Address. Use comma to separate emails for multiple eReaders"
-msgstr "Send to eReader Email Address. Use comma to separate emails for multiple eReaders"
+msgstr "E-postadress för att skicka till e-läsare. Använd komma för att separera adresser för flera e-läsare"
 
 #: cps/themes/caliblur/templates/user_edit.html:44
 #: cps/themes/standard/templates/user_edit.html:49
@@ -4085,7 +4086,7 @@ msgstr "Kobo-synkroniseringstoken"
 #: cps/themes/caliblur/templates/user_edit.html:67
 #: cps/themes/standard/templates/user_edit.html:82
 msgid "Create/View"
-msgstr "Skapa/Visa"
+msgstr "Skapa/visa"
 
 #: cps/themes/caliblur/templates/user_edit.html:71
 #: cps/themes/standard/templates/user_edit.html:92
@@ -4100,14 +4101,14 @@ msgstr "Synkronisera endast böcker på markerade hyllor med Kobo"
 #: cps/themes/caliblur/templates/user_edit.html:143
 #: cps/themes/standard/templates/user_edit.html:173
 msgid "Add allowed/Denied Custom Column Values"
-msgstr "Lägg till tillåtna/avvisade anpassade kolumnvärden"
+msgstr "Lägg till tillåtna/nekade anpassade kolumnvärden"
 
 #: cps/themes/caliblur/templates/user_edit.html:150
 #: cps/themes/caliblur/templates/user_table.html:171
 #: cps/themes/standard/templates/user_edit.html:193
 #: cps/themes/standard/templates/user_table.html:171
 msgid "Delete User"
-msgstr "Ta bort den här användaren"
+msgstr "Ta bort användare"
 
 #: cps/themes/caliblur/templates/user_edit.html:166
 #: cps/themes/standard/templates/user_edit.html:205
@@ -4186,12 +4187,12 @@ msgstr "Tillåtna taggar"
 #: cps/themes/caliblur/templates/user_table.html:142
 #: cps/themes/standard/templates/user_table.html:142
 msgid "Edit Denied Tags"
-msgstr "Redigera avvisade taggar"
+msgstr "Redigera nekade taggar"
 
 #: cps/themes/caliblur/templates/user_table.html:142
 #: cps/themes/standard/templates/user_table.html:142
 msgid "Denied Tags"
-msgstr "Avvisade taggar"
+msgstr "Nekade taggar"
 
 #: cps/themes/caliblur/templates/user_table.html:143
 #: cps/themes/standard/templates/user_table.html:143
@@ -4206,7 +4207,7 @@ msgstr "Tillåtna kolumnvärden"
 #: cps/themes/caliblur/templates/user_table.html:144
 #: cps/themes/standard/templates/user_table.html:144
 msgid "Edit Denied Column Values"
-msgstr "Redigera avvisade kolumnvärden"
+msgstr "Redigera nekade kolumnvärden"
 
 #: cps/themes/caliblur/templates/user_table.html:144
 #: cps/themes/standard/templates/user_table.html:144
@@ -4269,15 +4270,15 @@ msgstr "Avarkivera markerade böcker"
 
 #: cps/themes/standard/templates/book_table.html:34
 msgid "Mark selected books as read"
-msgstr "Markera markerade böcker som lästa"
+msgstr "Markera valda böcker som lästa"
 
 #: cps/themes/standard/templates/book_table.html:37
 msgid "Mark selected books as unread"
-msgstr "Markera markerade böcker som olästa"
+msgstr "Markera valda böcker som olästa"
 
 #: cps/themes/standard/templates/book_table.html:59
 msgid "Merge selected books"
-msgstr "Slå ihop utvalda böcker"
+msgstr "Slå samman markerade böcker"
 
 #: cps/themes/standard/templates/book_table.html:65
 msgid "Edit selected books"
@@ -4344,7 +4345,7 @@ msgstr "Publiceringsdatum"
 
 #: cps/themes/standard/templates/book_table.html:101
 msgid "Enter Publishers"
-msgstr "Ange utgivare"
+msgstr "Ange förlag"
 
 #: cps/themes/standard/templates/book_table.html:102
 msgid "Enter comments"
@@ -4390,11 +4391,11 @@ msgstr "Är du verkligen säker?"
 
 #: cps/themes/standard/templates/book_table.html:156
 msgid "Books with Title will be merged from:"
-msgstr "Böcker med titel slås samman från:"
+msgstr "Böcker med följande titlar slås samman:"
 
 #: cps/themes/standard/templates/book_table.html:160
 msgid "Into Book with Title:"
-msgstr "I bok med titel:"
+msgstr "Till boken med titeln:"
 
 #: cps/themes/standard/templates/book_table.html:165
 msgid "Merge"
@@ -4443,14 +4444,14 @@ msgstr "Redigera de fält som du vill ändra. Tomma fält ignoreras:"
 
 #: cps/themes/standard/templates/book_table.html:280
 msgid "Remove clears all values from the selected books."
-msgstr "Remove clears all values from the selected books."
+msgstr "\"Ta bort från markerade böcker\" rensar alla värden i fältet för de markerade böckerna."
 
 #: cps/themes/standard/templates/book_table.html:300
 #: cps/themes/standard/templates/book_table.html:305
 #: cps/themes/standard/templates/book_table.html:310
 #: cps/themes/standard/templates/book_table.html:315
 msgid "Remove from selected books"
-msgstr "Remove from selected books"
+msgstr "Ta bort från markerade böcker"
 
 #: cps/themes/standard/templates/detail.html:269
 msgid "Mark Book as archived or not, to hide it in Calibre-Web and delete it from Kobo Reader"
@@ -4466,11 +4467,11 @@ msgstr "Kobo-token:"
 
 #: cps/themes/standard/templates/login.html:44
 msgid "Log in with GitHub"
-msgstr "Log in with GitHub"
+msgstr "Logga in med GitHub"
 
 #: cps/themes/standard/templates/login.html:51
 msgid "Log in with Google"
-msgstr "Log in with Google"
+msgstr "Logga in med Google"
 
 #: cps/themes/standard/templates/read.html:7
 msgid "epub Reader"
@@ -4645,11 +4646,11 @@ msgstr "Vänd"
 
 #: cps/themes/standard/templates/readcbr.html:144
 msgid "Horizontal"
-msgstr "Horisontell"
+msgstr "Horisontellt"
 
 #: cps/themes/standard/templates/readcbr.html:145
 msgid "Vertical"
-msgstr "Vertikal"
+msgstr "Vertikalt"
 
 #: cps/themes/standard/templates/readcbr.html:150
 msgid "Direction"
@@ -4693,7 +4694,7 @@ msgstr "PDF-läsare"
 
 #: cps/themes/standard/templates/readtxt.html:6
 msgid "txt Reader"
-msgstr "txt Reader"
+msgstr "TXT-läsare"
 
 #: cps/themes/standard/templates/register.html:5
 msgid "Register New Account"
@@ -4743,11 +4744,11 @@ msgstr "Uteslut språk"
 
 #: cps/themes/standard/templates/search_form.html:127
 msgid "Extensions"
-msgstr "Tillägg"
+msgstr "Filändelser"
 
 #: cps/themes/standard/templates/search_form.html:135
 msgid "Exclude Extensions"
-msgstr "Uteslut tillägg"
+msgstr "Uteslut filändelser"
 
 #: cps/themes/standard/templates/search_form.html:145
 msgid "Rating Above"
@@ -4779,7 +4780,7 @@ msgstr "Synkronisera den här hyllan med Kobo-enheten"
 
 #: cps/themes/standard/templates/tasks.html:9
 msgid "No Records Found"
-msgstr "No Records Found"
+msgstr "Inga poster hittades"
 
 #: cps/themes/standard/templates/tasks.html:13
 msgid "User"
