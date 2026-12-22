@@ -140,6 +140,12 @@ class MyWSGIContainer(WSGIContainer):
             # Without Content-Length an HTTP/1.0 body is delimited only by connection close
             body_allowed = status_code not in (204, 304) and status_code >= 200 and request.method != "HEAD"
             close_after_body = body_allowed and declared_length is None and request.version == "HTTP/1.0"
+            if close_after_body:
+                # Tornado advertises Keep-Alive for HTTP/1.0 keep-alive requests, but
+                # the connection must close to delimit this unsized body.
+                request.headers["Connection"] = "close"
+                headers = [(key, value) for (key, value) in headers if key.lower() != "connection"]
+                headers.append(("Connection", "close"))
 
             start_line = httputil.ResponseStartLine("HTTP/1.1", status_code, reason)
             header_obj = httputil.HTTPHeaders()

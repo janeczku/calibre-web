@@ -96,7 +96,11 @@ class StreamingWSGITest(AsyncHTTPTestCase):
         await stream.write(b"GET /unsized HTTP/1.0\r\nConnection: keep-alive\r\n\r\n")
         raw = await stream.read_until_close()
 
-        assert raw.endswith(self.body)
+        headers, body = raw.split(b"\r\n\r\n", 1)
+        header_lines = [line.lower() for line in headers.split(b"\r\n")]
+        assert body == self.body
+        assert b"connection: close" in header_lines
+        assert b"connection: keep-alive" not in header_lines
 
     def test_body_shorter_than_declared_length_aborts_the_connection(self):
         with self.assertRaises(HTTPStreamClosedError):
