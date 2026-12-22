@@ -850,6 +850,18 @@ def books_table():
                                  visibility=visibility)
 
 
+# Order by a many-to-many value without joining its link table: the join returns one row per linked value,
+# so LIMIT/OFFSET would count those rows instead of books
+def linked_sort_order(column, link, link_column, direction):
+    ascending = direction == "asc"
+    value = calibre_db.session.query(func.min(column) if ascending else func.max(column)) \
+        .join(link, link_column == column.class_.id) \
+        .filter(link.c.book == db.Books.id) \
+        .correlate(db.Books) \
+        .label(None)
+    return value.asc() if ascending else value.desc()
+
+
 @web.route("/ajax/listbooks")
 @user_login_required
 def list_books():
@@ -865,8 +877,7 @@ def list_books():
     if sort_param == "state":
         state = json.loads(request.args.get("state", "[]"))
     elif sort_param == "tags":
-        order = [db.Tags.name.asc()] if order == "asc" else [db.Tags.name.desc()]
-        join = db.books_tags_link, db.Books.id == db.books_tags_link.c.book, db.Tags
+        order = [linked_sort_order(db.Tags.name, db.books_tags_link, db.books_tags_link.c.tag, order)]
     elif sort_param == "series":
         order = [db.Series.name.asc()] if order == "asc" else [db.Series.name.desc()]
         join = db.books_series_link, db.Books.id == db.books_series_link.c.book, db.Series
@@ -874,13 +885,13 @@ def list_books():
         order = [db.Publishers.name.asc()] if order == "asc" else [db.Publishers.name.desc()]
         join = db.books_publishers_link, db.Books.id == db.books_publishers_link.c.book, db.Publishers
     elif sort_param == "authors":
-        order = [db.Authors.name.asc(), db.Series.name, db.Books.series_index] if order == "asc" \
-            else [db.Authors.name.desc(), db.Series.name.desc(), db.Books.series_index.desc()]
-        join = db.books_authors_link, db.Books.id == db.books_authors_link.c.book, db.Authors, db.books_series_link, \
-            db.Books.id == db.books_series_link.c.book, db.Series
+        author = linked_sort_order(db.Authors.name, db.books_authors_link, db.books_authors_link.c.author, order)
+        order = [author, db.Series.name, db.Books.series_index] if order == "asc" \
+            else [author, db.Series.name.desc(), db.Books.series_index.desc()]
+        join = db.books_series_link, db.Books.id == db.books_series_link.c.book, db.Series
     elif sort_param == "languages":
-        order = [db.Languages.lang_code.asc()] if order == "asc" else [db.Languages.lang_code.desc()]
-        join = db.books_languages_link, db.Books.id == db.books_languages_link.c.book, db.Languages
+        order = [linked_sort_order(db.Languages.lang_code, db.books_languages_link,
+                                   db.books_languages_link.c.lang_code, order)]
     elif sort_param == "ratings":
         order = [func.coalesce(db.Ratings.rating, 0).asc()] if order == "asc" \
             else [func.coalesce(db.Ratings.rating, 0).desc()]
