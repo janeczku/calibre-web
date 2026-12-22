@@ -306,7 +306,8 @@ def feed_ratingindex():
                             len(entries))
     element = list()
     for entry in entries:
-        element.append(FeedObject(entry[0].id, _("{} Stars").format(entry.name)))
+        stars = entry[0].rating / 2
+        element.append(FeedObject(entry[0].id, _("{} Stars").format(int(stars) if stars.is_integer() else stars)))
     cc = calibre_db.get_cc_columns(config, filter_config_custom_read=True)
     return render_xml_template('feed.xml', listelements=element, folder='opds.feed_ratings', pagination=pagination, cc=cc)
 
