@@ -316,6 +316,9 @@ def order_shelf(shelf_id):
                 ub.BookShelf.order.asc()).all()
             counter = 0
             for book in books_in_shelf:
+                # books added after the order page was opened are not in the form, keep their order
+                if str(book.book_id) not in to_save:
+                    continue
                 setattr(book, 'order', to_save[str(book.book_id)])
                 counter += 1
                 # if order different from before -> shelf.last_modified = datetime.now(timezone.utc)
