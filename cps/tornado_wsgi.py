@@ -67,20 +67,26 @@ class MyWSGIContainer(WSGIContainer):
             wsgi_state["headers"] = headers
             return written_chunks.append
 
-        environ: Dict[Text, Any] = {}
         app_response: Any = None
         status_code: int | None = None
         headers_sent = False
         try:
             environ = MyWSGIContainer.environ(self, request)
-            app_response = self.wsgi_application(environ, start_response)
-            # PEP 3333 allows start_response to be called lazily from the first body chunk, so pull until one arrives
-            body_chunks = iter(app_response)
-            first_chunk: bytes | None = None
-            for chunk in body_chunks:
-                if chunk:
-                    first_chunk = chunk
-                    break
+        except ValueError:
+            # Malformed request line or Host header
+            try:
+                await connection.write_headers(
+                    httputil.ResponseStartLine("HTTP/1.1", 400, "Bad Request"),
+                    httputil.HTTPHeaders({"Content-Length": "0"}),
+                )
+                connection.finish()
+            except StreamClosedError:
+                pass
+            return
+        try:
+            # The app runs in a worker thread so a slow request (e.g. a calibredb export) does not stall other streams
+            app_response, body_chunks, first_chunk = await IOLoop.current().run_in_executor(
+                None, self._run_app, environ, start_response)
             if "status" not in wsgi_state:
                 raise RuntimeError("WSGI app did not call start_response")
             status_code_str, reason = wsgi_state["status"].split(" ", 1)
@@ -135,6 +141,15 @@ class MyWSGIContainer(WSGIContainer):
             if hasattr(app_response, "close"):
                 app_response.close()
 
+    def _run_app(self, environ: Dict[Text, Any], start_response: Callable[..., Any]) -> tuple[Any, Iterator[bytes], bytes | None]:
+        app_response = self.wsgi_application(environ, start_response)
+        # PEP 3333 allows start_response to be called lazily from the first body chunk, so pull until one arrives
+        body_chunks = iter(app_response)
+        for chunk in body_chunks:
+            if chunk:
+                return app_response, body_chunks, chunk
+        return app_response, body_chunks, None
+
     async def _stream_body(self, connection: Any, body: Iterable[bytes], declared_length: int | None) -> None:
         sent = 0
         pending = bytearray()
@@ -157,10 +172,7 @@ class MyWSGIContainer(WSGIContainer):
             await asyncio.sleep(0)
 
     def environ(self, request: httputil.HTTPServerRequest) -> Dict[Text, Any]:
-        try:
-            environ = WSGIContainer.environ(self, request)
-        except (TypeError, ValueError):
-            environ = WSGIContainer.environ(request)
+        environ = WSGIContainer.environ(self, request)
         environ['RAW_URI'] = request.path
         return environ
 

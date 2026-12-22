@@ -1,3 +1,4 @@
+import time
 from unittest.mock import patch
 
 from tornado.simple_httpclient import HTTPStreamClosedError
@@ -28,6 +29,13 @@ class StreamingWSGITest(AsyncHTTPTestCase):
                 start_response("200 OK", [("Content-Length", "5")])
                 yield b"hello"
             return lazy_body()
+        if path == "/slow":
+            time.sleep(0.5)
+            start_response("200 OK", [("Content-Length", "4")])
+            return iter([b"slow"])
+        if path == "/fast":
+            start_response("200 OK", [("Content-Length", "4")])
+            return iter([b"fast"])
         if path == "/write":
             write = start_response("200 OK", [("Content-Length", "8")])
             write(b"HEAD")
@@ -93,9 +101,18 @@ class StreamingWSGITest(AsyncHTTPTestCase):
         assert events == ["write", "yield", "write", "yield"]
 
     @gen_test
-    async def test_malformed_host_receives_internal_server_error(self):
+    async def test_malformed_host_receives_bad_request(self):
         stream = await TCPClient().connect("127.0.0.1", self.get_http_port())
         await stream.write(b"GET / HTTP/1.1\r\nHost: a:\r\nConnection: close\r\n\r\n")
         response = await stream.read_until(b"\r\n\r\n")
 
-        assert response.startswith(b"HTTP/1.1 500 Internal Server Error")
+        assert response.startswith(b"HTTP/1.1 400 Bad Request")
+
+    @gen_test
+    async def test_slow_app_call_does_not_block_other_requests(self):
+        slow = self.http_client.fetch(self.get_url("/slow"))
+        fast = await self.http_client.fetch(self.get_url("/fast"))
+        slow_response = await slow
+
+        assert fast.body == b"fast"
+        assert slow_response.body == b"slow"
