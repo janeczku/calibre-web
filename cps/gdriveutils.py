@@ -650,6 +650,7 @@ def do_gdrive_download(df, headers, convert_encoding=False):
     s = partial(total_size, 1024 * 1024)  # I'm downloading BIG files, so 100M chunk size is fine for me
 
     def stream(convert_encoding):
+        received = 0
         for byte in s:
             headers = {"Range": 'bytes={}-{}'.format(byte[0], byte[1])}
             resp, content = df.auth.Get_Http_Object().request(download_url, headers=headers)
@@ -657,10 +658,12 @@ def do_gdrive_download(df, headers, convert_encoding=False):
                 if convert_encoding:
                     result = chardet.detect(content)
                     content = content.decode(result['encoding']).encode('utf-8')
+                received += len(content)
                 yield content
             else:
-                log.warning('An error occurred: {}'.format(resp))
-                return
+                raise RuntimeError('Google Drive range request failed: {}'.format(resp))
+        if not convert_encoding and received != total_size:
+            raise RuntimeError('Google Drive download ended before all bytes were received')
     response = Response(stream_with_context(stream(convert_encoding)), headers=headers)
     if not convert_encoding:
         response.headers["Content-Length"] = str(total_size)

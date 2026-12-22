@@ -17,6 +17,9 @@
 #  along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 import asyncio
+import concurrent.futures
+import contextvars
+import threading
 
 from tornado.wsgi import WSGIContainer
 import tornado
@@ -26,25 +29,12 @@ from tornado.ioloop import IOLoop
 from tornado.iostream import StreamClosedError
 from tornado.log import access_log, app_log
 
-from typing import Callable, Any, Dict, Iterable, Iterator, Text
+from typing import Callable, Any, Dict, Iterable, Text
 
 # Small body chunks are coalesced into writes of this size to limit per-chunk overhead
 STREAM_WRITE_BATCH_BYTES = 256 * 1024
+WSGI_WORKER_SHUTDOWN_TIMEOUT_SECONDS = 1
 
-
-def _wsgi_body(first_chunk: bytes | None, chunks: Iterator[bytes], written_chunks: list[bytes]) -> Iterator[bytes]:
-    # write() data is sent before the iterable chunk that follows it
-    def drain() -> Iterator[bytes]:
-        while written_chunks:
-            yield written_chunks.pop(0)
-
-    yield from drain()
-    if first_chunk:
-        yield first_chunk
-    for chunk in chunks:
-        yield from drain()
-        yield chunk
-    yield from drain()
 
 class MyWSGIContainer(WSGIContainer):
 
@@ -54,22 +44,14 @@ class MyWSGIContainer(WSGIContainer):
     async def _stream_response(self, request: httputil.HTTPServerRequest) -> None:
         connection = request.connection
         assert connection is not None
-        wsgi_state: dict[str, Any] = {}
-        # Bytes passed to the write() callable, sent ahead of the body iterable's chunks
-        written_chunks: list[bytes] = []
 
-        def start_response(
-            status: str,
-            headers: list[tuple[str, str]],
-            exc_info: Any | None = None,
-        ) -> Callable[[bytes], Any]:
-            wsgi_state["status"] = status
-            wsgi_state["headers"] = headers
-            return written_chunks.append
-
-        app_response: Any = None
         status_code: int | None = None
         headers_sent = False
+        loop = asyncio.get_running_loop()
+        stream_queue: asyncio.Queue[tuple[str, Any]] = asyncio.Queue(maxsize=2)
+        cancelled = threading.Event()
+        context = contextvars.copy_context()
+        app_future = None
         try:
             environ = MyWSGIContainer.environ(self, request)
         except ValueError:
@@ -84,14 +66,20 @@ class MyWSGIContainer(WSGIContainer):
                 pass
             return
         try:
-            # The app runs in a worker thread so a slow request (e.g. a calibredb export) does not stall other streams
-            app_response, body_chunks, first_chunk = await IOLoop.current().run_in_executor(
-                None, self._run_app, environ, start_response)
-            if "status" not in wsgi_state:
-                raise RuntimeError("WSGI app did not call start_response")
-            status_code_str, reason = wsgi_state["status"].split(" ", 1)
+            # Keep the application, body iterator, and close() in one copied context. Flask
+            # stores its request context in contextvars, so moving iteration to this coroutine
+            # would leak a context into the executor thread.
+            app_future = IOLoop.current().run_in_executor(
+                None, context.run, self._run_app, environ, stream_queue, loop, cancelled)
+            event, value = await stream_queue.get()
+            if event == "error":
+                raise value
+            if event != "headers":
+                raise RuntimeError(f"WSGI stream started with unexpected event {event}")
+            status, response_headers = value
+            status_code_str, reason = status.split(" ", 1)
             status_code = int(status_code_str)
-            headers = list(wsgi_state["headers"])
+            headers = list(response_headers)
             header_names = {k.lower() for (k, _v) in headers}
             declared_length: int | None = None
             if "content-length" in header_names:
@@ -112,8 +100,10 @@ class MyWSGIContainer(WSGIContainer):
             headers_sent = True
 
             if body_allowed:
-                body = _wsgi_body(first_chunk, body_chunks, written_chunks)
-                await self._stream_body(connection, body, declared_length)
+                await self._stream_queue(connection, stream_queue, declared_length)
+            else:
+                cancelled.set()
+            await app_future
             connection.finish()
             if close_after_body:
                 connection.close()
@@ -136,19 +126,110 @@ class MyWSGIContainer(WSGIContainer):
                 except StreamClosedError:
                     pass
         finally:
+            cancelled.set()
+            if app_future is not None and not app_future.done():
+                try:
+                    await asyncio.wait_for(
+                        asyncio.shield(app_future),
+                        WSGI_WORKER_SHUTDOWN_TIMEOUT_SECONDS,
+                    )
+                except asyncio.TimeoutError:
+                    app_log.warning("Timed out waiting for WSGI worker to stop for %s", request.uri)
+                except Exception:
+                    pass
             if status_code is not None:
                 self._log(status_code, request, environ)
+
+    def _run_app(
+        self,
+        environ: Dict[Text, Any],
+        stream_queue: asyncio.Queue[tuple[str, Any]],
+        loop: asyncio.AbstractEventLoop,
+        cancelled: threading.Event,
+    ) -> None:
+        written_chunks: list[bytes] = []
+        response_headers_sent = False
+
+        def put_event(event: tuple[str, Any]) -> bool:
+            if cancelled.is_set():
+                return False
+            future = asyncio.run_coroutine_threadsafe(stream_queue.put(event), loop)
+            while True:
+                try:
+                    future.result(timeout=0.1)
+                    return True
+                except concurrent.futures.TimeoutError:
+                    if cancelled.is_set():
+                        future.cancel()
+                        return False
+                except (concurrent.futures.CancelledError, RuntimeError):
+                    return False
+
+        def start_response(
+            status: str,
+            headers: list[tuple[str, str]],
+            exc_info: Any | None = None,
+        ) -> Callable[[bytes], Any]:
+            nonlocal response_headers_sent
+            if not response_headers_sent:
+                response_headers_sent = True
+                if not put_event(("headers", (status, headers))):
+                    raise RuntimeError("WSGI response was cancelled")
+            return written_chunks.append
+
+        app_response: Any = None
+        try:
+            app_response = self.wsgi_application(environ, start_response)
+            for chunk in app_response:
+                while written_chunks:
+                    if not put_event(("body", written_chunks.pop(0))):
+                        return
+                if chunk and not put_event(("body", chunk)):
+                    return
+            while written_chunks:
+                if not put_event(("body", written_chunks.pop(0))):
+                    return
+            if not response_headers_sent:
+                put_event(("error", RuntimeError("WSGI app did not call start_response")))
+            else:
+                put_event(("end", None))
+        except Exception as ex:
+            put_event(("error", ex))
+        finally:
             if hasattr(app_response, "close"):
                 app_response.close()
 
-    def _run_app(self, environ: Dict[Text, Any], start_response: Callable[..., Any]) -> tuple[Any, Iterator[bytes], bytes | None]:
-        app_response = self.wsgi_application(environ, start_response)
-        # PEP 3333 allows start_response to be called lazily from the first body chunk, so pull until one arrives
-        body_chunks = iter(app_response)
-        for chunk in body_chunks:
-            if chunk:
-                return app_response, body_chunks, chunk
-        return app_response, body_chunks, None
+    async def _stream_queue(
+        self,
+        connection: Any,
+        stream_queue: asyncio.Queue[tuple[str, Any]],
+        declared_length: int | None,
+    ) -> None:
+        sent = 0
+        pending = bytearray()
+        while True:
+            event, value = await stream_queue.get()
+            if event == "body":
+                pending += value
+                if len(pending) >= STREAM_WRITE_BATCH_BYTES:
+                    sent += len(pending)
+                    if declared_length is not None and sent > declared_length:
+                        raise RuntimeError(f"WSGI body exceeds declared Content-Length {declared_length}")
+                    await connection.write(bytes(pending))
+                    await asyncio.sleep(0)
+                    pending.clear()
+            elif event == "end":
+                sent += len(pending)
+                if declared_length is not None and sent != declared_length:
+                    raise RuntimeError(f"WSGI body is {sent} bytes, but Content-Length declared {declared_length}")
+                if pending:
+                    await connection.write(bytes(pending))
+                    await asyncio.sleep(0)
+                return
+            elif event == "error":
+                raise value
+            else:
+                raise RuntimeError(f"Unexpected WSGI stream event {event}")
 
     async def _stream_body(self, connection: Any, body: Iterable[bytes], declared_length: int | None) -> None:
         sent = 0
@@ -186,7 +267,7 @@ class MyWSGIContainer(WSGIContainer):
         request_time = 1000.0 * request.request_time()
         assert request.method is not None
         assert request.uri is not None
-        ip = environ.get("HTTP_FORWARD_FOR", None) or request.remote_ip
+        ip = environ.get("REMOTE_ADDR") or request.remote_ip
         summary = (
             request.method  # type: ignore[operator]
             + " "
