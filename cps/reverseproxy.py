@@ -180,4 +180,4 @@ class ReverseProxied(object):
         from flask import has_request_context, request
         if not has_request_context():
             return "/"
-        return request.environ.get("SCRIPT_NAME", "/")
+        return request.environ.get("SCRIPT_NAME") or "/"
