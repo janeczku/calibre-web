@@ -1,4 +1,5 @@
 import time
+import threading
 from threading import Event
 
 from tornado import gen
@@ -55,6 +56,21 @@ class StreamingWSGITest(AsyncHTTPTestCase):
                 self.stream_continue.wait()
                 yield b"second"
             return streaming_body()
+        if path == "/blocked":
+            start_response("200 OK", [("Content-Length", "5")])
+            def blocked_body():
+                self.body_started.set()
+                self.stream_continue.wait()
+                yield b"hello"
+            return blocked_body()
+        if path == "/iter-thread":
+            start_response("200 OK", [("Content-Length", "4")])
+            test = self
+            class ThreadCheckingBody:
+                def __iter__(self):
+                    test.iterator_thread = threading.current_thread()
+                    return iter([b"iter"])
+            return ThreadCheckingBody()
         start_response("200 OK", [("Content-Length", "10")])
         return self.chunks(b"0123456789abcdef")
 
@@ -64,6 +80,8 @@ class StreamingWSGITest(AsyncHTTPTestCase):
 
     def get_app(self):
         self.stream_continue = Event()
+        self.body_started = Event()
+        self.iterator_thread = None
         return MyWSGIContainer(self.wsgi_app)
 
     def test_body_matching_declared_length_is_streamed_in_full(self):
@@ -111,6 +129,46 @@ class StreamingWSGITest(AsyncHTTPTestCase):
 
         assert response.startswith(b"HTTP/1.1 200 OK")
         assert await stream.read_bytes(11) == b"firstsecond"
+
+    @gen_test
+    async def test_headers_are_sent_before_first_body_chunk_is_pulled(self):
+        stream = await TCPClient().connect("127.0.0.1", self.get_http_port())
+        await stream.write(
+            b"GET /blocked HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n"
+        )
+        try:
+            response = await gen.with_timeout(
+                self.io_loop.time() + 1,
+                stream.read_until(b"\r\n\r\n"),
+            )
+        finally:
+            self.stream_continue.set()
+
+        assert response.startswith(b"HTTP/1.1 200 OK")
+        assert await stream.read_bytes(5) == b"hello"
+
+    @gen_test
+    async def test_head_does_not_pull_the_response_body(self):
+        stream = await TCPClient().connect("127.0.0.1", self.get_http_port())
+        await stream.write(
+            b"HEAD /blocked HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n"
+        )
+        try:
+            response = await gen.with_timeout(
+                self.io_loop.time() + 1,
+                stream.read_until(b"\r\n\r\n"),
+            )
+            assert not self.body_started.is_set()
+        finally:
+            self.stream_continue.set()
+
+        assert response.startswith(b"HTTP/1.1 200 OK")
+
+    def test_response_iterable_is_created_in_worker_thread(self):
+        response = self.fetch("/iter-thread")
+
+        assert response.body == b"iter"
+        assert self.iterator_thread is not threading.main_thread()
 
     def test_body_longer_than_declared_length_aborts_the_connection(self):
         with self.assertRaises(HTTPStreamClosedError):

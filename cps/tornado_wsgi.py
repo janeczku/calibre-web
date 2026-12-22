@@ -112,13 +112,20 @@ class MyWSGIContainer(WSGIContainer):
         headers_sent = False
         try:
             app_response = await run(self.wsgi_application, environ, start_response)
-            body = iter(app_response)
-            # PEP 3333 allows start_response to be called lazily from the first body chunk, so pull first
-            first_data, body_ended = await run(
-                _pull_body, body, written_chunks, STREAM_WRITE_BATCH_BYTES, wsgi_state
-            )
+            body: Iterator[bytes] = await run(iter, app_response)
+            body_started = False
+            first_data = b""
+            body_ended = False
+
+            # PEP 3333 allows start_response to be called lazily from the first body chunk.
+            if "status" not in wsgi_state:
+                first_data, body_ended = await run(
+                    _pull_body, body, written_chunks, STREAM_WRITE_BATCH_BYTES, wsgi_state
+                )
+                body_started = True
             if "status" not in wsgi_state:
                 raise RuntimeError("WSGI app did not call start_response")
+
             status_code_str, reason = wsgi_state["status"].split(" ", 1)
             status_code = int(status_code_str)
             headers = list(wsgi_state["headers"])
@@ -142,6 +149,10 @@ class MyWSGIContainer(WSGIContainer):
             headers_sent = True
 
             if body_allowed:
+                if not body_started:
+                    first_data, body_ended = await run(
+                        _pull_body, body, written_chunks, STREAM_WRITE_BATCH_BYTES
+                    )
                 await self._send_body(connection, run, body, written_chunks,
                                       first_data, body_ended, declared_length)
             connection.finish()
