@@ -125,8 +125,9 @@ class MyWSGIContainer(WSGIContainer):
             first_data = b""
             body_ended = False
 
-            # PEP 3333 allows start_response to be called lazily from the first body chunk.
-            if "status" not in wsgi_state:
+            # PEP 3333 allows start_response to be called lazily from the first
+            # body chunk, but a HEAD response must not pull the body to find it.
+            if "status" not in wsgi_state and request.method != "HEAD":
                 first_data, body_ended = await run(
                     _pull_body, body, written_chunks, STREAM_WRITE_BATCH_BYTES, wsgi_state
                 )

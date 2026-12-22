@@ -76,6 +76,12 @@ class StreamingWSGITest(AsyncHTTPTestCase):
             body = b"true" if environ["wsgi.multithread"] else b"false"
             start_response("200 OK", [("Content-Length", str(len(body)))])
             return iter([body])
+        if path == "/lazy-head":
+            def lazy_head_body():
+                self.body_started.set()
+                start_response("200 OK", [("Content-Length", "5")])
+                yield from ()
+            return lazy_head_body()
         start_response("200 OK", [("Content-Length", "10")])
         return self.chunks(b"0123456789abcdef")
 
@@ -183,6 +189,12 @@ class StreamingWSGITest(AsyncHTTPTestCase):
         response = self.fetch("/multithread")
 
         assert response.body == b"true"
+
+    def test_head_does_not_pull_a_lazy_response_body(self):
+        response = self.fetch("/lazy-head", method="HEAD", raise_error=False)
+
+        assert response.code == 500
+        assert not self.body_started.is_set()
 
     def test_body_longer_than_declared_length_aborts_the_connection(self):
         with self.assertRaises(HTTPStreamClosedError):
