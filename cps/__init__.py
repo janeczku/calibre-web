@@ -130,6 +130,8 @@ def create_app():
         csrf.init_app(app)
 
     cli_param.init()
+    from . import gdriveutils
+    gdriveutils.init_gdrive_database()
 
     ub.init_db(cli_param.settings_path)
     # pylint: disable=no-member

@@ -145,12 +145,11 @@ def is_gdrive_ready():
     return os.path.exists(SETTINGS_YAML) and os.path.exists(CREDENTIALS)
 
 
-engine = create_engine('sqlite:///{0}'.format(cli_param.gd_path), echo=False)
+engine = None
 Base = declarative_base()
 
-# Open session for database connection
+# Open session for database connection; bound to the engine by init_gdrive_database() at startup
 Session = sessionmaker(autoflush=False)
-Session.configure(bind=engine)
 session = scoped_session(Session)
 
 
@@ -176,12 +175,17 @@ class PermissionAdded(Base):
         return str(self.gdrive_id)
 
 
-if not os.path.exists(cli_param.gd_path):
-    try:
-        Base.metadata.create_all(engine)
-    except Exception as ex:
-        log.error("Error connect to database: {} - {}".format(cli_param.gd_path, ex))
-        raise
+def init_gdrive_database():
+    # Called at startup, after cli_param knows the database path
+    global engine
+    engine = create_engine('sqlite:///{0}'.format(cli_param.gd_path), echo=False)
+    Session.configure(bind=engine)
+    if not os.path.exists(cli_param.gd_path):
+        try:
+            Base.metadata.create_all(engine)
+        except Exception as ex:
+            log.error("Error connect to database: {} - {}".format(cli_param.gd_path, ex))
+            raise
 
 
 def getDrive(drive=None, gauth=None):
