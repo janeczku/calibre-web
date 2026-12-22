@@ -1,5 +1,6 @@
-import time
 import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 
 from tornado import gen
@@ -71,6 +72,10 @@ class StreamingWSGITest(AsyncHTTPTestCase):
                     test.iterator_thread = threading.current_thread()
                     return iter([b"iter"])
             return ThreadCheckingBody()
+        if path == "/multithread":
+            body = b"true" if environ["wsgi.multithread"] else b"false"
+            start_response("200 OK", [("Content-Length", str(len(body)))])
+            return iter([body])
         start_response("200 OK", [("Content-Length", "10")])
         return self.chunks(b"0123456789abcdef")
 
@@ -174,6 +179,11 @@ class StreamingWSGITest(AsyncHTTPTestCase):
         assert response.body == b"iter"
         assert self.iterator_thread is not threading.main_thread()
 
+    def test_environ_reports_multithreaded_worker(self):
+        response = self.fetch("/multithread")
+
+        assert response.body == b"true"
+
     def test_body_longer_than_declared_length_aborts_the_connection(self):
         with self.assertRaises(HTTPStreamClosedError):
             self.fetch("/long")
@@ -194,3 +204,22 @@ class StreamingWSGITest(AsyncHTTPTestCase):
 
         assert fast.body == b"fast"
         assert slow_response.body == b"slow"
+
+
+class CustomExecutorStreamingWSGITest(AsyncHTTPTestCase):
+    def get_app(self):
+        self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="wsgi-custom")
+        self.addCleanup(self.executor.shutdown, wait=True)
+
+        def wsgi_app(environ, start_response):
+            body = threading.current_thread().name.encode()
+            start_response("200 OK", [("Content-Length", str(len(body)))])
+            return iter([body])
+
+        return MyWSGIContainer(wsgi_app, executor=self.executor)
+
+    def test_app_runs_on_configured_executor(self):
+        response = self.fetch("/")
+
+        assert response.code == 200
+        assert response.body.decode().startswith("wsgi-custom")

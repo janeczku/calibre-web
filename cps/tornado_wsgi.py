@@ -66,6 +66,14 @@ def _pull_body(
 
 class MyWSGIContainer(WSGIContainer):
 
+    def __init__(self, wsgi_application, executor=None):
+        super().__init__(wsgi_application, executor=executor)
+        if executor is None:
+            # Use asyncio's default ThreadPoolExecutor instead of the base
+            # class's synchronous DummyExecutor so requests do not block the
+            # IOLoop and wsgi.multithread reflects the worker-thread model.
+            self.executor = None
+
     def __call__(self, request: httputil.HTTPServerRequest) -> None:
         IOLoop.current().spawn_callback(self._stream_response, request)
 
@@ -79,7 +87,7 @@ class MyWSGIContainer(WSGIContainer):
 
         async def run(func: Callable[..., Any], *args: Any) -> Any:
             # Each step is a short job in a worker thread; the event loop writes to the socket between steps
-            return await loop.run_in_executor(None, context.run, func, *args)
+            return await loop.run_in_executor(self.executor, context.run, func, *args)
 
         wsgi_state: dict[str, Any] = {}
         written_chunks: list[bytes] = []
