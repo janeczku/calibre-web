@@ -193,7 +193,6 @@ class ConfigSQL(object):
 
     def init_config(self, session, secret_key, cli):
         self._session = session
-        self._settings = None
         self.db_configured = None
         self.config_calibre_dir = None
         self._fernet = Fernet(secret_key)
@@ -226,10 +225,8 @@ class ConfigSQL(object):
             self.save()
 
     def _read_from_storage(self):
-        if self._settings is None:
-            log.debug("_ConfigSQL._read_from_storage")
-            self._settings = self._session.query(_Settings).first()
-        return self._settings
+        # Query each time: the row must belong to the current thread's session
+        return self._session.query(_Settings).first()
 
     def get_config_certfile(self):
         if self.cli.certfilepath:
@@ -425,13 +422,21 @@ class ConfigSQL(object):
         return self.config_calibre_split_dir if self.config_calibre_split else self.config_calibre_dir
 
     def store_calibre_uuid(self, calibre_db, Library_table):
+        from flask import has_app_context
         from . import app
+
+        def store_uuid():
+            calibre_uuid = calibre_db.session.query(Library_table).one_or_none()
+            if self.config_calibre_uuid != calibre_uuid.uuid:
+                self.config_calibre_uuid = calibre_uuid.uuid
+                self.save()
+
         try:
-            with app.app_context():
-                calibre_uuid = calibre_db.session.query(Library_table).one_or_none()
-                if self.config_calibre_uuid != calibre_uuid.uuid:
-                    self.config_calibre_uuid = calibre_uuid.uuid
-                    self.save()
+            if has_app_context():
+                store_uuid()
+            else:
+                with app.app_context():
+                    store_uuid()
         except AttributeError:
             pass
 

@@ -125,6 +125,13 @@ class ScriptNameSessionInterface(SecureCookieSessionInterface):
 
 
 def create_app():
+    @app.teardown_appcontext
+    def remove_db_session(_exception=None):
+        if ub.session:
+            ub.session.remove()
+        from . import gdriveutils
+        gdriveutils.session.remove()
+
     app.session_interface = ScriptNameSessionInterface()
     if csrf:
         csrf.init_app(app)

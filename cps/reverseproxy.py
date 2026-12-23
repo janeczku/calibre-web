@@ -82,8 +82,6 @@ class ReverseProxied(object):
     def __init__(self, application,
                  script_name=None, scheme=None, forwarded_host=None, port=None):
         self.app = application
-        self.proxied = False
-        self.script_name = "/"
 
         self.env_script = script_name or os.getenv('PROXY_SCRIPT_NAME', '')
         self.env_scheme = scheme or os.getenv('PROXY_SCHEME', '')
@@ -140,14 +138,11 @@ class ReverseProxied(object):
                 else:
                     environ["REMOTE_ADDR"] = client_address
 
-        self.proxied = False
-        self.script_name = "/"
-
         script_name = environ.get('HTTP_X_SCRIPT_NAME', self.env_script)
+        proxied = False
         if script_name:
-            self.proxied = True
+            proxied = True
             environ['SCRIPT_NAME'] = script_name
-            self.script_name = script_name
             path_info = environ.get('PATH_INFO', '')
             if path_info and path_info.startswith(script_name):
                 environ['PATH_INFO'] = path_info[len(script_name):]
@@ -167,10 +162,22 @@ class ReverseProxied(object):
         if host:
             environ['HTTP_HOST'] = host
         if host_from_proxy_or_env or (self.env_port and host):
-            self.proxied = True
+            proxied = True
+
+        environ["CW_IS_PROXIED"] = proxied
 
         return self.app(environ, start_response)
 
     @property
     def is_proxied(self):
-        return self.proxied
+        from flask import has_request_context, request
+        if not has_request_context():
+            return False
+        return request.environ.get("CW_IS_PROXIED", False)
+
+    @property
+    def script_name(self):
+        from flask import has_request_context, request
+        if not has_request_context():
+            return "/"
+        return request.environ.get("SCRIPT_NAME") or "/"

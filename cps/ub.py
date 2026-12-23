@@ -709,7 +709,7 @@ def init_db(app_db_path):
 
     Session = scoped_session(sessionmaker())
     Session.configure(bind=engine)
-    session = Session()
+    session = Session
 
     if os.path.exists(app_db_path):
         Base.metadata.create_all(engine)
