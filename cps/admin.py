@@ -74,6 +74,8 @@ feature_support = {
     'gdrive': gdrive_support
 }
 
+CALIBREDB_TIMEOUT = -2
+
 try:
     import rarfile  # pylint: disable=unused-import
 
@@ -152,7 +154,8 @@ def _run_calibredb(command, quotes, env, timeout=120):
     except subprocess.TimeoutExpired:
         process.kill()
         process.communicate()
-        return -1, "", _("calibredb did not finish within %(seconds)s seconds.", seconds=timeout)
+        return CALIBREDB_TIMEOUT, "", _("calibredb did not finish within %(seconds)s seconds.",
+                                        seconds=timeout)
     if process.returncode != 0:
         log.error("calibredb failed: %s", (error or output).strip())
     return process.returncode, output, error
@@ -167,11 +170,24 @@ def _calibredb_error_message(error, output, default):
     return message
 
 
+def _forget_custom_property(column_id):
+    calibre_db.remove_db_cc_class(column_id)
+    sidebar_settings = config.config_custom_sidebar_columns or {}
+    if str(column_id) in sidebar_settings:
+        sidebar_settings = dict(sidebar_settings)
+        sidebar_settings.pop(str(column_id), None)
+        config.config_custom_sidebar_columns = sidebar_settings
+        config.save()
+
+
 def _custom_property_rows():
     sidebar_settings = config.config_custom_sidebar_columns or {}
     visible_ids = {column.id for column in
                    calibre_db.get_cc_columns(config, filter_config_custom_read=True)}
-    columns = sorted(calibre_db.get_all_cc_columns(include_exceptions=True), key=lambda column: column.id)
+    columns = sorted((column for column in
+                      calibre_db.get_all_cc_columns(include_exceptions=True)
+                      if not getattr(column, 'mark_for_delete', False)),
+                     key=lambda column: column.id)
     rows = []
     for column in columns:
         browseable = column.id in visible_ids and db.is_browseable_cc_column(column)
@@ -426,10 +442,6 @@ def custom_properties():
 @user_login_required
 @admin_required
 def custom_property_delete(label):
-    if not re.match(r'^[a-z][a-z0-9_]*$', label):
-        flash(_("Invalid custom property label."), category="error")
-        return redirect(url_for('admin.custom_properties'))
-
     column = next((column for column in calibre_db.get_all_cc_columns(include_exceptions=True)
                    if column.label == label), None)
     if not column:
@@ -459,17 +471,26 @@ def custom_property_delete(label):
     command = [calibredb_binary, 'remove_custom_column', '--force', '--with-library', library_path, label]
 
     returncode, output, error = _run_calibredb(command, [0, 4], my_env)
+    if returncode == CALIBREDB_TIMEOUT:
+        calibre_db.reconnect_db(config, ub.app_DB_path)
+        remaining_column = next(
+            (current_column for current_column in
+             calibre_db.get_all_cc_columns(include_exceptions=True, include_marked=True)
+             if current_column.id == column_id),
+            None)
+        if remaining_column is None or remaining_column.mark_for_delete:
+            _forget_custom_property(column_id)
+            if remaining_column is None:
+                flash(_("Custom property deleted successfully."), category="success")
+            else:
+                flash(_("Custom property is marked for deletion and will disappear after Calibre finishes."),
+                      category="warning")
+            return redirect(url_for('admin.custom_properties'))
     if returncode != 0:
         flash(_calibredb_error_message(error, output, _("Failed to delete the custom property.")), category="error")
         return redirect(url_for('admin.custom_properties'))
 
-    calibre_db.remove_db_cc_class(column_id)
-    sidebar_settings = config.config_custom_sidebar_columns or {}
-    if str(column_id) in sidebar_settings:
-        sidebar_settings = dict(sidebar_settings)
-        sidebar_settings.pop(str(column_id), None)
-        config.config_custom_sidebar_columns = sidebar_settings
-        config.save()
+    _forget_custom_property(column_id)
     calibre_db.reconnect_db(config, ub.app_DB_path)
     flash(_("Custom property deleted successfully."), category="success")
     return redirect(url_for('admin.custom_properties'))
@@ -751,7 +772,10 @@ def edit_list_user(param):
                 if 'value[]' in vals:
                     setattr(user, param, prepare_tags(user, vals['action'][0], param, vals['value[]']))
                 else:
-                    setattr(user, param, strip_whitespaces(vals['value']))
+                    value = strip_whitespaces(vals['value'])
+                    if param in ('allowed_column_value', 'denied_column_value') and ',' in value:
+                        raise Exception(_("Custom column values cannot contain commas."))
+                    setattr(user, param, value)
             else:
                 vals['value'] = strip_whitespaces(vals['value'])
                 if param == 'name':
@@ -1004,6 +1028,8 @@ def list_domain(allow):
 @admin_required
 def edit_restriction(res_type, user_id):
     element = request.form.to_dict()
+    if res_type in (1, 3) and ',' in element.get('Element', ''):
+        return _("Custom column values cannot contain commas."), 400
     if element['id'].startswith('a'):
         if res_type == 0:  # Tags as template
             elementlist = config.list_allowed_tags()
@@ -1102,8 +1128,6 @@ def add_restriction(res_type, user_id):
             config.save()
         elif 'submit_deny' in element:
             config.config_denied_column_value = restriction_addition(add_elements, config.list_denied_column_values)
-            config.config_allowed_column_value = ','.join(
-                value for value in config.list_allowed_column_values() if value not in add_elements)
             config.save()
     if res_type == 2:  # Tags per user
         if isinstance(user_id, int):
@@ -1129,8 +1153,6 @@ def add_restriction(res_type, user_id):
                                                                                 usr.list_allowed_column_values()))
         elif 'submit_deny' in element:
             usr.denied_column_value = restriction_addition(add_elements, usr.list_denied_column_values)
-            usr.allowed_column_value = ','.join(
-                value for value in usr.list_allowed_column_values() if value not in add_elements)
             ub.session_commit("Changed denied columns of user {} to {}".format(usr.name,
                                                                                usr.list_denied_column_values()))
     return ""
@@ -1371,6 +1393,8 @@ def prepare_tags(user, action, tags_name, id_list):
             raise Exception(_("Custom Column No.%(column)d does not exist in calibre database",
                     column=config.config_restricted_column))
         new_tags_list = [x.value for x in tags]
+        if any(',' in value for value in new_tags_list):
+            raise Exception(_("Custom column values cannot contain commas."))
     saved_tags_list = user.__dict__[tags_name].split(",") if len(user.__dict__[tags_name]) else []
     if action == "remove":
         saved_tags_list = [x for x in saved_tags_list if x not in new_tags_list]

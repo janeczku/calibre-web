@@ -794,7 +794,10 @@ def custom_property_books(column_id, book_id, page):
                 val = parse_custom_column_value(column, book_id)
             except (TypeError, ValueError):
                 abort(404)
-            filter_expr = relation.any(db.cc_classes[column_id].value == val)
+            if column.datatype == 'datetime':
+                filter_expr = relation.any(func.datetime(db.cc_classes[column_id].value) == func.datetime(val))
+            else:
+                filter_expr = relation.any(db.cc_classes[column_id].value == val)
 
         entries, random, pagination = calibre_db.fill_indexpage(page, 0,
                                                                 db.Books,

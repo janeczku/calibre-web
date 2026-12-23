@@ -477,7 +477,7 @@ def edit_book_param(param, vals, multi=False):
             elif param.startswith("custom_column_"):
                 new_val = dict()
                 new_val[param] = vals['value']
-                edit_single_cc_data(book.id, book, param[14:], new_val)
+                edit_single_cc_data(book.id, book, int(param[14:]), new_val)
                 # ToDo: Very hacky find better solution
                 if vals['value'] in ["True", "False"]:
                     ret = {}

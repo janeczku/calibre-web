@@ -1264,10 +1264,8 @@ def parse_custom_column_value(column, value):
         return number
     if column.datatype == 'datetime':
         text = str(value).strip()
-        for date_format in ("%Y-%m-%d %H:%M:%S.%f", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
-            try:
-                return datetime.strptime(text, date_format)
-            except ValueError:
-                continue
-        raise ValueError("Invalid datetime custom column value: {!r}".format(value))
+        try:
+            return datetime.fromisoformat(text)
+        except ValueError as ex:
+            raise ValueError("Invalid datetime custom column value: {!r}".format(value)) from ex
     return value

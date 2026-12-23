@@ -656,13 +656,12 @@ class CalibreDB:
 
     @classmethod
     def remove_db_cc_class(cls, column_id):
-        """Forget a custom column that was removed from the Calibre database.
-
-        SQLAlchemy cannot unmap a single relationship, so the attributes that were
-        added to Books stay in place. Every lookup goes through cc_classes, which is
-        what makes the column unavailable to the browse/edit/OPDS code.
-        """
+        """Forget a custom column that was removed from the Calibre database."""
         cc_classes.pop(column_id, None)
+        for table_name in (f"custom_column_{column_id}", f"books_custom_column_{column_id}_link"):
+            table = Base.metadata.tables.get(table_name)
+            if table is not None:
+                Base.metadata.remove(table)
 
     @classmethod
     def check_valid_db(cls, config_calibre_dir, app_db_path, config_calibre_uuid):
@@ -1100,20 +1099,30 @@ class CalibreDB:
 
         return base_query.filter(or_(*filter_expression))
 
-    def get_all_cc_columns(self, include_exceptions=False):
-        """Return custom columns, or [] when metadata.db has no custom_columns table.
+    def get_all_cc_columns(self, include_exceptions=False, include_marked=False):
+        """Return active custom columns, or [] when metadata.db has no custom_columns table.
 
         ``include_exceptions`` also returns composite/series columns, which Calibre-Web
         does not otherwise support but which the admin page still manages.
         """
         try:
             query = self.session.query(CustomColumns)
+            filters = []
             if not include_exceptions:
-                query = query.filter(CustomColumns.datatype.notin_(cc_exceptions))
+                filters.append(CustomColumns.datatype.notin_(cc_exceptions))
+            if not include_marked:
+                filters.append(CustomColumns.mark_for_delete == 0)
+            if filters:
+                query = query.filter(*filters)
             return query.all()
-        except (OperationalError, InvalidRequestError) as ex:
-            log.warning("Unable to load custom columns: %s", ex)
-            return []
+        except OperationalError as ex:
+            if "no such table" in str(ex).lower():
+                log.warning("Unable to load custom columns: %s", ex)
+                return []
+            log.error_or_exception(ex)
+            raise
+        except InvalidRequestError:
+            raise
 
     def get_cc_columns(self, config, filter_config_custom_read=False):
         tmp_cc = self.get_all_cc_columns()
@@ -1143,6 +1152,8 @@ class CalibreDB:
         sidebar_settings = getattr(config, "config_custom_sidebar_columns", None) or {}
         browseable = []
         for col in self.get_cc_columns(config, filter_config_custom_read=True):
+            if getattr(col, 'mark_for_delete', False):
+                continue
             if not is_browseable_cc_column(col):
                 continue
             str_id = str(col.id)

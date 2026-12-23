@@ -60,6 +60,20 @@ def test_get_cc_columns_returns_empty_list_when_custom_columns_table_is_missing(
         assert calibre_db.get_browseable_cc_columns(config) == []
 
 
+def test_get_all_cc_columns_reraises_non_missing_table_errors():
+    calibre_db = CalibreDB()
+    mock_session = Mock()
+    mock_session.query.return_value.filter.return_value.all.side_effect = OperationalError(
+        "SELECT * FROM custom_columns",
+        {},
+        Exception("database is locked"),
+    )
+    with Flask(__name__).app_context():
+        calibre_db.connect = Mock(return_value=mock_session)
+        with pytest.raises(OperationalError, match="database is locked"):
+            calibre_db.get_all_cc_columns()
+
+
 def test_get_browseable_cc_columns_skips_datatypes_without_url_safe_values(monkeypatch):
     monkeypatch.setattr(cps_db, 'cc_classes', {1: object(), 2: object(), 3: object()})
     calibre_db = CalibreDB()
@@ -85,9 +99,16 @@ def test_get_browseable_cc_columns_uses_sidebar_settings(monkeypatch):
 
 
 def test_remove_db_cc_class(monkeypatch):
+    from sqlalchemy import Table
+
+    for table_name in ("custom_column_7", "books_custom_column_7_link"):
+        if table_name not in Base.metadata.tables:
+            Table(table_name, Base.metadata, Column("id", Integer, primary_key=True))
     monkeypatch.setattr(cps_db, 'cc_classes', {7: object()})
     CalibreDB.remove_db_cc_class(7)
     assert 7 not in cps_db.cc_classes
+    assert "custom_column_7" not in Base.metadata.tables
+    assert "books_custom_column_7_link" not in Base.metadata.tables
 
 
 def test_alchemy_encoder_skips_deleted_custom_columns(monkeypatch):
@@ -125,6 +146,9 @@ def test_parse_custom_column_value(monkeypatch):
         datetime.datetime(2021, 1, 2, 3, 4, 5, 123456)
     assert parse_custom_column_value(SimpleNamespace(datatype='datetime'),
                                      '2021-01-02') == datetime.datetime(2021, 1, 2)
+    assert parse_custom_column_value(SimpleNamespace(datatype='datetime'),
+                                     '2021-01-02T03:04:05+00:00') == \
+        datetime.datetime(2021, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc)
     assert parse_custom_column_value(SimpleNamespace(datatype='text'), 'abc') == 'abc'
     with pytest.raises(ValueError):
         parse_custom_column_value(SimpleNamespace(datatype='int'), 'abc')
@@ -134,7 +158,7 @@ def test_parse_custom_column_value(monkeypatch):
         parse_custom_column_value(SimpleNamespace(datatype='float'), 'inf')
 
 
-def test_add_restriction_keeps_custom_column_allow_and_deny_lists_separate(monkeypatch):
+def test_add_restriction_keeps_denied_values_in_the_allow_list(monkeypatch):
     from cps import cli_param
     monkeypatch.setattr(cli_param, 'gd_path', ':memory:')
     from cps import admin
@@ -183,8 +207,42 @@ def test_add_restriction_keeps_custom_column_allow_and_deny_lists_separate(monke
             '/ajax/addrestriction/1', method='POST',
             data={'submit_deny': '', 'add_element': 'new_allowed'}):
         add_restriction(1, 0)
-    assert config.config_allowed_column_value == 'existing_allowed'
+    assert config.config_allowed_column_value == 'existing_allowed,new_allowed'
     assert config.config_denied_column_value == 'existing_denied,new_denied,new_allowed'
+
+
+def test_edit_restriction_rejects_custom_column_commas(monkeypatch):
+    from cps import cli_param
+    monkeypatch.setattr(cli_param, 'gd_path', ':memory:')
+    from cps import admin
+    monkeypatch.setattr(admin, '_', lambda message, **kwargs: message)
+
+    edit_restriction = _unwrap(admin.edit_restriction)
+    with Flask(__name__).test_request_context(
+            '/ajax/editrestriction/1', method='POST',
+            data={'id': 'a0', 'Element': 'has,comma'}):
+        response = edit_restriction(1, 0)
+
+    assert response[1] == 400
+
+
+def test_prepare_tags_rejects_custom_column_commas(monkeypatch):
+    from cps import cli_param
+    monkeypatch.setattr(cli_param, 'gd_path', ':memory:')
+    from cps import admin
+    monkeypatch.setattr(admin, '_', lambda message, **kwargs: message)
+
+    query = Mock()
+    query.filter.return_value.all.return_value = [SimpleNamespace(value='has,comma')]
+    cc_class = SimpleNamespace(id=SimpleNamespace(in_=Mock(return_value='ids')))
+    monkeypatch.setattr(admin, 'config', SimpleNamespace(config_restricted_column=1))
+    monkeypatch.setattr(admin.db, 'cc_classes', {1: cc_class})
+    monkeypatch.setattr(admin, 'calibre_db', SimpleNamespace(
+        session=SimpleNamespace(query=Mock(return_value=query))))
+
+    with pytest.raises(Exception, match="cannot contain commas"):
+        admin.prepare_tags(SimpleNamespace(allowed_column_value=''), 'add',
+                           'allowed_column_value', ['1'])
 
 
 def test_calibredb_error_message_strips_traceback(monkeypatch):
