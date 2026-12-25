@@ -133,6 +133,7 @@
             {{ detail_row(_('Reverse Proxy Shared Secret Header Name'), config.config_reverse_proxy_login_secret_header_name, 'col-6 col-md-7', 'col-6 col-md-5') }}
             {{ detail_row(_('Reverse Proxy Shared Secret Header'), display_bool_setting(config.config_reverse_proxy_use_shared_secret), 'col-6 col-md-7', 'col-6 col-md-5') }}
             {{ detail_row(_('Reverse Proxy Shared Secret Configured'), display_bool_setting(config.config_reverse_proxy_login_header_secret_e), 'col-6 col-md-7', 'col-6 col-md-5') }}
+            {{ detail_row(_('Cloudflare Access Team Domain'), config.config_reverse_proxy_access_team_domain or '', 'col-6 col-md-7', 'col-6 col-md-5 text-break') }}
             {% endif %}
           </div>
         </div>
