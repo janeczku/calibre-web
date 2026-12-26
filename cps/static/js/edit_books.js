@@ -58,6 +58,8 @@ $(".datepicker").datepicker({
         $(this).next('input')
             .val(pubDate.toLocaleDateString(language.replaceAll("_","-")))
             .removeClass("d-none");
+    } else {
+        $(this).next('input').val("").addClass("d-none");
     }
 }).trigger("change");
 

@@ -51,7 +51,7 @@ $(function () {
             $(".cover img").attr("src", book.cover);
             $("#cover_url").val(book.cover);
         }
-        $("#pubdate").val(book.publishedDate);
+        $("#pubdate").val(book.publishedDate).datepicker("update").trigger("change");
         $("#publisher").val(book.publisher);
         if (typeof book.series !== "undefined") {
             $("#series").val(book.series);
