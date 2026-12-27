@@ -1355,8 +1355,10 @@ def edit_book_languages(languages, book, upload_mode=False, invalid=None):
             # If the language of the file is excluded from the users view, it's not imported, to allow the user to view
             # the book it's language is set to the filter language
             if input_l[0] != current_user.filter_language() and current_user.filter_language() != "all":
-                input_l[0] = calibre_db.session.query(db.Languages). \
-                    filter(db.Languages.lang_code == current_user.filter_language()).first().lang_code
+                shown = calibre_db.session.query(db.Languages). \
+                    filter(db.Languages.lang_code == current_user.filter_language()).first()
+                input_l = [shown.lang_code] if shown else isoLanguages.get_valid_language_codes_from_code(
+                    get_locale(), [current_user.filter_language()]) or input_l
         # Remove duplicates from normalized langcodes
         input_l = helper.uniq(input_l)
         return modify_database_object(input_l, book.languages, db.Languages, calibre_db.session, 'languages')
