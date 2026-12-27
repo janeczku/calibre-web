@@ -375,13 +375,15 @@ class ConfigSQL(object):
         
         from . import cli_param
         if os.environ.get('FLASK_DEBUG'):
-            logfile = logger.setup(logger.LOG_TO_STDOUT, logger.logging.DEBUG)
+            requested = logger.LOG_TO_STDOUT
+            logfile = logger.setup(requested, logger.logging.DEBUG)
         else:
             # pylint: disable=access-member-before-definition
-            logfile = logger.setup(cli_param.logpath or self.config_logfile, self.config_log_level)
-        if logfile != os.path.abspath(self.config_logfile):
-            if logfile != os.path.abspath(cli_param.logpath):
-                log.warning("Log path %s not valid, falling back to default", self.config_logfile)
+            requested = cli_param.logpath or self.config_logfile
+            logfile = logger.setup(requested, self.config_log_level)
+        if logfile != logger.get_config_logfile(requested):
+            log.warning("Log path %s not valid, falling back to default", requested)
+        if logfile != self.config_logfile:
             self.config_logfile = logfile
             s.config_logfile = logfile
             self._session.merge(s)

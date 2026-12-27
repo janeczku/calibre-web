@@ -113,6 +113,13 @@ def get_logfile(log_file):
     return _absolute_log_file(log_file, DEFAULT_LOG_FILE)
 
 
+def get_config_logfile(log_file):
+    """What setup() returns when log_file is usable; "" means the default log file."""
+    if log_file not in (LOG_TO_STDERR, LOG_TO_STDOUT):
+        log_file = _absolute_log_file(log_file, DEFAULT_LOG_FILE)
+    return "" if log_file == DEFAULT_LOG_FILE else log_file
+
+
 def get_accesslogfile(log_file):
     return _absolute_log_file(log_file, DEFAULT_ACCESS_LOG)
 
