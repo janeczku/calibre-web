@@ -206,7 +206,7 @@ def pdf_meta(tmp_file_path, original_file_name, original_file_extension, no_cove
         tags = ""
 
     if doc_info:
-        if author == '':
+        if author in ('', 'Unknown'):
             author = ' & '.join(split_authors([doc_info.author])) if doc_info.author else 'Unknown'
         if title == '':
             title = doc_info.title if doc_info.title else original_file_name
