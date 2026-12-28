@@ -532,7 +532,8 @@ class AlchemyEncoder(json.JSONEncoder):
                 if field == 'books':
                     continue
                 custom_column = re.match(r'^custom_column_(\d+)$', field)
-                if custom_column and int(custom_column.group(1)) not in cc_classes:
+                column_id = int(custom_column.group(1)) if custom_column else None
+                if custom_column and column_id not in cc_classes:
                     # The column was deleted from metadata.db. Its relationship is still
                     # mapped on Books, so reading it would query a table that is gone.
                     continue
@@ -543,9 +544,14 @@ class AlchemyEncoder(json.JSONEncoder):
                     elif isinstance(data, InstrumentedList):
                         el = list()
                         # ele = None
+                        rating_column = column_id is not None and \
+                            getattr(cc_classes.get(column_id), 'datatype', None) == 'rating'
                         for ele in data:
                             if hasattr(ele, 'value'):       # converter for custom_column values
-                                el.append(str(ele.value))
+                                if rating_column:
+                                    el.append('%.1f' % (ele.value / 2))
+                                else:
+                                    el.append(str(ele.value))
                             elif ele.get:
                                 el.append(str(ele.get()))
                             else:
@@ -633,6 +639,7 @@ class CalibreDB:
                 if row.datatype in ['float', 'int', 'bool', 'datetime', 'comments']:
                     ccdict['book'] = Column(Integer, ForeignKey('books.id'))
                 cc_classes[row.id] = type(str('custom_column_' + str(row.id)), (Base,), ccdict)
+                cc_classes[row.id].datatype = row.datatype
 
         for cc_id in cc_ids:
             if cc_id[1] in ['bool', 'int', 'float', 'datetime', 'comments']:

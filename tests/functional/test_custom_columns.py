@@ -8,6 +8,7 @@ import pytest
 from flask import Flask
 from sqlalchemy import Column, Integer
 from sqlalchemy.exc import OperationalError
+from sqlalchemy.orm.collections import InstrumentedList
 
 from cps import db as cps_db
 from cps.db import AlchemyEncoder, Base, CalibreDB
@@ -29,6 +30,15 @@ class BookWithRegisteredCustomColumn(Base):
     @property
     def custom_column_1(self):
         return 'value'
+
+
+class BookWithCustomRatingColumn(Base):
+    __tablename__ = 'book_with_custom_rating_column'
+    id = Column(Integer, primary_key=True)
+
+    @property
+    def custom_column_1(self):
+        return InstrumentedList([SimpleNamespace(value=9)])
 
 
 def _column(column_id, datatype, normalized=True):
@@ -122,6 +132,12 @@ def test_alchemy_encoder_keeps_registered_custom_columns(monkeypatch):
     monkeypatch.setattr(cps_db, 'cc_classes', {1: object()})
     encoded = json.loads(json.dumps(BookWithRegisteredCustomColumn(id=2), cls=AlchemyEncoder))
     assert encoded['custom_column_1'] == 'value'
+
+
+def test_alchemy_encoder_formats_custom_rating_values_as_stars(monkeypatch):
+    monkeypatch.setattr(cps_db, 'cc_classes', {1: SimpleNamespace(datatype='rating')})
+    encoded = json.loads(json.dumps(BookWithCustomRatingColumn(id=2), cls=AlchemyEncoder))
+    assert encoded['custom_column_1'] == '4.5'
 
 
 def test_parse_custom_column_value(monkeypatch):
