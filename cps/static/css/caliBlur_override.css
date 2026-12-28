@@ -230,7 +230,8 @@ body.blur .datepicker table tr td span.active:hover {
 }
 
 body.admin .table,
-body.book_table .table {
+body.book_table .table,
+body.customproperties .table {
   --bs-table-color: hsla(0, 0%, 100%, .65);
   --bs-table-bg: transparent;
   --bs-table-striped-color: hsla(0, 0%, 100%, .65);
