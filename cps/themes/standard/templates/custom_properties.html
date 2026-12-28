@@ -3,11 +3,11 @@
 <div class="discover">
   <h1 class="{{page}}">{{title}}</h1>
   <div class="col-md-10 col-lg-8">
-    <div class="alert alert-info" role="alert">
+    <p class="form-text">
       <strong>{{_('Custom Properties')}}</strong>
       {{_('Custom properties are library-specific fields backed by Calibre custom columns. Use them for metadata such as participants, location, production notes, or other local classifications.')}}
       {{_('Sidebar visibility follows the Categories section, and new properties may require a restart when Calibre-Web runs multiple worker processes.')}}
-    </div>
+    </p>
 
     <h3>{{_('Existing Properties')}}</h3>
     {% if custom_columns %}
