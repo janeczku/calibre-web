@@ -196,9 +196,9 @@
             {% if entry.publishers|length > 0 %}
                 <div class="publishers">
                     <p>
-				      <span>{{ _('Publisher') }}:
-				          <a href="{{ url_for('web.books_list', data='publisher', sort_param='stored', book_id=entry.publishers[0].id ) }}">{{ entry.publishers[0].name }}</a>
-				      </span>
+        				      <span>{{ _('Publisher') }}:
+        				          <a href="{{ url_for('web.books_list', data='publisher', sort_param='stored', book_id=entry.publishers[0].id ) }}">{{ entry.publishers[0].name }}</a>
+        				      </span>
                     </p>
                 </div>
             {% endif %}
@@ -209,47 +209,70 @@
                 </div>
             {% endif %}
             {% if cc|length > 0 %}
-
-
+                {% set custom = namespace(has_values=false) %}
                 {% for c in cc %}
-                    {% if entry['custom_column_' ~ c.id]|length > 0 %}
-                        <div class="real_custom_columns">
-                            {{ c.name }}:
-                            {% for column in entry['custom_column_' ~ c.id] %}
-                                {% if c.datatype == 'rating' %}
-                                    {{ (column.value / 2)|formatfloat }}
-                                {% else %}
-                                    {% if c.datatype == 'bool' %}
-                                        {% if column.value == true %}
-                                            <span class="bi bi-check-lg"></span>
-                                        {% else %}
-                                            <span class="bi bi-x-lg"></span>
-                                        {% endif %}
-                                    {% else %}
-                                        {% if c.datatype == 'float' %}
-                                            {{ column.value|formatfloat(2) }}
-                                        {% elif c.datatype == 'datetime' %}
-                                            {{ column.value|formatdate }}
-                                        {% elif c.datatype == 'comments' %}
-                                            {{ column.value|clean_string|safe }}
-                                        {% elif c.datatype == 'series' %}
-                                            {{ '%s [%s]' % (column.value, column.extra|formatfloat(2)) }}
-                                        {% elif c.datatype == 'text' %}
-                                            {{ column.value.strip() }}{% if not loop.last %}, {% endif %}
-                                        {% else %}
-                                            {{ column.value }}
-                                        {% endif %}
-                                    {% endif %}
-                                {% endif %}
-                            {% endfor %}
-
-                        </div>
+                    {% if entry['custom_column_' ~ c.id]|length > 0 and c.datatype != 'bool' %}
+                        {% set custom.has_values = true %}
                     {% endif %}
                 {% endfor %}
+                {% if custom.has_values %}
+                    <div class="real_custom_columns">
+                        <h4>{{_('Custom Properties')}}</h4>
+                        {% for c in cc %}
+                            {% if entry['custom_column_' ~ c.id]|length > 0 and c.datatype != 'bool' %}
+                                <div class="real_custom_columns">
+                                    {{ c.name }}:
+                                    {% for column in entry['custom_column_' ~ c.id] %}
+                                        {% if c.datatype == 'rating' %}
+                                            {{ column.value|rating_stars }}
+                                        {% else %}
+                                            {% if c.datatype == 'float' %}
+                                                {{ column.value|formatfloat(2) }}
+                                            {% elif c.datatype == 'datetime' %}
+                                                {{ column.value|formatdate }}
+                                            {% elif c.datatype == 'comments' %}
+                                                {{ column.value|clean_string|safe }}
+                                            {% elif c.datatype == 'series' %}
+                                                {{ '%s [%s]' % (column.value, column.extra|formatfloat(2)) }}
+                                            {% elif c.datatype == 'text' %}
+                                                {{ column.value.strip() }}{% if not loop.last %}, {% endif %}
+                                            {% else %}
+                                                {{ column.value }}
+                                            {% endif %}
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
             {% endif %}
-            {% if not current_user.is_anonymous %}
-
-                <div class="custom_columns">
+            <div class="custom_columns">
+                    {% if cc|length > 0 %}
+                        {% for c in cc %}
+                            {% if c.datatype == 'bool' %}
+                                <p>
+                                {% if current_user.role_edit() %}
+                                    <form id="toggle_cc_{{ c.id }}" action="{{ url_for('edit-book.toggle_cc', book_id=entry.id, column_id=c.id) }}" method="POST">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <label class="block-label">
+                                            <input class="toggle_cc_cb" type="checkbox"
+                                                   {% if entry['custom_column_' ~ c.id]|length > 0 and entry['custom_column_' ~ c.id][0].value == true %}checked{% endif %}>
+                                            <span>{{ c.name }}</span>
+                                        </label>
+                                    </form>
+                                {% else %}
+                                    <label class="block-label">
+                                        <input type="checkbox" disabled="disabled"
+                                               {% if entry['custom_column_' ~ c.id]|length > 0 and entry['custom_column_' ~ c.id][0].value == true %}checked{% endif %}>
+                                        <span>{{ c.name }}</span>
+                                    </label>
+                                {% endif %}
+                                </p>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                {% if not current_user.is_anonymous %}
                     <form id="have_read_form" action="{{ url_for('web.toggle_read', book_id=entry.id) }}"
                           method="POST">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -270,8 +293,8 @@
                             </label>
                         </form>
                     {% endif %}
-                </div>
-            {% endif %}
+                {% endif %}
+            </div>
 
 
             {% if entry.comments|length > 0 and entry.comments[0].text|length > 0 %}
@@ -320,9 +343,9 @@
                                                class="btn btn-sm btn-outline-secondary" role="button"
                                                data-shelf-action="remove"
                                             >
-								              <span {% if not shelf.is_public or current_user.role_edit_shelfs() %}
-								                  class="bi bi-x-lg"
-								              {% endif %}></span> {{ shelf.name }}{% if shelf.is_public == 1 %} {{ _('(Public)') }}{% endif %}
+        								              <span {% if not shelf.is_public or current_user.role_edit_shelfs() %}
+        								                  class="bi bi-x-lg"
+        								              {% endif %}></span> {{ shelf.name }}{% if shelf.is_public == 1 %} {{ _('(Public)') }}{% endif %}
                                             </a>
                                         {% endif %}
                                     {% endfor %}
@@ -358,7 +381,7 @@
                    </div>
                 {% endif %}
         </div>
-    </div>
+            </div>
 </div>
 </div>
 {% endblock %}

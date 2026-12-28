@@ -112,7 +112,7 @@
             <input class="form-check-input" type="checkbox" name="Show_detail_random" id="Show_detail_random" {% if content.show_detail_random() %}checked{% endif %}>
             <label class="form-check-label" for="Show_detail_random">{{_('Show Random Books in Detail View')}}</label>
           </div>
-        </div>
+          </div>
         <div class="col-12 col-md-6">
           {% if current_user and current_user.role_admin() and not profile %}
           {% if not content.role_anonymous() %}

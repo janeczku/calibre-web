@@ -23,6 +23,12 @@ if ($(".tiny_editor").length) {
     });
 }
 
+$("#book_edit_frm").on("submit", function () {
+    if (typeof tinymce !== "undefined") {
+        tinymce.triggerSave();
+    }
+});
+
 $(function () {
     if (typeof TomSelect === "undefined") {
         return;

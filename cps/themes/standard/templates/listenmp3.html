@@ -125,7 +125,7 @@
             {{ c.name }}:
             {% for column in entry['custom_column_' ~ c.id] %}
               {% if c.datatype == 'rating' %}
-                {{ (column.value / 2)|formatfloat }}
+                {{ column.value|rating_stars }}
               {% else %}
                 {% if c.datatype == 'bool' %}
                   {% if column.value == true %}

@@ -67,21 +67,28 @@
   <h2 class="{{title}}">{{title}}</h2>
    {% if page != 'discover' %}
     <div class="filterheader caliblur-filterheader d-none d-md-block">
+      {% macro sort_url(sort_param) %}
+        {%- if page.startswith('custom_column_') -%}
+          {{ url_for('web.custom_property_books', column_id=page.replace('custom_column_', ''), book_id=id, sort_param=sort_param) }}
+        {%- else -%}
+          {{ url_for('web.books_list', data=page, book_id=id, sort_param=sort_param) }}
+        {%- endif -%}
+      {% endmacro %}
     {% if page == 'hot' %}
-      <a data-bs-toggle="tooltip" title="{{_('Sort ascending according to download count')}}" id="hot_asc" class="btn btn-primary{% if order == "hotasc" %} active{% endif%}" href="{{url_for('web.books_list', data=page, book_id=id, sort_param='hotasc')}}"><span class="bi bi-sort-numeric-down"></span></a>
-      <a data-bs-toggle="tooltip" title="{{_('Sort descending according to download count')}}" id="hot_desc" class="btn btn-primary{% if order == "hotdesc" %} active{% endif%}" href="{{url_for('web.books_list', data=page, book_id=id, sort_param='hotdesc')}}"><span class="bi bi-sort-numeric-down-alt"></span></a>
+      <a data-bs-toggle="tooltip" title="{{_('Sort ascending according to download count')}}" id="hot_asc" class="btn btn-primary{% if order == "hotasc" %} active{% endif%}" href="{{ sort_url('hotasc') }}"><span class="bi bi-sort-numeric-down"></span></a>
+      <a data-bs-toggle="tooltip" title="{{_('Sort descending according to download count')}}" id="hot_desc" class="btn btn-primary{% if order == "hotdesc" %} active{% endif%}" href="{{ sort_url('hotdesc') }}"><span class="bi bi-sort-numeric-down-alt"></span></a>
     {% else %}
-      <a data-bs-toggle="tooltip" title="{{_('Sort according to book date, newest first')}}" id="new" class="btn btn-primary{% if order == "new" %} active{% endif%}" href="{{url_for('web.books_list', data=page, book_id=id, sort_param='new')}}"><span class="bi bi-book-fill"></span> <span class="bi bi-calendar3"></span><span class="bi bi-sort-numeric-down"></span></a>
-      <a data-bs-toggle="tooltip" title="{{_('Sort according to book date, oldest first')}}" id="old" class="btn btn-primary{% if order == "old" %} active{% endif%}" href="{{url_for('web.books_list', data=page, book_id=id, sort_param='old')}}"><span class="bi bi-book-fill"></span> <span class="bi bi-calendar3"></span><span class="bi bi-sort-numeric-down-alt"></span></a>
-      <a data-bs-toggle="tooltip" title="{{_('Sort title in alphabetical order')}}" id="asc" class="btn btn-primary{% if order == "abc" %} active{% endif%}" href="{{url_for('web.books_list', data=page, book_id=id, sort_param='abc')}}"><span class="bi bi-type"></span><span class="bi bi-sort-alpha-down"></span></a>
-      <a data-bs-toggle="tooltip" title="{{_('Sort title in reverse alphabetical order')}}" id="desc" class="btn btn-primary{% if order == "zyx" %} active{% endif%}" href="{{url_for('web.books_list', data=page, book_id=id, sort_param='zyx')}}"><span class="bi bi-type"></span><span class="bi bi-sort-alpha-down-alt"></span></a>
-      <a data-bs-toggle="tooltip" title="{{_('Sort authors in alphabetical order')}}" id="auth_az" class="btn btn-primary{% if order == "authaz" %} active{% endif%}" href="{{url_for('web.books_list', data=page, book_id=id, sort_param='authaz')}}"><span class="bi bi-person-fill"></span><span class="bi bi-sort-alpha-down"></span></a>
-      <a data-bs-toggle="tooltip" title="{{_('Sort authors in reverse alphabetical order')}}" id="auth_za" class="btn btn-primary{% if order == "authza" %} active{% endif%}" href="{{url_for('web.books_list', data=page, book_id=id, sort_param='authza')}}"><span class="bi bi-person-fill"></span><span class="bi bi-sort-alpha-down-alt"></span></a>
-      <a data-bs-toggle="tooltip" title="{{_('Sort according to publishing date, newest first')}}" id="pub_new" class="btn btn-primary{% if order == "pubnew" %} active{% endif%}" href="{{url_for('web.books_list', data=page, book_id=id, sort_param='pubnew')}}"><span class="bi bi-calendar3"></span><span class="bi bi-sort-numeric-down"></span></a>
-      <a data-bs-toggle="tooltip" title="{{_('Sort according to publishing date, oldest first')}}" id="pub_old" class="btn btn-primary{% if order == "pubold" %} active{% endif%}" href="{{url_for('web.books_list', data=page, book_id=id, sort_param='pubold')}}"><span class="bi bi-calendar3"></span><span class="bi bi-sort-numeric-down-alt"></span></a>
+      <a data-bs-toggle="tooltip" title="{{_('Sort according to book date, newest first')}}" id="new" class="btn btn-primary{% if order == "new" %} active{% endif%}" href="{{ sort_url('new') }}"><span class="bi bi-book-fill"></span> <span class="bi bi-calendar3"></span><span class="bi bi-sort-numeric-down"></span></a>
+      <a data-bs-toggle="tooltip" title="{{_('Sort according to book date, oldest first')}}" id="old" class="btn btn-primary{% if order == "old" %} active{% endif%}" href="{{ sort_url('old') }}"><span class="bi bi-book-fill"></span> <span class="bi bi-calendar3"></span><span class="bi bi-sort-numeric-down-alt"></span></a>
+      <a data-bs-toggle="tooltip" title="{{_('Sort title in alphabetical order')}}" id="asc" class="btn btn-primary{% if order == "abc" %} active{% endif%}" href="{{ sort_url('abc') }}"><span class="bi bi-type"></span><span class="bi bi-sort-alpha-down"></span></a>
+      <a data-bs-toggle="tooltip" title="{{_('Sort title in reverse alphabetical order')}}" id="desc" class="btn btn-primary{% if order == "zyx" %} active{% endif%}" href="{{ sort_url('zyx') }}"><span class="bi bi-type"></span><span class="bi bi-sort-alpha-down-alt"></span></a>
+      <a data-bs-toggle="tooltip" title="{{_('Sort authors in alphabetical order')}}" id="auth_az" class="btn btn-primary{% if order == "authaz" %} active{% endif%}" href="{{ sort_url('authaz') }}"><span class="bi bi-person-fill"></span><span class="bi bi-sort-alpha-down"></span></a>
+      <a data-bs-toggle="tooltip" title="{{_('Sort authors in reverse alphabetical order')}}" id="auth_za" class="btn btn-primary{% if order == "authza" %} active{% endif%}" href="{{ sort_url('authza') }}"><span class="bi bi-person-fill"></span><span class="bi bi-sort-alpha-down-alt"></span></a>
+      <a data-bs-toggle="tooltip" title="{{_('Sort according to publishing date, newest first')}}" id="pub_new" class="btn btn-primary{% if order == "pubnew" %} active{% endif%}" href="{{ sort_url('pubnew') }}"><span class="bi bi-calendar3"></span><span class="bi bi-sort-numeric-down"></span></a>
+      <a data-bs-toggle="tooltip" title="{{_('Sort according to publishing date, oldest first')}}" id="pub_old" class="btn btn-primary{% if order == "pubold" %} active{% endif%}" href="{{ sort_url('pubold') }}"><span class="bi bi-calendar3"></span><span class="bi bi-sort-numeric-down-alt"></span></a>
       {% if page == 'series' %}
-      <a data-bs-toggle="tooltip" title="{{_('Sort ascending according to series index')}}" id="series_asc" class="btn btn-primary{% if order == "seriesasc" %} active{% endif%}" href="{{url_for('web.books_list', data=page, book_id=id, sort_param='seriesasc')}}"><span class="bi bi-sort-numeric-down"></span></a>
-      <a data-bs-toggle="tooltip" title="{{_('Sort descending according to series index')}}" id="series_desc" class="btn btn-primary{% if order == "seriesdesc" %} active{% endif%}" href="{{url_for('web.books_list', data=page, book_id=id, sort_param='seriesdesc')}}"><span class="bi bi-sort-numeric-down-alt"></span></a>
+      <a data-bs-toggle="tooltip" title="{{_('Sort ascending according to series index')}}" id="series_asc" class="btn btn-primary{% if order == "seriesasc" %} active{% endif%}" href="{{ sort_url('seriesasc') }}"><span class="bi bi-sort-numeric-down"></span></a>
+      <a data-bs-toggle="tooltip" title="{{_('Sort descending according to series index')}}" id="series_desc" class="btn btn-primary{% if order == "seriesdesc" %} active{% endif%}" href="{{ sort_url('seriesdesc') }}"><span class="bi bi-sort-numeric-down-alt"></span></a>
       {% endif %}
     {% endif %}
     </div>
