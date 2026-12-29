@@ -251,7 +251,7 @@ def edit_selected_books():
     authors = d.get('authors')
     categories = d.get('categories')
     series = d.get('series')
-    languages = d.get('languages')
+    languages = (d.get('languages') or '').strip(' ,')
     publishers = d.get('publishers')
     rating = d.get('rating')
     comments = d.get('comments')
@@ -1338,7 +1338,7 @@ def edit_book_comments(comments, book):
 
 def edit_book_languages(languages, book, upload_mode=False, invalid=None):
     if languages is not None:
-        input_languages = languages.split(',')
+        input_languages = [lang for lang in languages.split(',') if lang.strip()]
         unknown_languages = []
         if not upload_mode:
             input_l = isoLanguages.get_language_code_from_name(get_locale(), input_languages, unknown_languages)
@@ -1350,6 +1350,9 @@ def edit_book_languages(languages, book, upload_mode=False, invalid=None):
                 invalid.append(lang)
             else:
                 raise ValueError(_("'%(langname)s' is not a valid language", langname=lang))
+        if unknown_languages and not upload_mode:
+            # With a wrong name, the book keeps its languages
+            return False
         # ToDo: Not working correct
         if upload_mode and len(input_l) == 1:
             # If the language of the file is excluded from the users view, it's not imported, to allow the user to view
