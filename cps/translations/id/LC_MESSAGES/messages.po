@@ -1366,7 +1366,7 @@ msgstr "Rak yang ditentukan tidak valid"
 
 #: cps/shelf.py:55
 msgid "Sorry you are not allowed to add a book to that shelf"
-msgstr "Maaf Anda tidak diperbolehkan menambahkan buku ke rak: %(shelfname)s"
+msgstr "Maaf Anda tidak diperbolehkan menambahkan buku ke rak"
 
 #: cps/shelf.py:64
 #, python-format
@@ -1404,7 +1404,7 @@ msgstr "Tidak dapat menghapus buku dari rak: %(sname)s"
 
 #: cps/shelf.py:162
 msgid "You are not allowed to add a book to the shelf"
-msgstr "Anda tidak diperbolehkan menambahkan buku ke rak: %(name)s"
+msgstr "Anda tidak diperbolehkan menambahkan buku ke rak"
 
 #: cps/shelf.py:178
 #, python-format
@@ -1428,7 +1428,7 @@ msgstr "Buku telah dihapus dari rak: %(sname)s"
 
 #: cps/shelf.py:252
 msgid "Sorry you are not allowed to remove a book from this shelf"
-msgstr "Maaf Anda tidak diizinkan untuk menghapus buku dari rak ini: %(sname)s"
+msgstr "Maaf Anda tidak diizinkan untuk menghapus buku dari rak ini"
 
 #: cps/shelf.py:262 cps/themes/caliblur/templates/layout.html:159
 #: cps/themes/standard/templates/layout.html:129

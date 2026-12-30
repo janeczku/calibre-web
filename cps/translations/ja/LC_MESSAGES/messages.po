@@ -4449,7 +4449,7 @@ msgstr "「削除」をクリックすると、選択した帳簿からすべて
 #: cps/themes/standard/templates/book_table.html:310
 #: cps/themes/standard/templates/book_table.html:315
 msgid "Remove from selected books"
-msgstr "選択した本から%sを削除"
+msgstr "選択した本から削除"
 
 #: cps/themes/standard/templates/detail.html:269
 msgid "Mark Book as archived or not, to hide it in Calibre-Web and delete it from Kobo Reader"
