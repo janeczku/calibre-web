@@ -370,6 +370,12 @@ def get_sort_function(sort_param, data):
         order = [func.count(ub.Downloads.book_id).desc()]
     if sort_param == 'hotasc':
         order = [func.count(ub.Downloads.book_id).asc()]
+    # Finish dates only exist if the read status is stored in Calibre-Web's own database
+    if data == 'read' and not config.config_read_column:
+        if sort_param == 'readnew':
+            order = [ub.ReadBook.last_time_finished_reading.desc()]
+        if sort_param == 'readold':
+            order = [ub.ReadBook.last_time_finished_reading.asc()]
     if sort_param is None:
         sort_param = "new"
     return order, sort_param
@@ -790,7 +796,8 @@ def render_read_books(page, are_read, as_xml=False, order=None):
             name = _('Unread Books') + ' (' + str(pagination.total_count) + ')'
             page_name = "unread"
         return render_title_template('index.html', random=random, entries=entries, pagination=pagination,
-                                     title=name, page=page_name, order=order[1])
+                                     title=name, page=page_name, order=order[1],
+                                     sort_by_read_date=are_read and not config.config_read_column)
 
 
 def render_archived_books(page, sort_param):
@@ -1718,6 +1725,11 @@ def show_book(book_id):
         entry = entries[0]
         entry.read_status = read_book == ub.ReadBook.STATUS_FINISHED
         entry.is_archived = archived_book
+        entry.read_date = None
+        if entry.read_status and not config.config_read_column:
+            entry.read_date = (ub.session.query(ub.ReadBook.last_time_finished_reading)
+                               .filter(ub.ReadBook.user_id == int(current_user.id), ub.ReadBook.book_id == book_id)
+                               .scalar())
         for lang_index in range(0, len(entry.languages)):
             entry.languages[lang_index].language_name = isoLanguages.get_language_name(get_locale(), entry.languages[
                 lang_index].lang_code)

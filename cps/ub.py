@@ -50,7 +50,7 @@ try:
     from sqlalchemy.orm import declarative_base
 except ImportError:
     from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import backref, relationship, sessionmaker, Session, scoped_session
+from sqlalchemy.orm import backref, relationship, sessionmaker, Session, scoped_session, validates
 from werkzeug.security import generate_password_hash
 
 from . import constants, logger
@@ -420,6 +420,14 @@ class ReadBook(Base):
     last_modified = Column(DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
     last_time_started_reading = Column(DateTime, nullable=True)
     times_started_reading = Column(Integer, default=0, nullable=False)
+    last_time_finished_reading = Column(DateTime, nullable=True)
+
+    # Every way of marking a book as read (web, bulk edit, Kobo sync) sets read_status, so the date is recorded here
+    @validates('read_status')
+    def _record_finish_date(self, _key, new_status):
+        if new_status == self.STATUS_FINISHED and self.read_status != self.STATUS_FINISHED:
+            self.last_time_finished_reading = datetime.now(timezone.utc)
+        return new_status
 
 
 class Bookmark(Base):
@@ -615,6 +623,20 @@ def migrate_remote_auth_token_table(engine, _session):
             trans.commit()
 
 
+def migrate_book_read_table(engine, _session):
+    try:
+        _session.query(exists().where(ReadBook.last_time_finished_reading)).scalar()
+        _session.commit()
+    except exc.OperationalError:  # Database is not compatible, some columns are missing
+        with engine.connect() as conn:
+            trans = conn.begin()
+            conn.execute(text("ALTER TABLE book_read_link ADD column 'last_time_finished_reading' DATETIME"))
+            # The last change of the entry is the best available estimate for books which are already read
+            conn.execute(text("UPDATE book_read_link SET last_time_finished_reading = last_modified "
+                              "WHERE read_status = :finished"), {"finished": ReadBook.STATUS_FINISHED})
+            trans.commit()
+
+
 # Migrate database to current version, has to be updated after every database change. Currently, migration from
 # maybe 4/5 versions back to current should work.
 # Migration is done by checking if relevant columns are existing, and then adding rows with SQL commands
@@ -624,6 +646,7 @@ def migrate_Database(_session):
     migrate_registration_table(engine, _session)
     migrate_user_session_table(engine, _session)
     migrate_remote_auth_token_table(engine, _session)
+    migrate_book_read_table(engine, _session)
 
 
 def clean_database(_session):

@@ -88,6 +88,12 @@ def formatdate_filter(val):
         return val
 
 
+# Converts a UTC timestamp from the database to the day in the server's local time
+@jinjia.app_template_filter('localdate')
+def localdate_filter(val):
+    return val.replace(tzinfo=datetime.timezone.utc).astimezone().date()
+
+
 @jinjia.app_template_filter('formatdateinput')
 def format_date_input(val):
     input_date = val.isoformat().split('T', 1)[0]  # Hack to support dates <1900
