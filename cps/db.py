@@ -47,7 +47,7 @@ from flask_babel import gettext as _
 from flask_babel import get_locale
 from flask import flash, g, Flask
 
-from . import logger, ub, isoLanguages
+from . import logger, ub, isoLanguages, hierarchy
 from .pagination import Pagination
 from .string_helper import strip_whitespaces
 
@@ -1079,6 +1079,56 @@ class CalibreDB:
 
         return cc
 
+    def category_preferences(self):
+        """Read Calibre's declarations without changing library preferences."""
+        try:
+            rows = self.session.execute(text(
+                "SELECT key, val FROM preferences WHERE key IN "
+                "('categories_using_hierarchy', 'categories_hierarchy_separators')"))
+            values = {}
+            for key, value in rows:
+                try:
+                    values[key] = json.loads(value)
+                except (TypeError, ValueError):
+                    pass
+        except OperationalError:
+            return [], {}
+        fields = values.get('categories_using_hierarchy', [])
+        separators = values.get('categories_hierarchy_separators', {})
+        return (fields if isinstance(fields, list) else [],
+                separators if isinstance(separators, dict) else {})
+
+    def category_sources(self):
+        """Tags (explicit opt-in), and declared, browsable custom text fields."""
+        fields, separators = self.category_preferences()
+        sources = [{'key': 'tags', 'name': _('Categories'), 'column': Tags.name,
+                    'relation': Books.tags,
+                    'separator': hierarchy.configured_separator(separators.get('tags', '.'))}]
+        for col in self.get_cc_columns(self.config, filter_config_custom_read=True):
+            key = '#' + col.label
+            if key not in fields or col.datatype not in ('text', 'enumeration') or col.id not in cc_classes:
+                continue
+            sources.append({'key': key, 'name': col.name, 'column': cc_classes[col.id].value,
+                            'relation': getattr(Books, 'custom_column_' + str(col.id)),
+                            'separator': hierarchy.configured_separator(separators.get(key, '.'))})
+        return sources
+
+    def category_source(self, key):
+        return next((source for source in self.category_sources() if source['key'] == key), None)
+
+    def category_tree(self, source, reverse=False):
+        rows = (self.session.query(Books.id, source['column']).select_from(Books)
+                .join(source['relation']).filter(self.common_filters())
+                .order_by(Books.id).yield_per(1000))
+        return hierarchy.build_tree(rows, source['separator'], reverse)
+
+    def category_filter(self, source, path):
+        # A SQLite function uses the same canonical-path rules as the tree. It
+        # avoids LIKE's wildcard/case differences and unbounded IN parameters.
+        self.create_functions()
+        return source['relation'].any(func.cw_category_contains(
+            source['column'], path, source['separator']) == 1)
+
     # read search results from calibre-database and return it (function is used for feed and simple search
     def get_search_results(self, term, config, offset=None, order=None, limit=None, *join):
         order = order[0] if order else [Books.sort]
@@ -1168,6 +1218,7 @@ class CalibreDB:
                 conn.create_function("title_sort", 1, _title_sort)
             conn.create_function('uuid4', 0, lambda: str(uuid4()))
             conn.create_function("lower", 1, lcase)
+            conn.create_function("cw_category_contains", 3, hierarchy.contains, deterministic=True)
         except sqliteOperationalError:
             pass
 

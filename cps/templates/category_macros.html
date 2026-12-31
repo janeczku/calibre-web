@@ -1,0 +1,24 @@
+{% macro book_list_url(data, book_id, sort_param, field, path) -%}
+{% if field -%}
+{{ url_for('web.category_tree_books', field=field, node=path, sort=sort_param) }}
+{%- else -%}
+{{ url_for('web.books_list', data=data, book_id=book_id, sort_param=sort_param) }}
+{%- endif %}
+{%- endmacro %}
+
+{% macro category_nodes(nodes, field) -%}
+<ul class="category-tree">
+{% for node in nodes %}
+  <li>
+  {% if node.children %}
+    <details>
+      <summary><a href="{{ url_for('web.category_tree_books', field=field, node=node.path) }}">{{ node.name }}</a> <span class="badge bg-secondary">{{ node.count }}</span></summary>
+      {{ category_nodes(node.children, field) }}
+    </details>
+  {% else %}
+    <a href="{{ url_for('web.category_tree_books', field=field, node=node.path) }}">{{ node.name }}</a> <span class="badge bg-secondary">{{ node.count }}</span>
+  {% endif %}
+  </li>
+{% endfor %}
+</ul>
+{%- endmacro %}

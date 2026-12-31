@@ -40,7 +40,7 @@ from werkzeug.datastructures import Headers
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from . import constants, logger, isoLanguages, services, limiter
-from . import db, ub, config, app
+from . import db, ub, config, app, hierarchy
 from . import calibre_db, kobo_sync_status
 from .search import render_search_results, render_adv_search_results
 from .gdriveutils import getFileFromEbooksFolder, do_gdrive_download
@@ -1139,10 +1139,64 @@ def language_overview():
         abort(404)
 
 
+def get_category_context():
+    if not current_user.check_visibility(constants.SIDEBAR_CATEGORY):
+        abort(404)
+    source = calibre_db.category_source(request.args.get('field', 'tags'))
+    if source is None:
+        abort(404)
+    reverse = request.args.get('dir', current_user.get_view_property('category', 'dir')) == 'desc'
+    tree = calibre_db.category_tree(source, reverse=reverse)
+    path = request.args.get('node')
+    node = hierarchy.find_node(tree, path, source['separator']) if path is not None else None
+    if path is not None and node is None:
+        abort(404)
+    return source, tree, node
+
+
+@web.route('/category/tree')
+@login_required_if_no_ano
+def category_tree():
+    source, tree, node = get_category_context()
+    current_user.set_view_property('category', 'view', 'tree')
+    none_count = 0
+    if source['key'] == 'tags':
+        none_count = (calibre_db.session.query(db.Books).filter(~db.Books.tags.any())
+                      .filter(calibre_db.common_filters()).count())
+    return render_title_template('category_tree.html', title=source['name'], page='catlist',
+                                 tree=tree, source=source, sources=calibre_db.category_sources(),
+                                 none_count=none_count)
+
+
+@web.route('/category/tree/books')
+@login_required_if_no_ano
+def category_tree_books():
+    source, tree, node = get_category_context()
+    if node is None:
+        abort(404)
+    page = request.args.get('page', 1, type=int)
+    if page is None or page < 1:
+        abort(404)
+    order = get_sort_function(request.args.get('sort', 'stored'), 'hierarchy_' + source['key'])
+    entries, random, pagination = calibre_db.fill_indexpage(
+        page, 0, db.Books, calibre_db.category_filter(source, node['path']),
+        order[0] + [db.Books.id], True, config.config_read_column,
+        db.books_series_link, db.Books.id == db.books_series_link.c.book, db.Series)
+    return render_title_template('index.html', title=node['path'], page='category', id=1,
+                                 entries=entries, random=random, pagination=pagination, order=order[1],
+                                 hierarchy_field=source['key'], hierarchy_path=node['path'],
+                                 hierarchy_children=node['children'], hierarchy_source=source['name'],
+                                 hierarchy_breadcrumbs=hierarchy.breadcrumbs(node['path'], source['separator']))
+
+
 @web.route("/category")
 @login_required_if_no_ano
 def category_list():
     if current_user.check_visibility(constants.SIDEBAR_CATEGORY):
+        if request.args.get('view') == 'list':
+            current_user.set_view_property('category', 'view', 'list')
+        elif current_user.get_view_property('category', 'view') == 'tree':
+            return redirect(url_for('web.category_tree'))
         if current_user.get_view_property('category', 'dir') == 'desc':
             order = db.Tags.name.desc()
             order_no = 0

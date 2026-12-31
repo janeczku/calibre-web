@@ -880,3 +880,25 @@ body > div.container-fluid  {
 .admin-modal .modal-header {
   align-items: center;
 }
+
+/* Native, keyboard-accessible category branches, shared by both themes. */
+.category-tree {
+    list-style: none;
+    padding-inline-start: 1.25rem;
+}
+.category-tree li {
+    margin-block: 0.4rem;
+    overflow-wrap: anywhere;
+}
+.category-tree summary {
+    cursor: pointer;
+}
+.category-tree .badge {
+    margin-inline-start: 0.4rem;
+}
+.category-navigation {
+    overflow-wrap: anywhere;
+}
+.category-separator {
+    white-space: pre;
+}

@@ -1,5 +1,9 @@
 {% extends theme("layout.html") %}
 {% block body %}
+{% if data == 'category' %}
+<a class="btn btn-primary btn-sm mb-3" id="category-tree-view" href="{{ url_for('web.category_tree') }}">{{ _('Tree view') }}</a>
+{% endif %}
+
 <h1 class="{{page}}">{{_(title)}}</h1>
 
     <div class="filterheader list-filterheader d-block mb-3">

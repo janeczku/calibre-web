@@ -1,0 +1,23 @@
+{% from 'category_macros.html' import category_nodes %}
+<h1 class="catlist">{{ title }}</h1>
+<div class="mb-3">
+  <a class="btn btn-primary btn-sm" id="category-list-view" href="{{ url_for('web.category_list', view='list') }}">{{ _('List view') }}</a>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('web.category_tree', field=source.key, dir='asc') }}">{{ _('A-Z') }}</a>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('web.category_tree', field=source.key, dir='desc') }}">{{ _('Z-A') }}</a>
+</div>
+{% if sources|length > 1 %}
+<form action="{{ url_for('web.category_tree') }}" method="get" class="mb-3">
+  <label for="category-field">{{ _('Browse') }}</label>
+  <select name="field" id="category-field" class="form-select">
+    {% for field in sources %}<option value="{{ field.key }}"{% if field.key == source.key %} selected{% endif %}>{{ field.name }}</option>{% endfor %}
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm mt-2">{{ _('Browse') }}</button>
+</form>
+{% endif %}
+{% if source.separator %}
+<p>{{ _('Hierarchy separator') }}: <code class="category-separator">{{ source.separator }}</code></p>
+{% endif %}
+{{ category_nodes(tree, source.key) }}
+{% if none_count %}
+<p><a href="{{ url_for('web.books_list', data='category', sort_param='stored', book_id='-1') }}">{{ _('None') }}</a> <span class="badge bg-secondary">{{ none_count }}</span></p>
+{% endif %}

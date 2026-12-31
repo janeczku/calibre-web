@@ -100,6 +100,12 @@
     <updated>{{ current_time }}</updated>
     <content type="text">{{_('Books ordered by category')}}</content>
   </entry>
+  <entry>
+    <title>{{ _('Tree view') }}</title>
+    <id>{{ url_for('opds.feed_category_tree') }}</id>
+    <updated>{{ current_time }}</updated>
+    <link rel="subsection" href="{{ url_for('opds.feed_category_tree') }}" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  </entry>
   {% endif %}
   {% if current_user.check_visibility(g.constants.SIDEBAR_SERIES) %}
   <entry>

@@ -23,7 +23,7 @@
 import datetime
 from urllib.parse import unquote_plus
 
-from flask import Blueprint, request, render_template, make_response, abort, g, jsonify
+from flask import Blueprint, request, render_template, make_response, abort, g, jsonify, url_for
 from flask_babel import get_locale
 from flask_babel import gettext as _
 
@@ -31,11 +31,11 @@ from flask_babel import gettext as _
 from sqlalchemy.sql.expression import func, text, or_, and_, true
 from sqlalchemy.exc import InvalidRequestError, OperationalError
 
-from . import logger, config, db, calibre_db, ub, isoLanguages, constants
+from . import logger, config, db, calibre_db, ub, isoLanguages, constants, hierarchy
 from .usermanagement import requires_basic_auth_if_no_ano, auth
 from .helper import get_download_link, get_book_cover
 from .pagination import Pagination
-from .web import render_read_books
+from .web import render_read_books, get_category_context
 
 
 opds = Blueprint('opds', __name__)
@@ -239,6 +239,71 @@ def feed_letter_category(book_id):
     entries = entries.offset(off).limit(config.config_books_per_page).all()
     cc = calibre_db.get_cc_columns(config, filter_config_custom_read=True)
     return render_xml_template('feed.xml', listelements=entries, folder='opds.feed_category', pagination=pagination, cc=cc)
+
+
+@opds.route('/opds/category/tree')
+@requires_basic_auth_if_no_ano
+def feed_category_tree():
+    if not auth.current_user().check_visibility(constants.SIDEBAR_CATEGORY):
+        abort(404)
+    if 'field' not in request.args:
+        navigation = [{'name': source['name'], 'count': None,
+                       'href': url_for('opds.feed_category_tree', field=source['key'])}
+                      for source in calibre_db.category_sources()]
+        title = _('Categories')
+        up = url_for('opds.feed_index')
+    else:
+        source, tree, node = get_category_context()
+        children = node['children'] if node else tree
+        navigation = []
+        if node:
+            navigation.append({'name': _('All books'), 'count': node['count'],
+                               'href': url_for('opds.feed_category_tree_books',
+                                               field=source['key'], node=node['path'])})
+        navigation.extend({'name': child['name'], 'count': child['count'],
+                           'href': url_for('opds.feed_category_tree',
+                                           field=source['key'], node=child['path'])}
+                          for child in children)
+        title = node['path'] if node else source['name']
+        if node:
+            ancestors = hierarchy.breadcrumbs(node['path'], source['separator'])
+            up = (url_for('opds.feed_category_tree', field=source['key'], node=ancestors[-2][1])
+                  if len(ancestors) > 1 else url_for('opds.feed_category_tree', field=source['key']))
+        else:
+            up = url_for('opds.feed_category_tree')
+    offset = request.args.get('offset', 0, type=int)
+    if offset is None or offset < 0:
+        abort(400)
+    size = config.config_books_per_page
+    pagination = Pagination(offset // size + 1, size, len(navigation))
+    def navigation_url(offset):
+        args = request.args.to_dict()
+        args['offset'] = offset
+        return url_for('opds.feed_category_tree', **args)
+    return render_xml_template('category_feed.xml', title=title, up=up,
+                               navigation=navigation[offset:offset + size],
+                               pagination=pagination, pagination_url=navigation_url)
+
+
+@opds.route('/opds/category/tree/books')
+@requires_basic_auth_if_no_ano
+def feed_category_tree_books():
+    source, tree, node = get_category_context()
+    if node is None:
+        abort(404)
+    offset = request.args.get('offset', 0, type=int)
+    if offset is None or offset < 0:
+        abort(400)
+    entries, _, pagination = calibre_db.fill_indexpage(
+        offset // config.config_books_per_page + 1, 0, db.Books,
+        calibre_db.category_filter(source, node['path']), [db.Books.sort, db.Books.id],
+        True, config.config_read_column)
+    def books_url(offset):
+        return url_for('opds.feed_category_tree_books', field=source['key'], node=node['path'], offset=offset)
+    return render_xml_template('feed.xml', entries=entries, pagination=pagination,
+                               pagination_url=books_url,
+                               category_up_url=url_for('opds.feed_category_tree', field=source['key'], node=node['path']),
+                               cc=calibre_db.get_cc_columns(config, filter_config_custom_read=True))
 
 
 @opds.route("/opds/category/<int:book_id>")
