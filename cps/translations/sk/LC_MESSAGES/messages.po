@@ -3361,6 +3361,16 @@ msgstr "Počúvať v prezerači"
 msgid "Book %(index)s of %(range)s"
 msgstr "Kniha %(index)s z %(range)s"
 
+#: cps/themes/caliblur/templates/detail.html
+#: cps/themes/standard/templates/detail.html
+msgid "Date Added"
+msgstr "Dátum pridania"
+
+#: cps/themes/caliblur/templates/detail.html
+#: cps/themes/standard/templates/detail.html
+msgid "Date Read"
+msgstr "Dátum prečítania"
+
 #: cps/themes/caliblur/templates/detail.html:262
 #: cps/themes/caliblur/templates/listenmp3.html:118
 #: cps/themes/standard/templates/basic_detail.html:70
@@ -3570,6 +3580,16 @@ msgstr "Zotriediť autorov v abecednom poradí"
 #: cps/themes/standard/templates/shelf.html:37
 msgid "Sort authors in reverse alphabetical order"
 msgstr "Zotriediť autorov v obrátenom abecednom poradí"
+
+#: cps/themes/caliblur/templates/index.html
+#: cps/themes/standard/templates/index.html
+msgid "Sort according to read date, newest first"
+msgstr "Triediť podľa dátumu prečítania, najnovšie najskôr"
+
+#: cps/themes/caliblur/templates/index.html
+#: cps/themes/standard/templates/index.html
+msgid "Sort according to read date, oldest first"
+msgstr "Triediť podľa dátumu prečítania, najstaršie najskôr"
 
 #: cps/themes/caliblur/templates/index.html:80
 #: cps/themes/caliblur/templates/search.html:52

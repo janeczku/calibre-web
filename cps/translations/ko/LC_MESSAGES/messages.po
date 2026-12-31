@@ -3361,6 +3361,16 @@ msgstr "웹에서 듣기"
 msgid "Book %(index)s of %(range)s"
 msgstr "책 %(index)s / %(range)s"
 
+#: cps/themes/caliblur/templates/detail.html
+#: cps/themes/standard/templates/detail.html
+msgid "Date Added"
+msgstr "추가한 날짜"
+
+#: cps/themes/caliblur/templates/detail.html
+#: cps/themes/standard/templates/detail.html
+msgid "Date Read"
+msgstr "읽은 날짜"
+
 #: cps/themes/caliblur/templates/detail.html:262
 #: cps/themes/caliblur/templates/listenmp3.html:118
 #: cps/themes/standard/templates/basic_detail.html:70
@@ -3570,6 +3580,16 @@ msgstr "저자명 오름차순 정렬"
 #: cps/themes/standard/templates/shelf.html:37
 msgid "Sort authors in reverse alphabetical order"
 msgstr "저자명 내림차순 정렬"
+
+#: cps/themes/caliblur/templates/index.html
+#: cps/themes/standard/templates/index.html
+msgid "Sort according to read date, newest first"
+msgstr "읽은 날짜 최신순"
+
+#: cps/themes/caliblur/templates/index.html
+#: cps/themes/standard/templates/index.html
+msgid "Sort according to read date, oldest first"
+msgstr "읽은 날짜 오래된 순"
 
 #: cps/themes/caliblur/templates/index.html:80
 #: cps/themes/caliblur/templates/search.html:52
