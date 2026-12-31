@@ -363,15 +363,6 @@ body .btn-primary:is(:active, .active) {
 
   .list-filterheader .btn-group.character {
     display: flex !important;
-    flex-wrap: nowrap;
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
     margin-top: 0;
-  }
-
-  .list-filterheader .btn-group.character .btn {
-    flex: 0 0 auto;
   }
 }
