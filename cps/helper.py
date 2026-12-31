@@ -357,7 +357,7 @@ def edit_book_read_status(book_id, read_status=None):
                 calibre_db.session.commit()
             else:
                 cc_class = db.cc_classes[config.config_read_column]
-                new_cc = cc_class(value=read_status or 1, book=book_id)
+                new_cc = cc_class(value=read_status is not False, book=book_id)
                 calibre_db.session.add(new_cc)
                 calibre_db.session.commit()
         except (KeyError, AttributeError, IndexError):
