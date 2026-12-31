@@ -3361,6 +3361,16 @@ msgstr "استماع في المتصفح"
 msgid "Book %(index)s of %(range)s"
 msgstr "كتاب %(index)s من %(range)s"
 
+#: cps/themes/caliblur/templates/detail.html
+#: cps/themes/standard/templates/detail.html
+msgid "Date Added"
+msgstr "تاريخ الإضافة"
+
+#: cps/themes/caliblur/templates/detail.html
+#: cps/themes/standard/templates/detail.html
+msgid "Date Read"
+msgstr "تاريخ القراءة"
+
 #: cps/themes/caliblur/templates/detail.html:262
 #: cps/themes/caliblur/templates/listenmp3.html:118
 #: cps/themes/standard/templates/basic_detail.html:70
@@ -3570,6 +3580,16 @@ msgstr "فرز المؤلفين ترتيب أبجدي"
 #: cps/themes/standard/templates/shelf.html:37
 msgid "Sort authors in reverse alphabetical order"
 msgstr "فرز المؤلفين ترتيب أبججدي عكسي"
+
+#: cps/themes/caliblur/templates/index.html
+#: cps/themes/standard/templates/index.html
+msgid "Sort according to read date, newest first"
+msgstr "الفرز حسب تاريخ القراءة، الأحدث أولاً"
+
+#: cps/themes/caliblur/templates/index.html
+#: cps/themes/standard/templates/index.html
+msgid "Sort according to read date, oldest first"
+msgstr "الفرز حسب تاريخ القراءة، الأقدم أولاً"
 
 #: cps/themes/caliblur/templates/index.html:80
 #: cps/themes/caliblur/templates/search.html:52

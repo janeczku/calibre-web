@@ -3360,6 +3360,16 @@ msgstr ""
 msgid "Book %(index)s of %(range)s"
 msgstr ""
 
+#: cps/themes/caliblur/templates/detail.html
+#: cps/themes/standard/templates/detail.html
+msgid "Date Added"
+msgstr ""
+
+#: cps/themes/caliblur/templates/detail.html
+#: cps/themes/standard/templates/detail.html
+msgid "Date Read"
+msgstr ""
+
 #: cps/themes/caliblur/templates/detail.html:262
 #: cps/themes/caliblur/templates/listenmp3.html:118
 #: cps/themes/standard/templates/basic_detail.html:70
@@ -3568,6 +3578,16 @@ msgstr ""
 #: cps/themes/standard/templates/search.html:50
 #: cps/themes/standard/templates/shelf.html:37
 msgid "Sort authors in reverse alphabetical order"
+msgstr ""
+
+#: cps/themes/caliblur/templates/index.html
+#: cps/themes/standard/templates/index.html
+msgid "Sort according to read date, newest first"
+msgstr ""
+
+#: cps/themes/caliblur/templates/index.html
+#: cps/themes/standard/templates/index.html
+msgid "Sort according to read date, oldest first"
 msgstr ""
 
 #: cps/themes/caliblur/templates/index.html:80

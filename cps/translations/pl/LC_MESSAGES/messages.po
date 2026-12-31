@@ -3374,6 +3374,16 @@ msgstr "Słuchaj w przeglądarce"
 msgid "Book %(index)s of %(range)s"
 msgstr "Książka o numerze %(index)s z %(range)s"
 
+#: cps/themes/caliblur/templates/detail.html
+#: cps/themes/standard/templates/detail.html
+msgid "Date Added"
+msgstr "Data dodania"
+
+#: cps/themes/caliblur/templates/detail.html
+#: cps/themes/standard/templates/detail.html
+msgid "Date Read"
+msgstr "Data przeczytania"
+
 #: cps/themes/caliblur/templates/detail.html:262
 #: cps/themes/caliblur/templates/listenmp3.html:118
 #: cps/themes/standard/templates/basic_detail.html:70
@@ -3585,6 +3595,16 @@ msgstr "Sortuj autorów w porządku alfabetycznym"
 #: cps/themes/standard/templates/shelf.html:37
 msgid "Sort authors in reverse alphabetical order"
 msgstr "Posortuj autorów w odwrotnym porządku alfabetycznym"
+
+#: cps/themes/caliblur/templates/index.html
+#: cps/themes/standard/templates/index.html
+msgid "Sort according to read date, newest first"
+msgstr "Sortuj według daty przeczytania, najnowsze jako pierwsze"
+
+#: cps/themes/caliblur/templates/index.html
+#: cps/themes/standard/templates/index.html
+msgid "Sort according to read date, oldest first"
+msgstr "Sortuj według daty przeczytania, najstarsze jako pierwsze"
 
 #: cps/themes/caliblur/templates/index.html:80
 #: cps/themes/caliblur/templates/search.html:52

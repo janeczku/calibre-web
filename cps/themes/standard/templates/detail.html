@@ -208,6 +208,16 @@
                     <p>{{ _('Published') }}: {{ entry.pubdate|formatdate }} </p>
                 </div>
             {% endif %}
+            {% if entry.timestamp and (entry.timestamp|string)[:10] != '0101-01-01' %}
+                <div class="publishing-date date-added">
+                    <p>{{ _('Date Added') }}: {{ entry.timestamp|localdate|formatdate }}</p>
+                </div>
+            {% endif %}
+            {% if entry.read_date %}
+                <div class="publishing-date date-read">
+                    <p>{{ _('Date Read') }}: {{ entry.read_date|localdate|formatdate }}</p>
+                </div>
+            {% endif %}
             {% if cc|length > 0 %}
 
 
