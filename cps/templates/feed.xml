@@ -10,22 +10,22 @@
         href="{{url_for('opds.feed_index')}}"
         type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
   <link rel="up"
-        href="{{url_for('opds.feed_index')}}"
+        href="{{ category_up_url if category_up_url else url_for('opds.feed_index') }}"
         type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
 {% if pagination and pagination.has_prev %}
   <link rel="first"
-        href="{{request.script_root + request.path}}"
+        href="{{ pagination_url(0) if pagination_url else request.script_root + request.path }}"
         type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
 {% endif %}
 {% if pagination and pagination.has_next %}
   <link rel="next"
         title="{{_('Next')}}"
-        href="{{ request.script_root + request.path }}?offset={{ pagination.next_offset }}"
+        href="{{ pagination_url(pagination.next_offset) if pagination_url else request.script_root + request.path + '?offset=' + pagination.next_offset|string }}"
         type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
 {% endif %}
 {% if pagination and pagination.has_prev %}
   <link rel="previous"
-        href="{{request.script_root + request.path}}?offset={{ pagination.previous_offset }}"
+        href="{{ pagination_url(pagination.previous_offset) if pagination_url else request.script_root + request.path + '?offset=' + pagination.previous_offset|string }}"
         type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
 {% endif %}
     <link rel="search"

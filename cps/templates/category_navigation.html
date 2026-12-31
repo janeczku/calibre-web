@@ -1,0 +1,13 @@
+<nav aria-label="{{ _('Categories') }}" class="mb-3 category-navigation">
+  <a href="{{ url_for('web.category_tree', field=hierarchy_field) }}">{{ hierarchy_source }}</a>
+  {% for name, path in hierarchy_breadcrumbs %}
+  / <a href="{{ url_for('web.category_tree_books', field=hierarchy_field, node=path) }}"{% if loop.last %} aria-current="page"{% endif %}>{{ name }}</a>
+  {% endfor %}
+</nav>
+{% if hierarchy_children %}
+<ul class="category-tree mb-3">
+  {% for child in hierarchy_children %}
+  <li><a href="{{ url_for('web.category_tree_books', field=hierarchy_field, node=child.path) }}">{{ child.name }}</a> <span class="badge bg-secondary">{{ child.count }}</span></li>
+  {% endfor %}
+</ul>
+{% endif %}

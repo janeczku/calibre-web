@@ -1,5 +1,9 @@
 {% extends theme("layout.html") %}
 {% block body %}
+{% if data == 'category' %}
+<a class="btn btn-primary btn-sm mb-3" id="category-tree-view" href="{{ url_for('web.category_tree') }}">{{ _('Tree view') }}</a>
+{% endif %}
+
 <div class="discover">
   {% if page == 'authorlist' %}
     <i class="authorlist-icon bi bi-person" aria-hidden="true"></i>

@@ -4815,3 +4815,27 @@ msgstr ""
 msgid "If this is a scheduled task, it will be re-ran during the next scheduled time."
 msgstr ""
 
+
+#: cps/themes/standard/templates/list.html:4
+msgid "Tree view"
+msgstr ""
+
+#: cps/templates/category_tree_body.html:4
+msgid "List view"
+msgstr ""
+
+#: cps/templates/category_tree_body.html:5
+msgid "A-Z"
+msgstr ""
+
+#: cps/templates/category_tree_body.html:6
+msgid "Z-A"
+msgstr ""
+
+#: cps/opds.py
+msgid "All books"
+msgstr ""
+
+#: cps/templates/category_tree_body.html
+msgid "Hierarchy separator"
+msgstr ""
