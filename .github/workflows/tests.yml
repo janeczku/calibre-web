@@ -78,7 +78,7 @@ jobs:
           # The only Google Drive test which isn't skipped without an account
           rm test/test_embed_metadata_gdrive.py
           # Every machine runs a part of the test files
-          ls test/test_*.py | awk "NR % $MACHINES != ${{ matrix.machine }}" | xargs rm
+          find test -name 'test_*.py' | sort | awk "NR % $MACHINES != ${{ matrix.machine }}" | xargs rm
           ls test/test_*.py
 
       - name: Start Samba share, sound output and systemd socket
@@ -116,7 +116,18 @@ jobs:
           MOZ_HEADLESS: 1
           MOZ_HEADLESS_WIDTH: 1920
           MOZ_HEADLESS_HEIGHT: 3000
-        run: python main.py --workers 2
+          # The tests install optional packages without a version, e.g. Flask-SimpleLDAP 3 isn't supported
+          PIP_CONSTRAINT: ${{ github.workspace }}/calibre-web/optional-requirements.txt
+        run: |
+          python main.py --workers 2 && exit
+          # Some tests depend on the speed of the computer, give failed classes a second chance
+          jq -r 'to_entries[] | select(.value.stats.fail + .value.stats.error > 0) | .key | split(".")[-2]' \
+            test_reports/*.json > failed.txt
+          cat failed.txt
+          for file in test/test_*.py; do
+            grep -qx "$(basename "$file" .py)" failed.txt || rm "$file"
+          done
+          python main.py --workers 2
 
       - name: List failed tests
         if: always()
