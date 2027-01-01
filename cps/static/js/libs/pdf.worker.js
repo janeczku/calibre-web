@@ -41678,6 +41678,19 @@ class Catalog {
         }
         throw new FormatError("Page dictionary kids object is not an array.");
       }
+      // Calibre-Web: avoid fetching every sibling during checkLastPage on
+      // flat page trees. Leave nested nodes to the normal traversal below.
+      if (currentNode === this.toplevelPagesDict && count === kids.length) {
+        const kid = kids[pageIndex];
+        if (kid instanceof Ref && !visitedNodes.has(kid)) {
+          const page = await xref.fetchAsync(kid);
+          if (page instanceof Dict && isName(page.getRaw("Type"), "Page") && !page.has("Kids")) {
+            pageKidsCountCache.put(kid, 1);
+            pageIndexCache.put(kid, pageIndex);
+            return [page, kid];
+          }
+        }
+      }
       for (let last = kids.length - 1; last >= 0; last--) {
         const lastKid = kids[last];
         nodesToVisit.push(lastKid);

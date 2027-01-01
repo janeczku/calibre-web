@@ -83,39 +83,6 @@ See https://github.com/adobe-type-tools/cmap-resources
         PDFViewerApplicationOptions.set('defaultUrl', "{{ url_for('web.serve_book', book_id=pdffile, book_format='pdf') }}");
     });
     </script>
-    <script type="text/javascript">
-    (function () {
-        var PRELOAD_AHEAD = 15;
-        var preloadGen = 0;
-        function preloadFrom(pageNumber) {
-            var app = window.PDFViewerApplication;
-            var doc = app && app.pdfDocument;
-            if (!doc) return;
-            var gen = ++preloadGen;
-            var end = Math.min(pageNumber + PRELOAD_AHEAD, doc.numPages);
-            var i = Math.max(pageNumber, 1);
-            (function next() {
-                if (gen !== preloadGen || i > end) return;
-                var p = i++;
-                doc.getPage(p).then(function (page) {
-                    if (gen !== preloadGen) return null;
-                    return page.getOperatorList();
-                }).then(next, next);
-            })();
-        }
-        window.addEventListener('webviewerloaded', function () {
-            var app = window.PDFViewerApplication;
-            app.initializedPromise.then(function () {
-                app.eventBus.on('documentinit', function () {
-                    setTimeout(function () { preloadFrom(app.page || 1); }, 1500);
-                });
-                app.eventBus.on('pagechanging', function (evt) {
-                    preloadFrom(evt.pageNumber);
-                });
-            });
-        });
-    })();
-    </script>
   </head>
 
   <body tabindex="0">

@@ -785,6 +785,9 @@ const defaultOptions = new Map([["allowedGlobalEvents", {
 }], ["pdfBug", {
   value: false,
   kind: OptionKind.API
+}], ["rangeChunkSize", {
+  value: 2 ** 16,
+  kind: OptionKind.API
 }], ["standardFontDataUrl", {
   value: "../web/standard_fonts/",
   kind: OptionKind.API
