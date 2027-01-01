@@ -1,0 +1,145 @@
+name: Tests
+
+on:
+  push:
+    branches: [master, Develop, ci]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The embedded metadata tests compare file sizes, which depend on the Calibre version
+  CALIBRE_VERSION: "9.12.0"
+  KEPUBIFY: https://github.com/pgaskin/kepubify/releases/download/v5.1.0/kepubify-linux-64bit
+  MACHINES: 12
+
+jobs:
+  tests:
+    name: Tests ${{ matrix.machine }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: calibre-web
+      - uses: actions/checkout@v7
+        with:
+          repository: OzzieIsaacs/calibre-web-test
+          path: calibre-web-test
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            calibre-web/*requirements.txt
+            calibre-web-test/test/requirements.txt
+
+      - name: Install programs
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy --no-install-recommends imagemagick libmagickwand-dev ghostscript libmagic1 unrar \
+            libldap2-dev libsasl2-dev libcurl4-openssl-dev libssl-dev libegl1 libopengl0 libxcb-cursor0 \
+            samba cifs-utils pulseaudio pulseaudio-utils
+          # Allow reading PDF covers
+          sudo sed -i '/pattern="PDF"/d' /etc/ImageMagick-6/policy.xml
+          curl -fsSL https://download.calibre-ebook.com/linux-installer.sh | sudo sh /dev/stdin version="$CALIBRE_VERSION"
+          sudo install -d -o "$USER" /opt/kepubify
+          curl -fsSL -o /opt/kepubify/kepubify-linux-64bit "$KEPUBIFY"
+          chmod +x /opt/kepubify/kepubify-linux-64bit
+
+      - name: Install test requirements
+        run: pip install -q -r calibre-web-test/test/requirements.txt "setuptools<81"
+
+      - name: Configure tests
+        working-directory: calibre-web-test
+        run: |
+          cp test/config_files/config_test.py test/
+          cat >> test/config_test.py <<END
+          TEST_BASE = "$RUNNER_TEMP/cwt/"
+          RESOURCE_DIR = "$RUNNER_TEMP/resources"
+          REPORT_DIR = "test_reports"
+          LOG_FILE_ENV = "CWT_LOG_FILE"
+          NUM_THUMBNAILS = 3
+          SMB_LIB = "/mnt/smb"
+          SPLIT_LIB = "$RUNNER_TEMP/split"
+          END
+          mkdir -p "$RUNNER_TEMP/cwt" test_reports test/outcome
+          # The only Google Drive test which isn't skipped without an account
+          rm test/test_embed_metadata_gdrive.py
+          # Every machine runs a part of the test files
+          find test -name 'test_*.py' | sort | awk "NR % $MACHINES != ${{ matrix.machine }}" | xargs rm
+          ls test/test_*.py
+
+      - name: Start Samba share, sound output and systemd socket
+        run: |
+          sudo install -d -o "$USER" /srv/smb /mnt/smb
+          printf '[lib]\npath = /srv/smb\nguest ok = yes\nread only = no\nforce user = %s\n' "$USER" \
+            | sudo tee -a /etc/samba/smb.conf
+          sudo systemctl restart smbd
+          sudo mount -t cifs //127.0.0.1/lib /mnt/smb -o "guest,uid=$(id -u),gid=$(id -g),iocharset=utf8,nobrl"
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink
+          sudo tee /etc/systemd/system/cps.socket <<END
+          [Socket]
+          ListenStream=5555
+          END
+          sudo tee /etc/systemd/system/cps.service <<END
+          [Service]
+          User=$USER
+          ExecStart=$RUNNER_TEMP/cwt/venv_1/bin/python3 $GITHUB_WORKSPACE/calibre-web/cps.py
+          Type=notify
+          NotifyAccess=all
+          END
+          sudo systemctl daemon-reload
+          sudo systemctl start cps.socket
+          # main.py shuts the computer down when it's finished
+          mkdir "$RUNNER_TEMP/bin"
+          ln -s /bin/true "$RUNNER_TEMP/bin/shutdown"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Run tests
+        working-directory: calibre-web-test
+        env:
+          TESTRUN: 1
+          # Firefox needs a window which is taller than the pages, it doesn't scroll to partly visible buttons
+          MOZ_HEADLESS: 1
+          MOZ_HEADLESS_WIDTH: 1920
+          MOZ_HEADLESS_HEIGHT: 3000
+          # The tests install optional packages without a version, e.g. Flask-SimpleLDAP 3 isn't supported
+          PIP_CONSTRAINT: ${{ github.workspace }}/calibre-web/optional-requirements.txt
+        run: |
+          python main.py --workers 2 && exit
+          # Some tests depend on the speed of the computer, give failed classes a second chance
+          jq -r 'to_entries[] | select(.value.stats.fail + .value.stats.error > 0) | .key | split(".")[-2]' \
+            test_reports/*.json > failed.txt
+          cat failed.txt
+          for file in test/test_*.py; do
+            grep -qx "$(basename "$file" .py)" failed.txt || rm "$file"
+          done
+          python main.py --workers 2
+
+      - name: List failed tests
+        if: always()
+        working-directory: calibre-web-test
+        run: |
+          jq -r '.[].tests[] | select(.result == "FAIL" or .result == "ERROR") | "### \(.desc)\n```\n\(.output)\n```"' \
+            test_reports/*.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: report-${{ matrix.machine }}
+          path: |
+            calibre-web/test/*.html
+            calibre-web-test/test_reports
+            calibre-web-test/test/outcome
