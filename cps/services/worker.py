@@ -66,12 +66,14 @@ class ImprovedQueue(queue.Queue):
 # Class for all worker tasks in the background
 class WorkerThread(threading.Thread):
     _instance = None
+    _instance_lock = threading.Lock()
 
     @classmethod
     def get_instance(cls):
-        if cls._instance is None:
-            cls._instance = WorkerThread()
-        return cls._instance
+        with cls._instance_lock:
+            if cls._instance is None:
+                cls._instance = WorkerThread()
+            return cls._instance
 
     def __init__(self):
         threading.Thread.__init__(self)
