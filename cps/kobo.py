@@ -361,6 +361,15 @@ def HandleMetadataRequest(book_uuid):
     return response
 
 
+def external_port_suffix(scheme):
+    # Leave out the port when it is the default port for the scheme (80 for http, 443 for https),
+    # so links stay valid for clients and proxies that reject or mishandle an explicit default port.
+    port = config.config_external_port
+    if (scheme == 'http' and port == 80) or (scheme == 'https' and port == 443):
+        return ''
+    return ':{}'.format(port)
+
+
 def get_download_url_for_book(book_id, book_format):
     if not current_app.wsgi_app.is_proxied:
         if ':' in request.host and not request.host.endswith(']'):
@@ -368,10 +377,10 @@ def get_download_url_for_book(book_id, book_format):
         else:
             host = request.host
 
-        return "{url_scheme}://{url_base}:{url_port}/kobo/{auth_token}/download/{book_id}/{book_format}".format(
+        return "{url_scheme}://{url_base}{url_port}/kobo/{auth_token}/download/{book_id}/{book_format}".format(
             url_scheme=request.scheme,
             url_base=host,
-            url_port=config.config_external_port,
+            url_port=external_port_suffix(request.scheme),
             auth_token=get_auth_token(),
             book_id=book_id,
             book_format=book_format.lower()
@@ -1108,10 +1117,10 @@ def HandleInitRequest():
             host = "".join(request.host.split(':')[:-1])
         else:
             host = request.host
-        calibre_web_url = "{url_scheme}://{url_base}:{url_port}".format(
+        calibre_web_url = "{url_scheme}://{url_base}{url_port}".format(
             url_scheme=request.scheme,
             url_base=host,
-            url_port=config.config_external_port
+            url_port=external_port_suffix(request.scheme)
         )
         log.debug('Kobo: Received unproxied request, changed request url to %s', calibre_web_url)
         kobo_resources["image_host"] = calibre_web_url
